@@ -2,8 +2,8 @@
 
 **Target:** `yii2mod/yii2-editable`, `EditableAction.php`, line 110.
 **Class:** CWE-502 Deserialization of Untrusted Data.
-**Proposed severity:** CVSS 3.1 6.5 (`AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L`) — see
-[Severity](#severity) for the two assumptions this number rests on.
+**Proposed severity:** CVSS 3.1 5.4 (`AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L`) — see
+[Severity](#severity) for what moves this number and in which direction.
 **Disclosure state:** not submitted to a CNA or to the vendor at the time of
 writing. See [Disclosure](#disclosure).
 
@@ -96,12 +96,14 @@ the deployment, not the package.**
 
 ## Severity
 
-Proposed `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L` → **6.5**.
+Proposed `CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L` → **5.4**.
 
 `PR:L` is the honest value for this package: the action is registered on
 backend controllers, and in the host measured here it is behind an admin
 session. In hosts that place the action on a public controller, `PR:N` applies
-and the score rises. `C:N` because nothing here reads data back to the attacker
+and the same vector scores **6.5**; that variant describes the host's routing,
+not this package, so it is stated rather than used. `C:N` because nothing here
+reads data back to the attacker
 — the response carries no exfiltrated content. `I:L/A:L` rather than `:H`
 because object destruction alone did not reach a dangerous sink in the tree
 tested.
