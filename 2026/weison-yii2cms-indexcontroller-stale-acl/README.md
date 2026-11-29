@@ -135,9 +135,12 @@ covered by CVE-2026-138097; this advisory deliberately does not lean on it.
 
 ## Disclosure
 
-- **Vendor:** weison-tech is inactive — last commit 2020-03-28, no maintainer
-  response on the public tracker since 2019.
-- **CNA:** not yet submitted.
+- **Vendor:** notified 2026-11-29 at
+  https://github.com/weison-tech/yii2-cms/issues/10. The repository is inactive
+  — last commit 2020-03-28, no maintainer response on the public tracker since
+  2019.
+- **CNA:** being submitted to VulDB with a CVE request, after the vendor
+  notification above.
 - **Prior art:** the three CVEs above. Not a duplicate of any: different file
   (`IndexController.php` vs `web.php` / `common.php` / `AccessControl.php`),
   different mechanism (behavior merge vs whitelist vs default role).

@@ -116,9 +116,13 @@ that the operator did not choose can never be selected.
 
 ## Disclosure
 
-- **Vendor:** weison-tech is inactive — last commit 2020-03-28, no maintainer
-  response on the public tracker since 2019.
-- **CNA:** not yet submitted.
+- **Vendor:** notified 2026-11-29 at
+  https://github.com/weison-tech/yii2-cms/issues/10 (reported together with the
+  IndexController behavior-merge defect; they are independent). The repository
+  is inactive — last commit 2020-03-28, no maintainer response on the public
+  tracker since 2019.
+- **CNA:** being submitted to VulDB with a CVE request, after the vendor
+  notification above.
 - **Prior art:** none of the three published CVEs (CVE-2026-138096/97/98)
   describe `ruleName` handling. They cover the cookie key, the
   `notCheckPermissionAction` whitelist, and `defaultRoles` respectively. Search

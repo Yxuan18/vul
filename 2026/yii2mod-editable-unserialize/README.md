@@ -135,9 +135,12 @@ build, the request sequence and the gadget-scan methodology.
 
 ## Disclosure
 
-- **Vendor:** `yii2mod/yii2-editable` last commit 2020-01-04. No issue about
-  `unserialize` exists on its tracker; a full-text search returns zero results.
-- **CNA:** not yet submitted.
+- **Vendor:** notified 2026-11-29 at
+  https://github.com/yii2mod/yii2-editable/issues/18. The last commit is
+  2020-01-04; prior to that report the tracker had no issue about
+  `unserialize` and a full-text search returned zero results.
+- **CNA:** being submitted to VulDB with a CVE request, after the vendor
+  notification above.
 - **Prior art:** NVD `keywordSearch=yii2-editable` → 0 results. GitHub Advisory
   Database, composer ecosystem, `affects=yii2mod/yii2-editable` → empty. No
   CVE describes this defect as of 2026-11-29.

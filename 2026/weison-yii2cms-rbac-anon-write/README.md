@@ -275,6 +275,9 @@ evidence/FULL-AUDIT.md   the complete audit: all 20 findings, with what was
 
 - **Vendor:** weison-tech is inactive — the repository's last commit is
   2020-03-28 and there is no maintainer response on the tracker since 2019.
+- **Vendor notification:** a related bundle covering two other defects in the
+  same module was sent 2026-11-29 at
+  https://github.com/weison-tech/yii2-cms/issues/10.
 - **CNA:** **not submitted, and will not be.** The underlying defects already
   carry CVE-2026-138096, CVE-2026-138097 and CVE-2026-138098 (see
   [Already published](#already-published)). A further request would be a
