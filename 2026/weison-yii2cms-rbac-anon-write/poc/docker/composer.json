@@ -1,0 +1,88 @@
+{
+    "name": "weison-tech/yii2-cms",
+    "description": "An enterprise application based on yii2 basic template",
+    "type": "project",
+    "minimum-stability": "stable",
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://repo.packagist.org"
+        },
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "require": {
+        "2amigos/yii2-arrayquery-component": "1.0.3",
+        "2amigos/yii2-date-time-picker-widget": "1.0.4",
+        "bower-asset/blueimp-canvas-to-blob": "v3.14.0",
+        "bower-asset/blueimp-file-upload": "v9.31.0",
+        "bower-asset/blueimp-load-image": "v2.21.0",
+        "bower-asset/blueimp-tmpl": "v3.11.0",
+        "bower-asset/bootstrap": "v3.4.1",
+        "bower-asset/fontawesome": "v4.7.0",
+        "bower-asset/inputmask": "3.3.11",
+        "bower-asset/jquery": "3.4.1",
+        "bower-asset/jquery-placeholder": "v2.3.1",
+        "bower-asset/jquery-treegrid": "0.3.0",
+        "bower-asset/jquery-ui": "1.12.1",
+        "bower-asset/jquery.cookie": "v1.4.1",
+        "bower-asset/punycode": "v1.3.2",
+        "bower-asset/smalot-bootstrap-datetimepicker": "2.4.4",
+        "bower-asset/x-editable": "1.5.1",
+        "bower-asset/yii2-pjax": "2.0.7.1",
+        "cebe/markdown": "1.2.1",
+        "cebe/yii2-gravatar": "1.1",
+        "composer/installers": "^1.12",
+        "ezyang/htmlpurifier": "v4.10.0",
+        "fortawesome/font-awesome": "v4.7.0",
+        "kop/yii2-scroll-pager": "dev-master",
+        "markbaker/complex": "1.4.7",
+        "markbaker/matrix": "1.2.0",
+        "moonlandsoft/yii2-phpexcel": "2.0.0",
+        "oomphinc/composer-installers-extender": "^2.0",
+        "phpoffice/phpspreadsheet": "1.10.0",
+        "psr/simple-cache": "1.0.1",
+        "rmrevin/yii2-fontawesome": "2.17.1",
+        "swiftmailer/swiftmailer": "v5.4.12",
+        "webcreate/jquery-ias": "v2.3.1",
+        "weison-tech/adminlte": "v2.4.0",
+        "weison-tech/ueditor": "1.2.1",
+        "weison-tech/yii2-adminlte-asset": "2.4.4",
+        "weison-tech/yii2-layer": "v1.0.1",
+        "weison-tech/yii2-treegrid": "1.0.2",
+        "yii2mod/yii2-editable": "1.5",
+        "yiisoft/yii2": "2.0.19",
+        "yiisoft/yii2-bootstrap": "2.0.10",
+        "yiisoft/yii2-composer": "2.0.11",
+        "yiisoft/yii2-debug": "2.0.14",
+        "yiisoft/yii2-faker": "2.0.4",
+        "yiisoft/yii2-gii": "2.0.8",
+        "yiisoft/yii2-jui": "2.0.7",
+        "yiisoft/yii2-swiftmailer": "2.0.7"
+    },
+    "config": {
+        "process-timeout": 1800,
+        "vendor-dir": "protected/vendor",
+        "allow-plugins": {
+            "composer/installers": true,
+            "oomphinc/composer-installers-extender": true,
+            "yiisoft/yii2-composer": true
+        }
+    },
+    "extra": {
+        "installer-types": [
+            "bower-asset",
+            "npm-asset"
+        ],
+        "installer-paths": {
+            "protected/vendor/bower/{$name}": [
+                "type:bower-asset"
+            ],
+            "protected/vendor/npm/{$name}": [
+                "type:npm-asset"
+            ]
+        }
+    }
+}

@@ -1,0 +1,10 @@
+# Convenience wrapper only. The launch contract is `docker run -itdP`; this
+# file exists so a fixed port is available when that is more convenient, and
+# it must never be the only way the lab starts.
+services:
+  lab:
+    build:
+      context: ./docker
+    image: cve-2026-138096-yii2cms:local
+    ports:
+      - "8080:80"
