@@ -7,8 +7,36 @@ declares `'version' => '1.0.2'`), commit `64888f281cbf52e4cf3677da8509beaccc73d5
 Critical Function.
 **Proposed severity:** CVSS 3.1 9.1 (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N`) —
 see [Severity](#severity) for why this is a proposal and not a measurement.
-**Disclosure state:** not yet submitted to a CNA at the time of writing. This
-document is the write-up; see [Disclosure](#disclosure).
+**Disclosure state:** **already published.** The defect described here was
+independently reported and assigned CVE-2026-138097 (VulDB VDB-445015) on
+2026-11-27. This document is a rediscovery, not a first report. See
+[Already published](#already-published) — read that section before citing this
+document as evidence of novelty.
+
+## Already published
+
+A duplicate search of VulDB on 2026-11-29 found the whole authorisation cluster
+already covered, filed 2026-11-03 and accepted 2026-11-27:
+
+| This document | Published as | Root cause |
+|---|---|---|
+| [The defect](#the-defect) | **CVE-2026-138097** / VDB-445015 | `notCheckPermissionAction` lists `admin/rbac/*`; `isActive()` returns false and disables the filter |
+| cookie forgery (§Summary) | **CVE-2026-138096** / VDB-445014 | `cookieValidationKey` in `web.php`; `Admin::validateAuthKey()` compares null to null |
+| — | **CVE-2026-138098** / VDB-445016 | `'defaultRoles' => ['guest', 'admin']` in `common.php` |
+
+The first row is the same defect as [The defect](#the-defect): same file, same
+function, same mechanism, same impact. The second row was the CVE this
+reproduction was originally built to test, and the reproduction confirmed it
+rather than discovering it.
+
+What this document adds is not the defects but their **composition and its
+measured end state**: anonymous → RBAC write → forged identity → `www-data`.
+CVE-2026-138096 and CVE-2026-138097 were filed separately; the linked chain
+reaching code execution is shown here step by step in
+[`poc/rce.py`](poc/rce.py).
+
+This document is therefore **not** a basis for a new CVE request. It is a
+published-evidence bundle for records that already exist.
 
 ## Summary
 
@@ -190,6 +218,10 @@ number and this document supports either.
 
 ## Relation to existing public reports
 
+Two separate bodies of prior public reporting exist. The **issue tracker** is
+covered in this section; the **CVE cluster**, which is the one that actually
+duplicates this document, is covered in [Already published](#already-published).
+
 The project's issue tracker has six closed issues from 2019, none of which
 describe this defect:
 
@@ -211,9 +243,11 @@ possible, published in 2019 as a by-product without being identified as a
 vulnerability. That is the strongest available evidence that the cookie defect
 was present and unnoticed, not introduced later.
 
-CVE-2026-138096's record references `weison-tech/yii2-cms/issues/7`, which does
-not exist (the tracker stops at 6). The CVE was therefore assigned without the
-reporter seeing issue #3.
+CVE-2026-138096's record references `weison-tech/yii2-cms/issues/7`, and the
+public tracker has no issue 7 — it stops at 6, and issues 7, 8 and 9 all return
+404. That reference is to a report not visible on the public tracker; what was
+behind it cannot be read from here, so nothing is claimed about what its
+submitter had seen.
 
 ## Remediation
 
@@ -241,8 +275,10 @@ evidence/FULL-AUDIT.md   the complete audit: all 20 findings, with what was
 
 - **Vendor:** weison-tech is inactive — the repository's last commit is
   2020-03-28 and there is no maintainer response on the tracker since 2019.
-- **CNA:** a submission is being prepared. Until an ID is assigned, this document
-  is the primary record.
+- **CNA:** **not submitted, and will not be.** The underlying defects already
+  carry CVE-2026-138096, CVE-2026-138097 and CVE-2026-138098 (see
+  [Already published](#already-published)). A further request would be a
+  duplicate. This document supports those records; it does not add one.
 - **Public evidence:** this repository. Every measured claim above can be
   re-run from `poc/`.
 
