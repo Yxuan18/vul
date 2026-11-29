@@ -1,0 +1,64 @@
+# vul
+
+Original vulnerability findings, one directory per issue.
+
+Every write-up here is a bug found by this repo's author, in code that had no
+public report of that bug before. Each directory is meant to stand on its own as
+an advisory: reproduction, evidence, and an explicit statement of what was and was
+not demonstrated.
+
+## Contents
+
+| Entry | Target | Proposed CWE | Record |
+|---|---|---|---|
+| [`2026/trendnet-tew751dr-cgibin-bof`](2026/trendnet-tew751dr-cgibin-bof/README.md) | TRENDnet TEW-751DR v1, firmware 1.03B01 — `GENA_notify_init` in `htdocs/cgibin` | CWE-121 | CAN-2026-2045890 |
+
+## Inclusion criteria
+
+A finding goes in only if all three hold:
+
+1. **The author found it.** Not a reproduction of someone else's advisory, not a
+   re-write of a vendor notice, not a packet capture of an exploit run against a
+   box.
+2. **The author can defend every claim in the text.** Where a capability was not
+   demonstrated, the write-up says so and shows the measurement that stopped it.
+   An entry that overstates its impact does not belong here, even if the
+   underlying bug is real.
+3. **The disclosure state is stated.** Whether the vendor was contacted, whether a
+   CNA has the request, whether an ID has been assigned — written down, so a reader
+   never has to guess how far along the process is.
+
+Criterion 1 is the load-bearing one. The reason is not attribution etiquette: a
+CVE record's `references` field may point at a page in this repo, and that field is
+supposed to cite where a finding was first published. A directory that mixes
+original findings with reproductions makes that citation unreliable, and a
+reviewer then has to take the author's word for which is which.
+
+## What does not belong here
+
+- Write-ups of other people's disclosed vulnerabilities, however detailed the
+  reproduction and however much original root-cause analysis was added. Those are
+  worth publishing; publish them in their own repositories, where the provenance
+  is unambiguous.
+- Lab and environment work — container builds, emulation harnesses, capture
+  splitting. These support a finding; they are not one.
+- Tooling.
+
+## About the record IDs
+
+`CAN-2026-…` is a CNA-LR tracking number issued when a request is submitted. It is
+not a CVE ID and does not appear in the CVE List; the ID changes if and when the
+record is assigned and published. Entries here record whichever identifier is
+current at the time of writing and are updated when it changes.
+
+## Licence
+
+MIT — see [`LICENSE`](LICENSE). The proof-of-concept code and the text are under
+the same terms. Individual entries may carry their own copy of the licence; it is
+the same grant.
+
+## Using this material
+
+The PoCs are written to be run against your own equipment or a lab copy of the
+firmware. Nothing here is a scanner, and none of it is intended for hosts you do
+not control or have written permission to test.
