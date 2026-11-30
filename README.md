@@ -13,7 +13,7 @@ not demonstrated.
 |---|---|---|---|
 | [`2026/trendnet-tew751dr-cgibin-bof`](2026/trendnet-tew751dr-cgibin-bof/README.md) | TRENDnet TEW-751DR v1, firmware 1.03B01 — `GENA_notify_init` in `htdocs/cgibin` | CWE-121 | CAN-2026-2045890 |
 | [`2026/weison-yii2cms-rbac-anon-write`](2026/weison-yii2cms-rbac-anon-write/README.md) | weison-tech/yii2-cms 1.0.2 — `admin/rbac/*` exempt from the permission filter, anonymous permission grant | CWE-862 | pending |
-| [`2026/dlink-r15-hnap-login-dos`](2026/dlink-r15-hnap-login-dos/README.md) | D-Link R15 REVA, firmware 1.22 — HNAP `Login` dereferences unset request fields, unauthenticated `httpd` exit | CWE-476 | pending |
+| [`2026/dlink-r15-hnap-login-dos`](2026/dlink-r15-hnap-login-dos/README.md) | D-Link R15 REVA, firmware 1.22 — HNAP `Login` dereferences unset request fields, unauthenticated `httpd` exit | CWE-476 | [submit 1123531](https://vuldb.com/submit/1123531) |
 
 ## Inclusion criteria
 

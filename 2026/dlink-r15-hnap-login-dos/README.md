@@ -3,8 +3,9 @@
 **Proposed CWE:** CWE-476 — NULL Pointer Dereference
 **Vector:** unauthenticated, adjacent network (LAN-side HTTPS management port)
 **Affected component:** `bin/httpd`, HNAP handler at `0x47b918` (dispatched from `0x47c1c0`)
-**Disclosure state:** submitted to VulDB (a CNA) on 2026-11-30; no CVE ID assigned at
-the time of writing. Updated here when that changes.
+**Disclosure state:** submitted to VulDB (a CNA) on 2026-11-30 as
+[VDB submit 1123531](https://vuldb.com/submit/1123531), status "Received". No CVE ID
+assigned at the time of writing. Updated here when that changes.
 
 ## 1. Summary
 
