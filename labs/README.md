@@ -33,6 +33,13 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   `qemu-mipsel`. **One release exists for this product and it is discontinued, so there is
   no fixed build to diff against** — see that entry's README for what carries the finding
   instead, and for a measured deviation from CVE-2026-5184's published payload.
+- [`zoneminder-1.38`](zoneminder-1.38/) — ZoneMinder 1.38.1, four issues: CVE-2026-102607,
+  CVE-2026-104198, and two that only ever received a GHSA
+  (GHSA-vvw3-j4p4-4rgx, GHSA-pfph-4j9j-7cv7). Each reproducer runs against 1.38.1 and
+  1.38.5, so this entry **does** carry a live differential. Two limits are stated in its
+  README: 1.38.2 — the release one advisory names — was never published for amd64 and is
+  not tested, and the fixed-build runs do not always isolate which of several fixes is
+  responsible for the observed change.
 
 ## Rules for adding one
 
