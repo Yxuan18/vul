@@ -56,6 +56,19 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   is *not* bypassed (a real constraint on the claim, tested), and the fix is read from
   the released source rather than isolated by bisection.
 
+- [`wavlink-wn530be1-a`](wavlink-wn530be1-a/) — WAVLINK WL-WN530BE1-A firmware
+  M30BE1_V251117, CVE-2026-120198, CVE-2026-113802 and CVE-2026-109109. Runs the
+  vendor's own `lighttpd`, `bin/ioos` and `ExportAllSettings.cgi` unmodified. **All
+  three are published as 10.0 unauthenticated; the two `ioos` command injections are
+  not** — lighttpd's `mod_proxy` overwrites the `IP-FROM` header the claimed bypass
+  depends on, so they need a real token, and the measured log shows the caller's peer
+  address winning over the forged one. The CGI overflow genuinely is unauthenticated,
+  because the `strcpy` at `0x1097c` precedes the auth IPC call at `0x109dc`. Three
+  further limits are stated in its README: no fixed build exists to diff against,
+  CVE-2026-109109 turns out to be two defects (an unchecked `strstr` crash at any
+  length, separate from the length-driven overflow), and no controlled PC was
+  established, so it is a crash and not RCE.
+
 ## Rules for adding one
 
 1. **Provenance is stated in the first paragraph.** Which vendor advisory, which CVE, which
