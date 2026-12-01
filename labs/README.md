@@ -41,6 +41,13 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   not tested, and the fixed-build runs do not always isolate which of several fixes is
   responsible for the observed change.
 
+- [`cacti-1.2.31`](cacti-1.2.31/) — Cacti 1.2.31, the public "4HTTP2ROOT" chain:
+  anonymous guest to command execution in four requests. **No CVE and no fixed
+  release**, so `--expect clean` is a negative control (guest user disabled), not a
+  patched build — see that entry's README for what that does and does not prove. The
+  verified impact is shell as `www-data`, not root; the public name overstates it and
+  the report says so.
+
 ## Rules for adding one
 
 1. **Provenance is stated in the first paragraph.** Which vendor advisory, which CVE, which
