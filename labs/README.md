@@ -28,6 +28,11 @@ own capture is broken, and that is checkable here rather than takeable on trust.
 - [`struts-s2088`](struts-s2088/) — Apache Struts S2-080 … S2-088, nine CVEs disclosed
   together on 2026-11-30. Reports, reproducers and captures only; the image and application
   source live with the lab environment, not here.
+- [`trendnet-tew713re`](trendnet-tew713re/) — TRENDnet TEW-713RE firmware 1.02,
+  CVE-2026-5183 and CVE-2026-5184. Runs the firmware's own `bin/goahead` under
+  `qemu-mipsel`. **One release exists for this product and it is discontinued, so there is
+  no fixed build to diff against** — see that entry's README for what carries the finding
+  instead, and for a measured deviation from CVE-2026-5184's published payload.
 
 ## Rules for adding one
 
