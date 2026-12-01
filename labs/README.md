@@ -47,6 +47,14 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   patched build — see that entry's README for what that does and does not prove. The
   verified impact is shell as `www-data`, not root; the public name overstates it and
   the report says so.
+- [`vite-8.4.0`](vite-8.4.0/) — Vite dev server, CVE-2026-140098 /
+  GHSA-qppr-rxr4-jjq2: two unauthenticated GETs make 8.4.0-beta.1 return a file
+  outside `server.fs.allow`. 8.4.0-beta.2 is the fixed build and both are run, so the
+  entry carries a live differential — **but the trigger request answers 200 on both
+  builds**, and only the follow-up read differs; a test that checks the trigger would
+  call both vulnerable. Two further limits are stated in its README: `server.fs.deny`
+  is *not* bypassed (a real constraint on the claim, tested), and the fix is read from
+  the released source rather than isolated by bisection.
 
 ## Rules for adding one
 
