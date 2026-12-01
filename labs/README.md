@@ -1,0 +1,47 @@
+# Labs — reproductions of disclosed vulnerabilities
+
+Everything under `labs/` is a **reproduction of someone else's disclosed vulnerability**.
+Nothing here is an original finding, and nothing here should be cited as the place a
+vulnerability was first published.
+
+That distinction is the whole reason this directory is separate from `2026/`. A CVE
+record's `references` field is supposed to point at where a finding first appeared; if
+reproductions sat beside original findings, that field would stop meaning anything and a
+reviewer would have to take the author's word for which is which. `2026/` keeps its
+original-findings rule. This directory holds the other thing: workbenches that let a third
+party check a published claim against real traffic.
+
+## What a lab entry contains
+
+| Directory | Contents |
+|---|---|
+| `report/` | Per-CVE analysis: the vulnerable source with `file:line`, the request/response evidence, measured impact, and an explicit statement of what was not demonstrated |
+| `poc/` | Per-CVE reproducer. Takes `--expect <version>`, exits 0 only when the observed behaviour matches the build under test, and carries a negative control in the same run where one exists |
+| `captures/` | Per-CVE pcap of the actual run, captured host-side. Readable with no keylog where the traffic is plaintext |
+
+Each report states the evidence grade for its own claims, and each pcap is the file the
+report's payload section was written from — a report whose payload does not appear in its
+own capture is broken, and that is checkable here rather than takeable on trust.
+
+## Entries
+
+- [`struts-s2088`](struts-s2088/) — Apache Struts S2-080 … S2-088, nine CVEs disclosed
+  together on 2026-11-30. Reports, reproducers and captures only; the image and application
+  source live with the lab environment, not here.
+
+## Rules for adding one
+
+1. **Provenance is stated in the first paragraph.** Which vendor advisory, which CVE, which
+   fix version. Not "we found" — the vendor did.
+2. **The differential is the deliverable.** A reproduction shows the vulnerable build doing
+   the thing and the fixed build refusing it. Where a control exists (a second endpoint that
+   must behave identically on both builds, a request that must be rejected on both), it runs
+   in the same capture, so a difference cannot be blamed on the harness.
+3. **A negative result is published as a negative result.** If the two builds turn out
+   indistinguishable, the entry says so and shows what was measured. Tightening the claim
+   until it passes converts an honest gap into a false one.
+4. **No CVSS unless one was published.** Vendor severity words (Low / Moderate / Important)
+   are quoted as the vendor's; a vector is not invented to fill the space.
+5. **What is scaffolded is named.** If the trigger condition had to be declared by the lab
+   application rather than inherited from the framework's defaults, the report says which
+   part is the lab's and which part is untouched vendor code.

@@ -1,19 +1,33 @@
 # vul
 
-Original vulnerability findings, one directory per issue.
+Two kinds of work, kept apart on purpose: original findings in `2026/`, reproductions of
+other people's published vulnerabilities in `labs/`.
 
-Every write-up here is a bug found by this repo's author, in code that had no
-public report of that bug before. Each directory is meant to stand on its own as
-an advisory: reproduction, evidence, and an explicit statement of what was and was
-not demonstrated.
+`2026/` holds bugs found by this repo's author, in code that had no public report of that
+bug before. Each directory stands on its own as an advisory: reproduction, evidence, and an
+explicit statement of what was and was not demonstrated.
 
-## Contents
+`labs/` holds workbenches that let a third party check a *published* claim against real
+traffic. Nothing there is an original finding, and nothing there should be cited as where a
+vulnerability first appeared. See [`labs/README.md`](labs/README.md).
+
+The separation is not etiquette. A CVE record's `references` field is supposed to point at
+where a finding was first published; mixing reproductions into that list would make the
+citation unreliable and leave a reviewer to take the author's word for which is which.
+
+## Contents — original findings
 
 | Entry | Target | Proposed CWE | Record |
 |---|---|---|---|
 | [`2026/trendnet-tew751dr-cgibin-bof`](2026/trendnet-tew751dr-cgibin-bof/README.md) | TRENDnet TEW-751DR v1, firmware 1.03B01 — `GENA_notify_init` in `htdocs/cgibin` | CWE-121 | CAN-2026-2045890 |
 | [`2026/weison-yii2cms-rbac-anon-write`](2026/weison-yii2cms-rbac-anon-write/README.md) | weison-tech/yii2-cms 1.0.2 — `admin/rbac/*` exempt from the permission filter, anonymous permission grant | CWE-862 | pending |
 | [`2026/dlink-r15-hnap-login-dos`](2026/dlink-r15-hnap-login-dos/README.md) | D-Link R15 REVA, firmware 1.22 — HNAP `Login` dereferences unset request fields, unauthenticated `httpd` exit | CWE-476 | [submit 1123531](https://vuldb.com/submit/1123531) |
+
+## Contents — reproductions
+
+| Lab | Covers | Provenance |
+|---|---|---|
+| [`labs/struts-s2088`](labs/struts-s2088/README.md) | Apache Struts S2-080 … S2-088, nine CVEs, fixed in 7.5.0 | Apache advisories, 2026-11-30 — not original findings |
 
 ## Inclusion criteria
 
@@ -36,14 +50,15 @@ supposed to cite where a finding was first published. A directory that mixes
 original findings with reproductions makes that citation unreliable, and a
 reviewer then has to take the author's word for which is which.
 
-## What does not belong here
+## What does not belong in `2026/`
 
 - Write-ups of other people's disclosed vulnerabilities, however detailed the
-  reproduction and however much original root-cause analysis was added. Those are
-  worth publishing; publish them in their own repositories, where the provenance
-  is unambiguous.
+  reproduction and however much original root-cause analysis was added. Those go in
+  `labs/`, whose README states the provenance in the first paragraph and keeps them out
+  of the table above.
 - Lab and environment work — container builds, emulation harnesses, capture
-  splitting. These support a finding; they are not one.
+  splitting. These support a finding; they are not one. A lab that demonstrates a
+  published vulnerability belongs in `labs/`; it never becomes an entry above.
 - Tooling.
 
 ## About the record IDs
