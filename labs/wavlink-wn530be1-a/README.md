@@ -1,4 +1,4 @@
-# WAVLINK WL-WN530BE1-A — CVE-2026-120198 / CVE-2026-113802 / CVE-2026-109109
+# WAVLINK WL-WN530BE1-A — six CVEs on firmware M30BE1_V251117
 
 Reproduction of three vulnerabilities in the WAVLINK WL-WN530BE1-A (BE3600 Wi-Fi 7
 router), firmware **M30BE1_V251117** (2025-11-28). None were found here. The
@@ -13,6 +13,9 @@ Nothing in the request path is a reimplementation.
 | CVE-2026-120198 | `ioos`, `opt=wireguard_cli_group` | command injection | 10.0 unauthenticated | **authenticated**, root |
 | CVE-2026-113802 | `ioos`, `opt=openvpn_cli_group` | command injection | 10.0 unauthenticated | **authenticated**, root |
 | CVE-2026-109109 | `/cgi-bin/ExportAllSettings.cgi` | stack overflow | 10.0 unauthenticated | **unauthenticated** crash, no controlled PC |
+| CVE-2026-140040 | `mu`, `opt=port_forward` | command injection | 9.4 `AV:N` | **authenticated** injection; execution confirmed only with local access |
+| CVE-2026-140041 | `mu`, `opt=mac_filter` | command injection | 9.4 `AV:N` | **authenticated**, root |
+| CVE-2026-140042 | `ioos`, `opt=mac_filter` | stack overflow | 9.4 `AV:N` | **authenticated** crash, no controlled PC |
 
 ## The one thing the advisories get wrong
 
@@ -109,6 +112,27 @@ Recorded rather than smoothed over:
    address is overwritten — direct invocation of a 268-byte Cookie raises
    `Illegal instruction`, consistent with `0x41414140` — but that is a crash class,
    not a characterised offset. The report does not call it RCE.
+6. **The three 1400xx CVEs are not remote either.** All three are published as
+   `AV:N`; all three need a session token. The same `mod_proxy` header overwrite
+   that defeats the bypass for 120198/113802 defeats it here. The researcher's own
+   advisory says so explicitly — "These are local / loopback issues, not remote" —
+   so this is the CNA disagreeing with the reporter, not a lab artefact.
+7. **CVE-2026-140042 needs a session token, contrary to its description.** With no
+   token, a 1200-byte `device_name` — five times the buffer — answers `error 10007`
+   and does not crash. The copy is behind the login gate on this build.
+8. **CVE-2026-140042's 684 is the first crashing length, not a ceiling.** Longer
+   values crash too. A crash invalidates the session, so a sweep that reuses one
+   token sees 200 above 684 and calls those lengths safe; the pcap shows them
+   dying when the token is re-issued.
+9. **CVE-2026-140040's `name` field is capped at 15 bytes.** That is a length
+   check, not a filter: every shell metacharacter was accepted at 15 bytes. The cap
+   is small enough to block every HTTP-served write path, so its execution could
+   not be confirmed over the wire — that entry's PoC reports `PARTIAL` and says
+   so, rather than closing the gap with a `docker exec`.
+10. **CVE-2026-140041's `mac` field is exactly 32 bytes on the ioos→mu hop.**
+    31 and 33 do not execute. The padding/truncation on either side lands inside
+    the constructed shell string, so a payload that is one byte off looks like a
+    non-vulnerable build.
 
 ## Layout
 
@@ -142,6 +166,9 @@ docker run -itdP --name wavlink wavlink:M30BE1_V251117    # the launch contract
 python3 poc/CVE-2026-120198.py                            # starts its own lab if TARGET unset
 python3 poc/CVE-2026-113802.py
 python3 poc/CVE-2026-109109.py
+python3 poc/CVE-2026-140040.py
+python3 poc/CVE-2026-140041.py
+python3 poc/CVE-2026-140042.py
 
 # or aim at an already-running lab / real device
 TARGET=host:port BACKEND=host:port python3 poc/CVE-2026-113802.py

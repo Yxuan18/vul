@@ -57,17 +57,25 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   the released source rather than isolated by bisection.
 
 - [`wavlink-wn530be1-a`](wavlink-wn530be1-a/) — WAVLINK WL-WN530BE1-A firmware
-  M30BE1_V251117, CVE-2026-120198, CVE-2026-113802 and CVE-2026-109109. Runs the
+  M30BE1_V251117, six CVEs: CVE-2026-120198, CVE-2026-113802, CVE-2026-109109 and
+  the VulDB trio CVE-2026-140040 / 140041 / 140042. Runs the
   vendor's own `lighttpd`, `bin/ioos` and `ExportAllSettings.cgi` unmodified. **All
-  three are published as 10.0 unauthenticated; the two `ioos` command injections are
-  not** — lighttpd's `mod_proxy` overwrites the `IP-FROM` header the claimed bypass
-  depends on, so they need a real token, and the measured log shows the caller's peer
-  address winning over the forged one. The CGI overflow genuinely is unauthenticated,
-  because the `strcpy` at `0x1097c` precedes the auth IPC call at `0x109dc`. Three
+  three 10.0-rated ones are published as unauthenticated; the two `ioos` command
+  injections are not** — lighttpd's `mod_proxy` overwrites the `IP-FROM` header the
+  claimed bypass depends on, so they need a real token, and the measured log shows
+  the caller's peer address winning over the forged one. The CGI overflow genuinely
+  is unauthenticated, because the `strcpy` at `0x1097c` precedes the auth IPC call at
+  `0x109dc`. Three
   further limits are stated in its README: no fixed build exists to diff against,
   CVE-2026-109109 turns out to be two defects (an unchecked `strstr` crash at any
   length, separate from the length-driven overflow), and no controlled PC was
-  established, so it is a crash and not RCE.
+  established, so it is a crash and not RCE. The three 1400xx CVEs are published
+  as `AV:N` and are likewise not: all three need a session token. Two of them come
+  with a narrow input budget that is itself the finding — `port_forward`'s `name`
+  is capped at 15 bytes, too small to reach any HTTP-served write path, so that
+  entry reports `PARTIAL` and leaves the execution gap visible instead of closing
+  it with a `docker exec`; `mac_filter`'s `mac` field is exactly 32 bytes, so a
+  payload one byte off reads as a non-vulnerable build.
 
 ## Rules for adding one
 
