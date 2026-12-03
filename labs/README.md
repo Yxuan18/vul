@@ -23,6 +23,11 @@ Each report states the evidence grade for its own claims, and each pcap is the f
 report's payload section was written from — a report whose payload does not appear in its
 own capture is broken, and that is checkable here rather than takeable on trust.
 
+`report/` is the one row that has exceptions, and they are named rather than silently
+absent: `drupal-11.3.21` and `geoserver-3.0.0` ship `poc/` and `captures/` without a
+per-CVE analysis. An entry without one is weaker evidence than an entry with one, so the
+absence is stated in that entry's own README and repeated in its line below.
+
 ## Entries
 
 - [`struts-s2088`](struts-s2088/) — Apache Struts S2-080 … S2-088, nine CVEs disclosed
@@ -102,6 +107,35 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   absent. The execution proof requires the stub model's own prefix in the reply,
   because the provider's no-agent fallback echoes the input without calling a
   model and would otherwise pass.
+
+- [`drupal-11.3.21`](drupal-11.3.21/) — Drupal 11.3.21, CVE-2026-132165 /
+  SA-CORE-2026-017 ("Fail2Install"). An anonymous `GET /core/install.php` reaches the
+  configure-site form when three error paths in `install.core.inc` swallow a database
+  failure, and the form writes **user 1** — so the attacker sets the administrator
+  account instead of creating one. CWE-636, not failing securely. Carries a live
+  differential: 11.3.22 rejects the same request with `AlreadyInstalledException`, and
+  the control row shows the old `admin/admin` credentials stop working. **The
+  precondition is scaffolded and the README says so**: `LAB_MODE=stuck` plants
+  `install_task=install_install_profile`, and the resource-exhaustion race that
+  manufactures that state remotely (PostgreSQL `max_connections`, TIME_WAIT via
+  `authorize.php`) is *not* implemented or verified. The SQLite → `.php` →
+  `__halt_compiler()` RCE path is likewise not reproduced, because this image uses
+  PostgreSQL. The advisory says "site takeover or remote code execution"; the first
+  is what the PoC proves.
+
+- [`geoserver-3.0.0`](geoserver-3.0.0/) — GeoServer 3.0.0, five pre-auth CVEs disclosed
+  together on 2026-11-23 (129244, 129243, 120705, 129245, 129242), chaining from a stored
+  query to JDBC deserialisation RCE; fixed in 3.0.2 / 2.28.6 / 2.27.7. **This entry has
+  no `report/`** — the other eight carry a per-CVE analysis with `file:line`, and this one
+  ships the PoC, the split captures and an index instead. The gap is stated in its README
+  rather than papered over. Two properties of the captures are worth knowing before
+  reading them: the files are cut from one 209-frame source, so **frame numbers restart at
+  1 in every split file** and only the "source frame range" column refers to the original;
+  and the `05a`/`05b` boundary falls **inside** a request — `payload.properties`'s PUT line
+  is `05a`'s last frame and its response is `05b`'s first, so the payload is checked
+  byte-for-byte against the unsplit `05_CVE-2026-129242` capture, not the split one.
+  `02` and `03` overlap by 8 frames on purpose: the 129243 bypass *is* the precondition
+  for 120705, so both CVEs share one CreateStoredQuery.
 
 ## Rules for adding one
 

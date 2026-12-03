@@ -61,10 +61,10 @@ docker exec drupal-lab php /usr/local/bin/lab-state.php clean    # 恢复干净�
 
 ```bash
 # 漏洞版：期望 PASS
-python3 poc.py --target http://127.0.0.1:<端口>
+python3 poc/poc.py --target http://127.0.0.1:<端口>
 
 # 补丁版：期望 PASS（表示补丁正确拒绝）
-python3 poc.py --target http://127.0.0.1:<补丁版端口> --patched
+python3 poc/poc.py --target http://127.0.0.1:<补丁版端口> --patched
 ```
 
 实测输出（漏洞版，退出码 0）：
@@ -111,11 +111,11 @@ REPRO_VERDICT: PASS 补丁版拒绝了同一请求：Drupal already installed
 | 文件 | 说明 |
 |---|---|
 | `poc.py` | 可执行 PoC，末行输出 `REPRO_VERDICT` |
-| `evidence/capture.pcap` | dumpcap 真实抓包，76 包，含完整攻击链 |
-| `evidence/capture.pcap.sha256` | 完整性校验 |
-| `evidence/transcript.txt` | 一次完整运行的原始输出 |
+| `captures/CVE-2026-132165.pcap` | dumpcap 真实抓包，76 包，含完整攻击链 |
+| `captures/CVE-2026-132165.pcap.sha256` | 完整性校验（在 `captures/` 内执行 `sha256sum -c`） |
+| `captures/transcript.txt` | 一次完整运行的原始输出 |
 
-抓包里的 HTTP 事务（`tshark -r evidence/capture.pcap -Y http.request`）：
+抓包里的 HTTP 事务（`tshark -r captures/CVE-2026-132165.pcap -Y http.request`）：
 
 ```
 GET  /core/install.php?langcode=en&profile=standard
@@ -123,8 +123,11 @@ POST /core/install.php?langcode=en&profile=standard     ← 接管
 GET  /user/login
 POST /user/login                                        ← 新账号登录
 GET  /user/1                                            ← 登录成功证据
+GET  /user/login                                        ← 对照组，先取新表单
 POST /user/login                                        ← 旧账号登录失败（对照组）
 ```
+
+七条请求，与 `tshark -r captures/CVE-2026-132165.pcap -Y http.request` 的输出逐条一致。
 
 ---
 
