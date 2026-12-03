@@ -56,6 +56,18 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   is *not* bypassed (a real constraint on the claim, tested), and the fix is read from
   the released source rather than isolated by bisection.
 
+- [`django-5.2.19`](django-5.2.19/) — Django 5.2.19, CVE-2026-132092: an ordinary
+  report endpoint whose selectable columns and range bounds come from the query string
+  makes `batch_process_rhs` pair the wrong parameter with a placeholder, and a
+  `UNION` reaches PostgreSQL inside a quoted identifier. **Only the `range` half is
+  reproduced** — the advisory also names `in`, which is unreachable in stock Django
+  for two independent reasons stated in the report. No fixed-build image: the patch is
+  evidenced by the released diff and by the `ValueError` the same request raises on
+  5.2.20. A sqlite lab would report the wrong verdict in both directions, so
+  PostgreSQL is required and lives in the same image. The image and its build context
+  live with the lab environment (`docker-images-export/django-5.2.19.tar` and
+  `django-5.2.19-build/`), not here.
+
 - [`wavlink-wn530be1-a`](wavlink-wn530be1-a/) — WAVLINK WL-WN530BE1-A firmware
   M30BE1_V251117, six CVEs: CVE-2026-120198, CVE-2026-113802, CVE-2026-109109 and
   the VulDB trio CVE-2026-140040 / 140041 / 140042. Runs the
@@ -76,6 +88,20 @@ own capture is broken, and that is checkable here rather than takeable on trust.
   entry reports `PARTIAL` and leaves the execution gap visible instead of closing
   it with a `docker exec`; `mac_filter`'s `mac` field is exactly 32 bytes, so a
   payload one byte off reads as a non-vulnerable build.
+
+- [`praisonaiui-0.3.154`](praisonaiui-0.3.154/) — PraisonAIUI `aiui` < 0.3.155,
+  CVE-2026-140348: `AuthEnforcementMiddleware` gates the path prefix `/api/`
+  while the same handlers are mounted unprefixed, so `AUTH_ENFORCE=true` closes
+  `/api/sessions` and leaves `/sessions`, `/run`, `/agents` and `/teams` open.
+  **The advisory names four routes; fourteen unprefixed handlers answer**, and
+  the entry lists all of them with content types so an SPA-catch-all 200 is not
+  counted as a handler. Carries a live differential — 0.3.154 and 0.3.155 from
+  one Dockerfile, both captured. Two limits are stated in its README: `VC:H` is
+  supported but `VI:H` is only conditional on the deployed agent holding tools,
+  and `/v1/*` is reachable yet 503 in this image because the layer it wraps is
+  absent. The execution proof requires the stub model's own prefix in the reply,
+  because the provider's no-agent fallback echoes the input without calling a
+  model and would otherwise pass.
 
 ## Rules for adding one
 
