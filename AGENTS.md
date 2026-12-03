@@ -17,6 +17,15 @@ role of fixtures is the pcap committed beside it.
 | Citable as first publication | yes — a CVE `references` field may point here | **no, never** |
 | Layout | `README.md` (the advisory), `poc/`, `evidence/`, sometimes `LICENSE` | `README.md`, `report/<CVE>.md`, `poc/`, `captures/`, sometimes `docker/` |
 | Index | table in root `README.md` | entry list in `labs/README.md` |
+| pcap directory | `evidence/` | `captures/` |
+
+The two names are not interchangeable: `labs/` uses `captures/`, `2026/` uses `evidence/`.
+A pcap loose in an entry's root directory is out of place in both — it belongs under one of
+those two, with a `.sha256` beside it.
+
+Directory names are `<app>-<version>` (`cacti-1.2.31`, `vite-8.4.0`), not `<app>_<bug>`
+and not `<app>-<cve>`. The version is what a reader needs in order to know which build the
+PoC was run against, and it is cheap to get right while the build is in hand.
 
 Mixing the two would make the citation unreliable, so the separation is enforced in the
 READMEs rather than left as etiquette. A write-up that is reproduction-plus-original-
@@ -33,6 +42,11 @@ shipped source plus the fix; attack path; the exact payload; reproduction; evide
 the differential does and does not show; remediation; references. The first paragraph of
 the lab `README.md` names the vendor advisory, the CVE and the fix version — "the
 finding is theirs" — before any analysis of ours.
+
+Two entries have no `report/`: `labs/drupal-11.3.21` and `labs/geoserver-3.0.0`. Both say
+so in their own README and in their line in `labs/README.md`. The absence is a recorded gap,
+not a licence to add the next entry without one — an entry with only a PoC and a pcap is
+weaker evidence, and a reader is entitled to see that difference before trusting either.
 
 **`2026/<slug>/README.md`** — the advisory itself. Header block with `Target:`, `Class:`,
 `Proposed severity:`, `Disclosure state:` (vendor contacted / CNA / CAN- or CVE id), then
