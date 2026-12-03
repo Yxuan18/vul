@@ -1,0 +1,28 @@
+== Unprefixed route behaviour, no credential, AUTH_ENFORCE=true ==
+Generated 2026-12-03T08:17:53Z against praisonaiui:0.3.154 / 0.3.155.
+A 200 in an 'SPA shell' row is the catch-all route, not a handler -- not counted as a bypass.
+
+ROUTE                          METHOD 0.3.154  0.3.155  KIND
+/agents                        GET   200      401      handler (JSON)
+/teams                         GET   200      401      handler (JSON)
+/sessions                      GET   200      401      handler (JSON)
+/sessions                      POST  200      401      handler (JSON)
+/sessions/x/runs               GET   404      401      handler (JSON)
+/run                           GET   200      200      SPA shell (not a handler)
+/run                           POST  200      401      handler (SSE)
+/agents/researcher/runs        POST  200      401      handler (SSE)
+/teams/researcher/runs         POST  200      401      handler (SSE)
+/profiles                      GET   200      401      handler (JSON)
+/starters                      GET   200      401      handler (JSON)
+/profiles/select               POST  400      401      handler (JSON)
+/cancel                        POST  400      401      handler (JSON)
+/welcome                       POST  200      401      handler (SSE)
+/register                      POST  400      401      handler (JSON)
+/v1/models                     GET   200      401      handler (JSON)
+/v1/chat/completions           POST  503      401      handler (JSON)
+/ui-config.json                GET   200      200      handler (JSON)
+/health                        GET   200      200      handler (JSON)
+/                              GET   200      200      SPA shell (not a handler)
+/api/sessions                  GET   401      401      handler (JSON)
+/api/agents                    GET   401      401      handler (JSON)
+/api/teams                     GET   401      401      handler (JSON)
