@@ -31,8 +31,9 @@ Mixing the two would make the citation unreliable, so the separation is enforced
 READMEs rather than left as etiquette. A write-up that is reproduction-plus-original-
 root-cause-analysis still goes in `labs/`; environment and harness work never becomes a
 `2026/` entry. Adding a directory in either place means updating that index in the same
-commit — note the root table currently lists three of the six `2026/` directories, the
-other three being write-ups whose `Disclosure state:` is "not submitted".
+commit — the root table lists all six `2026/` directories, including the three whose
+`Disclosure state:` is "vendor notified, not yet submitted"; the Record column says which
+state each is in rather than implying everything there has an ID.
 
 ## Anatomy of an entry
 
