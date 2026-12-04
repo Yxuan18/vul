@@ -20,8 +20,11 @@ citation unreliable and leave a reviewer to take the author's word for which is 
 | Entry | Target | Proposed CWE | Record |
 |---|---|---|---|
 | [`2026/trendnet-tew751dr-cgibin-bof`](2026/trendnet-tew751dr-cgibin-bof/README.md) | TRENDnet TEW-751DR v1, firmware 1.03B01 — `GENA_notify_init` in `htdocs/cgibin` | CWE-121 | CAN-2026-2045890 |
-| [`2026/weison-yii2cms-rbac-anon-write`](2026/weison-yii2cms-rbac-anon-write/README.md) | weison-tech/yii2-cms 1.0.2 — `admin/rbac/*` exempt from the permission filter, anonymous permission grant | CWE-862 | pending |
 | [`2026/dlink-r15-hnap-login-dos`](2026/dlink-r15-hnap-login-dos/README.md) | D-Link R15 REVA, firmware 1.22 — HNAP `Login` dereferences unset request fields, unauthenticated `httpd` exit | CWE-476 | [submit 1123531](https://vuldb.com/submit/1123531) |
+| [`2026/weison-yii2cms-rbac-anon-write`](2026/weison-yii2cms-rbac-anon-write/README.md) | weison-tech/yii2-cms 1.0.2 — `admin/rbac/*` exempt from the permission filter, anonymous permission grant | CWE-862 | CVE-2026-138097 / VDB-445015 — already published; this entry supports the record, it does not request one |
+| [`2026/weison-yii2cms-indexcontroller-stale-acl`](2026/weison-yii2cms-indexcontroller-stale-acl/README.md) | weison-tech/yii2-cms 1.0.2 — `ArrayHelper::merge` discards `IndexController`'s `yii\filters\AccessControl` while its `rules` survive into the RBAC filter | CWE-863 | pending — vendor notified, CVE request to follow |
+| [`2026/weison-yii2cms-rulename-instantiation`](2026/weison-yii2cms-rulename-instantiation/README.md) | weison-tech/yii2-cms 1.0.2 — `AuthItemModel::checkRule` instantiates a POSTed `ruleName` before the `Rule` type check | CWE-470 | pending — vendor notified, CVE request to follow |
+| [`2026/yii2mod-editable-unserialize`](2026/yii2mod-editable-unserialize/README.md) | yii2mod/yii2-editable, master at `2020-01-04` — `EditableAction` unserialises the base64 `pk` POST parameter | CWE-502 | pending — vendor notified, CVE request to follow |
 
 ## Contents — reproductions
 
