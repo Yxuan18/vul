@@ -61,17 +61,29 @@ absence is stated in that entry's own README and repeated in its line below.
   is *not* bypassed (a real constraint on the claim, tested), and the fix is read from
   the released source rather than isolated by bisection.
 
-- [`django-5.2.19`](django-5.2.19/) — Django 5.2.19, CVE-2026-132092: an ordinary
-  report endpoint whose selectable columns and range bounds come from the query string
-  makes `batch_process_rhs` pair the wrong parameter with a placeholder, and a
-  `UNION` reaches PostgreSQL inside a quoted identifier. **Only the `range` half is
+- [`django-5.2.19`](django-5.2.19/) — Django 5.2.19 and **the whole 5.2.20 security
+  release**: seven CVEs, six reproduced and differenced on two builds, one (132809)
+  reported as not reproduced with the measurement that stopped it. **CVE-2026-132092**:
+  an ordinary report endpoint whose selectable columns and range bounds come from the
+  query string makes `batch_process_rhs` pair the wrong parameter with a placeholder,
+  and a `UNION` reaches PostgreSQL inside a quoted identifier. **Only the `range` half is
   reproduced** — the advisory also names `in`, which is unreachable in stock Django
   for two independent reasons stated in the report. No fixed-build image: the patch is
   evidenced by the released diff and by the `ValueError` the same request raises on
   5.2.20. A sqlite lab would report the wrong verdict in both directions, so
-  PostgreSQL is required and lives in the same image. The image and its build context
-  live with the lab environment (`docker-images-export/django-5.2.19.tar` and
-  `django-5.2.19-build/`), not here.
+  PostgreSQL is required and lives in the same image. **CVE-2026-124827**: a
+  `RasterField` data definition reaches `capi.create_ds` with an attacker-chosen `name`,
+  so GDAL creates or truncates a file at that path; on 5.2.19 the write lands and the
+  target's own media route serves the attacker's bytes back, on 5.2.20 it is refused.
+  This one needs PostGIS (not just PostgreSQL) and has both builds — `django-gis:5.2.19`
+  and `django-gis:5.2.20`. **CVE-2026-115868** (XSS in `truncatechars_html` when the
+  text fits the limit exactly), **CVE-2026-125673** (cache key collision via dot
+  segments), **CVE-2026-119642** (`pk` alias bypasses the admin changelist's relational
+  whitelist) and **CVE-2026-127929** (a reverse accessor does the same) all ride in the
+  GIS image, so they cost no extra build. Two images rather than one because 132092
+  needs no GIS extension and is a third of the size. Images and build contexts live with
+  the lab environment (`docker-images-export/django-5.2.19.tar`,
+  `django-gis-5.2.19{,.20}.tar` and their `-build/` directories), not here.
 
 - [`wavlink-wn530be1-a`](wavlink-wn530be1-a/) — WAVLINK WL-WN530BE1-A firmware
   M30BE1_V251117, six CVEs: CVE-2026-120198, CVE-2026-113802, CVE-2026-109109 and
