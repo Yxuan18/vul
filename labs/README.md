@@ -28,6 +28,11 @@ absent: `drupal-11.3.21` and `geoserver-3.0.0` ship `poc/` and `captures/` witho
 per-CVE analysis. An entry without one is weaker evidence than an entry with one, so the
 absence is stated in that entry's own README and repeated in its line below.
 
+The reverse also exists and is also named: `jira-10.3.26` ships a `report/` and a
+reproducible `analysis/` without a `poc/`, because the target could not be brought up —
+the vendor's licence gate. An entry with no reproducer cannot be checked by a reader the
+way the others can, which is a real difference and not a matter of degree.
+
 ## Entries
 
 - [`struts-s2088`](struts-s2088/) — Apache Struts S2-080 … S2-088, nine CVEs disclosed
@@ -148,6 +153,51 @@ absence is stated in that entry's own README and repeated in its line below.
   byte-for-byte against the unsplit `05_CVE-2026-129242` capture, not the split one.
   `02` and `03` overlap by 8 frames on purpose: the 129243 bypass *is* the precondition
   for 120705, so both CVEs share one CreateStoredQuery.
+
+- [`zimbra-10.1.20`](zimbra-10.1.20/) — Zimbra Collaboration 10.1.20, CVE-2026-93648: a
+  calendar invitation's `ORGANIZER` address is written through `innerHTML` when the
+  recipient opens **Propose New Time**, so an unauthenticated SMTP sender gets script into
+  the victim's Classic-client session. Two sinks on one view
+  (`ZmFreeBusySchedulerView.js:447` via the `calendar.Appointment#AttendeeName` template,
+  and `:1024` via string concatenation); `AjxEmailAddress.prototype.toString` does RFC 5322
+  quote-escaping and **no HTML encoding**, while the same compiled template encodes
+  `data.organizer` correctly for the appointment summary at `Appointment.template.js:1057`
+  — the vendor has the escaper and does not apply it here. `proposeNewTime` takes its
+  `else` branch when the invitation has no appointment id, so **no pre-existing meeting is
+  required** and the lab does not create one. **There is no differential**: 10.1.20 and
+  10.1.21 are byte-identical at the vulnerable function and the advisory's range runs to
+  10.1.22 with no fixed release, so the headline evidence grade is source (`A`) plus
+  measured execution (`B`), not a patched build. The two verdicts are deliberately split:
+  `poc/poc.py` is a *reflection* verdict (stdlib only, unauthenticated SMTP delivery plus
+  the organizer returning with its handler intact) and `poc/browser_verify.py` is the
+  *execution* verdict (Playwright drives Propose New Time; control row must stay clean).
+  The target is the community FOSS rebuild of 10.1.20 — genuine tagged source, **not** a
+  Synacor-signed NE installer — and its README and report both say so. Install runs at
+  first boot, because `docker build` supplies `/etc/hosts` read-only with hostname
+  `localhost` and `install.sh`'s `checkRequired` has no skip flag; no `--hostname` and no
+  capability is used. Under Rosetta `zmcontrol status` reports `mta Stopped` while postfix
+  is listening and delivering, because `zmamavisdctl` matches its child by `ps axo` field
+  position and the `/run/rosetta/rosetta` argv prefix moves the name out of that field —
+  so nothing in the lab reads it, and the `HEALTHCHECK` requests the Classic client's own
+  entry point instead.
+
+- [`jira-10.3.26`](jira-10.3.26/) — Jira Software Data Center 10.3.26,
+  CVE-2026-21607 / GHSA-gp6r-fg39-2rw4: Atlassian's "Path Traversal (Arbitrary
+  Read/Write)", CVSS 4.0 8.7, fixed in 10.3.27. **Fix located, exploit not
+  reproduced — this entry has no `poc/` and no `captures/`, and says so.** The
+  advisory and both Jira issues behind it carry no technical detail, so the fix
+  was isolated by three-way class diff over the vendor images (10.3.25 / .26 /
+  .27): one new class, `ServletResourcePaths`, with six call sites, of which the
+  only one that reads a file is the mail inline-image path
+  (`MailAttachments$ImageAttachment.openImageResource` ← a priority's stored icon
+  URL). The reproduction stopped at Jira DC's licence gate — the PostgreSQL step
+  of the setup wizard completes and every route afterwards is still `302`/`503`.
+  Three things this entry records for the next attempt: `TemplateImageServlet` at
+  `/secure/templateimage/*` is byte-identical across all three builds and has the
+  same un-normalised `getPathInfo()` join; the container was OOM-killed on
+  restart at Jira's default 2 GB heap; and **CVE-2026-21606, from the same
+  bulletin, fits the pre-auth `/download/resources/*` webresource guard far
+  better and was not tested**.
 
 ## Rules for adding one
 

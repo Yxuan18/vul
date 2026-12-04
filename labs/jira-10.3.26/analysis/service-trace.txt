@@ -1,0 +1,84 @@
+CVE-2026-21607 -- traced call paths from the new guard to a file read
+Analysed on atlassian/jira-software:10.3.26 (vulnerable) and :10.3.27 (fixed).
+
+================================================================================
+A. The new class (10.3.27 only)
+================================================================================
+com/atlassian/jira/web/util/ServletResourcePaths.class
+  - absent from 10.3.25 and 10.3.26
+  - referenced by exactly six classes in WEB-INF/classes, all of them changed in
+    10.3.27 to call it:
+      com/atlassian/jira/mail/util/MailAttachments$ImageAttachment
+      com/atlassian/jira/mail/util/MailAttachmentsManagerImpl
+      com/atlassian/jira/bc/config/DefaultStatusService
+      com/atlassian/jira/web/action/admin/priorities/EditPriority
+      com/atlassian/jira/web/action/admin/priorities/ViewPriorities
+      com/atlassian/jira/web/util/ServletResourcePaths (itself)
+
+  Two methods:
+    referencesProtectedResource(String)  -> reject backslash, WEB-INF/META-INF, ".."
+    isSafeResourcePath(String)           -> require leading "/", reject "//", '%', ';',
+                                            then referencesProtectedResource()
+
+================================================================================
+B. Caller 1 -- mail inline images (the path with a file read behind it)
+================================================================================
+MailAttachments$ImageAttachment.openImageResource()   [NEW in 10.3.27]
+    if (!isSafeResourcePath(imagePath) || !isImageMimeType(getMimeType(imagePath)))
+        throw new IOException("Not an inlinable image resource");
+    return servletContext.getResourceAsStream(imagePath);
+  10.3.26 equivalent, no guard:
+    return servletContext.getResourceAsStream(this.imagePath);
+
+Tracing imagePath backwards:
+  MailAttachmentsManagerImpl.getImageUrl(path)
+      -> isInternalResource(path)
+            10.3.27: !isSafeResourcePath(path) -> false
+                     ... && isImageMimeType(getMimeType(path))
+            10.3.26: getResource(path) != null          [no path test, no MIME test]
+      -> newImageAttachment(path, avatarTranscoder)
+      -> ImageAttachment.getResourceData()
+
+  Four callers pass an attacker-influenced string into getImageUrl:
+    PrioritySystemField.getIconUrlForEmail     manager.getImageUrl(priority.getRasterIconUrl())
+    FieldCreateContextProvider (batchers)      getImageUrl(issueType.getIconUrlHtml())
+                                               getImageUrl(priority.getRasterIconUrl())
+    HeaderContextProvider (batchers)           getImageUrl(issueType.getIconUrlHtml())
+    (MailAttachmentsManager also passes avatar URLs internally)
+
+  getRasterIconUrl() returns the priority's stored iconUrl verbatim
+  (PriorityImpl.getRasterIconUrl -> super.getIconUrl()). The issue-type string
+  additionally goes through htmlToText first, and its own MIME check already
+  bounds it to image types.
+
+  Sink: org.apache.catalina.servlets.DefaultServlet-equivalent path, i.e.
+  ServletContext.getResourceAsStream, whose result is inlined into an outgoing
+  mail as a MIME body part.
+
+================================================================================
+C. Callers 2-5 -- validation only, not sinks
+================================================================================
+DefaultStatusService.validate / EditPriority.doValidation / ViewPriorities
+    reject an iconUrl containing WEB-INF, META-INF, ".." or a backslash.
+    These are admin-only forms (EditPriority and ViewPriorities additionally
+    carry @WebSudoRequired). They stop an administrator from storing a
+    traversal in a priority/status icon URL; they are not themselves readable
+    by an anonymous client.
+
+================================================================================
+D. Not the fix
+================================================================================
+HistoryMetadataRenderHelper gained getSafeParticipantUrl and a UrlValidator
+check on participant avatar URLs -- the same release, a different defect class
+(URL scheme validation, not traversal). It does not reference
+ServletResourcePaths and carries no WEB-INF test.
+
+jira-optimizer-plugin 5.2.13->5.2.17 rewrote its servlets for an unrelated
+reason (help links, permission refactor); decompiled diffs of
+UserCleanupServlet / UserCleanupConfigServlet / UserCleanupResource show no
+path handling change.
+
+Tomcat 9.0.122 -> 9.0.123 was considered and set aside: the changelog for
+9.0.123 lists a DefaultServlet byte-range fix, not a traversal fix, and the
+Jira web.xml and the Jira-side DefaultServlet configuration are byte-identical
+across 10.3.25/26/27.
