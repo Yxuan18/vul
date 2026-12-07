@@ -99,7 +99,12 @@ interpreter, `uv run --with playwright python3 poc/browser_verify.py …` works
 without a virtualenv; it drives the system Chrome, so no browser download is
 needed.
 
-Exit codes: **0 verified, 1 not vulnerable, 2 inconclusive**.
+Exit codes: **0 verified, 1 not vulnerable, 2 inconclusive**. Exit 1 requires
+that both invitations were read back and the payload genuinely lacked its
+handler; a run where delivery never completed, or where only one message could be
+read, exits 2 and names the missing side. `tests/smtp_sink.py` exercises that
+path for real — it answers `250 Ok: queued as …` and discards the message, which
+is the accept-then-never-deliver state an MTA with a stalled queue shows.
 
 A reflection verdict is not the CVE. `poc.py` establishes the transport and the
 server-side representation; `browser_verify.py` measures script execution in the

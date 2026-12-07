@@ -598,9 +598,41 @@ def main():
         emit("payload organizer reaches the client with its handler intact (REFLECTED)",
              "payload message not found", "onerror>=1 in <or a=>", False)
 
+    # --- what can and cannot be concluded ---------------------------------
+    #
+    # Exit 1 means "the target answered and the bug is not there". It is the one
+    # answer that must never be given without having reached the sink, so the
+    # states below are separated rather than collapsed into "not all checks
+    # passed". Measured on this lab: an MTA that accepts both messages and then
+    # defers delivery produced a full sheet of FAIL rows and exit 1, telling an
+    # operator that a real Zimbra with a stalled queue was not vulnerable. That
+    # is the same class of error as trusting the content-filter file instead of
+    # the running postfix -- a property of the environment reported as a
+    # property of the target.
+    #
+    #   queue did not drain            -> INCONCLUSIVE: nothing was measured
+    #   one message arrived            -> INCONCLUSIVE: a control that did not
+    #                                     run cannot license a verdict, even if
+    #                                     the payload would have carried the tag
+    #   both arrived, payload clean    -> NOT_VULNERABLE: the only state that
+    #                                     supports it
+    #   both arrived, payload carries  -> VERIFIED
+    #     the tag, control clean
     if all(r["ok"] for r in results):
         verdict = VERIFIED
+    elif derr is not None or not ctl_body or not pay_body:
+        missing = []
+        if derr is not None:
+            missing.append("queue not drained")
+        if not ctl_body:
+            missing.append("control not found")
+        if not pay_body:
+            missing.append("payload not found")
+        emit("the run reached the point where a verdict is possible",
+             "; ".join(missing), "both messages read", False)
+        verdict = INCONCLUSIVE
     else:
+        # Both messages were read and the payload genuinely lacks the handler.
         verdict = NOT_VULNERABLE
     finish(results, verdict, args, base, smtp_host, smtp_port,
            pay_ical=pay_ical, ctl_ical=ctl_ical,
@@ -615,13 +647,24 @@ def finish(results, code, args, base, smtp_host, smtp_port, pay_ical=None, ctl_i
                           "markers": markers or {}}, indent=2))
         return
 
+    # The one line an operator greps for. Measured: the pass/fail table above is
+    # the only place the outcome appeared, so `poc.py ... | grep '^RESULT '` read
+    # nothing and a wrapper script had to parse the prose headline instead.
+    print("RESULT %d %s" % (code, {0: "VERIFIED", 1: "NOT_VULNERABLE", 2: "INCONCLUSIVE"}.get(code, "?")))
+
     print("%s -- Zimbra Classic Web Client stored XSS via calendar organizer" % CVE)
     print("target %s   mta %s:%s\n" % (base, smtp_host, smtp_port))
     width = max(len(r["check"]) for r in results) + 2
+    # The observed column is sized to the data, with a hard cap so one long
+    # diagnosis does not push every other row off the screen. Measured: at a flat
+    # 46 characters the INCONCLUSIVE row read "the queue never drained; the
+    # control invitatio", cutting off the half of the diagnosis an operator needs
+    # in order to know whether to look at the MTA or at the mailbox.
+    obs_width = min(max(len(r["observed"]) for r in results), 72)
     for r in results:
-        print("  %-*s %-46s %-24s %s" % (
-            width, r["check"], r["observed"][:46], r["expected"][:24],
-            "OK" if r["ok"] else "FAIL"))
+        print("  %-*s %-*s %-24s %s" % (
+            width, r["check"], obs_width, r["observed"][:obs_width],
+            r["expected"][:24], "OK" if r["ok"] else "FAIL"))
 
     print()
     if code == 0:
@@ -635,8 +678,11 @@ def finish(results, code, args, base, smtp_host, smtp_port, pay_ical=None, ctl_i
         print("HEADLINE: NOT VULNERABLE on the measured checks -- the payload did not")
         print("come back unescaped, or the control also carried a tag.")
     else:
-        print("HEADLINE: INCONCLUSIVE -- the run could not complete the delivery or the")
-        print("victim session; nothing about the vulnerability was measured.")
+        print("HEADLINE: INCONCLUSIVE -- the run could not reach a verdict. Either the")
+        print("delivery never completed, or only one of the two invitations could be")
+        print("read back. The FAIL rows above name which. Exit 1 (NOT VULNERABLE) is")
+        print("reserved for a run where both messages arrived and were read, and is")
+        print("not claimed here.")
 
     if markers:
         print()
@@ -648,3 +694,4 @@ def finish(results, code, args, base, smtp_host, smtp_port, pay_ical=None, ctl_i
 
 if __name__ == "__main__":
     sys.exit(main())
+
