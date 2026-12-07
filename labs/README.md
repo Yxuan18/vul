@@ -199,6 +199,163 @@ way the others can, which is a real difference and not a matter of degree.
   bulletin, fits the pre-auth `/download/resources/*` webresource guard far
   better and was not tested**.
 
+- [`litellm-1.82.0`](litellm-1.82.0/) — BerriAI LiteLLM proxy 1.82.0, CVE-2026-145676 /
+  GHSA-69x8-hrgq-fjj8: `LiteLLM_UserTable.password` holds an unsalted SHA-256 digest and
+  `/v2/login` accepts a login when the **submitted string** equals that column, so the
+  stored digest is the credential — no cracking step exists. Reproduced end to end: a
+  non-admin key reads another user's digest from `GET /spend/users`, posts it, and gets a
+  session JWT carrying a freshly minted `sk-` virtual key for the victim which then
+  authenticates as them; 1.83.0 returns the row with no `password` and refuses the replay.
+  **Three corrections to the advisory, measured.** The digest reaches the column through
+  `/onboarding/claim_token` (`hash_token(token=data.password)`), not the admin UI — the
+  shipped `_next` bundle posts passwords in the clear, and its only SHA-256 is the MCP OAuth
+  PKCE challenge. `/user/info` answers 403 to the cross-user read on *both* builds, so of
+  the three endpoints the advisory names, `/spend/users` is the one that answers. And the
+  1.83.0 fix has three independent parts (compare `sha256(input)`, strip `password` from
+  responses, store scrypt), any one of which breaks the chain alone. The lab had to correct
+  its own model twice before it could measure this: every intermediate finding is recorded
+  in the report rather than only the final one.
+
+- [`litellm-1.84.0`](litellm-1.84.0/) — BerriAI LiteLLM proxy 1.84.0, CVE-2026-145674 /
+  GHSA-hhww-mrg2-969h: IdP claims are serialised with `json.dumps`, which does not escape
+  `</`, and interpolated into an inline `<script>` on the unauthenticated
+  `/sso/debug/callback`, so a claim carrying a closing script tag and a following one closes
+  the block and runs in the proxy's origin. Reproduced **in a real browser**: the injected
+  script ran and a benign claim in the same browser on the same page did not; 1.85.0 does
+  not execute. Two measured details the advisory does not say: `/sso/debug/callback` has no
+  licence gate while its sibling `/sso/debug/login` answers 403, and **the payload cannot
+  contain a double quote** — the claim is serialised as a JSON string, so `"` comes back as
+  `\"`, and `\"` inside a script body is a parse error rather than a string opener; a
+  payload of `window.X="executed"` produces the script tag and never runs it. That is the
+  difference between a reflection and an execution and it cost a round of measurement here.
+
+- [`litellm-1.88.5`](litellm-1.88.5/) — BerriAI LiteLLM proxy 1.88.5, CVE-2026-145673 /
+  GHSA-g5ff-637f-6q2m: `/utils/transform_request`'s blocklist lists `vertex_credentials`
+  and omits `vertex_ai_credentials`, which the Vertex transformer also reads
+  (`main.py:3503-3506`), so an authenticated caller supplies a Google `external_account`
+  credential whose `credential_source.file` google-auth opens and POSTs to the credential's
+  `token_url`. Both capabilities in the advisory's title are reproduced — arbitrary file
+  read, and command execution via `credential_source.executable` — with the verdict read off
+  a sink's bytes rather than the proxy's error. **Two corrections to the advisory, both
+  measured.** The RCE half is gated on `GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES=1`, read
+  by google-auth, not by LiteLLM: unset, the credential still reaches google-auth and is
+  refused there, so a vulnerable build is file-read-only by default and `poc/exec_probe.py`
+  reports three states rather than two. And the 1.88.6 patch — one line adding the field —
+  is undone wholesale by `general_settings.allow_client_side_credentials: true`, which is
+  the documented way to permit client-supplied credentials: measured, 1.88.6 with that flag
+  set reproduces, exit 0, same PoC. The lab's own trap worth knowing: `--deliver-url` must
+  be the container-side sink address, because the host-published port means the proxy dials
+  a closed port inside its own netns and the run reads exactly like "not vulnerable".
+
+- [`litellm-1.106.4`](litellm-1.106.4/) — BerriAI LiteLLM proxy 1.106.4,
+  CVE-2026-145672 / GHSA-w4c7-34wj-hqm8. **Status: code path confirmed, network exploit not
+  reproduced**, and the entry is filed under that verdict rather than the flattering one.
+  `get_gcs_logging_config()` in 1.106.4 read a caller-named path out of
+  `standard_callback_dynamic_params` and built a Vertex instance from it; 1.106.5 deletes
+  that branch. Measured with an in-process probe across two version pairs, the canary file's
+  contents reach the credential's `token_url` on 1.103.9 and 1.106.4 and not on 1.103.10 or
+  1.106.5. What could not be shown is a request that reaches the params: the field is in
+  `_request_blocked_callback_params` and is stripped from the body and every client metadata
+  slot by `_strip_client_callback_credentials` — with and without
+  `allow_client_side_credentials: true` — and `GCSBucketLogger.__init__` refuses without an
+  Enterprise licence. Manufacturing a licence would test a configuration no customer runs,
+  so the entry says what is missing instead. It has no `captures/`: there is no network
+  exchange to record, and a pcap of the probe's own sink call would be the harness.
+
+- [`litellm-1.106.8`](litellm-1.106.8/) — BerriAI LiteLLM proxy 1.106.8,
+  CVE-2026-145671 / GHSA-2rwg-2wh4-7c4f: the request-body blocklist omits the six Azure
+  Entra credential parameters, so an authenticated caller sets `tenant_id` to
+  `os.environ/<NAME>` and the proxy resolves it through `get_secret` and hands the value to
+  the Azure SDK as a tenant ID, which quotes it back inside an authority URL
+  (`llms/azure/common_utils.py:124` → `ClientSecretCredential` → CWE-209). **The
+  disclosure is narrower than the advisory says, and the narrowing is the entry's
+  finding.** `LITELLM_MASTER_KEY` — the advisory's headline impact, "full proxy
+  administrator control" — is not disclosable: the client-facing error passes through a
+  shape-based redactor (`litellm_core_utils/secret_redaction.py`) that turns any `sk-…`
+  into the literal `REDACTED`, and a `postgresql://user:pass@host` `DATABASE_URL` with it.
+  Only **one** of the six parameters is a read primitive; `client_id`/`client_secret` set
+  to a secret reference leak nothing. What does come back is any env var whose value is
+  URL-safe alphanumerics/`.-` matching no redactor pattern — hex tokens, UUIDs, Stripe- and
+  Slack-shaped keys. Report §8 puts every measured shape on one table. The differential is
+  real: 1.106.9 answers `Rejected Request: tenant_id holds a secret reference…` even with
+  `allow_client_side_credentials: true`. Two properties of the lab worth knowing: the
+  vendor `CMD` is `--port 4000` alone so a config file in the image is **never read** and
+  `/v1/models` answers 200 with an empty list while everything looks alive — the image
+  extends `CMD` with `--config` and the `HEALTHCHECK` asks for the model list, not
+  `/health/liveliness`; and Postgres is **embedded**, because a DB-less proxy answers
+  `No connected db.` for *any* bearer token, making the advisory's "the attacker is
+  authenticated" prerequisite vacuous.
+
+- [`litellm-1.106.11`](litellm-1.106.11/) — BerriAI LiteLLM proxy 1.106.11,
+  CVE-2026-145675 / GHSA-4xm2-x5g5-wc8q: `_can_user_query_key_info` tests
+  `key_info.user_id == user_api_key_dict.user_id`, and a key created without a `user_id` has
+  `None` on both sides, so `None == None` authorizes any userless key to read any other
+  userless key's record across teams. Reproduced end to end: a key on `team-attacker` read
+  the `team-victim` key's alias, team, `max_budget` and a metadata canary; 1.106.12 answers
+  403. The fix is one term, `(key_info.user_id and …)`. The PoC asserts three things a
+  weaker test would miss — that the record read is the victim's and not the attacker's, that
+  the token itself is never echoed, and that a non-userless key is not readable — so a build
+  that simply returned everything to everyone would fail rather than pass. Postgres is
+  embedded because the bug is a comparison against a table column; `/key/generate` also
+  requires the two teams to exist first, and the lab creates them before the keys.
+
+- [`dolibarr_24_0_4`](dolibarr_24_0_4/) — Dolibarr 24.0.4, three reports rather than one.
+  CVE-2026-142691 (published by VulnCheck): an unauthenticated write into any directory the
+  web process reaches, by uploading to the WebDAV public dir and then moving the file with a
+  `Destination` header the server never authorises. Reproducing it needs
+  `DAV_ALLOW_PUBLIC_DIR` on, which is off by default and which the vendor's own vector marks
+  `AT:P`; the lab turns it on and says so rather than presenting a default install as
+  vulnerable. `report/Dolibarr-24.0.4-hashp.md` covers a second, un-CVE'd issue found here —
+  an unauthenticated file read via an emptied `hashp` whose fix (PR #44033) reached
+  `master` but never the 24.0 branch; no CVE matches it, and the class resembles
+  CVE-2026-89013 only up to that record's "before 24.0.1". `report/post-24.0.4-fixes.md`
+  reads three post-release commits the vendor labelled "FIX" and separates the one real
+  vulnerability from two functional bugs. **Deviation worth flagging:** `poc/poc.py` closes
+  its on-disk read-back through a caller-supplied `--exec docker exec …`, where the wavlink
+  entry prints the same gap as `PARTIAL` instead. The captures verify against
+  `captures/captures.sha256`.
+
+- [`Edimax_BR_6288ACL`](Edimax_BR_6288ACL/) — EDIMAX BR-6288ACL firmware 1.12, which the
+  vendor never superseded for this model, so there is a vulnerable build and no fixed one to
+  diff against. This lab emulates the **real vendor binary**: `bin/webs` in the container is
+  the byte-for-byte `bOA 0.94.14rc21` MIPS-I big-endian executable from the official 1.12
+  image under `qemu-user`, with `system()` children running the firmware's own MIPS `/bin/sh`.
+  CVE-2026-145768: `tftpsIP` reaches an unescaped `sprintf` and then `system()` before any
+  auth check, and runs twice per request because the same pair is repeated with `md5file`.
+  `report/four-more-cves.md` measures four further reported IDs and finds **two execute and
+  two do not** — CVE-2026-145767 (`/goform/formAccept`, `submit-url`) and CVE-2026-145769
+  (`/goform/formWlanMP`, `e2pTxFreqOffset`) run as root, while CVE-2026-145770 and
+  CVE-2026-145771 land a stored value on a sink that never executes. **Two gaps in the
+  entry:** `captures/captures.sha256` covers five pcaps but not `CVE-2026-145768.pcap`, and
+  the README links `docker/EXTRACT.md` plus four `imgs/*.png` that are not in the directory.
+
+- [`Edimax_EW7478APC`](Edimax_EW7478APC/) — EDIMAX EW-7478APC firmware 1.04, one emulation
+  image and 14 measured CVEs rather than 14 labs. CVE-2026-19959 is a stack overflow in the
+  vendor `webs` daemon: a long `pppUserName` to `/goform/formWanTcpipSetup` overwrites the
+  saved return address, and `si_addr` tracks the payload byte for byte, which is the proof of
+  *control*; no shell was built, and the entry says so instead of implying one. Auth is
+  **required** — the circulated public PoC omits the header, gets 401, and never enters the
+  handler, which is a correction to that PoC. `report/CVE-2026-suite.md` walks the other 13
+  records one by one: five run as root, four overflow the daemon, and two do not reproduce.
+  **That suite went through three passes and the first two were wrong**; `report/gates.md`
+  holds the per-handler gate chains and `report/methodology.md` holds what changed. Layout
+  deviates from the convention: reproducers sit in the entry root instead of `poc/`, the
+  captures sit in `evidence/`, and **none of the 13 pcaps has a `.sha256`**.
+
+- [`totolink_a7100ru_v74cu2313`](totolink_a7100ru_v74cu2313/) — TOTOLINK A7100RU
+  v7.4cu.2313_B20191024. Unauthenticated command injection as root in
+  `/cgi-bin/cstecgi.cgi` action `exportOvpn`, parameter `Username`, which reaches
+  `snprintf(cmd, 0x100, "openvpn-cert build_user %s config", value)` and then `system()`
+  with no quoting; exploitation and read-back are plain HTTP. 38 reproducers under `poc/`
+  and 60 pcaps under `evidence/` across four probe batches. **This is the weakest entry in
+  the directory and the gaps are load-bearing:** it has no `report/` at all, its README
+  (written in Chinese) links `REPORT.md`, `EXTRACT.md`, `REPORT-batch2.md`,
+  `REPORT-batch3.md`, `REPORT-batch4.md`, `probe.py`, `probe2.py`, `probe3.py`,
+  `run-capture.sh` and `poc-batch4/CVE-2026-5678.py` — **none of which exist in the
+  repository** — and no pcap has a `.sha256`. Read it as a reproducer collection, not as a
+  report; the drupal and geoserver entries are the only other ones without a per-CVE
+  analysis, and they state the absence themselves, which this one does not.
+
 ## Rules for adding one
 
 1. **Provenance is stated in the first paragraph.** Which vendor advisory, which CVE, which
