@@ -1,0 +1,16 @@
+== 1. anonymous ==
+  GET /js/menu.jsx        -> 302  (expect 302 to login)
+== 2. login form ==
+  GET /login.jsp          -> 200, 8745 bytes
+    form contains check_auth
+== 3. submit credentials ==
+  GET /check_auth.jsp?_ajax=1&_username=adm... -> 200
+  cookie='web_session=234d15ec'
+    body: OK
+== 4. authenticated re-request ==
+  GET /js/menu.jsx       -> 200, 18465 bytes
+  GET /index.jsp         -> 200, 11045 bytes
+  GET /init.jsp          -> 200, 8745 bytes
+== verdict ==
+  anonymous: 302 -> authenticated: 200 (18465 bytes)
+  REPRO_VERDICT: PASS (authenticated surface reached)
