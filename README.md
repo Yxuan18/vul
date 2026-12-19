@@ -25,7 +25,7 @@ citation unreliable and leave a reviewer to take the author's word for which is 
 | [`2026/weison-yii2cms-indexcontroller-stale-acl`](2026/weison-yii2cms-indexcontroller-stale-acl/README.md) | weison-tech/yii2-cms 1.0.2 — `ArrayHelper::merge` discards `IndexController`'s `yii\filters\AccessControl` while its `rules` survive into the RBAC filter | CWE-863 | pending — vendor notified, CVE request to follow |
 | [`2026/weison-yii2cms-rulename-instantiation`](2026/weison-yii2cms-rulename-instantiation/README.md) | weison-tech/yii2-cms 1.0.2 — `AuthItemModel::checkRule` instantiates a POSTed `ruleName` before the `Rule` type check | CWE-470 | pending — vendor notified, CVE request to follow |
 | [`2026/yii2mod-editable-unserialize`](2026/yii2mod-editable-unserialize/README.md) | yii2mod/yii2-editable, master at `2020-01-04` — `EditableAction` unserialises the base64 `pk` POST parameter | CWE-502 | pending — vendor notified, CVE request to follow |
-| [`2026/netis_mw5360`](2026/netis_mw5360/README.md) | Netis Systems MW5360, firmware V1.0.1.7563 — 65 unauthenticated findings (OS command injection, stack buffer overflow / RCE, out-of-bounds write, NULL pointer dereference, missing authentication) | CWE-78 / CWE-121 / CWE-787 / CWE-476 / CWE-306 (mixed) | pending — CVE requests submitted to MITRE CNA-LR 2026-12-19 |
+| [`2026/netis_mw5360`](2026/netis_mw5360/README.md) | Netis Systems MW5360, firmware V1.0.1.7563 — 65 unauthenticated findings (OS command injection, stack buffer overflow / RCE, out-of-bounds write, NULL pointer dereference, missing authentication) | CWE-78 / CWE-121 / CWE-787 / CWE-476 / CWE-306 (mixed) | CAN-2026-2057384 … CAN-2026-2057408 (25 of 65; 40 pending quota) |
 
 ## Contents — reproductions
 

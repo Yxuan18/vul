@@ -7,8 +7,10 @@ running in a qemu-user Docker lab; each has a PoC, a packet capture bound to the
 and a full report.
 
 **Disclosure state:** original findings, first published here. The vendor has not been
-contacted. CVE ID requests were submitted to the MITRE CNA-LR portal on 2026-12-19
-(CNA tracking numbers pending). `VULN-mw5360-*` are lab identifiers, not CVE IDs.
+contacted. CVE ID requests for 25 of the 65 findings were submitted to the MITRE CNA-LR
+portal on 2026-12-19; the CAN tracking numbers are listed under
+[CVE ID requests](#cve-id-requests). The other 40 requests are prepared and wait for the
+organisation's next ID quota. `VULN-mw5360-*` are lab identifiers, not CVE IDs.
 
 | Field | Value |
 |---|---|
@@ -142,6 +144,44 @@ CVSS 3.1 distribution: 9.8 ×24, 9.1 ×2, 7.5 ×39.
   password field followed by a successful login; it is not RCE.
 - Some entries are constrained by the lab (e.g. VULN-mw5360-84 firewall rules and the telnet
   pty; VULN-mw5360-80..82 cscripts run via qemu).
+
+## CVE ID requests
+
+Submitted to the MITRE CNA-LR CVE request portal on 2026-12-19; portal record state
+`PUBLISHED` (submitted, 25 of 25, payload verified). CAN IDs are CNA tracking
+numbers, not CVE IDs:
+
+| VULN ID | CAN ID |
+|---|---|
+| VULN-mw5360-01-cmdinj-settools | CAN-2026-2057384 |
+| VULN-mw5360-02-cmdinj-wps-pinhost | CAN-2026-2057385 |
+| VULN-mw5360-03-cmdinj-wakeup-mac | CAN-2026-2057386 |
+| VULN-mw5360-04-cmdinj-atcommand | CAN-2026-2057387 |
+| VULN-mw5360-27-cmdinj-quickset-domainname | CAN-2026-2057388 |
+| VULN-mw5360-34-cmdinj-ntpservip | CAN-2026-2057389 |
+| VULN-mw5360-35-cmdinj-password-chpasswd | CAN-2026-2057390 |
+| VULN-mw5360-36-cmdinj-devicename-hostname | CAN-2026-2057391 |
+| VULN-mw5360-43-cmdinj-ddns-domainname | CAN-2026-2057392 |
+| VULN-mw5360-44-cmdinj-urlfilter-url | CAN-2026-2057393 |
+| VULN-mw5360-80-cmdinj-ntptimezone | CAN-2026-2057394 |
+| VULN-mw5360-81-cmdinj-startup-domainname | CAN-2026-2057395 |
+| VULN-mw5360-82-cmdinj-samba-username | CAN-2026-2057396 |
+| VULN-mw5360-49-rce-login-stkof-system | CAN-2026-2057397 |
+| VULN-mw5360-70-rce-quickset-ssid2g | CAN-2026-2057398 |
+| VULN-mw5360-71-rce-wlbase-ssid | CAN-2026-2057399 |
+| VULN-mw5360-72-rce-loopsettbl-ntptimezone | CAN-2026-2057400 |
+| VULN-mw5360-73-rce-portfwcheck-comment | CAN-2026-2057401 |
+| VULN-mw5360-74-rce-br-host-vendor | CAN-2026-2057402 |
+| VULN-mw5360-75-rce-portfwcheck-ipaddr | CAN-2026-2057403 |
+| VULN-mw5360-76-rce-ipv6filterlist-host | CAN-2026-2057404 |
+| VULN-mw5360-100-oobw-settbl-type2-mib | CAN-2026-2057405 |
+| VULN-mw5360-11-unauth-passwd-change | CAN-2026-2057406 |
+| VULN-mw5360-12-empty-password-login | CAN-2026-2057407 |
+| VULN-mw5360-16-unauth-fw-flash-write | CAN-2026-2057408 |
+
+The remaining 40 findings (one other 9.1 and all 39 7.5 entries) have full records
+ready and are not yet submitted: the organisation's portal ID quota (25) was exhausted
+by the first batch.
 
 ## Licence
 
