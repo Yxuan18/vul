@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "software": "O2OA",
+  "version": "9.5.4",
+  "image": {
+    "tag": "o2oa/o2server:9.5.4",
+    "digest": "sha256:307ce0f1a4dbde7f9a67e519a2d4c3d990fd4029ef106213c1c7c4709541cba6"
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155220",
+      "title": "O2OA 9.5.4 查询表编辑接口缺少授权：普通登录用户可改写任意查询表 ACL 并读写其数据",
+      "verdict": "PASS",
+      "evidence": "O2OA 9.5.4 missing authorization: plain user pocuser9b391313be (tokenType=user, no roles/identities) was denied row write before exploitation (ExceptionAccessDenied), then PUT /x_query_assemble_designer/jaxrs/table/a0c610fa-962c-479e-ae6a-44aefe26e3d0 with editPersonList=[pocuser9b391313be@12a6e009-2c78-47d2-a747-34e983e89e50@P] returned success and the same token inserted row AFTER-9b391313be (value=1) and read it back via surface paging (table=poctbl9b391313be, query=pocq9b391313be)",
+      "poc": "poc/cve-2026-155220.py",
+      "report": "REPORT-CVE-2026-155220.md",
+      "verified_at": "2026-12-18T17:15:34Z",
+      "nonce": "RV-7158e328cedc2f7a52611b6b",
+      "pcap": "evidence/CVE-2026-155220.pcap",
+      "pcap_sha256": "1997f453d6eb61c3e9d0e6db0eac2f64b98bfd11b8e7f9f3f332e3eb05ed639c",
+      "pcap_packets": 214
+    },
+    {
+      "id": "CVE-2025-9737",
+      "verdict": "UNVERIFIED",
+      "evidence": "O2OA 9.5.4 candidate /x_query_assemble_designer/jaxrs/importmodel: POST /x_query_assemble_designer/jaxrs/importmodel stored description payload verbatim (entity importmodel id=a9e619b9-4df7-46d4-8819-e8c531614e67, GET readback matched). Stored-side confirmed; browser rendering/script execution not exercised, so XSS is not confirmed.",
+      "poc": "poc/cve-2025-9737.py",
+      "pcap": "evidence/CVE-2025-9737.pcap",
+      "pcap_sha256": "8789279d6131866e8a60fc88c5bdb7752b60bd8421ace64452bef9f65dbdd5a3",
+      "pcap_packets": 54,
+      "title": "O2OA 9.5.4 查询设计器 importmodel 接口存储型 XSS（候选，UNVERIFIED）",
+      "discovered_from": "CVE-2026-155220",
+      "report": "REPORT-CVE-2025-9737.md"
+    },
+    {
+      "id": "CVE-2025-9736",
+      "verdict": "UNVERIFIED",
+      "evidence": "O2OA 9.5.4 candidate /x_query_assemble_designer/jaxrs/statement: POST /x_query_assemble_designer/jaxrs/statement stored description payload verbatim (entity statement id=dcd6e752-5ad3-4cde-94fc-d04f7a841f6c, GET readback matched). Stored-side confirmed; browser rendering/script execution not exercised, so XSS is not confirmed.",
+      "poc": "poc/cve-2025-9736.py",
+      "pcap": "evidence/CVE-2025-9736.pcap",
+      "pcap_sha256": "e6518e967a7ae00f86af78ce1dc0829677f93f9bb7994c434362c218e776ba56",
+      "pcap_packets": 54,
+      "title": "O2OA 9.5.4 查询设计器 statement 接口存储型 XSS（候选，UNVERIFIED）",
+      "discovered_from": "CVE-2026-155220",
+      "report": "REPORT-CVE-2025-9736.md"
+    },
+    {
+      "id": "CVE-2025-9735",
+      "verdict": "UNVERIFIED",
+      "evidence": "O2OA 9.5.4 candidate /x_query_assemble_designer/jaxrs/table: POST /x_query_assemble_designer/jaxrs/table stored description payload verbatim (entity table id=09783a5c-8078-4edf-a5d7-06db5373eecc, GET readback matched). Stored-side confirmed; browser rendering/script execution not exercised, so XSS is not confirmed.",
+      "poc": "poc/cve-2025-9735.py",
+      "pcap": "evidence/CVE-2025-9735.pcap",
+      "pcap_sha256": "419384276fc52d1e209a77224735a27382c0c855d18f6bae075c3871b707d570",
+      "pcap_packets": 54,
+      "title": "O2OA 9.5.4 查询设计器 table 接口存储型 XSS（候选，UNVERIFIED）",
+      "discovered_from": "CVE-2026-155220",
+      "report": "REPORT-CVE-2025-9735.md"
+    },
+    {
+      "id": "CVE-2025-9734",
+      "verdict": "UNVERIFIED",
+      "evidence": "O2OA 9.5.4 candidate /x_query_assemble_designer/jaxrs/stat: POST /x_query_assemble_designer/jaxrs/stat stored description payload verbatim (entity stat id=f11a1891-415d-4876-93b9-718fde986187, GET readback matched). Stored-side confirmed; browser rendering/script execution not exercised, so XSS is not confirmed.",
+      "poc": "poc/cve-2025-9734.py",
+      "pcap": "evidence/CVE-2025-9734.pcap",
+      "pcap_sha256": "82a36a9717f63cf8cd8dd223bc07c8a083e77224e65ecf6a6a90dadc1414a7c1",
+      "pcap_packets": 36,
+      "title": "O2OA 9.5.4 查询设计器 stat 接口存储型 XSS（候选，UNVERIFIED）",
+      "discovered_from": "CVE-2026-155220",
+      "report": "REPORT-CVE-2025-9734.md"
+    },
+    {
+      "id": "CVE-2025-9719",
+      "verdict": "UNVERIFIED",
+      "evidence": "O2OA 9.5.4 candidate /x_processplatform_assemble_designer/jaxrs/script: POST /x_processplatform_assemble_designer/jaxrs/script stored description payload verbatim (entity script id=0948c22c-7f40-43c6-b22b-aae190339b27, GET readback matched). Stored-side confirmed; browser rendering/script execution not exercised, so XSS is not confirmed.",
+      "poc": "poc/cve-2025-9719.py",
+      "pcap": "evidence/CVE-2025-9719.pcap",
+      "pcap_sha256": "91f169aaddf3fa2de1886a05fc215707beb2b2be0280df7b111a673fed6ba53e",
+      "pcap_packets": 54,
+      "title": "O2OA 9.5.4 流程设计器 script 接口存储型 XSS（候选，UNVERIFIED）",
+      "discovered_from": "CVE-2026-155220",
+      "report": "REPORT-CVE-2025-9719.md"
+    }
+  ]
+}
