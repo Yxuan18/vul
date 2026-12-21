@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "software": "Linksys MR6350",
+  "version": "1.1.3.216943",
+  "image": {
+    "tag": "mr6350:1.1.3.216943",
+    "digest": "sha256:0193f6b81419aadba1d789f366785dfa6a5ad96b06e6ea3c19d4cfdb29b9fdc1"
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155989",
+      "verdict": "PASS",
+      "evidence": "unauthenticated TLS-SRP username on sct_server:58056 executed the injected wget callback GET /RV-202c6ccc78e2825e8d622070/uid=0_gid=0_groups=0 (nonce RV-202c6ccc78e2825e8d622070); benign SRP user produced no callback",
+      "verified_at": "2026-12-20T16:29:29Z",
+      "nonce": "RV-202c6ccc78e2825e8d622070",
+      "poc": "poc/cve-2026-155989.py",
+      "pcap": "evidence/CVE-2026-155989.pcap",
+      "pcap_sha256": "7036a74039e8e84b2292c050432d69220ad10513aad00b081449381eebe3a436",
+      "pcap_packets": 38,
+      "title": "Linksys MR6350 1.1.3.216943 /usr/sbin/sct_server TLS-SRP username OS command injection (CVE-2026-155989)",
+      "report": "REPORT-CVE-2026-155989.md"
+    },
+    {
+      "id": "CVE-2026-155992",
+      "verdict": "PASS",
+      "evidence": "SRP username injection on sct_server:58057 made smcdb_auth return a credential row for a nonexistent login: trigger username returned SRP parameters (nonce RV-b1a5fc49c92b3d4c6d68de6c), false-predicate control and plain nonexistent control returned alert 115",
+      "verified_at": "2026-12-20T16:29:29Z",
+      "nonce": "RV-b1a5fc49c92b3d4c6d68de6c",
+      "poc": "poc/cve-2026-155992.py",
+      "pcap": "evidence/CVE-2026-155992.pcap",
+      "pcap_sha256": "04224a69d0d11ef942392ae365d998d2f454290a460a10081e492d357a740962",
+      "pcap_packets": 33,
+      "discovered_from": "CVE-2026-155989",
+      "title": "Linksys MR6350 1.1.3.216943 /usr/sbin/smcdb_auth ARG_LOGIN SQL injection via sct_server TLS-SRP username (CVE-2026-155992)",
+      "report": "REPORT-CVE-2026-155992.md"
+    }
+  ]
+}
