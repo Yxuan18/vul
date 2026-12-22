@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "software": "Linksys Velop LN1100 (LN11/LN12) firmware (btsetup BLE GATT / JNAP / container.cgi)",
+  "version": "1.0.9.216616",
+  "image": {
+    "tag": "velop_ln1100_btsetup:1.0.9.216616",
+    "digest": "sha256:81e444d468cb66c3deaa2665b2347907d27b88c2bf0df9444e23139f978b5303"
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156256",
+      "title": "Linksys Velop LN1100 1.0.9.216616 btsetup BLE GATT 预认证命令注入（X-JNAP-Authorization 单引号闭合，容器仿真环境复现）",
+      "verdict": "PASS",
+      "evidence": "btsetup sub_13778 sprintf/popen command injection: naive auth -> _ErrorUnauthorized only; quote-closed X-JNAP-Authorization + CP 0x01 -> DATA readback contains uid=0(root)",
+      "poc": "poc/cve-2026-156256.py",
+      "report": "REPORT-CVE-2026-156256.md",
+      "verified_at": "2026-12-22T13:15:16Z",
+      "nonce": "RV-eedd8885795b5ce65fa2b0b4",
+      "pcap": "evidence/CVE-2026-156256.pcap",
+      "pcap_sha256": "092f894d0d0c37621bec2c7d0856053266e39a0fbb6c6e7df6f77c7737e04fb6",
+      "pcap_packets": 104
+    },
+    {
+      "id": "CVE-2026-156255",
+      "title": "Linksys Velop LN1100 1.0.9.216616 /cgi-bin/container.cgi c_name 路径穿越（容器仿真环境复现）",
+      "verdict": "PASS",
+      "evidence": "container.cgi c_name=..%2Fetc -> 'Installing container ../etc', traversal reaches root service_container.sh (C_URL/resolved_path /var/config/etc)",
+      "discovered_from": "CVE-2026-156256",
+      "poc": "poc/cve-2026-156255.py",
+      "report": "REPORT-CVE-2026-156255.md",
+      "verified_at": "2026-12-22T13:14:57Z",
+      "nonce": "RV-15134d000c30db5dce725bf7",
+      "pcap": "evidence/CVE-2026-156255.pcap",
+      "pcap_sha256": "95e6703a88175080744a6d1dd8df6cd365a796d288a852d223014dbd353d77c8",
+      "pcap_packets": 42
+    },
+    {
+      "id": "CVE-2026-156254",
+      "title": "Linksys Velop LN1100 1.0.9.216616 diagnostics/ExecSysCommand 白名单绕过（容器仿真环境复现）",
+      "verdict": "PASS",
+      "evidence": "ExecSysCommand raw-string whitelist bypass: /lib/libnl/cli/cls/../../../../usr/bin/lua runs as root, cmdresult has uid=0(root)",
+      "discovered_from": "CVE-2026-156256",
+      "poc": "poc/cve-2026-156254.py",
+      "report": "REPORT-CVE-2026-156254.md",
+      "verified_at": "2026-12-22T13:15:00Z",
+      "nonce": "RV-1d5d56dfd3e0e1e87afa5649",
+      "pcap": "evidence/CVE-2026-156254.pcap",
+      "pcap_sha256": "b99c848a3f8a8b7f310e03700fb21f5de963d6d44d92e714145016391e804a55",
+      "pcap_packets": 62
+    },
+    {
+      "id": "CVE-2026-156241",
+      "title": "Linksys Velop LN1100 1.0.9.216616 smartconnect/BTRequestGetSmartConnectStatus pin 命令注入（容器仿真环境复现）",
+      "verdict": "PASS",
+      "evidence": "BTRequestGetSmartConnectStatus pin=x$(id)y -> root shell substitution, argv/readback contains uid=0(root)",
+      "discovered_from": "CVE-2026-156256",
+      "poc": "poc/cve-2026-156241.py",
+      "report": "REPORT-CVE-2026-156241.md",
+      "verified_at": "2026-12-22T13:15:04Z",
+      "nonce": "RV-701f6e3326ff4b2a113ee9dd",
+      "pcap": "evidence/CVE-2026-156241.pcap",
+      "pcap_sha256": "40d5cc63a4aa7222d697642d791312759de56dfdb6b274ff1b343a3bcbd9a065",
+      "pcap_packets": 48
+    },
+    {
+      "id": "CVE-2026-156240",
+      "title": "Linksys Velop LN1100 1.0.9.216616 btsmartconnect/BTRequestStartSmartConnectClient setupAP 命令注入（容器仿真环境复现）",
+      "verdict": "PASS",
+      "evidence": "BTRequestStartSmartConnectClient setupAP=x$(id)y -> root shell substitution, argv/readback contains uid=0(root)",
+      "discovered_from": "CVE-2026-156256",
+      "poc": "poc/cve-2026-156240.py",
+      "report": "REPORT-CVE-2026-156240.md",
+      "verified_at": "2026-12-22T13:15:08Z",
+      "nonce": "RV-407171c9b787a71fe1cb9ee2",
+      "pcap": "evidence/CVE-2026-156240.pcap",
+      "pcap_sha256": "cf168b7729d830d1cd06de64ae6abcc2c9abca981dc647bf0ebb8667a2b2c9ee",
+      "pcap_packets": 50
+    },
+    {
+      "id": "CVE-2026-156239",
+      "title": "Linksys Velop LN1100 1.0.9.216616 btsmartconnect/BTRequestGetSmartConnectStatus pin 命令注入（容器仿真环境复现）",
+      "verdict": "PASS",
+      "evidence": "BTRequestGetSmartConnectStatus pin=x$(id)y -> root shell substitution, argv/readback contains uid=0(root)",
+      "discovered_from": "CVE-2026-156256",
+      "poc": "poc/cve-2026-156239.py",
+      "report": "REPORT-CVE-2026-156239.md",
+      "verified_at": "2026-12-22T13:15:12Z",
+      "nonce": "RV-d3ced11ae00f78fdf3571d12",
+      "pcap": "evidence/CVE-2026-156239.pcap",
+      "pcap_sha256": "70d92c70df87e0f284e620c8c137d172cbb75684e49a856c9e9c9a14887b3dd3",
+      "pcap_packets": 50
+    }
+  ]
+}
