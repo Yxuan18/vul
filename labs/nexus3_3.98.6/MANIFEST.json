@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Sonatype Nexus Repository 3",
+  "version": "3.98.6",
+  "image": {
+    "tag": "nexus3:3.98.6",
+    "digest": "sha256:54432f7cdb8a484b5f4bce8a364429d0b0bb24f4d02dddd78d74ced2acc93071",
+    "role": "repro",
+    "tar_sha256": "58cd235914f351160a6de816a5d0cd562a903c45860ccd8b0774118f6d7346a2",
+    "tar_bytes": 723452416
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-154392",
+      "title": "Sonatype Nexus Repository 3 (3.0.0-3.98.x): deleting a local user does not revoke format-specific bearer tokens; a token issued to the deleted account authenticates as a later account recreated with the same user ID (fixed in 3.99.0)",
+      "verdict": "PASS",
+      "evidence": "Nexus 3.98.6 删除本地用户 svc-deploy 未吊销其 npm bearer token：删除前签发的旧 token 在删除+同名 user ID 重建为 nx-admin 后仍有效——whoami HTTP 200 返回 svc-deploy，旧 token 以 nx-admin 发布 npm 包 proof-rv-6a73071de135fb0f88b71089 HTTP 200 success:true 并读回含 nonce；删除前同 token 发布被拒 403、未重建的 ctrl-deploy 旧 token 401、旧密码 basic 401",
+      "poc": "poc/cve-2026-154392.py",
+      "report": "REPORT-CVE-2026-154392.md",
+      "verified_on": "sha256:54432f7cdb8a484b5f4bce8a364429d0b0bb24f4d02dddd78d74ced2acc93071",
+      "verified_at": "2026-12-22T20:18:47Z",
+      "nonce": "RV-6a73071de135fb0f88b71089",
+      "pcap": "evidence/CVE-2026-154392.pcap",
+      "pcap_sha256": "a985abf9ec2db420d07ea0af728b63e8f7fb2166fa529e2e4e2f791f94600ebe",
+      "pcap_packets": 310
+    },
+    {
+      "id": "CVE-2026-136960",
+      "verdict": "PASS",
+      "evidence": "Nexus 3.98.6 Terraform hosted 仓储越权上传：只读用户 tf-user（仅 read/browse tf-lab）用 OPTIONS + zip 负载打 /repository/tf-lab/v1/modules/ns-rv-73c6c7a2d45a3115027c4af5/webs/aws/1.0.0/module.zip 返回 HTTP 201（组件 ns-rv-73c6c7a2d45a3115027c4af5/webs/aws/1.0.0 入库；versions 列表与 X-Terraform-Get 下载内容含 nonce）；同用户 PUT 被拒 403、无权限用户 OPTIONS 被拒 403",
+      "verified_on": "sha256:54432f7cdb8a484b5f4bce8a364429d0b0bb24f4d02dddd78d74ced2acc93071",
+      "verified_at": "2026-12-22T20:50:34Z",
+      "nonce": "RV-73c6c7a2d45a3115027c4af5",
+      "poc": "poc/cve-2026-136960.py",
+      "pcap": "evidence/CVE-2026-136960.pcap",
+      "pcap_sha256": "0bf2db69b11373f38519920935d8c3bbde59861bb677a318c758f48e4dc11281",
+      "pcap_packets": 170,
+      "title": "Sonatype Nexus Repository 3 (3.88.0-3.98.x): Terraform hosted repository module upload handler does not validate the HTTP method (CWE-650); a read-only user uploads modules via OPTIONS, fixed in 3.99.0",
+      "report": "REPORT-CVE-2026-136960.md",
+      "discovered_from": "CVE-2026-154392"
+    }
+  ]
+}
