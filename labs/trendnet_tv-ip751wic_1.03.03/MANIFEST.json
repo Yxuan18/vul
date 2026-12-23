@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "software": "TRENDnet TV-IP751WIC",
+  "version": "1.03.03",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "trendnet-tv-ip751wic_full:1.03.03",
+      "digest": "sha256:b9af924254b0896668489fe9df193dc5c739361d497d3e4b76d7ba29e72b3da4",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "TRENDnet",
+        "product": "TV-IP751WIC Wireless Cloud Camera (H/W V1.0R; MIPS32 little-endian r1, uClibc 0.9.28, Linux 2.6.21)",
+        "version": "1.03.03",
+        "filename": "tvip751wic_v1.03.03.bin",
+        "source": "TRENDnet official download server directory listing https://downloads.trendnet.com/TV-IP751WIC/Firmware/ -> https://downloads.trendnet.com/TV-IP751WIC/Firmware/FW_TV-IP751WIC(1.03.03).zip (4,371,157 bytes; zip sha256 44c6ea1245e60ff8d528ade0c58e5fdf85b2004754f834f72883937d579fae76) and https://downloads.trendnet.com/TV-IP751WIC/Firmware/FW_TV-IP751WIC_V1(1.03.03).zip (4,371,072 bytes; zip sha256 4951580389311cb530a025982ee5f7cebcbf81131b785764cb99450008efde71); both zips contain the identical 4,194,304-byte firmware tvip751wic_v1.03.03.bin with sha256 dff0aca30a4796ae40b471cf389048288cebc6ccb66c95efe9fcc24705a5cb20, equal to the firmware hash stated in the public advisory Zimo-666/cves trendnet-tv-ip751wic/01-landap-auth-base64-stack-overflow",
+        "sha256": "dff0aca30a4796ae40b471cf389048288cebc6ccb66c95efe9fcc24705a5cb20",
+        "rootfs_sha256": "159478af87d34d396467fb900a3dad37448c5acb6763b457b48dc9017829bcff",
+        "extraction_tool": "work/extract_rootfs.py (python3.15 + stdlib lzma): U-Boot uImage at 0x50000 (magic 0x27051956, ih_size 0x346182, OS=Linux, arch=MIPS, type=kernel, comp=LZMA) -> payload 0x50040..0x3961c2 LZMA1-alone -> Linux 2.6.21 kernel 6,191,322 bytes (sha256 f4902c8824fda751866f1e2ac076d7aead5245a2afedea942c0e9a36256e9674) -> second LZMA1-alone stream inside the kernel at 0x3da000 -> cpio newc archive rootfs.cpio 8,018,432 bytes (sha256 159478af87d34d396467fb900a3dad37448c5acb6763b457b48dc9017829bcff, TRAILER!!! at 8,018,082) -> 425 cpio entries (245 regular files, 42 dirs, 87 symlinks/hardlinks, 51 device nodes not created) extracted to fw/rootfs with leading '/' stripped and path-traversal checks",
+        "modifications": [
+          "镜像内加入 /emu/busybox（x86_64 busybox:musl 1.38.0 静态，来自 docker.1ms.run/library/busybox:musl）及 /emu/{sh,mkdir,rm,touch,ls,date,sleep,cat,chmod,head,tail,wc,sed,awk,grep,printf,tr,cut,uname,cp,mv,echo,env,id,base64,netstat,ps,kill,test,true,false,nc,od,httpd,seq,find} 符号链接；原厂 rootfs 的全部普通文件、符号链接与目录保持固件内原样，未删除、未裁剪任何文件（未做瘦身，原厂 /dev 设备节点在 cpio 中保留为元数据、镜像内不创建）",
+          "镜像内加入 /emu/qemu-mipsel-static（qemu-mipsel 7.2.22 / Debian 1:7.2+dfsg-7+deb12u18+b3，x86_64 静态，sha256 695eaf6c502c7e6615199dd8e01979ee43c04f2d74d08bb4eb3534630e56f5ff），用于运行原厂 MIPS32 little-endian uClibc 二进制 /bin/lanconfig；不注册宿主 binfmt，不使用 --privileged/--cap-add/--device/--network host",
+          "新增 /entrypoint.sh（PID1 手写启动）：按原厂 /etc/fstab 建立空的 /var/{run,log,tmp}、/tmp、/media；按原厂 /etc_ro/rcS -> internet.sh 的开机状态写入 /etc/passwd 与 /etc/group（原厂由 nvram_get 2860 AdminID/AdminPassword 生成，本镜像无 flash/nvram 故用固定合成账号 admin，与 LANDAP 无关）；然后启动原厂 /bin/lanconfig（对应原厂 lan.sh 的 `lanconfig &`）并在容器内保持存活",
+          "新增 x86_64 仿真辅助：/emu/landap_probe（docker/landap_probe.c，gcc -static 编译，sha256 a46ac8e1bc90f3de5b1227d1d3cc3bbf1d594e3fd1ef0378a26331ee3f9a827e）与 /emu/www/{index.html,cgi-bin/emustatus.cgi}，由 /emu/busybox httpd 在容器 TCP 8080 提供仿真状态页与对原厂 lanconfig 的良性 LANDAP 存活探测（emulation scaffolding，不是原厂服务）",
+          "镜像 FROM scratch，仅加入 /emu/*、/emu/www/* 与 /entrypoint.sh；容器运行时 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf} 由 Docker 挂载并覆盖 rootfs 同名路径",
+          "rootfs 内没有任何原厂文件被修改：/bin/lanconfig、/bin/alphapd、/lib/*、/etc_ro/** 均为原厂内容（/bin/lanconfig sha256 6750ab2acc566236224139e69f512f892192cfda8fe07bf79e14d9881dadb0c8）"
+        ],
+        "requested_version": "1.03.03",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mips (MIPS32 little-endian r1, uClibc 0.9.28)",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机仿真：无 guest 内核（原厂 Linux 2.6.21 内核仅用于提取 initramfs）、无设备树、无内核模块；CMOS 图像传感器、ISP/视频编码、音频、Wi-Fi 射频 (RT3050/RT2860)、按键/LED、看门狗等硬件均不存在",
+          "无 flash/MTD 分区与 nvram：libnvram 的 mtd_open 读 /proc/mtd 失败，nvram_get 返回空（日志 'Could not open mtd device'）；原厂 nvram_daemon 调用的 system('ralink_init renew 2860 ...') 也无法在无 binfmt 的 qemu-user 下执行（日志 '/dev/gpio: No such file or directory'）",
+          "原厂 /dev/gpio 内核驱动不存在（厂商 GPIO/sysinfo ioctl）：原厂 /bin/alphapd（HTTP 服务器）启动后 getSysInfoBuffer() 走 open('/dev/gpio')+ioctl 失败，打印 'Can't get lan ip from sysinfo!' 并退出，故本镜像不运行 alphapd，原厂 Web UI (80/tcp) 不监听；容器 8080/tcp 的 /emu/www 是 x86_64 仿真辅助页（非原厂服务）",
+          "原厂其它守护进程（uvc_stream、pcmcmd、pppoecd、udhcpc、udev/ucp UPnP、lld2d、schedule、mydlinkevent、mDNSResponder 等）未启动；udev 在本环境报 'Thread creation failed: Invalid argument'；554/49152 等端口不监听，只运行原厂 /bin/lanconfig（UDP 62976）",
+          "qemu-user 在没有 binfmt_misc 时无法嵌套 execve MIPS 二进制（宿主内核返回 ENOEXEC=8），/bin/sh -> /bin/busybox 无法从容器内 x86 进程直接执行，厂商版本检查/热插拔等 system() 路径不可用；本 CVE 的触发路径（UDP 62976 上 LANDAP opcode 0xA2 的 landap_authentication -> Base64_Decode）不依赖这些路径",
+          "容器内进程以 root 运行（与原厂 daemon 由 root 启动一致）；/dev 下无厂商设备节点；/var、/tmp 在容器可写层，无持久化卷：容器重建回到镜像内初始状态，docker restart 保留可写层"
+        ]
+      },
+      "checks": [
+        {
+          "name": "emu-status-index-200",
+          "protocol": "http",
+          "port": 8080,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "TRENDnet TV-IP751WIC v1.03.03 firmware emulation"
+        },
+        {
+          "name": "emu-landap-live-probe-alive",
+          "protocol": "http",
+          "port": 8080,
+          "path": "/cgi-bin/emustatus.cgi",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "landap_alive=yes"
+        },
+        {
+          "name": "tcp-8080-emu-httpd",
+          "protocol": "tcp",
+          "port": 8080
+        }
+      ],
+      "tar_sha256": "68c16279380caae74e0220130268ac131b251b9377f22e78304e10e20ce47682",
+      "tar_bytes": 21485056,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:b9af924254b0896668489fe9df193dc5c739361d497d3e4b76d7ba29e72b3da4",
+        "verified_at": "2026-12-22T18:57:23Z",
+        "checks_total": 3,
+        "checks_passed": 3,
+        "results": [
+          {
+            "name": "emu-status-index-200",
+            "ok": true,
+            "protocol": "http",
+            "port": 8080,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "emu-landap-live-probe-alive",
+            "ok": true,
+            "protocol": "http",
+            "port": 8080,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-8080-emu-httpd",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 8080,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156589",
+      "verdict": "PASS",
+      "evidence": "benign 88-byte LANDAP opcode 0xA2 request answered with auth-failure reply eefe0001a20000000000000000000000020001000000 (daemon alive); 512-byte Base64 admin-ID overflow packet received no reply and a following benign request also got no reply -> /bin/lanconfig died from the stack overflow",
+      "verified_on": "sha256:b9af924254b0896668489fe9df193dc5c739361d497d3e4b76d7ba29e72b3da4",
+      "verified_at": "2026-12-22T19:02:44Z",
+      "nonce": "RV-4b431fd0bc4025e476bf9fc8",
+      "poc": "poc/cve-2026-156589.py",
+      "pcap": "evidence/CVE-2026-156589.pcap",
+      "pcap_sha256": "3b6a704a17683e61dbb81783273aa45d7a2d83be360ec83939b4f0b5ca60beb7",
+      "pcap_packets": 11,
+      "title": "TRENDnet TV-IP751WIC 1.03.03 /bin/lanconfig LANDAP landap_authentication() pre-auth stack buffer overflow (UDP 62976)",
+      "report": "REPORT-CVE-2026-156589.md"
+    }
+  ]
+}

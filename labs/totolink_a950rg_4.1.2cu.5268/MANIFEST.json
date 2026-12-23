@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "software": "TOTOLINK A950RG",
+  "version": "4.1.2cu.5268_B20221104",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "a950rg_full:4.1.2cu.5268",
+      "digest": "sha256:66a0d225db4c909b22d0e8ee300887c2c6808d99829cbe36724630f231f168e7",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "TOTOLINK",
+        "product": "A950RG (Realtek RTL8197F/RTL819xD SDK v3.4.11, MIPS32 little-endian, 8 MiB flash)",
+        "version": "4.1.2cu.5268_B20221104",
+        "filename": "TOTOLINK_A950RG_V4.1.2cu.5268_B20221104.web",
+        "source": "https://www.totolink.tw/support_view/A950RG -> firmware V4.1.2cu.5268_B20221104 (Google Drive file 1VBedDH3Rtucb2kyU4CvKHFWGXDz1Lsj1); the downloaded zip (sha256 33795e68c91f774f43904e0185878cd58d0fd16f801831738e0368e4c4f2477a, 4,943,251 bytes) contains TOTOLINK_A950RG_V4.1.2cu.5268_B20221104.web (4,979,334 bytes, sha256 fcf25f00...) which matches the sha256 given in the public advisory",
+        "sha256": "fcf25f006f30575abb7356f0dd4325c4c952bd77f76b98166fbeb0de6c3d2c4f",
+        "rootfs_sha256": "3793d34464914012958fcb65e9be15f96775dfbeb6d004e1c56dafede8f3f083",
+        "extraction_tool": "squashfs 4.0 image found at offset 2156602 (magic hsqs, 2,822,732 bytes) inside the vendor .web upgrade file; extracted with work/extract_rootfs.py + PySquashfsImage 0.9.0 (47 dirs, 393 files, 117 symlinks, no escaping links; device nodes in /dev not created)",
+        "modifications": [
+          "Added /emu/ helper tree (not part of vendor rootfs): x86_64 busybox:musl static (sha256 3d366d1a2e500f188f0fe72e5fa2020db800c3f1654c697e55026c565f642a42) with applet symlinks, /emu/qemu-mipsel-static (qemu-user 7.2.22, Debian qemu-user-static 7.2+dfsg-7+deb12u18+b3, sha256 695eaf6c502c7e6615199dd8e01979ee43c04f2d74d08bb4eb3534630e56f5ff), /emu/mtdblock0.bin (synthetic 8 MiB flash image, sha256 9cfb1cfd53f8c5c56ec852daf57255784a9e9dbcada33575b399b6a48ed31e9f) and /emu/cloudupdate_check (shell wrapper that runs /bin/cloudupdate_check under qemu-mipsel-static)",
+          "Added /entrypoint.sh (PID1): wipes /var and recreates the rcS directory tree + sample passwd/shadow, copies /emu/mtdblock0.bin to /dev/mtdblock0, appends '<docker gateway> update.carystudio.com' to /etc/hosts, starts the vendor MQTT broker /bin/cs_broker -c /etc/mosquitto.conf and subscriber /bin/cste_sub -h 127.0.0.1 -t totolink/router/# under qemu-mipsel-static, then execs the vendor /bin/lighttpd -D -f /lighttp/lighttpd.conf -m /lighttp/lib/ under qemu-mipsel-static",
+          "Rootfs /lighttp/lighttpd.conf modified: cgi.assign for /cgi-bin/ ('') and '.cgi' now points to /emu/qemu-mipsel-static instead of being executed directly, because qemu-user 7.2 cannot nested-execve target binaries without host binfmt_misc (the vendor CGI aborted with SIGABRT); the CGI binary itself is unmodified",
+          "Rootfs /bin/sh symlink retargeted from busybox (vendor MIPS) to /emu/busybox (x86_64 busybox) for the same nested-execve reason: vendor MIPS processes call system()/popen() and the vendor busybox scripts invoke applets via /bin/sh; the vendor MIPS busybox binary stays at /bin/busybox unmodified",
+          "Rootfs /bin/tcpcheck replaced by a wrapper script (vendor binary kept as /bin/tcpcheck.real): the wrapper answers the two public internet probes the updater runs (114.114.114.114:53, www.qq.com:80) as alive (the container is offline) and otherwise runs /bin/tcpcheck.real under qemu-mipsel-static",
+          "Synthetic 8 MiB flash image exposed as /dev/mtdblock0 reproduces the three config blocks the vendor libapmib reads: 0x20000 hardware setting (written by vendor 'flash carystudio'), 0x24000 default setting (rootfs etc/nohw.dat, the vendor COMPDS blob from the same firmware), 0x2a000 current setting (written by vendor 'flash reset'); no real MTD partitions/factory data",
+          "No vendor file deleted or slimmed; all other rootfs files are byte-identical to the extracted squashfs; container runtime mounts /dev, /proc, /sys and /etc/hosts (Docker), and /dev/mtdblock0 is recreated from /emu/mtdblock0.bin on every start"
+        ],
+        "requested_version": "4.1.2cu.5268_B20221104",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mips",
+        "limitations": [
+          "qemu-user 7.2 user-mode emulation, not full-system emulation: no guest kernel, no kernel modules, no device tree (RTL8197F platform/switch/wireless drivers cannot load)",
+          "No real MTD/flash partitions and no /proc/mtd: /dev/mtdblock0 is a synthetic 8 MiB file carrying the hw/default/current setting blocks the vendor libapmib reads; factory MAC/calibration/wifi data are absent (hw defaults come from vendor 'flash carystudio')",
+          "qemu-user 7.2 cannot nested-execve target (MIPS) binaries without host binfmt_misc: /bin/sh is /emu/busybox (x86_64) and /bin/tcpcheck, /emu/cloudupdate_check are wrappers that re-launch the vendor MIPS binaries under /emu/qemu-mipsel-static; /lighttp/lighttpd.conf cgi.assign points to /emu/qemu-mipsel-static",
+          "Only the web stack the CGI dispatcher needs is started: vendor lighttpd, cstecgi.cgi (on demand), MQTT broker cs_broker and subscriber cste_sub. vendor rcS init.sh/sysconf networking, initcste, crond, csteDriverConnMachine, dnsmasq, udhcpd, telnetd, watchdog, router firewall rules and all other daemons are NOT started; /proc/sys writes, interface/bridge setup calls would fail in an unprivileged container",
+          "No wireless interfaces, no hardware ioctl/watchdog/LED: handlers that touch interfaces/radios fail or return defaults; this reproduction only uses the login/getLanguageCfg/CloudSrvVersionCheck handlers and /bin/cloudupdate_check",
+          "Offline container: the vendor updater's internet connectivity probes (tcpcheck 114.114.114.114:53 and www.qq.com:80) are answered locally by the /bin/tcpcheck wrapper; update.carystudio.com is resolved via /etc/hosts to the Docker bridge gateway (172.17.0.1) where the PoC mock listens on port 80 - no real update server or external network is contacted",
+          "/var is not a tmpfs in the container: the entrypoint wipes /var at every start to reproduce the vendor rcS ramfs semantics; container restart/rebuild resets all runtime state",
+          "Firmware packages may have cloud/phone-home behaviour; none is reachable here (no external network is used)",
+          "The vendor rootfs /etc/passwd, /etc/shadow are symlinks into /var; /var/passwd, /var/shadow come from etc/passwd.sample + etc/shadow.sample as in rcS (root has a locked hash; the web UI default credentials are the MIB values admin/admin used by the PoC)"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-index",
+          "protocol": "http",
+          "port": 80,
+          "path": "/index.htm",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "/login.asp"
+        },
+        {
+          "name": "cgi-language",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"setting/getLanguageCfg\"}",
+          "expect_code": 200,
+          "expect_body": "A950RG"
+        },
+        {
+          "name": "cgi-auth-required",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"setting/CloudSrvVersionCheck\"}",
+          "expect_code": 200,
+          "expect_body": "token invalid"
+        },
+        {
+          "name": "cgi-default-login",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"setting/loginAuth\",\"username\":\"admin\",\"password\":\"admin\",\"flag\":\"0\"}",
+          "expect_code": 200,
+          "expect_body": "login_flag"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "446fe50c109912ec6a2d68d08277067cdaf34076586139bf34d53e8d95a4de85",
+      "tar_bytes": 30587392,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:66a0d225db4c909b22d0e8ee300887c2c6808d99829cbe36724630f231f168e7",
+        "verified_at": "2026-12-22T18:16:50Z",
+        "checks_total": 5,
+        "checks_passed": 5,
+        "results": [
+          {
+            "name": "web-index",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-language",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-auth-required",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-default-login",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156347",
+      "verdict": "PASS",
+      "evidence": "forged update-server response (magicid=\"...;echo <nonce>>/web_cste/pwn-<nonce>...\") was fetched by the vendor /bin/cloudupdate_check (started via setting/CloudSrvVersionCheck) and the injected shell command ran: GET /pwn-<nonce>.txt -> 200 with the nonce; benign control response yielded 404",
+      "verified_on": "sha256:66a0d225db4c909b22d0e8ee300887c2c6808d99829cbe36724630f231f168e7",
+      "poc": "poc/cve-2026-156347.py",
+      "verified_at": "2026-12-22T18:15:40Z",
+      "nonce": "RV-7bf3943da3a2cd88399cc92f",
+      "pcap": "evidence/CVE-2026-156347.pcap",
+      "pcap_sha256": "dc1ed46c7b277eee52fa1053c416d680e06f4bfab56028497b6d5c12e3eccc17",
+      "pcap_packets": 199,
+      "title": "TOTOLINK A950RG 4.1.2cu.5268_B20221104 /bin/cloudupdate_check parse_upgserver_info update-response command injection",
+      "report": "REPORT-CVE-2026-156347.md"
+    }
+  ]
+}
