@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "node-canvas",
+  "version": "4.0.0-rc5",
+  "image": {
+    "tag": "node-canvas:4.0.0-rc5",
+    "digest": "sha256:c753aacbfad3282908730a5dc5bfb7bde4e607a3ed0ec21037b14f6b3db4539a",
+    "role": "repro",
+    "tar_sha256": "e4a8d6c6256bc7078053ee08edb4176e6459351e77a204fbe2dd1981821a7fe9",
+    "tar_bytes": 260528640
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156568",
+      "title": "node-canvas 4.0.0-rc1..rc5 Context2d UTF-16 text buffer heap overflow (sizeof bytes used as code-unit capacity) via fillText/strokeText/measureText crashes the Node.js process",
+      "verdict": "PASS",
+      "evidence": "node-canvas 4.0.0-rc5 service: 70000 UTF-16 code units via fillText killed the healthy node process (pre /health pid=1 200 -> connection closed without response -> /health connection refused); controls: small text PNG 200, 65535 units PNG 200; fixed build (commit 800a7c1) handled the same 70000-unit string in fillText/strokeText/measureText with HTTP 200 and stayed alive.",
+      "poc": "poc/cve-2026-156568.py",
+      "report": "REPORT-CVE-2026-156568.md",
+      "verified_on": "sha256:c753aacbfad3282908730a5dc5bfb7bde4e607a3ed0ec21037b14f6b3db4539a",
+      "verified_at": "2026-12-22T21:12:11Z",
+      "nonce": "RV-a6c0817d138d024b6892e33b",
+      "pcap": "evidence/CVE-2026-156568.pcap",
+      "pcap_sha256": "be203074e97bba5875bd9fea2d5e76d40a3047ef4443db764861176e67d29241",
+      "pcap_packets": 134
+    }
+  ]
+}

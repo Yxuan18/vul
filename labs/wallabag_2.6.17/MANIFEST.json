@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "wallabag",
+  "version": "2.6.17",
+  "image": {
+    "tag": "docker.1ms.run/wallabag/wallabag:2.6.17",
+    "role": "repro",
+    "digest": "sha256:d0a1bd59b1b136fd9f755224a4fab090a4dac2371ad25bdb8deb71ec0dc61f46",
+    "tar_sha256": "87f8dea9eafc90304c8a53bb95c97edeb28b5498f79fcb9f0dc76de1e09ffe2b",
+    "tar_bytes": 298363392
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156965",
+      "verdict": "PASS",
+      "evidence": "authenticated user stores entry HTML with <link href> refs and /api/entries/{id}/export.epub embeds them via PHPePub EXTERNAL_REF_ADD: EPUB contains the server's /etc/passwd (byte-identical to container file), app/config/parameters.yml (secret) and the response of an internal-only HTTP service on 127.0.0.1:8111 carrying the run nonce (SSRF); controls: anonymous export 401, plain-content entry EPUB has none of these",
+      "title": "CVE-2026-156965 —— Wallabag 2.6.17 EntriesExport::produceEpub() 外部引用滥用（本地文件读取 + SSRF）复现报告",
+      "verified_on": "sha256:d0a1bd59b1b136fd9f755224a4fab090a4dac2371ad25bdb8deb71ec0dc61f46",
+      "verified_at": "2026-12-22T21:31:43Z",
+      "nonce": "RV-7affe860f2637af9580f9524",
+      "poc": "poc/cve-2026-156965.py",
+      "report": "REPORT-CVE-2026-156965.md",
+      "pcap": "evidence/CVE-2026-156965.pcap",
+      "pcap_sha256": "ada3cfa8188b3a820885f0bec62f13a3f533866cc016897c5791402d01a2c0af",
+      "pcap_packets": 136
+    }
+  ]
+}

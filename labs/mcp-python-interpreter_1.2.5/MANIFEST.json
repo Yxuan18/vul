@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "mcp-python-interpreter",
+  "version": "1.2.5",
+  "image": {
+    "tag": "mcp-python-interpreter:1.2.5",
+    "digest": "sha256:3224a2f0898eff900a526e093cdaf0b05b365a05b469e1c4ce2f22f71f694b1a",
+    "role": "repro",
+    "tar_sha256": "a546675eaa3f2e242c71a92f69e56bce48e2c506a50d794d205c431807f71dca",
+    "tar_bytes": 167206400
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155815",
+      "title": "mcp-python-interpreter through 1.2.5 unauthenticated RCE via MCP HTTP transport (streamable-http/sse) run_python_code",
+      "verdict": "PASS",
+      "evidence": "mcp-python-interpreter 1.2.5 上游 Dockerfile 默认镜像(streamable-http 0.0.0.0:8000)：未认证 POST /mcp initialize→tools/list→tools/call run_python_code，服务器进程以 uid=0 执行代码回显 NONCE=RV-7ba568f19a32db5d8685c63b、ID=uid=0(root)、PASSWD=root:x:0:0:root，并在 /tmp 写入 written-by-RV-7ba568f19a32db5d8685c63b 后由第二次 tools/call 读回；对照：未知工具返回 Unknown tool、read_file /etc/passwd 被工作目录守卫拒绝",
+      "verified_on": "sha256:3224a2f0898eff900a526e093cdaf0b05b365a05b469e1c4ce2f22f71f694b1a",
+      "poc": "poc/cve-2026-155815.py",
+      "report": "REPORT-CVE-2026-155815.md",
+      "verified_at": "2026-12-22T18:49:33Z",
+      "nonce": "RV-7ba568f19a32db5d8685c63b",
+      "pcap": "evidence/CVE-2026-155815.pcap",
+      "pcap_sha256": "c2f518fd06f272e9278e486e7a111b515ef597494a2007546afa36c9ee2793c4",
+      "pcap_packets": 86
+    }
+  ]
+}

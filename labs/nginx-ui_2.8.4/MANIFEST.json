@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Nginx UI",
+  "version": "2.8.4",
+  "image": {
+    "tag": "nginx-ui:2.8.4",
+    "digest": "sha256:a2c174b618ee2cd30757e9a53ef21f39795b9565adb3fbcae3686bc8c8b16a40",
+    "role": "repro",
+    "tar_sha256": "bfec570355204c973a7002b06693f9ce58ef290d1f60a8ef0bbcb39a50d12d09",
+    "tar_bytes": 422186496
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156548",
+      "verdict": "PASS",
+      "evidence": "MFA-enabled admin session without X-Secure-Session-ID got 401 'Secure Session ID is empty' on POST /api/configs and /api/auto_backup; adding X-Node-ID: 1 (registered legacy-secret peer node -> node principal bypasses RequireSecureSession) returned 200 and wrote nginx config /etc/nginx/conf.d/repro-156548-trigger.conf containing nonce RV-640376466ebcff7599e295ac (read back via GET /api/config) plus an S3 auto-backup pointing at attacker endpoint http://127.0.0.1:19999/<nonce>; bogus ssid 401, unknown node 503, valid ssid 200",
+      "title": "CVE-2026-156548 —— Nginx UI 2.8.4 集群节点代理缺失授权：X-Node-ID 绕过 secure-session step-up（复现报告）",
+      "verified_on": "sha256:a2c174b618ee2cd30757e9a53ef21f39795b9565adb3fbcae3686bc8c8b16a40",
+      "verified_at": "2026-12-22T20:26:25Z",
+      "nonce": "RV-640376466ebcff7599e295ac",
+      "poc": "poc/cve-2026-156548.py",
+      "report": "REPORT-CVE-2026-156548.md",
+      "pcap": "evidence/CVE-2026-156548.pcap",
+      "pcap_sha256": "8861d2340b4135ac921fa416b198963739ebf6e018fea0e7acc1fb063323ba7e",
+      "pcap_packets": 292
+    },
+    {
+      "id": "CVE-2026-144962",
+      "verdict": "PASS",
+      "evidence": "2.8.4 validator rejected perl_set (HTTP 500 code 40017 'restricted nginx directive: perl_set'); prefixing the line with 'add_header X-Repro a#;' made POST /api/configs return 200, nginx -t + reload accepted the smuggled perl_set (read back via GET /api/config with nonce RV-61f136a9739459acbe02a24e) and a GET to nginx :80 returned X-Perl: pwned-RV-61f136a9739459acbe02a24e (perl sub executed in the nginx worker)",
+      "title": "CVE-2026-144962 —— Nginx UI 2.8.4 nginx 配置指令黑名单绕过（`#;` 词法差异 → perl_set 注入并在 worker 执行）（复现报告）",
+      "verified_on": "sha256:a2c174b618ee2cd30757e9a53ef21f39795b9565adb3fbcae3686bc8c8b16a40",
+      "verified_at": "2026-12-22T20:26:31Z",
+      "nonce": "RV-61f136a9739459acbe02a24e",
+      "poc": "poc/cve-2026-144962.py",
+      "report": "REPORT-CVE-2026-144962.md",
+      "pcap": "evidence/CVE-2026-144962.pcap",
+      "pcap_sha256": "b001061f213e3ba8dfd7df562d0d3e85d47b2a89c379ec85e6030f6cd67d7d03",
+      "pcap_packets": 156,
+      "discovered_from": "CVE-2026-156548"
+    }
+  ]
+}

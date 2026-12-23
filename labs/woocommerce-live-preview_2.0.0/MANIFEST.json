@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "software": "WooCommerce Live Preview (Barn2 add-on for WooCommerce Product Options)",
+  "version": "2.0.0",
+  "image": {
+    "tag": "woocommerce-live-preview:2.0.0",
+    "digest": "sha256:2c5a127864fe08096f75c1ceb55a2de2fec800479be85f381c08481f3ce0d503",
+    "role": "repro",
+    "tar_sha256": "7ad7aff2598d4dd0b14359f45e77dac297256283103ca9ecd8ebc26df6f60960",
+    "tar_bytes": 1006834176
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-87751",
+      "verdict": "UNVERIFIED",
+      "evidence": "target plugin woocommerce-live-preview is NOT installed in the lab image (commercial Barn2 add-on, not on wordpress.org, no public source) -> upload endpoint cannot be exercised; WP+WooCommerce up (dir=HTTP 404, readme.txt=HTTP 404, main.php=HTTP 404, rest-index-mentions=False)",
+      "verified_on": "sha256:2c5a127864fe08096f75c1ceb55a2de2fec800479be85f381c08481f3ce0d503",
+      "poc": "poc/cve-2026-87751.py",
+      "pcap": "evidence/CVE-2026-87751.pcap",
+      "pcap_sha256": "10da91013454c89a7338114c41e5fe64f14e757a67450bd4e7e00650aa8a714f",
+      "pcap_packets": 132,
+      "title": "WooCommerce Live Preview (Barn2 add-on) < 3.0.0 unauthenticated arbitrary file upload (CWE-434) - UNVERIFIED: commercial add-on source not obtainable",
+      "report": "REPORT-CVE-2026-87751.md"
+    }
+  ]
+}

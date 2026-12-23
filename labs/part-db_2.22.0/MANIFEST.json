@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Part-DB",
+  "version": "2.22.0",
+  "image": {
+    "tag": "part-db:2.22.0",
+    "role": "repro",
+    "digest": "sha256:9d3d94aa183598f57696461d4d1f067bc1a5cbb2cf56b6f714692876c4db5108",
+    "tar_sha256": "0b219f39edd24a261bbf58a1925d3bafbc9bcb44b1513167df6511c38c568e15",
+    "tar_bytes": 1183235584
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157029",
+      "title": "Part-DB before 2.22.2: READ_ONLY API token satisfies IS_AUTHENTICATED_FULLY and can read 2FA backup codes, disable Google Authenticator and register an attacker TOTP secret (2FA takeover)",
+      "verdict": "PASS",
+      "evidence": "Part-DB 2.22.0: victim READ_ONLY API token read 15/15 backup codes (GET /en/user/2fa_backup_codes HTTP 200), disabled victim Google Authenticator via POST /en/user/settings (302), re-registered attacker TOTP secret KRSXG5CTMVRXEZLU and then logged in as victim with victim password + attacker TOTP code; fixed 2.22.2 returns 403 for the same token",
+      "poc": "poc/cve-2026-157029.py",
+      "report": "REPORT-CVE-2026-157029.md",
+      "verified_on": "sha256:9d3d94aa183598f57696461d4d1f067bc1a5cbb2cf56b6f714692876c4db5108",
+      "verified_at": "2026-12-22T21:22:46Z",
+      "nonce": "RV-f5522008bf6c1a848e2f7b94",
+      "pcap": "evidence/CVE-2026-157029.pcap",
+      "pcap_sha256": "54685496e352ab0fa4ffe545bc8a0720436d787a8f226a8d8d2458b49c5ab086",
+      "pcap_packets": 298
+    }
+  ]
+}

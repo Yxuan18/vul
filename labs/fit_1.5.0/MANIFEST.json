@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "FIT (joshuakto/fit)",
+  "version": "1.5.0",
+  "image": {
+    "tag": "fit:1.5.0",
+    "digest": "sha256:d5dc9c8ab4aa7a1a33d5bde32c25197335642958a830f136b95889553b77b2aa",
+    "role": "repro",
+    "tar_sha256": "9d488f8f8fee3961bd0cf0a22ea1f406d75f5bd93c66a47b1c9a68897238c61d",
+    "tar_bytes": 301578752
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156784",
+      "title": "FIT 1.5.0 加密同步路径穿越：decryptPath 未拒绝 '..' 段，攻击者推送的加密 tree entry 在 vault 外写文件 (CWE-22)",
+      "verdict": "PASS",
+      "evidence": "FIT 1.5.0 encrypted sync: attacker-pushed tree entry (encrypted with the shared vault password via FIT encryptPath: 2FdG2wODepQZQm8LGEiN2TmY/mQzSREtOy9_v7JzVBk_DtQG...) decrypts to '../outside/pwn-RV-287df89ea91c3de20ad8b0bc.md'; sync success, withinVaultRoot=False, file created outside vault with content 'FIT-TRAVERSAL-PROOF nonce=RV-287df89ea91c3de20ad8b0bc written outside the vault ', githubApi 4 requests token=nonce; fixed main@6ed10f77 same push -> success=False 'Refusing remote path outside the vault', outsideExists=False; normal encrypted sync OK on both",
+      "verified_on": "sha256:d5dc9c8ab4aa7a1a33d5bde32c25197335642958a830f136b95889553b77b2aa",
+      "verified_at": "2026-12-22T20:44:49Z",
+      "nonce": "RV-287df89ea91c3de20ad8b0bc",
+      "poc": "poc/cve-2026-156784.py",
+      "report": "REPORT-CVE-2026-156784.md",
+      "pcap": "evidence/CVE-2026-156784.pcap",
+      "pcap_sha256": "507a3b0bb641857abe76387140ea57287f88e396e751f151cbaa9fcef9600091",
+      "pcap_packets": 68
+    }
+  ]
+}

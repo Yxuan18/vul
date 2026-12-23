@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "redis-commander",
+  "version": "1.0.1",
+  "image": {
+    "tag": "redis-commander:1.0.1",
+    "digest": "sha256:3576a77a362c8217993442021a568f432df6fadcdb8407a01c489d07e792ee73",
+    "role": "repro",
+    "tar_sha256": "ff124b9a8c04a174ebc67de153660ae5e6dbcc7c3c8e54f9aea4b42d2cd7e896",
+    "tar_bytes": 402585600
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157031",
+      "verdict": "PASS",
+      "evidence": "redis-commander 1.0.1 with SSO-only config (SSO_ENABLED=true+SSO_JWT_SECRET, no HTTP_USER/HTTP_PASSWORD): /api/v3/auth/status shows ssoEnabled=true and signInRequired=false, so unauthenticated GET /api/v3/strings returns prod:secret-token and legacy /apiv2/key returns the same value; empty-credential /api/v3/auth/signin and invalid-token /api/v3/auth/sso both return usable session tokens; unauthenticated create/modify/delete of keys and /api/v3/exec SET/DEL succeed. Controls: 1.0.2 with identical SSO-only config answers 401 everywhere (valid SSO JWT still 200), 1.0.1 with SSO+HTTP-Basic answers 401 everywhere",
+      "verified_on": "sha256:3576a77a362c8217993442021a568f432df6fadcdb8407a01c489d07e792ee73",
+      "verified_at": "2026-12-22T18:37:31Z",
+      "nonce": "RV-57f6ce1d94f371a58cf46f4c",
+      "poc": "poc/cve-2026-157031.py",
+      "pcap": "evidence/CVE-2026-157031.pcap",
+      "pcap_sha256": "300799aa2c5817ffd1815cf31b46822aa1b19d8f9083212743bd0bce052aac6e",
+      "pcap_packets": 249,
+      "title": "Redis Commander 1.0.1 createApp() missing authentication with SSO-only configuration (CVE-2026-157031 / GHSA-ffqj-cp2f-gx9w, CWE-306)",
+      "report": "REPORT-CVE-2026-157031.md"
+    }
+  ]
+}

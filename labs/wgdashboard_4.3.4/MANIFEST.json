@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "WGDashboard",
+  "version": "4.3.4",
+  "image": {
+    "tag": "wgdashboard:4.3.4",
+    "digest": "sha256:5b293dfb80caa7a19944932631e9be3c594a3e42291b82711f4944d6294c7a69",
+    "role": "repro",
+    "tar_sha256": "61748622daeb82c9e5535faac65754ccfb65434550c545e553c47a267b9f191f",
+    "tar_bytes": 300389888
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156555",
+      "title": "WGDashboard 4.3.4 auth_req race condition (process-global DashboardConfig.APIAccessed) lets an invalid POST /api/authenticate obtain an admin session (fixed in 4.3.5)",
+      "verdict": "PASS",
+      "evidence": "race won at invalid-login attempt 5 of 5 (0.2s, body delay 27.0ms): POST /api/authenticate returned HTTP 200 status=true + authToken cookie; replaying that session read admin-only /api/getDashboardConfiguration and /api/getDashboardAPIKeys (200) and wrote Server.dashboard_theme with the nonce (echoed by /api/getDashboardTheme); controls (anon=401, wrong api key=401, single invalid login rejected) hold",
+      "poc": "poc/cve-2026-156555.py",
+      "report": "REPORT-CVE-2026-156555.md",
+      "verified_at": "2026-12-22T20:05:05Z",
+      "nonce": "RV-b47cad4ef65012ea37b96c95",
+      "pcap": "evidence/CVE-2026-156555.pcap",
+      "pcap_sha256": "a1e59dcb2ad72daf0c7dd5acffdee163edf144793d89693844cbb8bd459a2a7c",
+      "pcap_packets": 276,
+      "verified_on": "sha256:5b293dfb80caa7a19944932631e9be3c594a3e42291b82711f4944d6294c7a69"
+    },
+    {
+      "id": "CVE-2026-156557",
+      "verdict": "PASS",
+      "evidence": "victim session (password step only, /client/api/configurations HTTP 401 before TOTP) POSTed attacker-account TOTP Token+code to /client/api/signin/totp -> status=true, then GET /client/api/configurations -> HTTP 200 returning victim's assigned wg0 peer 'victim-peer' incl. peer_configuration_data (PublicKey/PresharedKey/Endpoint); controls: anon 401, no-TOTP victim 401, wrong TOTP rejected, normal self-signup flow returns []",
+      "title": "WGDashboard 4.3.4 client TOTP token confusion (SignIn_GetTotp accepts another client's token) exposes victim WireGuard peer configs (fixed in 4.3.5)",
+      "verified_on": "sha256:5b293dfb80caa7a19944932631e9be3c594a3e42291b82711f4944d6294c7a69",
+      "verified_at": "2026-12-22T20:07:00Z",
+      "nonce": "RV-1531270a89683eb7ce9b0bb6",
+      "poc": "poc/cve-2026-156557.py",
+      "report": "REPORT-CVE-2026-156557.md",
+      "pcap": "evidence/CVE-2026-156557.pcap",
+      "pcap_sha256": "086d59981342fa80153df13e1a6bd51beb7cc7efb812b53e8bed7f10565c5e69",
+      "pcap_packets": 270,
+      "discovered_from": "CVE-2026-156555"
+    }
+  ]
+}

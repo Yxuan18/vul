@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "software": "TRENDnet TV-IP121W",
+  "version": "1.1.1 Build 36",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "trendnet-tv-ip121w_full:1.1.1.36",
+      "digest": "sha256:a10d4798a0636b122102e02292932ceac773422b205945ac1867f1b21a6751cf",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "TRENDnet",
+        "product": "TV-IP121W SecurView Wireless Day/Night Internet Camera (Hardware A1.xR; ARMv5 little-endian, uClibc 0.9.28)",
+        "version": "1.1.1 Build 36",
+        "filename": "FW_TV-IP121W_1.1.1-36_20130325_r1252.pck",
+        "source": "TRENDnet official download server directory listing https://downloads.trendnet.com/TV-IP121W/Firmware/ -> https://downloads.trendnet.com/TV-IP121W/Firmware/FW_TV-IP121W_A1(1.1.1.36).zip (2,689,344-byte .pck inside; zip sha256 24898c6fb60db19d4414b54f74094d3634532a761c9b7390b183b243e2fca75f and pck sha256 9488aae3a562b5a7bd52670d6a3f5cf351343701e1478a4c3e8274355f32768e both equal the hashes stated in the public advisory Zimo-666/cves trendnet-tv-ip121w/01-hardcoded-maker-account)",
+        "sha256": "9488aae3a562b5a7bd52670d6a3f5cf351343701e1478a4c3e8274355f32768e",
+        "rootfs_sha256": "d5cbbc77cda235d3daf61f94e328a6bdb13c3c98c276b55623bb1030635c043a",
+        "extraction_tool": "python3: .pck -> gzip stream named 'rootfs' at file offset 0xa6480 (zlib decompressobj, 5,550,080 bytes) -> Minix v1 filesystem (superblock magic 0x138f, 30-char names, 1024-byte zones, 1824 inodes, inode table at block 4) -> work/minix_extract.py (minimal Minix v1 reader; 7 direct + 1 indirect + 1 double indirect zones) -> fw/rootfs; kernel gzip at 0x7e40 not used",
+        "modifications": [
+          "镜像内加入 /emu/busybox 与 /emu/{sh,mkdir,rm,touch,ls,date,sleep,cat,chmod,base64,head,wc,sed,awk,grep,tail,id,env,printf,tr,cut,uname,cp,mv,dirname,basename,md5sum,od,dd,true,false} 符号链接（x86_64 busybox:musl 静态，来自 docker.1ms.run/library/busybox:musl）；原厂 rootfs 的全部普通文件、符号链接与目录保持固件内原样，未删除、未裁剪任何文件（未做瘦身）",
+          "镜像内加入 /emu/qemu-arm-static（qemu-arm 7.2.0 / Debian 1:7.2+dfsg-1~bpo11+2，x86_64 静态，sha256 9f07762a3cd0f8a199cb5471a92402a4765f8e2fcb7fe91a87ee75da9616a806），用于运行原厂 ARM uClibc 二进制 /server/httpd；不注册宿主 binfmt，不使用 --privileged/--cap-add/--device/--network host",
+          "新增 /entrypoint.sh（PID1 手写启动）：建立 /tmp 等运行目录；直接使用 rootfs 内随固件发布的 /tmp/config（usr.ini/url.ini/httpd.ini 等，与 /etc/factory_default.tgz 内容逐字节一致）作为出厂配置（设备上由 initcfg.sh 的 /sbin/bkcfg 从 flash 分区生成，本镜像无 flash/MTD）；随后 cd /server 并 exec /emu/qemu-arm-static -0 httpd /server/httpd 80（对应原厂 /etc/rc.d/init.d/http.sh 的 `cd /server; ./httpd $port`，port 取自 net.conf Http Port=80）；不执行原厂 rcS 的其余守护进程（camsvr、rtspd、ddns、upnp、syslogd 等）",
+          "镜像 FROM scratch，仅加入 /emu/* 与 /entrypoint.sh；容器运行时 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf} 由 Docker 挂载并覆盖 rootfs 同名路径",
+          "rootfs 内没有任何原厂文件被修改（httpd、libweb.so、/tmp/config/*、/etc/factory_default.tgz、/server/cgi-bin/** 均为原厂内容）"
+        ],
+        "requested_version": "1.1.1 Build 36",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "arm (ARMv5 little-endian, uClibc 0.9.28)",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机仿真：无 guest 内核、无设备树、无内核模块；CMOS 图像传感器、视频编码、音频、Wi-Fi 射频、按键/LED、看门狗等硬件均不存在",
+          "无 flash/MTD 分区：原厂 initcfg.sh 用 /sbin/bkcfg 从 flash 读取 /tmp/config.tgz 再 tar 解到 /tmp/config；本镜像直接使用 rootfs 中随固件发布的 /tmp/config（内容与 /etc/factory_default.tgz 一致），未运行 bkcfg",
+          "只启动原厂 Web 服务器 /server/httpd（qemu-user 运行）；原厂其它守护进程（camsvr、rtspd、ddns、upnp、syslogd 等）未启动，554/16000 等端口不监听",
+          "qemu-user 在没有 binfmt_misc 时无法嵌套 execve ARM 二进制（宿主内核返回 ENOEXEC=8）：对 /cgi/* 路径，httpd 通过认证与授权后会尝试 execve 原厂 ARM CGI，日志打印 [ERROR] execve(...) failed on 8 并返回 HTTP 404。本镜像未加 CGI 包装层，故原厂 CGI 不能实际执行；静态文件与认证/授权判定不受影响（本 CVE 的验证仅依赖静态文件与认证/授权判定）",
+          "容器内进程以 root 运行（与原厂 httpd 由 root 启动一致）；/dev 下无厂商设备节点",
+          "无持久化卷：容器重启/重建后 /tmp 在容器可写层（重启保留可写层，重建回到镜像内出厂 /tmp/config 状态）"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-index-noauth-401",
+          "protocol": "http",
+          "port": 80,
+          "path": "/index.html",
+          "method": "GET",
+          "expect_code": 401,
+          "expect_body": "401 Unauthorized"
+        },
+        {
+          "name": "web-index-admin-200",
+          "protocol": "http",
+          "port": 80,
+          "path": "/index.html",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Basic YWRtaW46YWRtaW4="
+          },
+          "expect_code": 200,
+          "expect_body": "rdr.cgi"
+        },
+        {
+          "name": "web-index-maker-hardcoded-200",
+          "protocol": "http",
+          "port": 80,
+          "path": "/index.html",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Basic cHJvZHVjdG1ha2VyOmZ0dnNiYW5uZWRjb2Rl"
+          },
+          "expect_code": 200,
+          "expect_body": "rdr.cgi"
+        },
+        {
+          "name": "maker-denied-admin-only-warnjs",
+          "protocol": "http",
+          "port": 80,
+          "path": "/warn.js",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Basic cHJvZHVjdG1ha2VyOmZ0dnNiYW5uZWRjb2Rl"
+          },
+          "expect_code": 401
+        },
+        {
+          "name": "cgi-maker-unittest-noauth-401",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi/maker/unittest.cgi",
+          "method": "GET",
+          "expect_code": 401
+        },
+        {
+          "name": "cgi-maker-unittest-maker-authorized",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi/maker/unittest.cgi",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Basic cHJvZHVjdG1ha2VyOmZ0dnNiYW5uZWRjb2Rl"
+          },
+          "expect_code": 404
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "6dfe48df981cea8ce41f9d793168186fc622a770b59a797d40249cf20e4694fe",
+      "tar_bytes": 15060480,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:a10d4798a0636b122102e02292932ceac773422b205945ac1867f1b21a6751cf",
+        "verified_at": "2026-12-22T18:33:00Z",
+        "checks_total": 7,
+        "checks_passed": 7,
+        "results": [
+          {
+            "name": "web-index-noauth-401",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 401"
+          },
+          {
+            "name": "web-index-admin-200",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "web-index-maker-hardcoded-200",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "maker-denied-admin-only-warnjs",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 401"
+          },
+          {
+            "name": "cgi-maker-unittest-noauth-401",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 401"
+          },
+          {
+            "name": "cgi-maker-unittest-maker-authorized",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 404"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156587",
+      "verdict": "PASS",
+      "evidence": "hard-coded maker account productmaker:ftvsbannedcode (usr.ini 'maker=Basic ...' in /etc/factory_default.tgz) authenticates on the vendor httpd: /index.html HTTP 200 with maker creds vs 401 without creds and 401 with wrong password; maker creds accepted on /cgi/maker/unittest.cgi (401 without creds) and denied on admin-only /warn.js and /cgi/admin/param.cgi (401)",
+      "verified_on": "sha256:a10d4798a0636b122102e02292932ceac773422b205945ac1867f1b21a6751cf",
+      "verified_at": "2026-12-22T18:34:25Z",
+      "nonce": "RV-56db29da19f4f8768a0d7c02",
+      "poc": "poc/cve-2026-156587.py",
+      "pcap": "evidence/CVE-2026-156587.pcap",
+      "pcap_sha256": "31ec37a7e912cb6ea28e6ea65ff2cda40c4cf96b4be5cbfecb69de64aad9051c",
+      "pcap_packets": 176,
+      "title": "TRENDnet TV-IP121W 1.1.1 Build 36 hard-coded hidden maker account (productmaker:ftvsbannedcode) in /etc/factory_default.tgz usr.ini",
+      "report": "REPORT-CVE-2026-156587.md"
+    },
+    {
+      "id": "CVE-2025-5870",
+      "verdict": "UNVERIFIED",
+      "evidence": "CVE-2025-5870 not reproduced on shipped firmware: no-auth GET /admin/setup.cgi -> HTTP 401 (POST/HEAD/OPTIONS/PUT also 401/401; 13 path-trick variants -> 401/404; no-auth sweep of 34 vendor URLs -> only 5 url.ini 'public' files 200); admin:admin -> HTTP 404 (authz passed, CGI execve fails ENOEXEC under qemu-user); public advisory gives no concrete request/parameter and vendor CGIs cannot execute in this emulation",
+      "verified_on": "sha256:a10d4798a0636b122102e02292932ceac773422b205945ac1867f1b21a6751cf",
+      "poc": "poc/cve-2025-5870.py",
+      "title": "TRENDnet TV-IP121W 1.1.1 Build 36 /admin/setup.cgi improper authentication (expansion candidate; unreproduced under rootfs-userspace emulation)",
+      "report": "REPORT-CVE-2025-5870.md",
+      "discovered_from": "CVE-2026-156587"
+    }
+  ]
+}

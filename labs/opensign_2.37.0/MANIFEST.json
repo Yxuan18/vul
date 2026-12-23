@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "OpenSign",
+  "version": "2.37.0",
+  "image": {
+    "tag": "opensign:2.37.0",
+    "digest": "sha256:5de5d1efb1c37e4ba83a599b39d1f424092e9b208a4816d77710e3cda904f1bb",
+    "role": "repro",
+    "tar_sha256": "b79a16cc3f9c42455d84d449462ab492d6c9a41ae1db07f9bcfb46553c022a58",
+    "tar_bytes": 1591363584
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157033",
+      "verdict": "PASS",
+      "evidence": "unauthenticated addadmin created contracts_Admin attacker=J0Lwf3oHo7 (sessionToken works on /users/me) and returned target2's loginAs sessionToken; token read ACL doc 'Target Two Confidential: board memo' that anon could not see",
+      "verified_on": "sha256:5de5d1efb1c37e4ba83a599b39d1f424092e9b208a4816d77710e3cda904f1bb",
+      "verified_at": "2026-12-22T20:23:30Z",
+      "nonce": "RV-dee7a0733ca8480a17d3d0f3",
+      "poc": "poc/cve-2026-157033.py",
+      "pcap": "evidence/CVE-2026-157033.pcap",
+      "pcap_sha256": "ffe37e31073366f325b671ea6ae1d17c189d8aa17d6e88dd3a9bb1c4e64060fc",
+      "pcap_packets": 110,
+      "title": "OpenSign 2.37.0 unauthenticated addadmin cloud function creates contracts_Admin accounts/organizations and leaks master-key loginAs session tokens",
+      "discovered_from": "CVE-2026-157032",
+      "report": "REPORT-CVE-2026-157033.md"
+    },
+    {
+      "id": "CVE-2026-157032",
+      "verdict": "PASS",
+      "evidence": "OTP 7049 brute-forced via AuthLoginAsMail in 6099 attempts (14.27s, 8 keep-alive conns); sessionToken authenticated as victim.admin@opensign-lab.local (contracts_Admin) and read ACL-protected doc 'Admin Confidential: Q4 M&A contract' anonymous cannot see",
+      "verified_on": "sha256:5de5d1efb1c37e4ba83a599b39d1f424092e9b208a4816d77710e3cda904f1bb",
+      "verified_at": "2026-12-22T20:23:30Z",
+      "nonce": "RV-460293d614fd2e0863123731",
+      "poc": "poc/cve-2026-157032.py",
+      "pcap": "evidence/CVE-2026-157032.pcap",
+      "pcap_sha256": "565823150b9fe5df176889671dfe5d87b392723d8f1e067224cfeffacca59693",
+      "pcap_packets": 24561,
+      "title": "OpenSign 2.37.0 unauthenticated 4-digit OTP brute force in AuthLoginAsMail (no attempt limit/expiry) allows account takeover incl. admin",
+      "report": "REPORT-CVE-2026-157032.md"
+    }
+  ]
+}

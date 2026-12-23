@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Fireshare",
+  "version": "1.7.7",
+  "image": {
+    "tag": "fireshare:1.7.7",
+    "digest": "sha256:6beb993f93f3d15e27e507d34067245e5e4d1f6d6e8a4983e848e8dd889ba73e",
+    "role": "repro",
+    "tar_sha256": "eb19e9ea7667ba2c9a9f8185c4e2880efba1547bb335dda38e97f1477e57a535",
+    "tar_bytes": 571237376
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155389",
+      "title": "Fireshare < 1.7.8 unauthenticated LDAP filter injection in /api/login username allows authentication bypass (admin session) and directory enumeration",
+      "verdict": "PASS",
+      "evidence": "LDAP filter injection in username: 'ldapadmin*' with empty password got HTTP 200 and an admin session (/api/loggedin authenticated=true admin=true) that reads protected /api/admin/config 200; '*' + matched-entry password also 200; controls (anon admin config 401, wrong password 401, non-matching 'zzz-*' 401) hold",
+      "poc": "poc/cve-2026-155389.py",
+      "report": "REPORT-CVE-2026-155389.md",
+      "verified_on": "sha256:6beb993f93f3d15e27e507d34067245e5e4d1f6d6e8a4983e848e8dd889ba73e",
+      "verified_at": "2026-12-22T19:35:14Z",
+      "nonce": "RV-f9db97713adbb9617d0eccd7",
+      "pcap": "evidence/CVE-2026-155389.pcap",
+      "pcap_sha256": "4489572512626edc372c3fab649ed138be1955f997f4a9c36445be81a97093db",
+      "pcap_packets": 132
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Reitti",
+  "version": "5.7.0",
+  "image": {
+    "tag": "reitti:5.7.0",
+    "digest": "sha256:9cf8315797fdbac90fb9a1ee2f52c31dcca363aaa17f78734a74bc6cc4aa6d27",
+    "role": "repro",
+    "tar_sha256": "646b69ee00270b4c6dfa3f8242a4200498b33d1f285fe351482d0c6ea098cbd5",
+    "tar_bytes": 2050210304
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-150277",
+      "verdict": "PASS",
+      "evidence": "Reitti 5.7.0: ROLE_USER bob created shared=on style whose name broke out of <script> ('\"label\":\"</script><script>' in admin page); headless Chromium admin visit to /settings/map-styles executed the injected fetch POST /settings/users -> 200 and new ADMIN pwn_RV-ab6e1e5169baa7f6c4f35742 logged in on host; fixed 5.8.0: shared=on -> 403, no script, no admin created (20/20 checks)",
+      "title": "CVE-2026-150277 —— Reitti 5.7.0 共享地图样式名存储型 XSS + shared 参数缺失授权（普通用户植入脚本，管理员会话执行）",
+      "verified_on": "sha256:9cf8315797fdbac90fb9a1ee2f52c31dcca363aaa17f78734a74bc6cc4aa6d27",
+      "verified_at": "2026-12-22T20:09:47Z",
+      "nonce": "RV-ab6e1e5169baa7f6c4f35742",
+      "poc": "poc/cve-2026-150277.py",
+      "report": "REPORT-CVE-2026-150277.md",
+      "pcap": "evidence/CVE-2026-150277.pcap",
+      "pcap_sha256": "1c4c6fad486f727a1e115d22e15dd2db23bf3b581e56774ef8d22a606e18f536",
+      "pcap_packets": 330
+    },
+    {
+      "id": "CVE-2026-156675",
+      "verdict": "PASS",
+      "evidence": "Reitti 5.7.0 BOLA: edit share link scoped to memory A read out-of-scope memory B block 2 (HTTP 200, secret-2cbeb1 in body) and B's PNG photo (200, bytes match); read-only link on A also read B's photo (200); other user bob read alice's photo (200) while /memories/4 pages were 404 and anon was 401; fixed 5.8.0 returned 404 for all reads (37/37)",
+      "title": "CVE-2026-156675 —— Reitti 5.7.0 Memory 对象级授权缺失（BOLA）：magic-link 作用域绕过读取越权 memory 的块/照片 + 跨用户读取照片",
+      "verified_on": "sha256:9cf8315797fdbac90fb9a1ee2f52c31dcca363aaa17f78734a74bc6cc4aa6d27",
+      "verified_at": "2026-12-22T20:13:06Z",
+      "nonce": "RV-bcb0f106b22f4ef5572cbeb1",
+      "poc": "poc/cve-2026-156675.py",
+      "report": "REPORT-CVE-2026-156675.md",
+      "pcap": "evidence/CVE-2026-156675.pcap",
+      "pcap_sha256": "42391aada88f9b6b74f5e845b9e8a5f6ce7f172d15a630f527cc5fbce17806d3",
+      "pcap_packets": 430,
+      "discovered_from": "CVE-2026-150277"
+    }
+  ]
+}

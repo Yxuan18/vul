@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "HKUDS nanobot",
+  "version": "0.2.2",
+  "image": {
+    "tag": "nanobot:0.2.2",
+    "digest": "sha256:1d5cced7edeb5c4f6addfee97b814ef349cf944b38ea032072a371ef2bf8a2c1",
+    "role": "repro",
+    "tar_sha256": "f5bd838424c69af56decd61dc82b4c9f931c93471a6c32efd1a07203c854c826",
+    "tar_bytes": 704330752
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156859",
+      "verdict": "PASS",
+      "evidence": "nanobot 0.2.2 loopback /webui/bootstrap with forged Host: evil.example + Origin: http://evil.example returned 200 and issued an nbwt_ token (ws_url=ws://evil.example/); token upgraded WebSocket chat_id=38e6558b-732e-4d5b-a4a3-b05898b4d521, agent exec ran the message command (nonce RV-a7cfc3a2d426abb00f781652 in reply), and the same token read /api/sessions + session transcript + shell-written file; unauthenticated/bogus-token REST and tokenless WS were 401; fixed 0.3.0 bootstrap with same forged headers -> HTTP 403",
+      "verified_at": "2026-12-22T19:54:57Z",
+      "nonce": "RV-a7cfc3a2d426abb00f781652",
+      "poc": "poc/cve-2026-156859.py",
+      "pcap": "evidence/CVE-2026-156859.pcap",
+      "pcap_sha256": "bb982c990c790b238df08fbc8f80047910e53c084b274acd61ee2558a3b1b502",
+      "pcap_packets": 92,
+      "title": "HKUDS nanobot before 0.3.0: /webui/bootstrap trusts any loopback TCP peer without validating Host/Origin headers, issuing a WebUI/WebSocket token that enables DNS-rebinding agent chat and shell-command execution",
+      "report": "REPORT-CVE-2026-156859.md",
+      "verified_on": "sha256:1d5cced7edeb5c4f6addfee97b814ef349cf944b38ea032072a371ef2bf8a2c1"
+    },
+    {
+      "id": "CVE-2026-92576",
+      "verdict": "PASS",
+      "evidence": "nanobot 0.2.2 WebFetchTool SSRF via DNS rebinding: literal http://127.0.0.1:18080/health blocked ('Blocked: 127.0.0.1 resolves to private/internal address'), but the same loopback-only service reached through http://rebind.nanobot.test:18080/health (validated as public 93.184.216.34, connected to 127.0.0.1) returned the internal body (ok=true, models=['mock-model']) through the agent web_fetch tool; fixed 0.3.0 refused the same rebinding fetch with 'Blocked: rebind.nanobot.test resolves to private/internal address 127.0.0.1'",
+      "verified_on": "sha256:1d5cced7edeb5c4f6addfee97b814ef349cf944b38ea032072a371ef2bf8a2c1",
+      "verified_at": "2026-12-22T19:55:06Z",
+      "nonce": "RV-2c73b158be9f17c22154d905",
+      "poc": "poc/cve-2026-92576.py",
+      "pcap": "evidence/CVE-2026-92576.pcap",
+      "pcap_sha256": "05c9195db2704b2461f52c101ca3fa0c7a5243d6a6244bcdc2753c010dcfb898",
+      "pcap_packets": 58,
+      "title": "HKUDS nanobot 0.2.2 WebFetchTool SSRF via DNS rebinding: URL validation resolves a hostname to a public IP but the HTTP connection re-resolves it to 127.0.0.1 (fixed in 0.3.0 by pinning validated DNS)",
+      "report": "REPORT-CVE-2026-92576.md",
+      "discovered_from": "CVE-2026-156859"
+    }
+  ]
+}

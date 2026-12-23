@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "TeamCP",
+  "version": "fb31653",
+  "image": {
+    "tag": "teamcp:fb31653",
+    "digest": "sha256:6daedfa3e09c6fa7a846b2232880193b7f7191036b1993281afacdbb07125ca7",
+    "role": "repro",
+    "tar_sha256": "58c4796a831c8ec48316cd644abfda624ce61ce74d8d6091c895cd485a9c3b5f",
+    "tar_bytes": 1741619712
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156571",
+      "verdict": "PASS",
+      "evidence": "attacker (org globex-attacker) reused victim (org acme-victim) Mcp-Session-Id: tools/list returned victim-echo-api__echo_probe, tools/call ran with victim connector secret header and echoed nonce, DELETE killed victim session (next victim request 404); attacker's own session saw no tools and forged ids 404",
+      "verified_on": "sha256:6daedfa3e09c6fa7a846b2232880193b7f7191036b1993281afacdbb07125ca7",
+      "verified_at": "2026-12-22T21:33:18Z",
+      "nonce": "RV-28eb7f6292c96e730029b630",
+      "poc": "poc/cve-2026-156571.py",
+      "pcap": "evidence/CVE-2026-156571.pcap",
+      "pcap_sha256": "3cc81cd4432031e21df6387a733ac2cfe294e1fe90801d8c2e0c81060cc43497",
+      "pcap_packets": 174,
+      "title": "TeamCP before commit aeb3df9: MCP Streamable HTTP handleStreamableHttp() dispatches an existing Mcp-Session-Id to its transport without checking session ownership, letting any authenticated member (even from another org) list/call tools as the session owner (audited to the owner) and delete the owner's session",
+      "report": "REPORT-CVE-2026-156571.md"
+    }
+  ]
+}

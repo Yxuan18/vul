@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "nfdump",
+  "version": "1.7.8",
+  "image": {
+    "tag": "nfdump:1.7.8",
+    "digest": "sha256:2477c6371eb217ab6772f3b832c22cb06d73c0e2066e74b96fd30d8bafb1d104",
+    "role": "repro",
+    "tar_sha256": "187f5cd9e4dc7e53f01d1f3918e48f161951829aa6c22d1e82cc2da2dfeb6c62",
+    "tar_bytes": 445377024
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-94552",
+      "title": "nfdump 1.7.8 nfcapd IPFIX options-template uint16 optionSize wrap causes SIGFPE divide-by-zero (unauthenticated remote DoS)",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: 34B IPFIX options-template (scope len 65535 + NBAR desc len 1 wrap uint16 offset/optionSize to 0) did not crash alone, then 21B data set -> integer div by zero, process died SIGFPE (exit 136, signal 8); same 2 datagrams on 1.7.9 udp/19996 logged 'option template field length exceeds uint16 range' and stayed alive; nonce-carrying valid IPFIX control flow processed by both before trigger",
+      "poc": "poc/cve-2026-94552.py",
+      "report": "REPORT-CVE-2026-94552.md",
+      "verified_on": "sha256:2477c6371eb217ab6772f3b832c22cb06d73c0e2066e74b96fd30d8bafb1d104",
+      "verified_at": "2026-12-22T22:32:26Z",
+      "nonce": "RV-58879f2c7c73e7d9cc923a7f",
+      "pcap": "evidence/CVE-2026-94552.pcap",
+      "pcap_sha256": "0ff9030639997ca24c71eaf70843e73f370a811f8b2a695b71b88d6ab9b24bb7",
+      "pcap_packets": 9
+    }
+  ]
+}

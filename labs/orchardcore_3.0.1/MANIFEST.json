@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "OrchardCore",
+  "version": "3.0.1",
+  "image": {
+    "tag": "orchardcore:3.0.1",
+    "digest": "sha256:f128c75106f5e69385fb740ac6512559c5f20cbf3daf1dd569f5a9a5025e64ce",
+    "role": "repro",
+    "tar_sha256": "bb26c3a4c36e9f0a1cc361e78f4b1a95647e40d764dd2094fe9f2d728d56c66c",
+    "tar_bytes": 970553856
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157030",
+      "title": "OrchardCore through 3.0.1 path traversal in ManageMediaFolderAuthorizationHandler: a ManageOwnMedia user escapes their _Users media folder with unresolved dot segments to write into and delete other users' media",
+      "verdict": "PASS",
+      "evidence": "attacker (ManageOwnMediaContent only) escaped _Users/11111111-1111-4111-8111-111111111111 with unresolved dot segments: upload path=_Users/<own>/../<victim> -> 200, file pwn-RV-075b798ed39ff485275122ee.svg served from victim folder with nonce; DeleteMedia _Users/<own>/../<victim>/victim-secret.svg -> 200 and victim file 404; controls: own-folder upload 200, direct victim path 403, plain user 403; fix-replica: same traversal upload/delete 403 and victim file intact",
+      "poc": "poc/cve-2026-157030.py",
+      "report": "REPORT-CVE-2026-157030.md",
+      "verified_on": "sha256:f128c75106f5e69385fb740ac6512559c5f20cbf3daf1dd569f5a9a5025e64ce",
+      "verified_at": "2026-12-22T21:48:16Z",
+      "nonce": "RV-075b798ed39ff485275122ee",
+      "pcap": "evidence/CVE-2026-157030.pcap",
+      "pcap_sha256": "fa6c09c1d85df5ec98ad60ce90132307da980f2de028289529a583813a94a841",
+      "pcap_packets": 392
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "openpanel",
+  "version": "3.37.0",
+  "image": {
+    "tag": "openpanel:3.37.0",
+    "digest": "sha256:5bf5b37d7df39a99a661774d10c1e16c880166bec9feace74fff56a219a969a4",
+    "role": "repro",
+    "tar_sha256": "e2a500dac033d391030675025dbf5ce56a1e381b1a8e0e900bc51f6f1d5fbd62",
+    "tar_bytes": 208058880
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156530",
+      "verdict": "PASS",
+      "evidence": "OpenPanel 3.37.0 webhook /api/integrations/webhook accepted the shadowing template ([0].map((globalThis, Reflect) => 0); o.map = Reflect.get; host Function via o.map(o.map(globalThis,'constr'+'uctor'),'constr'+'uctor')) while the 4 control shapes (this/globalThis/Reflect.get/computed key) were refused 400; delivering the notification ran it in the sandbox child (uid 1000 bun) and escaped to the host realm: Bun.spawnSync(['id']) -> uid=1000(bun) gid=1000(bun), hostname, marker file written+read back, /proc/<ppid>/environ (ppid == /health pid) leaked DATABASE_URL/CLICKHOUSE_PASSWORD/REDIS_URL/ENCRYPTION_KEY/JWT_SECRET, run nonce echoed; control 3.38.0 rejected the same template 400 'JavaScript payloads are not available. Switch the webhook to Message.' and a seeded pre-upgrade javascript row failed delivery with ProviderError (no execution, no nonce); message webhooks and legitimate templates unchanged",
+      "title": "CVE-2026-156530 —— OpenPanel 3.37.0 webhook JavaScript 模板校验沙箱逃逸到 worker 宿主 realm 代码执行（CWE-94）",
+      "verified_on": "sha256:5bf5b37d7df39a99a661774d10c1e16c880166bec9feace74fff56a219a969a4",
+      "verified_at": "2026-12-22T21:00:39Z",
+      "nonce": "RV-45c3dbfb934e22b9da9d6033",
+      "poc": "poc/cve-2026-156530.py",
+      "report": "REPORT-CVE-2026-156530.md",
+      "pcap": "evidence/CVE-2026-156530.pcap",
+      "pcap_sha256": "17c10c8c85b1ed091d0a199a2511e4857e8cd58fb51da753083ff0d23ad63803",
+      "pcap_packets": 224
+    },
+    {
+      "id": "CVE-2026-156529",
+      "verdict": "PASS",
+      "evidence": "OpenPanel 3.37.0 tRPC enforceAccess (packages/core/src/rpc/base.ts ramda has() on the SuperJSON-deserialised raw input): read-only attacker session (AttackerProject) got 403 with plain {'projectId':'VictimProject'} but HTTP 200 with {'__proto__':{'projectId':'VictimProject'}} on dashboard.list (dash_vic_1/2), notification.list (customer e-mails/ORD-9001), organization.get with __proto__.organizationId (VictimOrg subscription cus_victim_9001) and conversation.rename (row written into VictimProject/VictimOrg, title echoes the run nonce); no session 401; control 3.38.1 rejects every poisoned input 400 'Input may only contain plain objects, arrays and dates' (rejectNonPlainInput) while own-project and plain-403 baselines are unchanged",
+      "title": "CVE-2026-156529 —— OpenPanel 3.37.0 tRPC enforceAccess 原型链污染授权绕过（CWE-1321）",
+      "verified_on": "sha256:5bf5b37d7df39a99a661774d10c1e16c880166bec9feace74fff56a219a969a4",
+      "verified_at": "2026-12-22T21:00:52Z",
+      "nonce": "RV-c636dfa66f9c5ca51c234e47",
+      "poc": "poc/cve-2026-156529.py",
+      "report": "REPORT-CVE-2026-156529.md",
+      "pcap": "evidence/CVE-2026-156529.pcap",
+      "pcap_sha256": "2d225015851eecb813c3b06860f458b496b76166888fe5a8a295e88a0803a028",
+      "pcap_packets": 154,
+      "discovered_from": "CVE-2026-156530"
+    }
+  ]
+}

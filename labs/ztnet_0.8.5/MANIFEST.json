@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "ZTNET",
+  "version": "0.8.5",
+  "image": {
+    "tag": "ztnet:0.8.5",
+    "digest": "sha256:5732449b4b40e94a02a748ecd0e582e99932e854aa862b70e733e3bc1115552a",
+    "role": "repro",
+    "tar_sha256": "c7b779b62927efb39e8f86ce476a1f6ffabf87d10c471aeda064dbfdce828366",
+    "tar_bytes": 771008000
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155957",
+      "verdict": "PASS",
+      "evidence": "normal USER (role=USER) auth.setZtApi set ztCentralApiUrl=http://172.31.99.10:8888 -> ztnet server GET /network returned internal-only marker ZTNET-INTERNAL-SERVICE-ONLY-9f3c1a7d and echoed the PoC nonce via network.getUserNetworks(central=true); controls: anon tRPC 401, control USER (no custom URL) got default Central error without marker",
+      "title": "CVE-2026-155957: ZTNET 0.8.5 auth.setZtApi SSRF - any authenticated user makes the server fetch arbitrary internal URLs and reads the response back",
+      "verified_on": "sha256:5732449b4b40e94a02a748ecd0e582e99932e854aa862b70e733e3bc1115552a",
+      "verified_at": "2026-12-22T20:45:03Z",
+      "nonce": "RV-caf6a4f80c4f9c2d835ab450",
+      "poc": "poc/cve-2026-155957.py",
+      "report": "REPORT-CVE-2026-155957.md",
+      "pcap": "evidence/CVE-2026-155957.pcap",
+      "pcap_sha256": "30a5fdea6f04cb0aed63300e39a0a7efd78ef334461fc69066c7e5037cbcd936",
+      "pcap_packets": 147
+    },
+    {
+      "id": "CVE-2026-156674",
+      "verdict": "PASS",
+      "evidence": "READ_ONLY org member (role=USER) org.getOrgById returned users[] with admin bcrypt hash ($2a$10$NTU/H... == admin auth.me hash), twoFactorSecret(len=129) and 6 twoFactorRecoveryCodes in one response; controls: non-member rejected",
+      "title": "CVE-2026-156674: ZTNET 0.8.5 org.getOrgById leaks bcrypt hashes, twoFactorSecret and recovery codes to READ_ONLY organization members",
+      "verified_on": "sha256:5732449b4b40e94a02a748ecd0e582e99932e854aa862b70e733e3bc1115552a",
+      "verified_at": "2026-12-22T20:45:21Z",
+      "nonce": "RV-2beb9105268c8d344e47dd24",
+      "poc": "poc/cve-2026-156674.py",
+      "report": "REPORT-CVE-2026-156674.md",
+      "pcap": "evidence/CVE-2026-156674.pcap",
+      "pcap_sha256": "43ec138152406289bf5687d2ad3a85f589aa65f14d6eb3f8b15cf19a77221735",
+      "pcap_packets": 136,
+      "discovered_from": "CVE-2026-155957"
+    }
+  ]
+}

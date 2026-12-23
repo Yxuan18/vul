@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Webmin",
+  "version": "2.680",
+  "image": {
+    "tag": "webmin:2.680",
+    "digest": "sha256:de8bef347fcfed91ada0303040a570bdd369b711d447983046d74f3b2173049a",
+    "role": "repro",
+    "tar_sha256": "595c3be9fc5ef551e0c3dd1c70ec0ac9ca80ea9594949b3c4512494087a1b5da",
+    "tar_bytes": 324032512
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156569",
+      "verdict": "PASS",
+      "evidence": "Webmin 2.680 PAM 对话登录：用户名 'root 1' / Host 头 '<host> root 1' 的空格注入把失败 PAM 应答 'x2 root 1 0 0 0' 的字段后移，split 后 ok=1、user=root → 302+Set-Cookie sid，随后 /shell/index.cgi 以 uid=0(root) 执行 OS 命令；对照（root+错误口令）登录失败且无 sid",
+      "verified_on": "sha256:de8bef347fcfed91ada0303040a570bdd369b711d447983046d74f3b2173049a",
+      "verified_at": "2026-12-22T17:59:30Z",
+      "nonce": "RV-1967765b810c6ccf0a1a883c",
+      "poc": "poc/cve-2026-156569.py",
+      "pcap": "evidence/CVE-2026-156569.pcap",
+      "pcap_sha256": "6e8b31c051c87dbbbfd377b7478f78875a909eeaa5f702c79d3ba698ea31a638",
+      "pcap_packets": 580,
+      "title": "Webmin 2.680 miniserv full PAM conversation login whitespace field injection authentication bypass",
+      "report": "REPORT-CVE-2026-156569.md"
+    },
+    {
+      "id": "CVE-2026-146398",
+      "verdict": "PASS",
+      "evidence": "Webmin 2.680（legacy 主题）预登录 banner 的 page 参数未做属性上下文转义：page=\" autofocus onfocus=document.title='<nonce>' x=\" 使响应出现 <a href=\"\" autofocus onfocus=... x=\"（未认证即可触发，/?page=、/session_login.cgi、/pam_login.cgi 三个入口均成立）；对照 page=/ 无注入、<script> 载荷被 filter_javascript 过滤",
+      "verified_on": "sha256:de8bef347fcfed91ada0303040a570bdd369b711d447983046d74f3b2173049a",
+      "poc": "poc/cve-2026-146398.py",
+      "verified_at": "2026-12-22T18:09:07Z",
+      "nonce": "RV-f54f03a4a3ac7ba6e9dc23e7",
+      "pcap": "evidence/CVE-2026-146398.pcap",
+      "pcap_sha256": "25c9b5567f9f616cea1494adc20f46ff33149c9ef2ca44024df5d6ea42e2c447",
+      "pcap_packets": 96,
+      "title": "Webmin 2.680 pre-authentication XSS via login banner page parameter",
+      "discovered_from": "CVE-2026-156569",
+      "report": "REPORT-CVE-2026-146398.md"
+    }
+  ]
+}

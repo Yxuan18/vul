@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Secretary",
+  "version": "4.3.0",
+  "image": {
+    "tag": "secretary:4.3.0",
+    "digest": "sha256:2554079b84223a55e640f3a9829ae85c8c2fd2b8c657a342198f403beb717b0b",
+    "role": "repro",
+    "tar_sha256": "b95836718f55fdf3bb37299172e9ff45cd5890a5b34777939e76fcd48376d8e5",
+    "tar_bytes": 1037466112
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-154649",
+      "verdict": "PASS",
+      "evidence": "low-priv frontend user 'viewer' POSTed cid[0]=<SQL> to task=documents.checkin on Secretary 4.3.0: SLEEP oracle delta=1.79s (x3), blind-extracted admin bcrypt hash prefix '$2y$10$3HBWu' and Secretary marker '8f19a7c2'; patched 4.4.0 did not delay (0.019s)",
+      "verified_on": "sha256:2554079b84223a55e640f3a9829ae85c8c2fd2b8c657a342198f403beb717b0b",
+      "verified_at": "2026-12-22T22:43:29Z",
+      "nonce": "RV-2174bb4015ee5d97eb0de597",
+      "poc": "poc/cve-2026-154649.py",
+      "pcap": "evidence/CVE-2026-154649.pcap",
+      "pcap_sha256": "52ad829e477f281c9db71c48b018c0d8f1220e9ad31ebd187354b98b5f727fd9",
+      "pcap_packets": 1736,
+      "title": "Joomla extension Secretary 3.1.4-4.3.0 SQL injection in the list-controller checkin task (cid[] concatenated into WHERE id in (...))",
+      "report": "REPORT-CVE-2026-154649.md"
+    }
+  ]
+}

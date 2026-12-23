@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "fumadocs-openapi",
+  "version": "11.2.1",
+  "image": {
+    "tag": "fumadocs-openapi:11.2.1",
+    "digest": "sha256:cd9c83c2ad295f63c345b7582b11694cc94ac64d7e485bbcedda6ebbe7e8336b",
+    "role": "repro",
+    "tar_sha256": "0cfc238bd0bb75bf7217b5c7e6e9cbb111fca83308d15fadeaa1ceecae26b94c",
+    "tar_bytes": 233017856
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156854",
+      "title": "CVE-2026-156854 —— fumadocs-openapi 11.2.1 createProxy() 缺省 allowedOrigins 开放正向代理 SSRF（CWE-918）",
+      "verdict": "PASS",
+      "evidence": "fumadocs-openapi 11.2.1 无 allowedOrigins 的 createProxy() 为开放正向代理：未认证请求 /api/proxy?url=http://127.0.0.1:19100/internal/secret 返回 200 并回读内网机密 INTERNAL-METADATA-TOKEN-156854/FLAG-INTERNAL-156854（含 nonce）；已配置 allowedOrigins 的路由被 302 重定向到内网同样 200 读出机密；宿主直连 19100 失败、缺 url 与直接内网 origin 均 400；11.2.2 同一请求均 400 (origin/redirect origin is not allowed, 无机密)，其 allowedOrigins 路由到公网 origin 仍 200",
+      "verified_on": "sha256:cd9c83c2ad295f63c345b7582b11694cc94ac64d7e485bbcedda6ebbe7e8336b",
+      "verified_at": "2026-12-22T22:21:33Z",
+      "nonce": "RV-4916ca176a1c1176697ce98f",
+      "poc": "poc/cve-2026-156854.py",
+      "pcap": "evidence/CVE-2026-156854.pcap",
+      "pcap_sha256": "2945cfdf148f325f459bdaf0889d08a990ac8df9f0cff7499f7b717ede63ab5d",
+      "pcap_packets": 101,
+      "report": "REPORT-CVE-2026-156854.md"
+    },
+    {
+      "id": "CVE-2026-156853",
+      "verdict": "PASS",
+      "evidence": "fumadocs-openapi 11.2.1 的 createProxy() allowlist 可被重定向绕过：配置 allowedOrigins=[http://127.0.0.1:19200] 的 /api/proxy-allowed 接收 url=http://127.0.0.1:19200/redirect-to-internal（302→127.0.0.1:19100）后返回 200 并回读内网机密 INTERNAL-METADATA-TOKEN-156854/FLAG-INTERNAL-156854（含 nonce）；同路由直接指向内网 origin 被 400 拒绝、宿主直连 19100 失败；11.2.2 同一重定向请求 400 redirect origin not allowed（无机密），allowlist 正常代理仍 200",
+      "verified_on": "sha256:cd9c83c2ad295f63c345b7582b11694cc94ac64d7e485bbcedda6ebbe7e8336b",
+      "verified_at": "2026-12-22T22:23:24Z",
+      "nonce": "RV-ec5f6d0b46d4ccbffce8f565",
+      "poc": "poc/cve-2026-156853.py",
+      "pcap": "evidence/CVE-2026-156853.pcap",
+      "pcap_sha256": "1080e2b00a6a893101a25e01d674bd568c88d458f10271f0acf96c9233f7d7ef",
+      "pcap_packets": 80,
+      "title": "CVE-2026-156853 —— fumadocs-openapi 11.2.1 createProxy() allowedOrigins 校验可被 HTTP 重定向绕过（SSRF，CWE-918）",
+      "report": "REPORT-CVE-2026-156853.md",
+      "discovered_from": "CVE-2026-156854"
+    }
+  ]
+}

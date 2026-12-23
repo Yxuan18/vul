@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "viniplay",
+  "version": "dev_0.12.1",
+  "image": {
+    "tag": "viniplay:dev_0.12.1",
+    "digest": "sha256:86deb333fd8c75aac3f099537d5cd92005ead4978e3569e3bdf3d34db6af4df4",
+    "role": "repro",
+    "tar_sha256": "5c9e2c859d41a3789eb994097941a15dc3d4df528e25afbc36a02ad0e8d930ad",
+    "tar_bytes": 730976768
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157027",
+      "verdict": "PASS",
+      "evidence": "ViniPlay dev_0.12.1 (commit 549c60a)：非管理员会话 GET /api/vod/duration?url=$(id>...) 后静态目录 marker vod-pwn-dollar-RV-84c0a178aba75461382e8c7f.txt 回读 'uid=0(root) gid=0(root) groups=0(root)' 且含本次 nonce（命令以服务进程权限执行），反引号变体同样落盘；对照：未认证 401、合法 URL 不落盘；修复版 d2945cea GET 无此路由、POST 400 拒绝 payload 且未落盘",
+      "title": "CVE-2026-157027 —— ViniPlay dev_0.12.1 GET /api/vod/duration OS 命令注入（复现报告）",
+      "verified_on": "sha256:86deb333fd8c75aac3f099537d5cd92005ead4978e3569e3bdf3d34db6af4df4",
+      "verified_at": "2026-12-22T19:53:23Z",
+      "nonce": "RV-84c0a178aba75461382e8c7f",
+      "poc": "poc/cve-2026-157027.py",
+      "report": "REPORT-CVE-2026-157027.md",
+      "pcap": "evidence/CVE-2026-157027.pcap",
+      "pcap_sha256": "fb147be365d573d1483d60b0b0308bcf18bfe3867d614f5c2a5b721195a87726",
+      "pcap_packets": 293
+    }
+  ]
+}

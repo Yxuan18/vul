@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "software": "TOTOLINK A3700R",
+  "version": "9.1.2u.6322_20220609",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "totolink_a3700r_full:9.1.2u.6322",
+      "digest": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "TOTOLINK",
+        "product": "A3700R（MIPS little-endian，uClibc 0.9.33.2 用户态，原厂 lighttpd 1.4.59 提供 /www 与 /cgi-bin/cstecgi.cgi，NVRAM 由 libshared.so 经 /dev/nvram ioctl 读写）",
+        "version": "9.1.2u.6322_20220609",
+        "filename": "TOTOLINK_A3700R_V9.1.2u.6322_20220609.web",
+        "source": "TOTOLINK 台湾支持页 https://www.totolink.tw/support_view/A3700R 的“相關軟體”条目“A3700R 高功率雙頻Giga無線路由器 V9.1.2u.6322_20220609（發佈日期 2023-10-26）”链接到 Google Drive 文件 id 167IEsqV5CRZm1x2tXkgRUaHHlj78boGC；下载得到 zip 包装（9,165,441 字节，sha256 037b01bf4090d9acffef2d49dcd1542c2fa7cb12eaadac3c2e948528eaecac0f），解压后的 .web 为 9,259,468 字节、sha256 626ecf27334aed28bff5d49e5fa719296642aeef4908d990753dbf3e5f088f06，与公开分析一致",
+        "sha256": "626ecf27334aed28bff5d49e5fa719296642aeef4908d990753dbf3e5f088f06",
+        "rootfs_sha256": "1645390dcd5b5e7a67874981f58e01991dc26c50133deb79ac11e9dd2eb8fa88",
+        "extraction_tool": "work/extract_rootfs.py（python3 + PySquashfsImage 0.9.0）：在 .web 偏移 0x15f29c 处找到 squashfs 4.0（xz）rootfs，大小 7,821,104 字节，解出 87 个目录、634 个普通文件、257 个符号链接；无删除、无裁剪",
+        "modifications": [
+          "镜像内加入 /emu/busybox 及 /emu/{sh,mkdir,rm,touch,ls,date,sleep,cp,mv,ln,chmod,cat,head,tail,wc,grep,sed,awk,env,printf,test,true,false,id,md5sum,sha256sum,base64,kill,killall,pidof,ps,dd,sync,cut,tr,expr,uname,hostname,seq,rmdir,find} 符号链接（x86_64 busybox:musl 1.38.0 静态），以及 /emu/qemu-mipsel-static（qemu-user 7.2，Debian qemu-user-static 7.2+dfsg-7+deb12u18+b3 的 qemu-mipsel-static，x86_64 静态，sha256 695eaf6c502c7e6615199dd8e01979ee43c04f2d74d08bb4eb3534630e56f5ff），仅由 entrypoint 及 /bin/sh、/bin/date 替换使用；不注册宿主 binfmt，不使用 --privileged/--cap-add/--device/--network host",
+          "新增 /lib/libnvram_hook.so（本流程用 zig 0.17.1 cc -target mipsel-linux-musleabi 编译的自由站立 MIPS LE 共享库，sha256 d8061d15c744aab4f3a9748326e4c202e45db92f1f5286f5ff3df0bb8817ba28）：导出 nvram_get_、_nvram_set、nvram_commit、nvram_clear、nvram_getall，以文本文件 /var/nvram.db（每行 name=value，64KiB 预算，写临时文件再 rename）替代原厂 /dev/nvram 字符设备 ioctl（0x28/0xa）——qemu-user 下没有该设备与驱动",
+          "新增 /nvram_defaults.txt（942 行 name=value，sha256 ae21b1da2e04dae2a9ae0c12adb9b0442ecdb73bcb5a31c5c3f5a62981fd9f67）：由 work/gen_nvram_defaults.py 从原厂 /lib/libshared.so 的出厂默认值表 router_defaults（853 项）与 tables_defaults（98 项）提取；entrypoint 启动时用它重置 /var/nvram.db，随后调用原厂 /usr/sbin/custom_info_to_nvram /etc_ro/custom.conf（镜像内已加载 nvram hook）应用 custom.conf，得到 943 项（lan_ipaddr=192.168.0.1、dhcp_start=192.168.0.2、telnet_key_custom 等，与原厂出厂态一致）",
+          "用 patchelf --add-needed libnvram_hook.so 给 5 个使用 NVRAM 的原厂二进制在其 DT_NEEDED 列表首位加入 libnvram_hook.so（该 uClibc 0.9.33.2 的 ld.so 未编译 LD_PRELOAD 支持，只能通过 DT_NEEDED 预加载）：www/cgi-bin/cstecgi.cgi（原 sha256 fbe20976…→镜像内 91690a2c6720b6a843742de0d2035195edcc11cf97e881083103014808166821）、www/cgi-bin/infostat.cgi（703668ef…→ea044ef58fff715f4678a1086e3bcfd11b138621a15a17733c1bcea730e6bd3a）、sbin/rc（051517a1…→25dc59add30b8f0b876152e5a249d5b6c1f735b0e8e674f1fb52f4e662abc1b2）、usr/sbin/nvram（e353f128…→09ef6c3d11c22fe84579c9d89fb4a1b0157bed4ac37280dd96026eca632979ce）、usr/sbin/custom_info_to_nvram（d145ba7f…→8dbb3443632c07de796152b96473daf54b3e7aa6927b474b9c58cde83abdee7f）。仅改 DT_NEEDED，未改代码",
+          "新增 /entrypoint.sh（PID1，sha256 0b26115e3192903799dad706492ea85004f8e793c5abec062acaa651caa4baaf），等价原厂 /sbin/dev_init.sh + /sbin/rc 的用户态部分：重建被 tmpfs 覆盖前的目录与链接（/var/lock、/var/log、/var/run、/var/tmp、/var/state、/var/lib、/var/private、/var/empty、/tmp/rc_notification、/tmp/rc_action_incomplete、/home/root/.ssh、/etc/storage、/etc/ssl、/etc/Wireless、/dev/pts、/etc/{ethertypes,protocols,services,shells,profile,ld.so.conf,mtab}→/etc_ro/…、/home/admin、/etc/ld.so.cache←/etc_ro/ld.so.cache、空 /etc/resolv.conf），清空 /tmp/rc_notification/* 与 /tmp/rc_action_incomplete/*，重置 /var/nvram.db 并跑 custom_info_to_nvram",
+          "把原厂 /bin/sh、/bin/date 两个符号链接（原指向 MIPS busybox）改指向 /emu/busybox（x86_64）：qemu-user 把 execve 直接交给宿主内核，未注册 binfmt 时 MIPS ELF 无法被 exec，而 vendor CGI 的 system()/popen() 需要 date、md5sum 等 helper（如 action=telnet 的 code 校验调用 date '+%m%d%Y'）",
+          "entrypoint 由原厂 /lighttp/lighttpd.conf 生成 /tmp/lighttpd.conf：把 cgi.assign 的解释器从 \"\" 改为 /emu/qemu-mipsel-static（lighttpd 用解释器+脚本参数方式 exec CGI，绕开 qemu-user 下 MIPS ELF 不能直接被 exec 的限制），并追加 setenv.add-environment = ( \"PATH\" => \"/emu:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\" )（让 CGI 内 system() 的 md5sum/awk/date 等解析到 /emu 的 x86 busybox），随后以前台子进程启动原厂 /usr/sbin/lighttpd -f /tmp/lighttpd.conf -D",
+          "entrypoint 实现 PID1 的最小 rc 通知循环：trap '' USR1，每秒扫描 /tmp/rc_notification/*（原厂 CGI 的 notify_rc() 写该目录并 kill(1,SIGUSR1)），对 restart_telnetd / run_telnetd 运行原厂 applet /emu/qemu-mipsel-static /sbin/run_telnetd（设备上由 /sbin/rc 收到通知后执行），其它通知只记录日志；不执行原厂 /sbin/rc init（它会挂载文件系统、加载内核模块、配置网络/无线）",
+          "容器运行时 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf} 由 Docker 挂载覆盖 rootfs 同名路径；镜像 FROM scratch，只额外含 /emu/*、/lib/libnvram_hook.so、/nvram_defaults.txt、/entrypoint.sh"
+        ],
+        "requested_version": "9.1.2u.6322_20220609",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mipsel",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机仿真：无 guest 内核、无 MTD/闪存（/dev/mtd*、/dev/nvram 字符设备不存在，NVRAM 由 libnvram_hook.so 的文件数据库替代）、无内核模块",
+          "无无线射频、无交换机/Wi-Fi 驱动、无 LED/按键、无硬件 ioctl：依赖这些的 handler/rc applet 可能失败或返回默认值；本次复现只涉及 Web CGI 与 rc 通知路径",
+          "不执行原厂 /sbin/rc init 与 /sbin/dev_init.sh：网络接口、路由、DHCP 服务器、无线、防火墙均未启动（容器内无 lan/wan 配置，Web 响应中依赖接口状态的部分为默认值）；仅由 entrypoint 手工重建用户态目录/链接并启动原厂 lighttpd",
+          "qemu-user 下 execve 直接转给宿主内核（未注册 binfmt_misc），MIPS ELF 不能作为独立进程被 exec：因此 /bin/sh、/bin/date 指向 x86 busybox，lighttpd 以 /emu/qemu-mipsel-static 作为 CGI 解释器，CGI 内 system()/popen() 调用的 helper 走 /emu busybox；同理 /usr/sbin/lktos_reload 等原厂 MIPS 可执行文件在 system() 下无法真正运行，rc applet 里通过 shell 调用 MIPS applet（如 killall/rm）也会失败",
+          "原厂 telnetd 路径（CVE-2026-156605 触发后）：/sbin/run_telnetd 执行 execve(\"/usr/sbin/telnetd\") 时在 qemu-user 下 ENOEXEC，回退到 /bin/sh（x86 busybox，argv[0]=telnetd）由 busybox 的 telnetd applet 监听 23 端口（TCP 协议与 telnet 协商字节 ff fb 01 ff fb 03 ff fd 1f 与原厂一致），但服务端实现是 x86 busybox telnetd 而非原厂 MIPS binary；因此 telnetd 后的登录认证逻辑未按原厂二进制复现",
+          "entrypoint 的 rc 通知循环只处理 restart_telnetd / run_telnetd（写日志记录其它通知）；原厂 /sbin/rc 的 apply-domain/lktos_reload 链路（/tmp/apply.domain unix socket 与 apply 服务）未实现，故 setStaticDhcpRules 等经 lktos_reload 下发配置的路径只做到 CGI 写入 NVRAM 与直接调用 rc applet",
+          "容器内时区为 UTC（设备为 CST），固件 action=telnet 的 code=date '+%m%d%Y' 取容器 UTC 日期（PoC 已按容器时间取 code）",
+          "Docker 运行时挂载 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf}，覆盖 rootfs 同名路径；容器重启不清空文件系统（/tmp 等保留），entrypoint 在启动时主动清理 /tmp/rc_notification/* 与 /tmp/rc_action_incomplete/* 并重置 NVRAM"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-index",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "/login.html"
+        },
+        {
+          "name": "web-login-page",
+          "protocol": "http",
+          "port": 80,
+          "path": "/login.html",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "login-box"
+        },
+        {
+          "name": "cgi-initcfg-unauth",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"getInitCfg\"}",
+          "expect_code": 200,
+          "expect_body": "A3700R"
+        },
+        {
+          "name": "cgi-auth-required",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"getWanCfg\"}",
+          "expect_code": 200,
+          "expect_body": "token invalid"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "98380c9f5c1caef1aeea20c10c51ddb5518fc2e0b58a00ab51dba1011f90f28d",
+      "tar_bytes": 37015040,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+        "verified_at": "2026-12-22T18:22:13Z",
+        "checks_total": 5,
+        "checks_passed": 5,
+        "results": [
+          {
+            "name": "web-index",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "web-login-page",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-initcfg-unauth",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-auth-required",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156605",
+      "verdict": "PASS",
+      "evidence": "unauthenticated action=telnet enable=2/1 with shipped TelnetKey KL@UHeZ0 and date code 12222026 returned errcode 0 twice and started telnetd: 127.0.0.1:2323 banner=fffb01fffb03fffd1f",
+      "verified_on": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+      "verified_at": "2026-12-22T18:25:51Z",
+      "nonce": "RV-bbbbe3246dccd3a295d3e94c",
+      "poc": "poc/cve-2026-156605.py",
+      "pcap": "evidence/CVE-2026-156605.pcap",
+      "pcap_sha256": "264830058247a9ded49ee184671fa19611e03d901bb4097efe25f4d638388c0e",
+      "pcap_packets": 87,
+      "report": "REPORT-CVE-2026-156605.md",
+      "title": "cstecgi.cgi 隐藏 action=telnet 后门（硬编码 TelnetKey + 日期码，未认证开启 telnetd）"
+    },
+    {
+      "id": "CVE-2026-156585",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST getCrpcConfig returned { \"status\": 0, \"url\": \"\" } while getWanCfg/getLanCfg return token invalid; nvram crpc_enable changed 0 -> 1",
+      "verified_on": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+      "verified_at": "2026-12-22T18:22:45Z",
+      "nonce": "RV-af4fe91b1160511beb1515a7",
+      "poc": "poc/cve-2026-156585.py",
+      "pcap": "evidence/CVE-2026-156585.pcap",
+      "pcap_sha256": "0420f2a3daf96ee822f9c49109b9c287d7f061416f3bb80080850717d3ab4440",
+      "pcap_packets": 36,
+      "report": "REPORT-CVE-2026-156585.md",
+      "title": "cstecgi.cgi getCrpcConfig 缺少认证（未认证调用并使 crpc_enable 0→1）"
+    },
+    {
+      "id": "CVE-2026-156581",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /cgi-bin/infostat.cgi: 3,773-byte body -> no crash; 4,177-byte body -> lighttpd logs 'CGI pid died with signal 11'; direct vendor CGI exit code 0 at 4,138 bytes and SIGSEGV (-11) at 4,139 / 4,177 bytes (saved return address overwritten)",
+      "verified_on": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+      "verified_at": "2026-12-22T18:22:59Z",
+      "nonce": "RV-bd3c09a0a261d4f108b834a9",
+      "poc": "poc/cve-2026-156581.py",
+      "pcap": "evidence/CVE-2026-156581.pcap",
+      "pcap_sha256": "f1fbf4ca6d46a2501213a920247f40dea5ccf8793a131f6373e5452244af9a05",
+      "pcap_packets": 24,
+      "report": "REPORT-CVE-2026-156581.md",
+      "title": "infostat.cgi main 栈缓冲区溢出（未认证 POST 大 body 触发 SIGSEGV）"
+    },
+    {
+      "id": "CVE-2026-156583",
+      "verdict": "PASS",
+      "evidence": "authenticated setStaticDhcpRules stored crafted mac ';id>/tmp/p;#' into nvram dhcp_staticmac_x1; running the vendor rc applet /sbin/restart_dhcpd reached write_static_dhcp_hosts_and_arp and the unquoted 'arp -i br0 -s <ip> <mac>' command executed the injected shell command: /tmp/p contains 'uid=0 gid=0 groups=0'",
+      "verified_on": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+      "verified_at": "2026-12-22T18:32:25Z",
+      "nonce": "RV-7d358ecc48bfc27755370de0",
+      "poc": "poc/cve-2026-156583.py",
+      "pcap": "evidence/CVE-2026-156583.pcap",
+      "pcap_sha256": "479cdaf3f9e7197064703a68266a17c60851770af62e87386f75d86c8a0ccb4b",
+      "pcap_packets": 84,
+      "report": "REPORT-CVE-2026-156583.md",
+      "title": "cstecgi.cgi setStaticDhcpRules mac 未校验 → /sbin/rc 未加引号 arp 命令注入（认证后）"
+    },
+    {
+      "id": "CVE-2026-156584",
+      "verdict": "PASS",
+      "evidence": "authenticated setStaticDhcpRules with 17-char colon-free mac '1234567890abcdefg' stored 19 chars in nvram dhcp_staticmac_x2 ('1234567890abcdefg0D'): mac_del_split copies exactly 17 bytes without a length bound/NUL terminator, past the 13-byte local buffer, and nvram_set strlen then reads 2 adjacent stack bytes (0D) into the NVRAM value; 12-hex and colon-format MAC controls store exactly 12 chars; 26-char input truncates to the same 17+2",
+      "verified_on": "sha256:00ef17b8959aeaed67fa3b598d3506475108973130f60357746a0afd15aa27ba",
+      "verified_at": "2026-12-22T18:38:40Z",
+      "nonce": "RV-3876b2b7a387a7e9b9d1ba11",
+      "poc": "poc/cve-2026-156584.py",
+      "pcap": "evidence/CVE-2026-156584.pcap",
+      "pcap_sha256": "dc2e3d7c0ab618027b714194d66f1654a39ff813882f235168b9d5fd26bd997f",
+      "pcap_packets": 96,
+      "report": "REPORT-CVE-2026-156584.md",
+      "title": "mac_del_split 固定 17 字节无长度边界拷贝 → 越过 13 字节局部缓冲区并致 nvram_set strlen 越界读（认证后）"
+    }
+  ]
+}

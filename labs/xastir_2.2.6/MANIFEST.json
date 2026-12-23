@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "xastir",
+  "version": "2.2.6",
+  "image": {
+    "tag": "xastir:2.2.6",
+    "digest": "sha256:9908e51d5a5fe344b490f3af7d94914b80a9dee1066e2e05d23abe1c9345f22c",
+    "role": "repro",
+    "tar_sha256": "f03c7ca9007a4d9585fab56a09fc8db8c6b6e2431889009a94bb614a9895f039",
+    "tar_bytes": 403396096
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156927",
+      "title": "Xastir 2.2.6 doHash() stack buffer overflow via Server Port TCP login callsign",
+      "verdict": "PASS",
+      "evidence": "Xastir 2.2.6 TCP Server Port 12023: 对照短 callsign(N0CALL,5 字符) 登录后 x_spider banner 仍可读、监听存活；发送 32 字符 callsign 的 'user <overlong> pass 1 ... RV-5b2a10c9b61f9b73a70f66f4' 登录行后 TCP 监听进程崩溃（栈保护中止；新连接无 x_spider banner/被拒: b'<connection closed without banner>'）",
+      "verified_on": "sha256:9908e51d5a5fe344b490f3af7d94914b80a9dee1066e2e05d23abe1c9345f22c",
+      "poc": "poc/cve-2026-156927.py",
+      "report": "REPORT-CVE-2026-156927.md",
+      "verified_at": "2026-12-22T21:24:59Z",
+      "nonce": "RV-5b2a10c9b61f9b73a70f66f4",
+      "pcap": "evidence/CVE-2026-156927.pcap",
+      "pcap_sha256": "445f5f0c946ad4f2a2bf2282c5f45d4467b79f19338c02ae36be7f242831aba1",
+      "pcap_packets": 43
+    },
+    {
+      "id": "CVE-2026-156928",
+      "title": "Xastir 2.2.6 UDP_Server() NULL pointer dereference via newline-less UDP datagram",
+      "verdict": "PASS",
+      "evidence": "Xastir 2.2.6 UDP Server Port 12023: 合法 passcode 数据报得到 N0CALL 应答、错 passcode 得到 NACK；发送无换行数据报 'N0CALL,13023,RV-f6713bcb0c5493445446f510' 后 UDP 服务进程崩溃，后续 -identify 数据报无应答（timeout (no reply)）",
+      "verified_on": "sha256:9908e51d5a5fe344b490f3af7d94914b80a9dee1066e2e05d23abe1c9345f22c",
+      "poc": "poc/cve-2026-156928.py",
+      "report": "REPORT-CVE-2026-156928.md",
+      "verified_at": "2026-12-22T21:25:17Z",
+      "nonce": "RV-f6713bcb0c5493445446f510",
+      "pcap": "evidence/CVE-2026-156928.pcap",
+      "pcap_sha256": "29048f508ac27cd5fde24f6ac4f9943ccf2fc148ae7eadd702c7bab12dac0734",
+      "pcap_packets": 8
+    }
+  ]
+}

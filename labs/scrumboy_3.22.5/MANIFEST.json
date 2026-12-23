@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "scrumboy",
+  "version": "3.22.5",
+  "image": {
+    "tag": "scrumboy:3.22.5",
+    "digest": "sha256:85a846ff4823a17de34a8400707658c1c1893d3232acd309ce5d42f1bcc74b74",
+    "role": "repro",
+    "tar_sha256": "3cfbdb493e500ee13e6893b75260be9181091bdd676eb8b9a08d26d0419047e3",
+    "tar_bytes": 61047296
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-97695",
+      "verdict": "PASS",
+      "evidence": "3.22.5：B 对 A 的临时 board(83ptwkvl) claim → 204，board 变持久且 B=maintainer 并写入 CLAIMED-BY-B-RV-9ec684e40a7a71a0fb66dfa8，原创建者 A 访问 → 404、A 列表不再含该 board；3.22.6 同一 B claim → 404 NOT_FOUND，board 仍为临时、A 保持 maintainer、B 列表空，A 自己 claim → 204 正常",
+      "verified_on": "sha256:85a846ff4823a17de34a8400707658c1c1893d3232acd309ce5d42f1bcc74b74",
+      "verified_at": "2026-12-22T22:51:39Z",
+      "nonce": "RV-9ec684e40a7a71a0fb66dfa8",
+      "poc": "poc/cve-2026-97695.py",
+      "pcap": "evidence/CVE-2026-97695.pcap",
+      "pcap_sha256": "98795353b96c19bfb76fb5fed70b863873142884759c0caaaaebc0b2b4e61027",
+      "pcap_packets": 284,
+      "title": "CVE-2026-97695 —— Scrumboy 3.22.5 临时 board claim 未校验创建者：任意已认证用户越权接管（CWE-863）",
+      "report": "REPORT-CVE-2026-97695.md"
+    },
+    {
+      "id": "CVE-2026-149484",
+      "verdict": "PASS",
+      "evidence": "3.22.5 OIDC 回调：return_to=/%09/evil.example.test → 302 Location='/\\t/evil.example.test' (TAB 绕过 '//' 前缀检查，浏览器规范化后为 //evil.example.test)；对照 //evil.example.test 与 https://evil.example.test 均被净化为 '/'",
+      "verified_on": "sha256:85a846ff4823a17de34a8400707658c1c1893d3232acd309ce5d42f1bcc74b74",
+      "verified_at": "2026-12-22T22:53:58Z",
+      "nonce": "RV-89f758e5c61e226106f6a038",
+      "poc": "poc/cve-2026-149484.py",
+      "pcap": "evidence/CVE-2026-149484.pcap",
+      "pcap_sha256": "f313be904054699a48cecd7dc98fe4539c3deb0022cefbeb7ccbe3b8b106d27d",
+      "pcap_packets": 196,
+      "title": "CVE-2026-149484 —— Scrumboy SanitizeReturnTo 未剔除 TAB：OIDC 回调开放重定向（3.18.23~3.46.x，3.47.0 修复）",
+      "report": "REPORT-CVE-2026-149484.md",
+      "discovered_from": "CVE-2026-97695"
+    }
+  ]
+}
