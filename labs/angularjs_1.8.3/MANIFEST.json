@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "angularjs",
+  "version": "1.8.3",
+  "image": {
+    "tag": "angularjs:1.8.3",
+    "digest": "sha256:913ce581ff94a6a325cf715a359b2c8087533a8aedec91ad0f4ee20b7f86ae27",
+    "role": "repro",
+    "tar_sha256": "ff273cff9553b2e134fa535a5bde9083876bd107dbfe4bc502d52bcdbab06075",
+    "tar_bytes": 838068736
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155758",
+      "title": "AngularJS 1.8.3 <area> image-map href sanitization bypass (DOM XSS via attr interpolation / ng-href / ng-attr-href)",
+      "verdict": "PASS",
+      "evidence": "AngularJS 1.8.3 <area> image-map href XSS (CVE-2026-155758): all three bindings (href=\"{{}}\", ng-href, ng-attr-href) leave the attacker javascript: URL unsanitized on <area> (href stays javascript:..., not unsafe:); real WebDriver click on the image area executed it (window.__xss=1) and exfiltrated localStorage.victim_token=VICTIM-TOKEN-155758 to the collector for interp/nghref/ngattr (nonce n=RV-032de6fab49272d7eb57e53e); controls: same 1.8.3 <a href=\"{{}}\"> and the patched 1.8.3 build (area added to $sce.URL context) both sanitize to unsafe:javascript: and produce no execution/beacon; legacy measured (contradicts the advisory's 'not affected' for 1.1.2/1.0.4): 1.1.2/interp=exec/href=raw,1.1.2/nghref=exec/href=raw,1.1.2/ngattr=no-exec/href=none,1.0.4/interp=exec/href=raw,1.0.4/nghref=exec/href=raw,1.0.4/ngattr=no-exec/href=none",
+      "poc": "poc/cve-2026-155758.py",
+      "report": "REPORT-CVE-2026-155758.md",
+      "verified_on": "sha256:913ce581ff94a6a325cf715a359b2c8087533a8aedec91ad0f4ee20b7f86ae27",
+      "verified_at": "2026-12-22T22:48:01Z",
+      "nonce": "RV-032de6fab49272d7eb57e53e",
+      "pcap": "evidence/CVE-2026-155758.pcap",
+      "pcap_sha256": "8242ecae5143a4d900b5bb5d62507bb5bdb5e0af3aba3d3cda456169cacbc3da",
+      "pcap_packets": 2273
+    }
+  ]
+}
