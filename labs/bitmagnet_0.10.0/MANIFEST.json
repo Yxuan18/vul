@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "bitmagnet",
+  "version": "0.10.0",
+  "image": {
+    "tag": "bitmagnet:0.10.0",
+    "digest": "sha256:2fad108e1f13cf19bc8f8f8017bdbc98416f1e1149a419350377b27b0c9bf3af",
+    "role": "repro",
+    "tar_sha256": "f5ed010f7f167a8e9dbfa0e8ec2870a2550929f5977eb6ce6bbebf995075e44a",
+    "tar_bytes": 90554368
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156779",
+      "title": "bitmagnet 0.10.0 unauthenticated remote DoS: crafted KRPC datagram with a <2-byte NodeAddr field triggers negative slice length panic in NodeAddr.UnmarshalBinary and terminates the DHT server process",
+      "verdict": "PASS",
+      "evidence": "bitmagnet DHT 127.0.0.1:33340 answered valid ping and 2-byte-ip boundary query, then a single crafted datagram (ip=0-byte string) triggered negative slice length panic; process stopped answering UDP (and HTTP) probes; nonce=RV-6ec26d2ee...",
+      "poc": "poc/cve-2026-156779.py",
+      "report": "REPORT-CVE-2026-156779.md",
+      "verified_on": "sha256:2fad108e1f13cf19bc8f8f8017bdbc98416f1e1149a419350377b27b0c9bf3af",
+      "verified_at": "2026-12-22T22:08:39Z",
+      "nonce": "RV-6ec26d2eea757a49ebe1881d",
+      "pcap": "evidence/CVE-2026-156779.pcap",
+      "pcap_sha256": "276b306ab3f7aa41d128f7317e1c8937cff79a6f5b00913281f5c770e113e145",
+      "pcap_packets": 11
+    },
+    {
+      "id": "CVE-2026-156780",
+      "title": "bitmagnet 0.10.0 cross-origin CSRF: permissive default CORS policy and missing Origin/CSRF checks allow cross-site reads, /import writes and torrent.delete mutations",
+      "verdict": "PASS",
+      "evidence": "bitmagnet http://127.0.0.1:33330 default CORS allows foreign Origin http://evil.example (ACAO:*, POST allowed), has no Origin/CSRF check: cross-origin /import wrote torrent 9a4262493c14.., cross-origin putTags + suggestTags + torrent.delete all executed; control (DELETE preflight) not allowed",
+      "poc": "poc/cve-2026-156780.py",
+      "report": "REPORT-CVE-2026-156780.md",
+      "discovered_from": "CVE-2026-156779",
+      "verified_on": "sha256:2fad108e1f13cf19bc8f8f8017bdbc98416f1e1149a419350377b27b0c9bf3af",
+      "verified_at": "2026-12-22T22:11:13Z",
+      "nonce": "RV-4f63c0c2f1391766b2e18e3e",
+      "pcap": "evidence/CVE-2026-156780.pcap",
+      "pcap_sha256": "3fa309bb46f7da4025503c45934ed6296637e77d66b3bcd25f49e6bafcc66f75",
+      "pcap_packets": 104
+    }
+  ]
+}

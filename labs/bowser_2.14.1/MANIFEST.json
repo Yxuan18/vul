@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "bowser",
+  "version": "2.14.1",
+  "image": {
+    "tag": "bowser:2.14.1",
+    "digest": "sha256:5465fe417194d8b29fbfbedbe14a73219381dd93603d3a36c492325ef5ad1474",
+    "role": "repro",
+    "tar_sha256": "95a61b41d1671d5b67271c1b4d7bd25351c66de2903c84ec9d72164f2baef278",
+    "tar_bytes": 234998784
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156956",
+      "title": "CVE-2026-156956 —— bowser 2.14.1 Firefox on iPad 正则 ReDoS：伪造 User-Agent 阻塞 Node.js 事件循环（CWE-1333）",
+      "verdict": "PASS",
+      "evidence": "bowser 2.14.1: crafted 12693-byte UA (600x 'Macintosh ' + 1101x ' FxiOS', no '/') blocked Bowser.getParser 2915 ms (health probe 2908 ms vs baseline 5.4 ms, os=macOS non-match); same UA + '/' parsed in 0.547 ms as Firefox/iOS/iPad and plain UA in 0.153 ms; bowser 2.15.0 parsed the same crafted UA in 0.428 ms (health 3.0 ms); ratio 6812x; nonce RV-40feed07fd98d9960eda92e3 echoed",
+      "poc": "poc/cve-2026-156956.py",
+      "report": "REPORT-CVE-2026-156956.md",
+      "verified_on": "sha256:5465fe417194d8b29fbfbedbe14a73219381dd93603d3a36c492325ef5ad1474",
+      "verified_at": "2026-12-22T22:21:37Z",
+      "nonce": "RV-40feed07fd98d9960eda92e3",
+      "pcap": "evidence/CVE-2026-156956.pcap",
+      "pcap_sha256": "505fdb8c9b004bb88c7ea55c9e794843ddc425b197cd1fd43e5f35ad6b8a4ce4",
+      "pcap_packets": 202
+    }
+  ]
+}

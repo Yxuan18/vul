@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Bifrost",
+  "version": "2.2.5",
+  "image": {
+    "tag": "bifrost:2.2.5",
+    "digest": "sha256:017af275d17851810e5bbb06ed9b718473653c27d94235f809ff24b7a37bf14e",
+    "role": "repro",
+    "tar_sha256": "0f70815c95e32bf21211cb5404c40d20b5dbf3b69124bb820c442131b80a4f1f",
+    "tar_bytes": 594549248
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156788",
+      "verdict": "PASS",
+      "evidence": "v2.2.5 默认配置: Origin http://evil.example 预检 200 + 无认证跨源 POST /v1/chat/completions 200 回显 nonce(响应带 ACAO 回显任意源, X-Bifrost-Routing-Info-Key=mock-operator-key, mock 返回 MOCK-OWNER-KEY-USED), 第二个 Origin http://attacker.test 同样放行; 对照 v2.2.6 同请求 401 virtual_key_required, 带 x-bf-vk 才 200",
+      "title": "CVE-2026-156788 —— Bifrost transports (bifrost-http) 2.2.5 默认配置推理接口免认证 + 通配 CORS（EnforceAuthOnInference=false / AllowedOrigins=[\"*\"]）（复现报告）",
+      "verified_on": "sha256:017af275d17851810e5bbb06ed9b718473653c27d94235f809ff24b7a37bf14e",
+      "verified_at": "2026-12-22T21:02:48Z",
+      "nonce": "RV-761dff5e110f73fc5f4931b0",
+      "poc": "poc/cve-2026-156788.py",
+      "report": "REPORT-CVE-2026-156788.md",
+      "pcap": "evidence/CVE-2026-156788.pcap",
+      "pcap_sha256": "ebb0d40857c2882c813012dd6457093d09d97529537b6a606cfb8eca415928bd",
+      "pcap_packets": 100
+    }
+  ]
+}
