@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Alerta",
+  "version": "9.1.0",
+  "image": {
+    "tag": "alerta:9.1.0",
+    "digest": "sha256:ba64efc179263e8141d0f3a91cfc73f601c6bfa021b08768aa94cf7fd9108be9",
+    "role": "repro",
+    "tar_sha256": "7f7e1c55ef404e74ff482419d8731034a3ba1f55b91bf9845ae94129dcd51584",
+    "tar_bytes": 649452544
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156577",
+      "title": "Alerta 9.1.0 missing authorization check in @permission decorator allows unauthenticated access to admin/write API routes (user enumeration, permission escalation, API key deletion, admin password reset)",
+      "verdict": "PASS",
+      "evidence": "alerta 9.1.0 (AUTH_REQUIRED=True, ALLOW_READONLY=True) allowed anonymous GET /users (leaked admin@alerta.io), PUT /perm/perm-viewer-156577 [read]->[admin], DELETE /key/alerta-victim-key-156577 (200 then 404), PUT /user/<admin_id> password reset (attacker password Basic-auth GET /users 200, bootstrap password 401); same requests on alerta 9.1.1 returned 401 and left perm/key/password unchanged",
+      "poc": "poc/cve-2026-156577.py",
+      "report": "REPORT-CVE-2026-156577.md",
+      "verified_on": "sha256:ba64efc179263e8141d0f3a91cfc73f601c6bfa021b08768aa94cf7fd9108be9",
+      "verified_at": "2026-12-22T19:03:29Z",
+      "nonce": "RV-333868455473a1e8027ee62e",
+      "pcap": "evidence/CVE-2026-156577.pcap",
+      "pcap_sha256": "7eea4d2e85a539d57c1577448bbabf3a941dbe3652fd7a7804d4fb327e9aebde",
+      "pcap_packets": 296
+    }
+  ]
+}
