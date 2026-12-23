@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "WordPress plugin atec Debug",
+  "version": "1.2.38",
+  "image": {
+    "tag": "atec-debug:1.2.38",
+    "digest": "sha256:7f077635a6717cf084f37aaadf40bd218b46544d2d9d894360c6b8568c969ad8",
+    "role": "repro",
+    "tar_sha256": "7fa23fcc03b2c3416467d26c99ccb16444a2c18e4b076f0241f89b635a797626",
+    "tar_bytes": 1153842688
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-149114",
+      "title": "atec Debug < 1.2.40 multisite: subsite admin injects PHP into shared wp-config.php via WP_MEMORY_LIMIT (RCE)",
+      "verdict": "PASS",
+      "evidence": "subsite admin site2admin GET /site2/wp-admin/admin.php?page=atec_wpd&action=memlimit with WP_MEMORY_LIMIT payload injected PHP into shared wp-config.php; unauthenticated GET /site2/?x=id and /?x=whoami execute it (ATECMARK:uid=..., www-data); bogus-nonce and no-?x controls clean; fixed 1.2.40 refuses subsite admin ('Only a super admin...') and super admin ('Invalid memory limit'), no injection",
+      "poc": "poc/cve-2026-149114.py",
+      "report": "REPORT-CVE-2026-149114.md",
+      "verified_on": "sha256:7f077635a6717cf084f37aaadf40bd218b46544d2d9d894360c6b8568c969ad8",
+      "verified_at": "2026-12-22T23:08:29Z",
+      "nonce": "RV-c76eaf79adcd8261329a484b",
+      "pcap": "evidence/CVE-2026-149114.pcap",
+      "pcap_sha256": "a3c0e909aed3d14851cd589e98b806200d8a0acd74370ed46f1eb01604286666",
+      "pcap_packets": 540
+    }
+  ]
+}

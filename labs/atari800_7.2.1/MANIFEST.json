@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "atari800",
+  "version": "7.2.1",
+  "image": {
+    "tag": "atari800:7.2.1",
+    "digest": "sha256:1b749ad5485d25378040e202ab5012a6bedb942c58bb8fcab83a6e0125e15a91",
+    "role": "repro",
+    "tar_sha256": "9aa9bbeabf9d7a07af1c996aa0465b468a18e8389599397d797a3b51f5611127",
+    "tar_bytes": 132373504
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156766",
+      "title": "atari800 7.2.1 Download_And_Extract() heap buffer overflow via malformed stored zip entry (comp_size > uncomp_size)",
+      "verdict": "PASS",
+      "evidence": "atari800 7.2.1 (iface harness http://127.0.0.1:18510, nonce RV-0812bfda234b1cb04cfde342): 畸形 stored zip(comp_size=4096>uncomp_size=16) 经位置参数 http URL 与 -download-roms 均使 Download_And_Extract() 堆溢出并 SIGABRT (SIGABRT, glibc 'malloc_consolidate(): invalid chunk size'); 对照：7.2.1+合法 zip/非 zip 均 exit 3 不崩溃；7.3.0+同一畸形 zip 均无崩溃(exit 3 'No matching files found in archive')",
+      "poc": "poc/cve-2026-156766.py",
+      "report": "REPORT-CVE-2026-156766.md",
+      "verified_on": "sha256:1b749ad5485d25378040e202ab5012a6bedb942c58bb8fcab83a6e0125e15a91",
+      "verified_at": "2026-12-22T22:43:57Z",
+      "nonce": "RV-0812bfda234b1cb04cfde342",
+      "pcap": "evidence/CVE-2026-156766.pcap",
+      "pcap_sha256": "18100d8f72783c87c0877045d12af65e369ff6d3852b90412da9b26179c1ad67",
+      "pcap_packets": 82
+    }
+  ]
+}
