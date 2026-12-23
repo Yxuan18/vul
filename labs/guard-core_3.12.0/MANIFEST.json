@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "guard-core",
+  "version": "3.12.0",
+  "image": {
+    "tag": "guard-core:3.12.0",
+    "digest": "sha256:46d0f2bb23dd2cb8cc1ca738978952444db01c4395037aafc796ef2007a09d68",
+    "role": "repro",
+    "tar_sha256": "0643206641c3d288ca1dbab910c1fee9d046aa1a554d18ab1632f6625eb4bcd8",
+    "tar_bytes": 167550464
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156537",
+      "verdict": "PASS",
+      "evidence": "guard-core 3.12.0 镜像：无凭据 401 / 缺 X-API-Key 400 对照成立；Authorization: Bearer x、Basic y、X-API-Key: anything 三个装饰器保护端点均 200 并回读 CONFIDENTIAL/RESTRICTED 数据（ACC-156537-0001/PAYROLL-2026-12/customer-dump，响应含本次 nonce）",
+      "title": "CVE-2026-156537 —— guard-core 3.12.0 require_auth / api_key_auth 认证绕过（复现报告）",
+      "verified_on": "sha256:46d0f2bb23dd2cb8cc1ca738978952444db01c4395037aafc796ef2007a09d68",
+      "verified_at": "2026-12-22T19:15:45Z",
+      "nonce": "RV-016ea356074721d52c32b924",
+      "poc": "poc/cve-2026-156537.py",
+      "report": "REPORT-CVE-2026-156537.md",
+      "pcap": "evidence/CVE-2026-156537.pcap",
+      "pcap_sha256": "15cdec6fecd216d8d08c814312858e4964a47fa8fd8c11653cbc0725e528a618",
+      "pcap_packets": 92
+    },
+    {
+      "id": "CVE-2026-156538",
+      "verdict": "PASS",
+      "evidence": "guard-core 3.12.0：同一 XSS/SQLi JSON body 以 UTF-8 发送被 guard 检测拦截 400（Suspicious activity detected），以 BOM 标记的 UTF-16/UTF-32 编码发送时 guard 的 strict UTF-8 decode 失败而跳过扫描，FastAPI 仍解析 JSON，4 个组合均 200 且应用落库 <script>alert(1)</script> / ' OR 1=1 --（响应含本次 nonce）",
+      "verified_on": "sha256:46d0f2bb23dd2cb8cc1ca738978952444db01c4395037aafc796ef2007a09d68",
+      "verified_at": "2026-12-22T19:17:14Z",
+      "nonce": "RV-765cd74adce682185497c67b",
+      "poc": "poc/cve-2026-156538.py",
+      "pcap": "evidence/CVE-2026-156538.pcap",
+      "pcap_sha256": "3d728a994fd71e817c2a363d0c50177d50be9b640ca70060ab2c360768e58833",
+      "pcap_packets": 92,
+      "title": "guard-core 3.12.0 渗透检测绕过：BOM 标记 UTF-16/UTF-32 JSON 请求体跳过 body 扫描（XSS/SQLi payload 到达应用）",
+      "discovered_from": "CVE-2026-156537",
+      "report": "REPORT-CVE-2026-156538.md"
+    }
+  ]
+}

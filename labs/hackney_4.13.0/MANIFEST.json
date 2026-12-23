@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "software": "hackney",
+  "version": "4.13.0",
+  "image": {
+    "tag": "hackney:4.13.0",
+    "digest": "sha256:d69431ead9044e84978634ad8cd6a9d0935f0c73d617ad423a3e72e840a63f18",
+    "role": "repro",
+    "tar_sha256": "6cb24c91bffdd48f028de6d78627cf8821b90af41e7bced0f700011b6e9e105b",
+    "tar_bytes": 387058176
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-150083",
+      "verdict": "PASS",
+      "evidence": "hackney 4.13.0: HTTP/1.1 response with malformed `Alt-Svc: !,!,!,...` header blocked hackney:request by 932 ms at 512 KiB (64K=47.45 ms, 128K=62.51 ms, 256K=245.04 ms, 512K=931.66 ms; 512K/128K ratio 14.9x -> quadratic); same header on hackney 4.14.0 took 26.2 ms (512K/128K 13.36 ms at 256K); 4.13.0/4.14.0 ratio 36x; nonce RV-2031fd176319c16be1ee20b3 echoed by the hostile server",
+      "verified_on": "sha256:d69431ead9044e84978634ad8cd6a9d0935f0c73d617ad423a3e72e840a63f18",
+      "verified_at": "2026-12-22T23:06:23Z",
+      "nonce": "RV-2031fd176319c16be1ee20b3",
+      "poc": "poc/cve-2026-150083.py",
+      "pcap": "evidence/CVE-2026-150083.pcap",
+      "pcap_sha256": "305c3d78f53719503b1ba5bf402e07ccad618cd55c8a9557ad5531e107ab48b1",
+      "pcap_packets": 30,
+      "title": "CVE-2026-150083 —— hackney 4.13.0 Alt-Svc 响应头解析二次复杂度 CPU 消耗（CWE-407）",
+      "report": "REPORT-CVE-2026-150083.md"
+    },
+    {
+      "id": "CVE-2026-147783",
+      "verdict": "PASS",
+      "evidence": "hackney 4.13.0: WS server sent 1500000 empty non-final fragments (2 B each, never FIN); hackney:ws_recv stayed parked (3000.47 ms, call_timeout) and the hackney_ws process grew to 31.26 MB (VM growth 32.46 MB, proc_heap_words 4096691); identical stream on hackney 4.14.0: VM growth 1.42 MB, process 0.01 MB (ratio 23x); nonce RV-66a478f5ead405a3cf64b828 counted server-side",
+      "verified_on": "sha256:d69431ead9044e84978634ad8cd6a9d0935f0c73d617ad423a3e72e840a63f18",
+      "verified_at": "2026-12-22T23:06:33Z",
+      "nonce": "RV-66a478f5ead405a3cf64b828",
+      "poc": "poc/cve-2026-147783.py",
+      "pcap": "evidence/CVE-2026-147783.pcap",
+      "pcap_sha256": "255c72c94c41663d1232688c9bab0f2a88fe798a91c1596c8df102e20964b960",
+      "pcap_packets": 40,
+      "title": "CVE-2026-147783 —— hackney 4.13.0 WebSocket 空 non-final fragment 内存耗尽（CWE-1325）",
+      "report": "REPORT-CVE-2026-147783.md"
+    },
+    {
+      "id": "CVE-2026-141131",
+      "verdict": "PASS",
+      "evidence": "hackney 4.13.0 over HTTPS/ALPN h2: response header block of 1500 identical 'Alt-Svc: x*2048' fields (~5 KiB wire via HPACK dynamic table, decoded 3082500 B) blocked hackney:request 1727.75 ms and grew the Erlang VM by 137.53 MB (small-list control 259.58 ms); hackney 4.14.0 rejected the same response in 278.86 ms with {error,{stream_error,protocol_error}} (1 MiB header list limit, growth 15.71 MB); time ratio 6.2x, memory growth ratio 8.8x; nonce RV-e34df4cfbe9f61678cf4b09a echoed",
+      "verified_on": "sha256:d69431ead9044e84978634ad8cd6a9d0935f0c73d617ad423a3e72e840a63f18",
+      "verified_at": "2026-12-22T23:06:16Z",
+      "nonce": "RV-e34df4cfbe9f61678cf4b09a",
+      "poc": "poc/cve-2026-141131.py",
+      "pcap": "evidence/CVE-2026-141131.pcap",
+      "pcap_sha256": "e1868ea0cd2a4f944589ab2ed5ac889d47e0aa34012deff9568475c78c03b2ec",
+      "pcap_packets": 50,
+      "title": "CVE-2026-141131 —— hackney 4.13.0 HTTP/2 decoded header list 无上限 + Alt-Svc 值重复复制导致客户端内存耗尽（CWE-770）",
+      "report": "REPORT-CVE-2026-141131.md"
+    }
+  ]
+}

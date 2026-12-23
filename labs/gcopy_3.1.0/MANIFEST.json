@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "gcopy",
+  "version": "3.1.0",
+  "image": {
+    "tag": "gcopy:3.1.0",
+    "digest": "sha256:ac771a482c7174b741d76055ae4669be581fee2c9865ee65f45c92bc23fde16f",
+    "role": "repro",
+    "tar_sha256": "46a484ccc76b1ab5d37c218e6fd6f35d7423c158a0d08b6417e1ff889be56eb8",
+    "tar_bytes": 841501184
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156565",
+      "verdict": "PASS",
+      "evidence": "GCopy 3.1.0 stored XSS (CVE-2026-156565): attacker text entry uploaded with Content-Type text/html is served verbatim from GET /api/v1/clipboard?token=mCOxwFh7 (Content-Type: text/html; charset=utf-8; no CSP); headless Chromium victim with localStorage gcopy:token=V1CT1M01 + gcopy:e2ee passphrase executed the injected script (window.__gcopy_xss=1) and beaconed token+passphrase to the collector (n=RV-dfa58e22f8906d7618b22b30); 3.1.1 control serves text/plain; charset=utf-8 + CSP and produces no execution/beacon; no-token GET is 401",
+      "title": "CVE-2026-156565 —— GCopy 3.1.0 客户端可控 Content-Type 导致存储型 XSS（复现报告）",
+      "verified_on": "sha256:ac771a482c7174b741d76055ae4669be581fee2c9865ee65f45c92bc23fde16f",
+      "verified_at": "2026-12-22T22:30:37Z",
+      "nonce": "RV-dfa58e22f8906d7618b22b30",
+      "poc": "poc/cve-2026-156565.py",
+      "report": "REPORT-CVE-2026-156565.md",
+      "pcap": "evidence/CVE-2026-156565.pcap",
+      "pcap_sha256": "8d765b0558d9860fb309e5de5c2183fd7437a492cdbb0d15b415240041befc68",
+      "pcap_packets": 830
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "software": "Ikaros",
+  "version": "1.2.6",
+  "image": {
+    "tag": "ikaros:1.2.6",
+    "digest": "sha256:bb879f518edf2a2e957332dbdb50170b1216f8022c30bf268193b229a1b9addb",
+    "role": "repro",
+    "tar_sha256": "89b3d64c4853bde814556c3dd9243b91b1acd5c716bd6df77e9f370ebd3d161e",
+    "tar_bytes": 704953856
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156925",
+      "title": "Ikaros 0.11.0-1.2.6 missing Spring Security filter chain for /actuator/** allows unauthenticated access to Actuator management endpoints (env, loggers, logfile), leaking the plaintext super-master password and enabling /console admin takeover",
+      "verdict": "PASS",
+      "evidence": "Ikaros 1.2.6 anon /actuator/env=200 + POST /actuator/loggers=204(INFO->DEBUG) + /actuator/logfile=200 leaked 16-char super-master pwd -> JWT apply=200 -> Bearer /api/v1/users=200 (tomoki); anon /api/v1/users=401; fixed 1.2.7 actuator=401/403",
+      "poc": "poc/cve-2026-156925.py",
+      "report": "REPORT-CVE-2026-156925.md",
+      "verified_on": "sha256:bb879f518edf2a2e957332dbdb50170b1216f8022c30bf268193b229a1b9addb",
+      "verified_at": "2026-12-22T19:23:46Z",
+      "nonce": "RV-f45442bbdf8621fe9289069d",
+      "pcap": "evidence/CVE-2026-156925.pcap",
+      "pcap_sha256": "c3cfde7d71e1d02280cd29ed9900a545051a462df01e077ce7b8ff6cb95e9dbc",
+      "pcap_packets": 201
+    },
+    {
+      "id": "CVE-2026-157915",
+      "verdict": "PASS",
+      "evidence": "Ikaros 1.2.6: anon /rest/ping.view status=ok, /rest/getArtists status=ok, anon /rest/createPlaylist created playlist owner=admin + /rest/getPlaylists shows it + /rest/deletePlaylist removed it; anon /api/v1/users=401; fixed 1.2.7 same /rest calls all failed error code 40",
+      "title": "Ikaros 1.2.1-1.2.6 missing authentication in Subsonic-compatible /rest/** API (DefaultSubsonicService.authenticate accepts any credentials) allows unauthenticated playlist read/create/delete as admin",
+      "verified_on": "sha256:bb879f518edf2a2e957332dbdb50170b1216f8022c30bf268193b229a1b9addb",
+      "verified_at": "2026-12-22T19:26:44Z",
+      "nonce": "RV-0b10ac075a9c3c2541671848",
+      "poc": "poc/cve-2026-157915.py",
+      "report": "REPORT-CVE-2026-157915.md",
+      "pcap": "evidence/CVE-2026-157915.pcap",
+      "pcap_sha256": "729f6b38bc27ccf6c852d9d2cb37ff38b54573fff1b416dccbe3ee727f389b22",
+      "pcap_packets": 135,
+      "discovered_from": "CVE-2026-156925"
+    },
+    {
+      "id": "CVE-2026-156926",
+      "verdict": "PASS",
+      "evidence": "Ikaros 1.2.6: user atk-a3f464364bd0 granted only /api/v1/user/** + HTTP_** -> GET /api/v1/users=200 (enumerated 2 users), GET /api/v1/user/role/userId/{master}=200 (MASTER role id), POST /api/v1/user/roles=self->MASTER=200, GET /api/v1/roles 403->200, MASTER authority ALL/*/* readable; fixed 1.2.7 same calls all 403",
+      "title": "Ikaros 0.13.0-1.2.6 incorrect authorization in RequestAuthorizationManager.authTarget substring path matching allows narrow-grant user to enumerate users, read MASTER role id and self-assign MASTER via POST /api/v1/user/roles",
+      "verified_on": "sha256:bb879f518edf2a2e957332dbdb50170b1216f8022c30bf268193b229a1b9addb",
+      "verified_at": "2026-12-22T19:29:42Z",
+      "nonce": "RV-ee4bc2538a3da3f464364bd0",
+      "poc": "poc/cve-2026-156926.py",
+      "report": "REPORT-CVE-2026-156926.md",
+      "pcap": "evidence/CVE-2026-156926.pcap",
+      "pcap_sha256": "92647b45283fa509f2663ae351f5d454c3f9f1cd1e96c9d845518c477b11452d",
+      "pcap_packets": 379,
+      "discovered_from": "CVE-2026-156925"
+    }
+  ]
+}

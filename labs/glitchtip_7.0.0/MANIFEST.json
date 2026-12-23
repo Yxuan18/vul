@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "GlitchTip",
+  "version": "7.0.0",
+  "image": {
+    "tag": "glitchtip:7.0.0",
+    "digest": "sha256:c6e82b957aa097ef9fe6db5e759c3e2e21b7a1358fe1188da8c663ab0088c537",
+    "role": "repro",
+    "tar_sha256": "75f933aa6124c07f9bcaee042ed19c7c2dfca6fd58a60378d6d0ec5f30cb2da4",
+    "tar_bytes": 1810328064
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156783",
+      "title": "GlitchTip 7.0.0 accepted invite link stays valid for 15 days - authenticated attacker can replay it to move an owner-role membership onto their own account",
+      "verdict": "PASS",
+      "evidence": "GlitchTip 7.0.0: owner invite (orgRole=owner) -> victim accepted -> attacker replayed the same /api/0/accept/<id>/<token>/ link and got HTTP 200, membership row reassigned to the attacker with role=owner, attacker listed as org owner and invited a member (201), victim's GET /api/0/organizations/<slug>/ -> 404; GlitchTip 7.0.1 rejected the same replay with HTTP 403 'This invite has already been accepted' and the victim stayed owner",
+      "poc": "poc/cve-2026-156783.py",
+      "report": "REPORT-CVE-2026-156783.md",
+      "verified_on": "sha256:c6e82b957aa097ef9fe6db5e759c3e2e21b7a1358fe1188da8c663ab0088c537",
+      "pcap": "evidence/CVE-2026-156783.pcap",
+      "pcap_sha256": "b9807660c92e4495db0da99fedf27ce15d819e53d5e0ec6311474543679fb825",
+      "pcap_packets": 512,
+      "verified_at": "2026-12-22T21:30:35Z",
+      "nonce": "RV-d8b380fc4e3aea2880ba4498"
+    },
+    {
+      "id": "CVE-2026-155825",
+      "verdict": "PASS",
+      "evidence": "GlitchTip 7.0.0 (and 7.0.1): plain organization member B PUT /api/0/issues/<id>/comments/<cid>/ (legacy route) -> 200, a comment written by member A was rewritten and still shows author A; member B DELETE the legacy route -> 204 and A's comment disappeared; the same member B on the organization-scoped route got 403 ('Changing another member's comment requires the manager role or above'), a non-member outsider got 400 and the author's own edit succeeded (200)",
+      "verified_on": "sha256:c6e82b957aa097ef9fe6db5e759c3e2e21b7a1358fe1188da8c663ab0088c537",
+      "verified_at": "2026-12-22T21:35:20Z",
+      "nonce": "RV-a0a2d82d00957d873b480668",
+      "poc": "poc/cve-2026-155825.py",
+      "pcap": "evidence/CVE-2026-155825.pcap",
+      "pcap_sha256": "b3332692b1feed8e3bd34e05c67300889ecb0cdb554ce438aa6f4b23b553fa8c",
+      "pcap_packets": 812,
+      "title": "GlitchTip 7.0.0 legacy issue comment routes skip the author/role check - any organization member can edit or delete another member's comments",
+      "discovered_from": "CVE-2026-156783",
+      "report": "REPORT-CVE-2026-155825.md"
+    }
+  ]
+}
