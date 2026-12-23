@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "software": "JoomCCK",
+  "version": "6.4.4",
+  "image": {
+    "tag": "joomcck:6.4.4-r2",
+    "digest": "sha256:cc2b517f44dbb2db2536eb0d68e3521feab287b797511bb3cdddfcebccae97bf",
+    "role": "repro",
+    "tar_sha256": "01018bf20704c3bccad13f814258a0cc44b793d17d4bcc290200f96c25a2c8dc",
+    "tar_bytes": 1656161792
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-154650",
+      "title": "JoomCCK 6.4.4 (Joomla extension) missing authorization in the elements field layout lets an unauthenticated visitor read a record's Password field plaintext",
+      "verdict": "PASS",
+      "evidence": "unauth GET /index.php?option=com_joomcck&view=elements&layout=field&id=2&func=_md5_decrypt&record=1 returns HTTP 200 and prints the plaintext Password-field value LAB-SECRET-PW-9f4c2a7e (field allow_view=Registered; guest record page hides it); task=ajax.field_call&func=_md5_decrypt&record_id=1 also returns {\"success\":1,\"result\":\"LAB-SECRET-PW-9f4c2a7e\"}; patched 6.4.5 answers HTTP 404 without the marker and success=0 on ajax",
+      "poc": "poc/cve-2026-154650.py",
+      "report": "REPORT-CVE-2026-154650.md",
+      "verified_on": "sha256:cc2b517f44dbb2db2536eb0d68e3521feab287b797511bb3cdddfcebccae97bf",
+      "verified_at": "2026-12-22T22:37:56Z",
+      "nonce": "RV-52ea45b79532e8c822d009f0",
+      "pcap": "evidence/CVE-2026-154650.pcap",
+      "pcap_sha256": "314c1c7a01a57b377b30c3519a75a6a2fb56cfc7f7bc4e709c8e9f201a8b6a68",
+      "pcap_packets": 84
+    },
+    {
+      "id": "CVE-2026-154684",
+      "title": "JoomCCK 6.4.4 (Joomla extension, paid Extended version) unauthenticated SQL injection in Multi-level select and Geo field AJAX methods",
+      "verdict": "UNVERIFIED",
+      "evidence": "not reproducible on the free JoomCCK 6.4.4 package: field rows for the paid Extended types multilevelselect (id=3) and geo (id=4) were seeded, but every unauth call to task=ajax.field_call and view=elements&layout=field returns the dispatcher's 'AJAX_FIELDNOTFOUND' error (the class file components/com_joomcck/fields/<type>/<type>.php is absent from com_joomcck_v6.4.4_j4.zip; 6.4.5 control answers 'Field not found'), so no Multi-level select / Geo field method (and no SQL query) is ever reached",
+      "poc": "poc/cve-2026-154684.py",
+      "report": "REPORT-CVE-2026-154684.md",
+      "verified_on": "sha256:cc2b517f44dbb2db2536eb0d68e3521feab287b797511bb3cdddfcebccae97bf"
+    },
+    {
+      "id": "CVE-2026-154685",
+      "title": "JoomCCK 6.4.4 (Joomla extension, paid Extended version) privilege escalation through user group selection in the Register field",
+      "verdict": "UNVERIFIED",
+      "evidence": "not reproducible on the free JoomCCK 6.4.4 package: a field row for the paid Extended type register (id=5) was seeded, but every unauth call to task=ajax.field_call and view=elements&layout=field returns 'AJAX_FIELDNOTFOUND' (the class file components/com_joomcck/fields/register/register.php is absent from com_joomcck_v6.4.4_j4.zip; 6.4.5 control answers 'Field not found'), so the Register field's account-creation/user-group code is never reached (paid Extended package required)",
+      "poc": "poc/cve-2026-154685.py",
+      "report": "REPORT-CVE-2026-154685.md",
+      "verified_on": "sha256:cc2b517f44dbb2db2536eb0d68e3521feab287b797511bb3cdddfcebccae97bf"
+    }
+  ]
+}

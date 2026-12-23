@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "joserfc",
+  "version": "1.7.7",
+  "image": {
+    "tag": "joserfc:1.7.7",
+    "digest": "sha256:18f48fd4c120ed646f65771810ee3892520405e7cbbfa9d678243f5dddba94b5",
+    "role": "repro",
+    "tar_sha256": "9ddcec47be50e8dc2024cb00ae5f23723224b27faf3722978b9c954ea611767d",
+    "tar_bytes": 160956416
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156781",
+      "verdict": "PASS",
+      "evidence": "joserfc 1.7.7 把公开材料当 HS256 密钥：证书 PEM / 前缀包装公钥 PEM / oct JWK(cert in k) 伪造 sub=admin token 在 /api/v1/admin,/api/v1/records,/api/v1/audit 全部 200 并回读 ADMIN-CONSOLE-EXPORT-156781/CUSTOMER-RECORDS-156781/AUDIT-LOG-156781（3/3，含 nonce）；无 token 3/3 与随机密钥伪造 3/3 均 401；1.8.0 同一 token 全部 401 hmac_key_material_rejected（3/3）",
+      "verified_on": "sha256:18f48fd4c120ed646f65771810ee3892520405e7cbbfa9d678243f5dddba94b5",
+      "verified_at": "2026-12-22T22:16:03Z",
+      "nonce": "RV-c80788e4e52ddcc5b0e5d75e",
+      "poc": "poc/cve-2026-156781.py",
+      "pcap": "evidence/CVE-2026-156781.pcap",
+      "pcap_sha256": "4a68db022ed38cad0d1b3412f03237d659fbb7687e67f17a0f40d13e736b0b38",
+      "pcap_packets": 146,
+      "title": "CVE-2026-156781 —— joserfc 1.7.7 OctBinding.import_from_bytes 不完整 denylist：证书 / 带前缀公钥被当作 HMAC secret（HS256 token 伪造）",
+      "report": "REPORT-CVE-2026-156781.md"
+    }
+  ]
+}

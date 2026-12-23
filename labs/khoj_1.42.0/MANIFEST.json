@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Khoj",
+  "version": "1.42.0",
+  "image": {
+    "tag": "khoj-computer:1.42.0",
+    "digest": "sha256:b93b87f042692d96f3603171398f8ae29d0906239fe95f1d7a948f68d44c9886",
+    "role": "repro",
+    "tar_sha256": "47d66dfd5c636bfd5f6c087cef302250584841feb7f81ace4874149333f13823",
+    "tar_bytes": 713391104
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156964",
+      "verdict": "PASS",
+      "evidence": "VNC password 'secret' accepted (wrong pwd rejected); via VNC desktop terminal: uidop=1001, sudo uidroot=0, HTTP :18081/pwn returned nonce",
+      "verified_on": "sha256:b93b87f042692d96f3603171398f8ae29d0906239fe95f1d7a948f68d44c9886",
+      "verified_at": "2026-12-22T20:24:28Z",
+      "nonce": "RV-afe79ad6801d69b491370f06",
+      "poc": "poc/cve-2026-156964.py",
+      "pcap": "evidence/CVE-2026-156964.pcap",
+      "pcap_sha256": "e62d6036a71d29a6aa878ae9c03ddf4989bbf74100d5183d6dc761ccc566fa6b",
+      "pcap_packets": 434,
+      "title": "Khoj 1.42.0 computer service exposes VNC 5900 on all interfaces with hard-coded password 'secret' and passwordless sudo, allowing unauthenticated remote desktop login and root code execution",
+      "report": "REPORT-CVE-2026-156964.md"
+    }
+  ]
+}

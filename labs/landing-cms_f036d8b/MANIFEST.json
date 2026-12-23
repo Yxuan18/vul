@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Landing-CMS",
+  "version": "f036d8b",
+  "image": {
+    "tag": "landing-cms:f036d8b",
+    "digest": "sha256:b15d7cf6e68f7741c6636303275852394b714b6fdf9aff0e90d744f375a1a154",
+    "role": "repro",
+    "tar_sha256": "95e55fb2ae9105676b347cae268e2ce9430e7131bc658cce590579037d7e741b",
+    "tar_bytes": 489095168
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156598",
+      "title": "Landing-CMS f036d8b bundled Responsive FileManager 9.12.1 missing authentication: anonymous dialog.php grants the RFM session, enabling arbitrary HTML file write into the web-served upload dir (persistent same-origin XSS) and out-of-tree text file read (CWE-306 / CWE-287)",
+      "verdict": "PASS",
+      "evidence": "Landing-CMS f036d8b RFM 9.12.1 missing auth: anonymous dialog.php gave PHPSESSID and RFM verify marker; execute.php?action=create_file wrote rfm-poc-RV-d82c654bdad31bb643b98b42.html to the web root upload dir, served 200 text/html with stored <script> carrying nonce RV-d82c654bdad31bb643b98b42; ajax_calls.php get_file preview traversed to /var/www/private/rfm-private.html outside DocumentRoot (secret RFM_PRIVATE_TRAVERSAL_SECRET_6b1e9c0d7a4f42d1); direct /private GET 404; control execute.php without dialog.php returned 'forbiden' and wrote nothing; fixed 18092 returned 403 on dialog/execute/ajax_calls",
+      "poc": "poc/cve-2026-156598.py",
+      "report": "REPORT-CVE-2026-156598.md",
+      "verified_on": "sha256:b15d7cf6e68f7741c6636303275852394b714b6fdf9aff0e90d744f375a1a154",
+      "verified_at": "2026-12-22T22:36:45Z",
+      "nonce": "RV-d82c654bdad31bb643b98b42",
+      "pcap": "evidence/CVE-2026-156598.pcap",
+      "pcap_sha256": "a215e915048b5081d1fe249050ccda7251158e849a1ded7b30834bae3bb0b082",
+      "pcap_packets": 157
+    }
+  ]
+}

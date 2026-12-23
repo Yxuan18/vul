@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Joomla OAuth 2.0 Server (Jefferson49)",
+  "version": "1.1.0",
+  "image": {
+    "tag": "joomla-oauth2-server:1.1.0",
+    "digest": "sha256:8683236ec65ebe3bf29d9c7674efc19e73fecc67498eb08176f34d1fc254efb0",
+    "role": "repro",
+    "tar_sha256": "a33e0856b00cde16ce8b5a21441c15c3cf80ae2b84e1fd68114f028a7016c6b2",
+    "tar_bytes": 1014870016
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-154652",
+      "title": "Joomla extension Joomla OAuth 2.0 Server 1.0.0-1.1.0: MFA bypass in the OAuth 2.0 authorization code flow",
+      "verdict": "PASS",
+      "evidence": "1.1.0 issues an OAuth authorization code (state=state-mfa-rv-a2308b011) right after the password login of MFA-enabled user mfauser, while GET com_users profile still bounces to the captive MFA page; the code exchanged for a Bearer token that returns mfauser's profile ('{\\n    \"id\": 85,\\n    \"name\": \"MFA User\",\\n    \"username\": \"mfauser\",\\n    \"email\": '); patched 1.1.1 refuses to issue a code (redirects to captive MFA 'http://127.0.0.1:18131/index.php/component/users/captive') while a non-MFA user still gets a working code",
+      "poc": "poc/cve-2026-154652.py",
+      "report": "REPORT-CVE-2026-154652.md",
+      "verified_on": "sha256:8683236ec65ebe3bf29d9c7674efc19e73fecc67498eb08176f34d1fc254efb0",
+      "verified_at": "2026-12-22T22:51:41Z",
+      "nonce": "RV-a2308b0114011e7f24069fb3",
+      "pcap": "evidence/CVE-2026-154652.pcap",
+      "pcap_sha256": "e5b462491d2d91a8d7c6cf72ba7deb70dfabb6ff34e99ae63d53186ec9c479f2",
+      "pcap_packets": 306
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Kiwi TCMS",
+  "version": "16.1",
+  "image": {
+    "tag": "kiwi-tcms:16.1",
+    "digest": "sha256:aa9a119555b76a6c724c760d46ea47a592a779b00ca1c30a181f46ff783724d8",
+    "role": "repro",
+    "tar_sha256": "8ced78b5b66c231ae6f47a0255b40a994f131e2fa7b70354fe2e3a1dc10f80e5",
+    "tar_bytes": 756105728
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-77437",
+      "title": "Kiwi TCMS <= 16.1 ORM filter injection: RPC filter methods pass caller-supplied lookups to the ORM so an authenticated user with the API permission can extract password hashes and bug tracker API passwords via a match/no-match oracle",
+      "verdict": "PASS",
+      "evidence": "Kiwi TCMS 16.1: User.filter lookup oracle recovered victim77437 hash pbkdf2_sha256$1200000$18HfGMUaXEcMEuLrlXV25C$pHgKdf38JNPRp8Ais0kVdJU5oqph8GQ9/UN8UnDKSxc= (response omits password, 691 RPC calls) and default-Tester BugTracker.filter recovered api_password JiraApiToken-77437-Qz7Kx2Lm; Kiwi TCMS 16.2 rejected the same lookups with 'Unsupported field' while normal filters still work",
+      "poc": "poc/cve-2026-77437.py",
+      "report": "REPORT-CVE-2026-77437.md",
+      "verified_on": "sha256:aa9a119555b76a6c724c760d46ea47a592a779b00ca1c30a181f46ff783724d8",
+      "verified_at": "2026-12-22T20:53:13Z",
+      "nonce": "RV-7545498f0a525db90d3800fe",
+      "pcap": "evidence/CVE-2026-77437.pcap",
+      "pcap_sha256": "ee9115387b61b7c55f338bcb218071a258fccb409476cb4f436ef59b2a82c944",
+      "pcap_packets": 12664
+    },
+    {
+      "id": "CVE-2026-77435",
+      "title": "Kiwi TCMS <= 16.1 authenticated SSRF in Bug.details: URL string-prefix tracker match lets a signed-in user trigger the OpenGraph fallback (with redirect following) against internal services",
+      "verdict": "PASS",
+      "evidence": "Kiwi TCMS 16.1 Bug.details (plain Tester) accepted http://tracker.example.test.evil77435/redir/77435: string prefix matched tracker base_url http://tracker.example.test and the OpenGraph fallback followed the 302 to the internal-only service, returning title='INTERNAL-ONLY-METADATA-77435' description='internal-only-token=SSRF-77435-9f3a1c7d' url='http://127.0.0.1:19090/secret/77435'; direct http://127.0.0.1:19090/secret/77435 returned {} and 16.2 returned {} for the bypass URL while the legit URL still works",
+      "poc": "poc/cve-2026-77435.py",
+      "report": "REPORT-CVE-2026-77435.md",
+      "verified_on": "sha256:aa9a119555b76a6c724c760d46ea47a592a779b00ca1c30a181f46ff783724d8",
+      "discovered_from": "CVE-2026-77437",
+      "verified_at": "2026-12-22T20:52:59Z",
+      "nonce": "RV-0e85dd7e63da1199c1aae5d8",
+      "pcap": "evidence/CVE-2026-77435.pcap",
+      "pcap_sha256": "c094bff1f5a1b1c170cbe46694428510aca1da0512ec46b593df1bafc8a3fd49",
+      "pcap_packets": 122
+    }
+  ]
+}
