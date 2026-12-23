@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "ArticleCMS",
+  "version": "2b548eec",
+  "image": {
+    "tag": "articlecms:2b548eec",
+    "digest": "sha256:4261bd3aaa494eeb8d860a2c14f58243620c68295e820c3c583ab7e8ae243d2f",
+    "role": "repro",
+    "tar_sha256": "2e6f2ea8d31633616bb69438334d2b28c2fc82e2e14a7e90a68f2d05f301c078",
+    "tar_bytes": 505773568
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156341",
+      "verdict": "PASS",
+      "evidence": "unauthenticated JPEG-magic poc.php upload to /ajax_upload_image stored public/image/<Ymd>/<md5(microtime(true))>.php and executed as www-data (id => uid=33(www-data), nonce echoed by the command); fixed control rejects the same upload ('请先登录') and writes nothing; plain-PHP negative control rejected",
+      "verified_on": "sha256:4261bd3aaa494eeb8d860a2c14f58243620c68295e820c3c583ab7e8ae243d2f",
+      "verified_at": "2026-12-22T22:36:59Z",
+      "nonce": "RV-a1fd5980c88271424aafe305",
+      "poc": "poc/cve-2026-156341.py",
+      "pcap": "evidence/CVE-2026-156341.pcap",
+      "pcap_sha256": "9c700674acb77472677222d5c9cc1fa59f8afd3e021e5b9e57f97761a641bfdf",
+      "pcap_packets": 9732,
+      "title": "ArticleCMS commit 2b548eec unauthenticated unrestricted upload in admin/Ajax::ajaxUploadImage (POST /ajax_upload_image) -> PHP code execution as www-data (CWE-434/CWE-306)",
+      "report": "REPORT-CVE-2026-156341.md"
+    }
+  ]
+}
