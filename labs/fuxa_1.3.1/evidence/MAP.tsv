@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-67441.pcap	e1d521835b8d33808a976a04696504acee2db522fc15c75f7ecceaf10b1aa3ec	74	lo	tcp port 18131	2026-12-22T20:20:41Z	2026-12-22T20:20:43Z	rv-CVE-2026-67441-1797970841-524675	RV-5b423f184d774d8c1722e29b

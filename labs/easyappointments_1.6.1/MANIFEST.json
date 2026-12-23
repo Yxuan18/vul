@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Easy!Appointments",
+  "version": "1.6.1",
+  "image": {
+    "tag": "easyappointments:1.6.1",
+    "digest": "sha256:1935fa61f9508a1c6315afe9fb97c9e28b50e278457ca8b6255ac85c0fe6769a",
+    "role": "repro",
+    "tar_sha256": "d6856dda74cd8d6c9c4511548bfdda39208d8424472b5a584b990ba3c0bf8f38",
+    "tar_bytes": 892875264
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156759",
+      "verdict": "PASS",
+      "evidence": "Easy!Appointments 1.6.1 CWE-639: provider A (id=4, not managing provider B id=5) POSTed appointments/store with appointment.id=1 -> response id=1 (existing record updated) and appointments/find?appointment_id=1 now returns id_users_provider=4 with notes containing the run nonce; provider B then gets 403 on its own appointment. Same via unavailabilities/store (unavailability id=2) and via secretary S (manages provider A only) with appointment id=3. Controls: A got 403 before the attack, normal create without id returns a new id, and the patched control (1.6.1 + commit 854e85f) returns a NEW id for the same request and keeps provider B's records unchanged.",
+      "title": "CVE-2026-156759 —— Easy!Appointments 1.6.1 store 端点携带外部记录 id 覆盖未管理 provider 的记录（CWE-639 授权绕过）",
+      "verified_on": "sha256:1935fa61f9508a1c6315afe9fb97c9e28b50e278457ca8b6255ac85c0fe6769a",
+      "verified_at": "2026-12-22T21:09:42Z",
+      "nonce": "RV-9e85c6774662a035bdee3766",
+      "poc": "poc/cve-2026-156759.py",
+      "report": "REPORT-CVE-2026-156759.md",
+      "pcap": "evidence/CVE-2026-156759.pcap",
+      "pcap_sha256": "4ee48c47b8af40472472a3cf8d9f40c0e199ce9820329a99ea3492b9f37926d3",
+      "pcap_packets": 225
+    },
+    {
+      "id": "CVE-2026-150235",
+      "verdict": "PASS",
+      "evidence": "Easy!Appointments 1.6.1 unauthenticated customer-profile overwrite (CVE-2026-150235): anonymous POST booking/register with post_data[customer][email]=james@example.org returned 200 with appointment_id=5 and appointment_hash=3tEM4VX1kxZi; the existing customer id=3 (James Doe) was overwritten with first_name='PWNED-RV-bdf8cbb8aa5f28f9786b3a7a' last_name='Attacker' phone='+1 (555) 666-0666' address='666 Attacker Lane' city='Hackville' zip='99999', and that hash opens the victim's booking/reschedule page. Controls: before the attack the record had its original profile, and an anonymous booking with a fresh e-mail created a new customer without touching customer 3.",
+      "discovered_from": "CVE-2026-156759",
+      "title": "CVE-2026-150235 —— Easy!Appointments 1.6.1 未认证公开预约（Booking::register）覆盖既有客户资料（扩展复现）",
+      "verified_on": "sha256:1935fa61f9508a1c6315afe9fb97c9e28b50e278457ca8b6255ac85c0fe6769a",
+      "verified_at": "2026-12-22T21:13:13Z",
+      "nonce": "RV-bdf8cbb8aa5f28f9786b3a7a",
+      "poc": "poc/cve-2026-150235.py",
+      "report": "REPORT-CVE-2026-150235.md",
+      "pcap": "evidence/CVE-2026-150235.pcap",
+      "pcap_sha256": "b208731b5296f0d4dfd0fe55a849247e81d38521c9f0fef3fd3db8968509b151",
+      "pcap_packets": 96
+    }
+  ]
+}

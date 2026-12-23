@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "elysia",
+  "version": "1.4.29",
+  "image": {
+    "tag": "elysia:1.4.29",
+    "digest": "sha256:fd1118a594b35e04e4d8240e77f7dee550d3e837d645e4fee1d0915cfb3f1db3",
+    "role": "repro",
+    "tar_sha256": "9f2f9d8651a59151f2754d1ec97d3abea458cdb5deb9531875de221876e37486",
+    "tar_bytes": 203884032
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156669",
+      "verdict": "PASS",
+      "evidence": "elysia 1.4.29 aot:false: parent guard blocks own /api/private (HTTP 401 no token, 200 with token) but mounted /admin/data without token returned HTTP 200 with secret MOUNTED-SECRET-9c1f and POST /items HTTP 200 created=true; nonce RV-292cadd3f1ac9f8739734313 echoed",
+      "verified_on": "sha256:fd1118a594b35e04e4d8240e77f7dee550d3e837d645e4fee1d0915cfb3f1db3",
+      "poc": "poc/cve-2026-156669.py",
+      "verified_at": "2026-12-22T22:01:00Z",
+      "nonce": "RV-292cadd3f1ac9f8739734313",
+      "pcap": "evidence/CVE-2026-156669.pcap",
+      "pcap_sha256": "9a97959fedb71926025a11a856773e8ed1d869ec4ecce0d2b2b8ae8006d25d9b",
+      "pcap_packets": 62,
+      "title": "Elysia 1.4.29 aot:false mount() skips parent onBeforeHandle guard -> unauthenticated access to mounted sub-app (CWE-863)",
+      "report": "REPORT-CVE-2026-156669.md"
+    },
+    {
+      "id": "CVE-2026-156670",
+      "verdict": "PASS",
+      "evidence": "elysia 1.4.29 aot:false: valid body HTTP 200 received==input; invalid Zod bodies [{'name': 'x', 'age': 'abc'}, {'name': 'bob', 'age': 15}, {}] all got HTTP 200 with accepted=true and Zod issues (validation failure treated as success, handler ran) instead of 422; nonce RV-528738583a15a409cab2f759 echoed",
+      "verified_on": "sha256:fd1118a594b35e04e4d8240e77f7dee550d3e837d645e4fee1d0915cfb3f1db3",
+      "verified_at": "2026-12-22T22:01:00Z",
+      "nonce": "RV-528738583a15a409cab2f759",
+      "poc": "poc/cve-2026-156670.py",
+      "pcap": "evidence/CVE-2026-156670.pcap",
+      "pcap_sha256": "85893006a81a10bfee8fd52d5df791d9c373dde1e7739c561c309d1cb9b5ce67",
+      "pcap_packets": 58,
+      "title": "Elysia 1.4.29 aot:false Standard Schema validation failure treated as success -> invalid body reaches handler instead of 422 (CWE-20)",
+      "report": "REPORT-CVE-2026-156670.md"
+    }
+  ]
+}

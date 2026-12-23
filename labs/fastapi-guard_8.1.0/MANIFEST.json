@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "fastapi-guard",
+  "version": "8.1.0",
+  "image": {
+    "tag": "fastapi-guard:8.1.0",
+    "digest": "sha256:72def63e2eedf2ef25097f22e0ff034ea41cbf5f7ad1f676f786813cc4ea9c35",
+    "role": "repro",
+    "tar_sha256": "dfcab5c9b726e983b4729741534979bdcb36b6fb978ebf34cfa1e5b58280d52a",
+    "tar_bytes": 170307072
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156533",
+      "title": "CVE-2026-156533 —— fastapi-guard 8.1.0 PureASGISecurityMiddleware 对 @guard.bypass([\"all\"]) 路由整包缓冲响应导致不受控资源分配（CWE-770）",
+      "verdict": "PASS",
+      "evidence": "fastapi-guard 8.1.0: 非 bypass 流式路由 1MiB ttfb=0.01s 立即流式；@guard.bypass([\"all\"]) 路由 8MiB/32MiB 响应 TTFB=0.82s/3.46s（=生成耗时，整包缓冲后才发出），服务进程 VmRSS 峰值增量 +26.8MiB/+65.5MiB（与响应体同量级，ratio=2.45，无大小上限），body 均完整含本次 nonce",
+      "verified_on": "sha256:72def63e2eedf2ef25097f22e0ff034ea41cbf5f7ad1f676f786813cc4ea9c35",
+      "verified_at": "2026-12-22T21:52:53Z",
+      "nonce": "RV-ba852e523e50d0aa273a010b",
+      "poc": "poc/cve-2026-156533.py",
+      "report": "REPORT-CVE-2026-156533.md",
+      "pcap": "evidence/CVE-2026-156533.pcap",
+      "pcap_sha256": "e9fb1ab3300819108d5c503a01de2e035810093c3da70daec1c0b0a02ba5f8a5",
+      "pcap_packets": 2102
+    }
+  ]
+}

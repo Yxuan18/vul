@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "EnvKit",
+  "version": "1.0.12",
+  "image": {
+    "tag": "envkit:1.0.12",
+    "digest": "sha256:a3377bb8230665930ed1c144d37eb10050ba1a8f9bf8aeb7eace2a7279fe109a",
+    "role": "repro",
+    "tar_sha256": "e142b9fb4a0ed373159e8b3d470b474d8fd16a5c823c5f774fede221bc015149",
+    "tar_bytes": 921561088
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156561",
+      "title": "EnvKit 1.0.12 runs repository-controlled envkit.json processes without confirmation via the MCP apply_project_config action (untrusted control sphere, CWE-829)",
+      "verdict": "PASS",
+      "evidence": "envkit-mcp clone_git_site + apply_project_config (no confirm) applied envkit.json process item and ran `sh -c` as uid 1000 envkit: /tmp/envkit-cve-2026-156561-pwned.txt='RV-ca9944938c6cd7becbf66926', container 172.17.0.8 called back http://172.17.0.1:18099/beacon/<nonce> (X-Repro-Nonce header, u=envkit); control clone-only marker empty, benign envkit.json applied=[]",
+      "poc": "poc/cve-2026-156561.py",
+      "report": "REPORT-CVE-2026-156561.md",
+      "verified_on": "sha256:a3377bb8230665930ed1c144d37eb10050ba1a8f9bf8aeb7eace2a7279fe109a",
+      "verified_at": "2026-12-22T20:48:32Z",
+      "nonce": "RV-ca9944938c6cd7becbf66926",
+      "pcap": "evidence/CVE-2026-156561.pcap",
+      "pcap_sha256": "4b6875d7254e7eb8e71d868215b01cf3efb2bdaee92281b9ceeb37d710168de9",
+      "pcap_packets": 24
+    }
+  ]
+}

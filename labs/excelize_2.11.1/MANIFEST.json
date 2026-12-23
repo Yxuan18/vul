@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "excelize",
+  "version": "2.11.1",
+  "image": {
+    "tag": "excelize:2.11.1",
+    "digest": "sha256:d498d20f11c929a02f43fa29e2fd3728f18ec4c4968c20a79f14e9cd9423e73a",
+    "role": "repro",
+    "tar_sha256": "a5a43c421d3ca5b5e0a9a4aafa2d839fddbdae9d54bb0a65face72095ad2dd0f",
+    "tar_bytes": 34031104
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156551",
+      "title": "Excelize 2.11.1 File.GetShapes nil pointer dereference (missing xdr:spPr) crashes the process",
+      "verdict": "PASS",
+      "evidence": "v2.11.1 control normal.xlsx -> HTTP 200 / count=1 rect@B2; trigger malicious.xlsx -> HTTP 0 连接断开且随后 /healthz HTTP 0（vuln 进程 panic 崩溃）; 修复版 d287767 同恶意文件 -> 无 panic 且进程存活",
+      "poc": "poc/cve-2026-156551.py",
+      "report": "REPORT-CVE-2026-156551.md",
+      "verified_on": "sha256:d498d20f11c929a02f43fa29e2fd3728f18ec4c4968c20a79f14e9cd9423e73a",
+      "verified_at": "2026-12-22T22:23:09Z",
+      "nonce": "RV-42d12383482bdcb333072355",
+      "pcap": "evidence/CVE-2026-156551.pcap",
+      "pcap_sha256": "e75219faeb5ac329c76b2816842c772b1e8672eb6cb94db74cf4dc04aea7d281",
+      "pcap_packets": 82
+    }
+  ]
+}
