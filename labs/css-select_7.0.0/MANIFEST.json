@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "css-select",
+  "version": "7.0.0",
+  "image": {
+    "tag": "css-select:7.0.0",
+    "role": "repro",
+    "digest": "sha256:ccfbe5f9e5247eaa389304a55425bc11857ff102b60f42bc927f14c1faeb75b3",
+    "tar_sha256": "d4671e43a29f1105dbeb434114f9e3aacc1949bf23928d2dd9b3543452ea3f34",
+    "tar_bytes": 239049216
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156578",
+      "title": "CVE-2026-156578 —— css-select 7.0.0 后代组合器未缓存祖先遍历导致 ~O(n³) CPU 耗尽 DoS（复现报告）",
+      "verdict": "PASS",
+      "evidence": "css-select 7.0.0 selectAll('article div div') over 1536-deep nested <div> HTML (16938 bytes, matches=0) took 4881 ms vs patched-cache control 2.04 ms (2394x) and flat-HTML control 0.58 ms; selectOne depth=512 194 ms vs 0.31 ms; depth x3 (512->1536) time x27.1; both /healthz OK (css_version=7.0.0), nonce echoed",
+      "poc": "poc/cve-2026-156578.py",
+      "report": "REPORT-CVE-2026-156578.md",
+      "verified_on": "sha256:ccfbe5f9e5247eaa389304a55425bc11857ff102b60f42bc927f14c1faeb75b3",
+      "verified_at": "2026-12-22T22:23:29Z",
+      "nonce": "RV-11188bb2755a70bd512cbcc8",
+      "pcap": "evidence/CVE-2026-156578.pcap",
+      "pcap_sha256": "5de3ecfda30d62d145d84b177394f0de13d2a0ea24df56ed42acf3d929c41665",
+      "pcap_packets": 104
+    }
+  ]
+}

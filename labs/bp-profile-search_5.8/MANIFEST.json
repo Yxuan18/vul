@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "BP Profile Search (WordPress plugin)",
+  "version": "5.8",
+  "image": {
+    "tag": "bp-profile-search:5.8",
+    "digest": "sha256:1b7ea2135ea9a95b6d24a93242a9de87c46ee3c62d438a34583b882172fdb81c",
+    "role": "repro",
+    "tar_sha256": "b3584a03f0cda10ed12933d8c56b477f7210fc2b5107b62e9729f3cdb4e7693b",
+    "tar_bytes": 884085248
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-6436",
+      "title": "BP Profile Search < 5.9 unauthenticated SQL injection via User Groups search field",
+      "verdict": "PASS",
+      "evidence": "unauth POST /members/ bps_form=7&groups_match_any[]=...: SLEEP(2)=4.06s vs benign=0.07s, 5.9 control SLEEP(2)=0.08s; boolean oracle extracted wp_options.bps_secret_marker='BPS58-SQLI-MARK-2026' (expected 'BPS58-SQLI-MARK-2026'); 5.9 drops the same payloads (ctype_digit)",
+      "poc": "poc/cve-2026-6436.py",
+      "report": "REPORT-CVE-2026-6436.md",
+      "verified_on": "sha256:1b7ea2135ea9a95b6d24a93242a9de87c46ee3c62d438a34583b882172fdb81c",
+      "verified_at": "2026-12-22T23:05:38Z",
+      "nonce": "RV-7abed4cf1fe4979378535efb",
+      "pcap": "evidence/CVE-2026-6436.pcap",
+      "pcap_sha256": "c63e323af43ca366ed5102c709b919aab461826b4499ade379216e4c337eb51e",
+      "pcap_packets": 3164
+    }
+  ]
+}

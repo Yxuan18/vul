@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Daptin",
+  "version": "0.13.84",
+  "image": {
+    "tag": "daptin:0.13.84",
+    "digest": "sha256:ee735b910d8cf3d283b903fee48ee9e76b0f4b8c9d881b254e15204857542ded",
+    "role": "repro",
+    "tar_sha256": "67f4f6381164e19433f7517fdb377bbc4e812b4d7e947079b9ded2bd176395fa",
+    "tar_bytes": 297916416
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156554",
+      "title": "Daptin 0.13.84 authentication bypass: unauthenticated embedded Olric cache listener allows administrator impersonation via administrator_reference_id cache poisoning",
+      "verdict": "PASS",
+      "evidence": "unauthenticated Olric listener (127.0.0.1:25336) accepted DM.PUT default-cache/administrator_reference_id for self-registered non-admin sub=01a29f11-003f-7a3a-b789-9c0c86a05ec1; same JWT on GET /_config went 403 -> 200 and leaked ['jwt.secret', 'encryption.secret']; GET /api/restart_attempt 403 -> 200; GET /api/usergroup now exposes the administrators group",
+      "poc": "poc/cve-2026-156554.py",
+      "report": "REPORT-CVE-2026-156554.md",
+      "verified_on": "sha256:ee735b910d8cf3d283b903fee48ee9e76b0f4b8c9d881b254e15204857542ded",
+      "verified_at": "2026-12-22T18:43:42Z",
+      "nonce": "RV-f1464c8ca66928bfa687cf39",
+      "pcap": "evidence/CVE-2026-156554.pcap",
+      "pcap_sha256": "27518334c6c4f9c8e1530ae6d072d4fa4b31c8752189129181e13fa4612a9b34",
+      "pcap_packets": 166
+    }
+  ]
+}

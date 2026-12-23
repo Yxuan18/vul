@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "software": "D-Link DIR-868L RevB",
+  "version": "2.05B02",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "dir868l_full:2.05b02",
+      "digest": "sha256:e658cadc634430567cc4fd0e4286d2ef27cb6ff81f0ff934598accbe4b3f2f6f",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "D-Link",
+        "product": "DIR-868L RevB (hardware revision B1; ARM EABI5 / uClibc 0.9.32.1 userland)",
+        "version": "2.05B02",
+        "filename": "DIR868L_B1_FW205WWb02.bin",
+        "source": "Softpedia mirror (https://drivers.softpedia.com/get/Router-Switch-Access-Point/D-Link/D-Link-DIR-868L-RevB1-Router-Firmware-205B02.shtml -> us.softpedia-secure-download.com, DIR-868L_fw_revB_2-05b02_eu_multi_20161117.zip); D-Link official legacy server legacyfiles.us.dlink.com/DIR-868L/REVB/FIRMWARE/ did not answer from this host; extracted image sha256 equals the 2.05B02 WW image sha256 stated in the advisory",
+        "sha256": "545809e9851f26ea349a1681fbff4b1516b1af48d7364ac45b7016c901bdbaa8",
+        "rootfs_sha256": "6555e3303dd9eb0103d60e03ea4c1743566661c189d500680532628ad8a00d1d",
+        "extraction_tool": "python3 struct parse + slice of the SquashFS 4.0 (xz) at offset 1835160 of DIR868L_B1_FW205WWb02.bin, then work/extract_rootfs.py with PySquashfsImage 0.9.0 (142 dirs, 2099 files, 233 symlinks, 74 device nodes skipped)",
+        "modifications": [
+          "镜像内加入 /emu/busybox 与 /emu/{sh,mkdir,rm,touch,ls,date,sleep,cat,chmod,httpd,base64,head,wc,sed,awk,grep,tail,id,env,printf,tr,cut,uname,cp,mv} 符号链接（x86_64 busybox:musl 1.38.0 静态，来自 docker.1ms.run/library/busybox:musl），供 /entrypoint.sh 与 harness 使用；rootfs 内 2099 个普通文件、233 个符号链接、142 个目录保持原厂内容，未删除或裁剪任何文件",
+          "镜像内加入 /emu/qemu-arm-static（qemu-arm 7.2.0 / Debian 1:7.2+dfsg-1~bpo11+2，x86_64 静态，sha256 9f07762a3cd0f8a199cb5471a92402a4765f8e2fcb7fe91a87ee75da9616a806），用于运行原厂 ARM uClibc 二进制 /usr/sbin/xmldb（及客户端符号链接 /usr/sbin/xmldbc）；不注册宿主 binfmt，不使用 --privileged/--cap-add/--device/--network host",
+          "镜像内加入 /emu/bin/（x86_64 busybox applet 符号链接 + xmldbc/xmldb/phpsh 三个 PATH shim 脚本）：因为本镜像没有 binfmt_misc，qemu-user 无法嵌套 execve ARM 二进制（宿主内核返回 ENOEXEC）；shim /emu/bin/xmldbc 与 /emu/bin/xmldb 以 qemu-arm-static -0 argv0 运行原厂 /usr/sbin/xmldb；shim /emu/bin/phpsh 用 x86 busybox ash 执行原厂 /usr/sbin/phpsh 脚本文本（脚本本身是 POSIX sh，未改动一个字节）。rootfs 内原有的 ARM 二进制文件均未被替换或修改",
+          "新增 /entrypoint.sh（PID1 手写启动）：复刻 /etc/init.d/S19init.sh 的 /var 目录创建（/var/etc /var/log /var/run /var/sealpac /var/tmp /var/servd 等）与 /etc/init.d/S20init.sh 的 `xmldb -d -n $(cat /etc/config/image_sign)`（后台启动、等待 /var/run/xmldb_sock），再用原厂 xmldbc 建立 DS-Lite WAN 运行时节点（/runtime/inf:1/uid=WAN-2、/runtime/inf:1/inet/ipv4/ipaddr=192.0.2.2、/runtime/inf:1/inet/ipv4/ipv4in6/mode=dslite，与公告 PoC 场景 A 相同），最后 exec busybox httpd -f -p 80 -h /emu/www；不执行 OpenWrt/厂商 rcS 其余脚本、不加载内核模块",
+          "新增 harness 网页根 /emu/www（index.html 与 4 个 CGI：/cgi-bin/status、/cgi-bin/aftr、/cgi-bin/helper-store、/cgi-bin/dslite）及 /emu/wwan-dhcp6c.sh.tmpl：这是把「上游 DHCPv6 服务器下发 option 64（AFTR-Name）」这一步暴露成 HTTP 的桥。CGI 脚本用 base64 解码 AFTR-Name 值，然后以原厂 dhcpc6.php 生成的 dhcp6c 回调脚本同一格式（模板取自 /etc/services/DHCPC/dhcpc6.php 的 fwrite 文本）写 /var/servd/WAN-2-dhcp6c.sh 并以环境变量 new_aftr_name=<值> 运行它（等价于 dhcp6c 收到 DHCPv6 Reply 后的回调），或直接调用原厂 xmldbc -P inet6_dhcpc_helper.php / phpsh IPV4.DSLITE.php；harness 不包含任何厂商逻辑，被执行的漏洞链全部是原厂 /usr/sbin/phpsh、原厂 PHP 脚本（inet6_dhcpc_helper.php、IPV4.DSLITE.php）与原厂 xmldb 二进制",
+          "镜像 FROM scratch，仅加入 /emu/* 与 /entrypoint.sh；容器运行时 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf} 由 Docker 挂载并覆盖 rootfs 同名路径"
+        ],
+        "requested_version": "2.05B02",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "arm (ARMv7 EABI5, uClibc 0.9.32.1)",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机仿真：无 guest 内核、无设备树、无内核模块（无线/交换/防火墙/PPPoE 等驱动无法加载）",
+          "无 MTD/闪存分区（/dev/mtd*、factory、devconf）：/etc/config/devconf 等读写靠厂商 nvram 工具（devconf/devdata）的路径不可用；镜像内的配置是固件自带的 /etc/config 默认值，运行时 /runtime 树由 entrypoint 通过原厂 xmldbc 手工建立（uid=WAN-2、ipaddr=192.0.2.2、mode=dslite）",
+          "只启动原厂 XML 配置守护进程 /usr/sbin/xmldb（qemu-user 运行）和 harness 的 busybox httpd（80/tcp）；原厂 /sbin/httpd、/htdocs/cgibin Web UI、servd/event 服务、dhcp6c、PPP、dnsmasq、无线、防火墙等其他守护进程均未启动",
+          "qemu-user 在没有 binfmt_misc 时无法嵌套 execve ARM 二进制（宿主内核返回 ENOEXEC），所以原厂 shell 脚本用 x86_64 busybox ash 执行、PATH 前部 /emu/bin 提供 x86 busybox applet 与 xmldbc/xmldb/phpsh shim；被执行的脚本文本与原厂 PHP 未被修改，原厂 ARM 二进制 xmldb 通过 qemu-arm-static 运行；原厂 ARM 的 ip/event/gethostip 等命令在生成脚本里被调用时会失败（不是漏洞链的一部分）",
+          "真实的 DHCPv6 报文交换（dhcp6c 与上游 DHCPv6 服务器）没有在本镜像/本流程中跑：AFTR-Name（DHCPv6 option 64）的值由 harness 以「dhcp6c 回调脚本 + new_aftr_name 环境变量」这一步注入（对应公告的 rehost 场景 B），未验证 DHCPv6 协议栈/option 解析本身",
+          "无无线射频、无硬件 ioctl/看门狗/LED；DS-Lite 隧道建立命令（ip -6 tunnel add 等）在容器内不会成功（无 CAP_NET_ADMIN/无隧道支持），但注入的 shell 命令在 ip 命令失败前后都会执行（ip -4 addr add 之前、payload 所在的同一行）",
+          "Docker 运行时挂载 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf}，覆盖 rootfs 同名路径；容器内进程以 root 运行",
+          "无持久化卷：容器重启/重建后 /var/* 清空，运行时树与 /var/servd 回调脚本由 entrypoint / harness 重新生成，状态回到出厂态"
+        ]
+      },
+      "checks": [
+        {
+          "name": "harness-index",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "DIR-868L"
+        },
+        {
+          "name": "harness-status",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/status",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "image_sign=wrgac02_dlink.2013gui_dir868lb"
+        },
+        {
+          "name": "harness-firmware-version",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/status",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "firmware=2.05b02"
+        },
+        {
+          "name": "harness-status-xmldb",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/status",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "inf1_mode=dslite"
+        },
+        {
+          "name": "harness-aftr-benign-delivery",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/aftr",
+          "method": "POST",
+          "body": "MTkyLjAuMi4x",
+          "expect_code": 200,
+          "expect_body": "runtime node /runtime/inf:1/inet/ipv4/ipv4in6/remote"
+        },
+        {
+          "name": "harness-aftr-benign-stored",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/status",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "inf1_remote=192.0.2.1"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "5424a103627a28abad67a7238f1c759a1cbb120a9f949339e2eec9810e875f86",
+      "tar_bytes": 48416256,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:e658cadc634430567cc4fd0e4286d2ef27cb6ff81f0ff934598accbe4b3f2f6f",
+        "verified_at": "2026-12-22T18:11:42Z",
+        "checks_total": 7,
+        "checks_passed": 7,
+        "results": [
+          {
+            "name": "harness-index",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "harness-status",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "harness-firmware-version",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "harness-status-xmldb",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "harness-aftr-benign-delivery",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "harness-aftr-benign-stored",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156590",
+      "title": "D-Link DIR-868L RevB 2.05B02 DHCPv6 AFTR-Name (DS-Lite) OS command injection",
+      "verdict": "PASS",
+      "evidence": "CVE-2026-156590 reproduced on D-Link DIR-868L 2.05B02 firmware image: DHCPv6 option-64 AFTR-Name evil`id > /var/tmp/pwn_RV-3263707351cb125da36fd70a; echo HITRV-3263707351cb125da36fd70a` delivered via the vendor dhcp6c callback (phpsh -> inet6_dhcpc_helper.php) created /var/tmp/pwn_RV-3263707351cb125da36fd70a with uid=0; control with the same value through xmldbc without phpsh stored it verbatim and did not execute; ';' AFTR 2001:db8::1;id > /var/tmp/pwn_ds_RV-3263707351cb125da36fd70a;echo injected into the IPV4.DSLITE.php generated 'ip -6 tunnel add ... remote ...;id > ...' statement and created /var/tmp/pwn_ds_RV-3263707351cb125da36fd70a with uid=0",
+      "poc": "poc/cve-2026-156590.py",
+      "report": "REPORT-CVE-2026-156590.md",
+      "verified_on": "sha256:e658cadc634430567cc4fd0e4286d2ef27cb6ff81f0ff934598accbe4b3f2f6f",
+      "verified_at": "2026-12-22T18:11:53Z",
+      "nonce": "RV-3263707351cb125da36fd70a",
+      "pcap": "evidence/CVE-2026-156590.pcap",
+      "pcap_sha256": "27dc364bee3063e67e686a8d0e5b652e654bab3a83bd4c5757dfe3730098b949",
+      "pcap_packets": 208
+    }
+  ]
+}

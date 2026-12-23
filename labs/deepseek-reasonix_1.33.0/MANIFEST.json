@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "DeepSeek-Reasonix",
+  "version": "1.33.0",
+  "image": {
+    "tag": "deepseek-reasonix:1.33.0",
+    "digest": "sha256:f4c1811ae71cfd8b391176a42b4a3ee4917188ab1ccaa2e4ecc7a7e62c3c0d17",
+    "role": "repro",
+    "tar_sha256": "73694142961c1ead411fea178730132bf8ba6cca95998d4ea8418366716b3d3c",
+    "tar_bytes": 301080064
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156855",
+      "verdict": "PASS",
+      "evidence": "v1.33.0: 恶意 Host/Origin POST /bypass 204 + /submit 202 排队 bash 写命令, 恶意 Host POST /bypass on 204 自动批准后执行 (uid=1000(reasonix), 输出 EXEC-EI-4r6no232nqro79n7p15pqs5o), 恶意 Host GET /history 200 读到含 nonce 的会话; 对照 text/plain POST 415, 1.34.0 同请求全部 421",
+      "title": "CVE-2026-156855 —— DeepSeek-Reasonix 1.33.0 `reasonix serve` DNS 重绑定绕过 CSRF 守卫（Host/Origin 未校验 → /bypass、/submit、/history）（复现报告）",
+      "verified_at": "2026-12-22T19:38:16Z",
+      "nonce": "RV-4e6ab232adeb79a7c15cdf5b",
+      "poc": "poc/cve-2026-156855.py",
+      "report": "REPORT-CVE-2026-156855.md",
+      "pcap": "evidence/CVE-2026-156855.pcap",
+      "pcap_sha256": "a5806ac39ae0f2eb6e9b243760a1c118d147dd551860df8dbee5efe04679e51a",
+      "pcap_packets": 180,
+      "verified_on": "sha256:f4c1811ae71cfd8b391176a42b4a3ee4917188ab1ccaa2e4ecc7a7e62c3c0d17"
+    },
+    {
+      "id": "CVE-2026-156856",
+      "verdict": "PASS",
+      "evidence": "v1.33.0: 恶意 Host 订阅 /events，submit 诱发 write_file(/opt/outside-secret/outside-secret.txt) 预览，SSE ToolDispatch diff 泄漏 OUTSIDE-SECRET-DO-NOT-LEAK-7f3a9c（含旧文件内容）；1.34.0 同调用无 diff 无泄漏、恶意 Host GET /events 421",
+      "title": "CVE-2026-156856 —— DeepSeek-Reasonix 1.33.0 write_file/edit_file/multi_edit Preview() 越界读：工作区外绝对路径内容经 ToolDispatch FileDiff 泄漏（复现报告）",
+      "verified_on": "sha256:f4c1811ae71cfd8b391176a42b4a3ee4917188ab1ccaa2e4ecc7a7e62c3c0d17",
+      "verified_at": "2026-12-22T19:39:15Z",
+      "nonce": "RV-00846234defc38140f14f1fb",
+      "poc": "poc/cve-2026-156856.py",
+      "report": "REPORT-CVE-2026-156856.md",
+      "pcap": "evidence/CVE-2026-156856.pcap",
+      "pcap_sha256": "95f8a9229e820d26f8de9bd23d148dc22dfaa3704d64df641c0f830d062b0724",
+      "pcap_packets": 159,
+      "discovered_from": "CVE-2026-156855"
+    }
+  ]
+}

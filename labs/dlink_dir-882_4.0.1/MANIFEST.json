@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "software": "D-Link DIR-882 A1",
+  "version": "4.0.1",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "dir882_full:4.0.1",
+      "digest": "sha256:4952bc0305d119624a359b2042dfddac23480a6e3fe673a82f9b648f9945616b",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "D-Link",
+        "product": "DIR-882 A1 (MT7621AT, MIPS32 rel2 little-endian, uClibc 1.0.30 userland)",
+        "version": "4.0.1",
+        "filename": "2020.12.19-20.43_DIR_882_MT7621AT_4.0.1_release.bin",
+        "source": "D-Link Russia FTP ftp.dlink.ru /pub/Router/DIR-882/Firmware/2020.12.19-20.43_DIR_882_MT7621AT_4.0.1_release.bin (site not reachable from this host); retrieved from Wayback Machine snapshot https://web.archive.org/web/20260623143308id_/https://ftp.dlink.ru/pub/Router/DIR-882/Firmware/2020.12.19-20.43_DIR_882_MT7621AT_4.0.1_release.bin ; sha256 matches the value stated in the public advisory/gist (https://gist.github.com/wyxstarry/2f473e0146fdc5312197fe0a4713f79e)",
+        "sha256": "8da3d87fe8602d9cd94390359e0a2315f6d61bc5da2f4b412cade955f10352db",
+        "rootfs_sha256": "2849bc7d30a5bf9f029de8e145a68b2a535ee7055c9fa591520583fef1139387",
+        "extraction_tool": "python3 struct parse: uImage header at 0 (name DIR_882_MT7621AT), SquashFS 4.0 (xz) at offset 1835008; work/extract_rootfs.py with PySquashfsImage 0.9.0 (470 dirs, 1820 files, 278 symlinks, 135 device nodes skipped, 0 escaped symlinks)",
+        "modifications": [
+          "Image adds /emu/busybox (x86_64 busybox:musl static from base image) and /emu/{sh,mkdir,rm,touch,ls,date,sleep,cat,chmod,httpd,base64,head,wc,sed,awk,grep,tail,id,env,printf,tr,cut,uname,cp,mv} symlinks; the vendor rootfs (470 dirs, 1820 regular files, 278 symlinks) is kept unmodified, no file removed or trimmed",
+          "Image adds /emu/qemu-mipsel-static (qemu-mipsel 7.2, Debian 1:7.2+dfsg-7+deb12u18+b3, x86_64 static, sha256 695eaf6c502c7e6615199dd8e01979ee43c04f2d74d08bb4eb3534630e56f5ff) to run the original MIPS32-LE vendor binaries (/sbin/tr069); no host binfmt_misc registration, no --privileged/--cap-add/--device/--network host",
+          "Image adds /entrypoint.sh (PID1): recreates a subset of the vendor /sbin/init preinit (creates /tmp/var/{log,run,etc}, /tmp/etc/default, /tmp/config, /tmp/mnt, /tmp/ppp, /tmp/ipsec, /tmp/resolv.conf.d etc., the vendor /var, /etc/config, /etc/passwd, /etc/group, /etc/hosts are symlinks into /tmp), then starts the original /sbin/tr069 via /emu/qemu-mipsel-static -L /, then execs busybox httpd on 80/tcp serving /emu/www",
+          "Image adds /emu/www/index.html and /emu/www/cgi-bin/tr069: harness status page (firmware version, /sbin/tr069 sha256, tr069 log presence/size) used by firmware-verify checks; the CGI only reads the vendor log file, no vendor logic",
+          "DIR882_ARM_GDBSTUB=1 environment switch (optional, default off): starts /sbin/tr069 as '/emu/qemu-mipsel-static -g 12345 -L / /sbin/tr069' so the qemu-user gdbstub listens on TCP 12345; used by the CVE-2026-156833 reproduction PoC to arm the vendor UDP connection-request receive path (see REPORT-CVE-2026-156833.md). With the switch unset the daemon starts normally (no gdbstub)",
+          "Image is FROM scratch: only /emu/*, /entrypoint.sh are added; /dev, /proc, /sys and /etc/{hosts,hostname,resolv.conf} are supplied by Docker at runtime and shadow the same paths of the rootfs"
+        ],
+        "requested_version": "4.0.1",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mips (MIPS32 rel2 little-endian, MT7621AT, uClibc 1.0.30)",
+        "limitations": [
+          "qemu-user user-mode emulation, not a full-system emulation: no guest kernel, no device tree, no kernel modules (MT7621 wireless/switch/PPPoE/NAT/hw acceleration unavailable)",
+          "No MTD/flash partitions: the vendor /etc/config, /etc/passwd, /etc/group, /etc/hosts are symlinks into /tmp which vendor init populates; this image only creates the minimal empty /tmp directory structure, the device configuration database (dm.bin/default config) is not restored",
+          "The vendor D-Link 'deuteron' service/config manager (dmsd/dsysinit/dwatcher) is NOT started: under qemu-user it creates the /var/run/dmsd.sock etc. files but no listening socket appears in /proc/net/unix, so tr069's config query fails ('TR069_ConfigGet: Error receive') and tr069 stays in its unprovisioned retry loop ('network down!!', 'Attempt to connect was failed, waiting 10 sec'); it never opens the TR-069 UDP/TCP ConnectionRequest listener by itself",
+          "Because the CPE cannot be provisioned (no ACS, no STUN server, no served config DB), the CVE-2026-156833 reproduction arms the vendor receive path with the qemu-user gdbstub (DIR882_ARM_GDBSTUB=1): socket(AF_INET,SOCK_DGRAM)+bind(0.0.0.0:17547) are created inside the original tr069 process by calling the vendor uClibc libc functions, the FUN_0046e108 context struct is placed in .bss and the original FUN_0046e108 (recv -> FUN_0046d1b0 -> stun_udp_conn_req_handle) is entered; the malicious datagram itself arrives over a real UDP socket. This is NOT the natural ACS-provisioned path (TR-069 Annex G / STUN) and the ACS/STUN protocol exchange is not exercised",
+          "No network interfaces/route/firewall/NAT/STUN/ACS services, no dhcp client, no PPP, no dnsmasq, no dropbear; only the original /sbin/tr069 (optionally) and the busybox httpd status harness run",
+          "Container processes run as root; no persistent volume (container recreation returns to the boot state; /tmp is recreated at boot)",
+          "The vendor init scripts (/sbin/init, /sbin/d_init, /etc/init.d/*) are not executed; /entrypoint.sh reproduces only the /tmp directory setup and starts /sbin/tr069 directly"
+        ]
+      },
+      "checks": [
+        {
+          "name": "status-page",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "D-Link DIR-882 A1 firmware 4.0.1"
+        },
+        {
+          "name": "status-tr069-sha256",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "cdcd6f9025a25dea67c722bc1cad191781c99e73055b677a57bab0a88178556a"
+        },
+        {
+          "name": "status-cgi-tr069",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/tr069",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "firmware_version=4.0.1"
+        },
+        {
+          "name": "status-tr069-log-present",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/tr069",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "tr069_log_present=yes"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "4e61261f3d8a5577defeef82f9ab044d1d340a3cb981a5796d32234b04717001",
+      "tar_bytes": 54586368,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:4952bc0305d119624a359b2042dfddac23480a6e3fe673a82f9b648f9945616b",
+        "verified_at": "2026-12-22T19:23:54Z",
+        "checks_total": 5,
+        "checks_passed": 5,
+        "results": [
+          {
+            "name": "status-page",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "status-tr069-sha256",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "status-cgi-tr069",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "status-tr069-log-present",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156833",
+      "verdict": "PASS",
+      "evidence": "tr069 SIGSEGV at pc=0x41414141/ra=0x41414141 after UDP \"GET <2000B> HTTP/1.1\" datagram (nonce RV-a85c46e9995a02de314d0adb); benign GET / handled normally (returned to 0x473680)",
+      "title": "CVE-2026-156833 —— D-Link DIR-882 A1 4.0.1 /sbin/tr069 UDP connection-request 栈缓冲区溢出（复现报告）",
+      "verified_on": "sha256:4952bc0305d119624a359b2042dfddac23480a6e3fe673a82f9b648f9945616b",
+      "poc": "poc/cve-2026-156833.py",
+      "report": "REPORT-CVE-2026-156833.md",
+      "verified_at": "2026-12-22T19:19:29Z",
+      "nonce": "RV-a85c46e9995a02de314d0adb",
+      "pcap": "evidence/CVE-2026-156833.pcap",
+      "pcap_sha256": "15b463d05fdefd652affa83f738a754d10b050e0942a40b496d0f0d9af8afc54",
+      "pcap_packets": 2
+    }
+  ]
+}

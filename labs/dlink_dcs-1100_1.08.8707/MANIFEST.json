@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "software": "D-Link DCS-1100L / DCS-1130L",
+  "version": "1.08.8707",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "dcs1100_full:1.08.8707",
+      "digest": "sha256:45762a0e3cf140b3d3fa397b9e6c733ce145fab4baf0362ad23fea9be42a3887",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "D-Link",
+        "product": "DCS-1100 Rev.A (sold as DCS-1100L; same image also targets DCS-1130L; ARM EABI5 / uClibc 0.9.28 userland)",
+        "version": "1.08.8707",
+        "filename": "DCS-1100L_DCS-1130L_1.08_8707.bin",
+        "source": "Softpedia mirror of 'D-Link DCS-1100 RevA1 IP Camera Firmware 1.08.8707' (https://drivers.softpedia.com/get/FIRMWARE/D-Link/D-Link-DCS-1100-RevA1-IP-Camera-Firmware-1-08-8707.shtml -> us.softpedia-secure-download.com DCS-1100_REVA_FIRMWARE_1.08.8707.ZIP, sha256 cacbd78ffdbd2d8cd87f1b9e25cd9fd5716800d5ee45d3e3a9a048ad839230e7); D-Link legacy server legacyfiles.us.dlink.com/DCS-1100/REVA/FIRMWARE/ did not answer from this host; extracted image sha256 equals the 1.08.8707 image sha256 stated in the advisory",
+        "sha256": "b472a423b7aa20855fa0b5ebd2508e337fb933c67e43630f3aba196bf5fe1c57",
+        "rootfs_sha256": "37d08fb85f57474f25b595996ef6ef6f71e3e2ac348630b8f240470e59e453ae",
+        "extraction_tool": "python3 struct parse of the D-Link/Alphanetworks image (shell header, payload after the '=== Firmware Boundary ===' line 104) -> CramFS 4.0 image at payload offset 1069664 (0x105200), size 6082560, flags 0x3, signature 'Compressed ROMFS' -> work/extract_cramfs.py (minimal cramfs reader per Linux fs/cramfs: 61 dirs, 509 files, 576 symlinks)",
+        "modifications": [
+          "镜像内加入 /emu/busybox 与 /emu/{sh,mkdir,rm,touch,ls,date,sleep,cat,chmod,base64,head,wc,sed,awk,grep,tail,id,env,printf,tr,cut,uname,cp,mv,dirname,basename,md5sum,od,dd,true,false} 符号链接（x86_64 busybox:musl 1.38.0 静态，来自 docker.1ms.run/library/busybox:musl）；rootfs 内 509 个普通文件、576 个符号链接、61 个目录保持原厂内容，未删除或裁剪任何文件",
+          "镜像内加入 /emu/qemu-arm-static（qemu-arm 7.2.0 / Debian 1:7.2+dfsg-1~bpo11+2，x86_64 静态，sha256 9f07762a3cd0f8a199cb5471a92402a4765f8e2fcb7fe91a87ee75da9616a806），用于运行原厂 ARM uClibc 二进制 /sbin/lighttpd 及 CGI 调用的原厂 ARM 工具（urlDecode、formData、tdb、pibinfo 等）",
+          "镜像内加入 /emu/bin/：x86_64 busybox applet 符号链接；entrypoint 启动时为 /bin /sbin /usr/bin /usr/sbin 下每个未被覆盖的原厂 ARM ELF 生成 x86 包装脚本 /emu/bin/<name>（exec /emu/qemu-arm-static -0 <name> <path> \"$@\"）；并加入 /emu/bin/cgiwrap（x86 busybox sh 脚本）。原因：无 binfmt_misc 时 qemu-user 无法嵌套 execve ARM 二进制（宿主内核返回 ENOEXEC），因此原厂 lighttpd 直接 exec 原厂 #!/bin/sh CGI（/bin/sh 是 ARM uClibc busybox）会 ENOEXEC",
+          "修改 /etc/lighttpd/lighttpd.conf 一行：cgi.assign 从 ( \".cgi\" => \"\" ) 改为 ( \".cgi\" => \"/emu/bin/cgiwrap\" )。cgiwrap 以 x86 busybox ash 运行未改动的原厂 CGI 脚本文本（cd 到脚本目录、保留 lighttpd 给出的 CGI 环境变量、PATH 前置 /emu/bin），原厂脚本调用的 ARM 工具经 /emu/bin shim 由 qemu-arm-static 执行原厂二进制。rootfs 其余 1000+ 文件（含 /var/www、/etc/db/dbinput.db、/etc/lighttpd/*、全部 CGI 脚本与二进制）未修改",
+          "新增 /entrypoint.sh（PID1 手写启动）：建立 /tmp /var/run /var/log /var/lock 等运行目录；按原厂 /etc/rc.d/init.d/lighttpd.sh 的 setupAdmin() 生成 /tmp/lighttpd-htdigest.user（出厂账号 admin、空口令、model DCS-1100L，即 admin:DCS-1100L / admin:nipca / admin:onvif 的 md5 摘要）；按 lighttpd.sh 的 setupAuth()/start() 写出 /tmp/lighttpd-inc.conf（出厂默认：server.document-root=/var/www、server.port=80、auth.require 表：/config/ /cht/admin/ /eng/admin/ /cgi/admin/ 要求 basic user=admin，/cgi/ /audio/ /dev/ /cht/ /m/ /eng/ /users/ /upnp/ 要求 valid-user，LiveAuth_byte=1），随后 cd /tmp、PREFIX=、LD_LIBRARY_PATH=/lib 并 exec /sbin/lighttpd -f /etc/lighttpd/lighttpd.conf -m /lib -D；不执行原厂 rcS 的其余守护进程",
+          "镜像 FROM scratch，仅加入 /emu/* 与 /entrypoint.sh；容器运行时 /dev、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf} 由 Docker 挂载并覆盖 rootfs 同名路径"
+        ],
+        "requested_version": "1.08.8707",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "arm (ARMv7 EABI5, uClibc 0.9.28)",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机仿真：无 guest 内核、无设备树、无内核模块（摄像头传感器/视频编码/音频/PTZ/网络驱动均无）",
+          "无 MTD/PIB 分区与被保护 NOR（本镜像只有 rootfs；原厂 tdb / pibinfo 依赖的数据库/NOR 设备不可用，因此 CGI 的 onDumpXml 里版本/型号等 json/xml 字段为空，tdb set/get 也基本失败）",
+          "只启动原厂 Web 服务器 /sbin/lighttpd（qemu-user 运行）；原厂其它守护进程（recorderd、rtspd、rtpd、eventd、finderd、mydlink、ddns、upnp、motion、watchdog 等）均未启动；/var/www/index.html 等静态页与 /cgi /config /users CGI 可用",
+          "qemu-user 在没有 binfmt_misc 时无法嵌套 execve ARM 二进制：原厂 CGI 脚本用 x86 busybox ash 执行（经 cgiwrap，见 modifications），原厂 ARM 工具经 /emu/bin shim 由 qemu-arm-static 运行；原厂业务用到的 ARM busybox applet（如 xmlEncode）没有被 x86 busybox 同类名替换时会失败；CGI 脚本里绝对路径的 /bin/date 会失败（仅让 Last-Modified 头为空，不影响漏洞路径）",
+          "原厂 lighttpd.sh 动态生成的 /tmp/lighttpd-inc.conf 与 /tmp/lighttpd-htdigest.user 在 entrypoint 里按出厂默认值复刻（LiveAuth_byte=1 来自公告描述；实际 PIB 值在本镜像不可读）；设备上这两份文件由 lighttpd.sh 读 tdb 生成",
+          "lighttpd 的 cgi.assign 一行被改为 /emu/bin/cgiwrap（见 modifications）；这是本镜像对原厂 /etc/lighttpd/lighttpd.conf 的唯一改动",
+          "容器运行时挂载 /dev (无 /dev/norchar2 等厂商设备节点)、/proc、/sys 与 /etc/{hosts,hostname,resolv.conf}；容器内进程以 root 运行（与原厂 lighttpd 不以 server.username 降权一致）",
+          "无持久化卷：容器重启/重建后 /tmp 清空，htdigest/inc 配置由 entrypoint 重新生成，/var/www 上的 marker 文件保留在容器可写层直到重建（原厂 /var/www 在 cramfs 上只读，注入命令写 /tmp 更贴近设备；PoC 写 /var/www 是为了让结果可经 HTTP 读回）"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-index",
+          "protocol": "http",
+          "port": 80,
+          "path": "/index.html",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "Checking Language"
+        },
+        {
+          "name": "cgi-logout-auth-required",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi/logout.cgi",
+          "method": "GET",
+          "expect_code": 401
+        },
+        {
+          "name": "config-auth-required",
+          "protocol": "http",
+          "port": 80,
+          "path": "/config/httpport.cgi",
+          "method": "GET",
+          "expect_code": 401
+        },
+        {
+          "name": "cgi-logout-admin",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi/logout.cgi",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Basic YWRtaW46"
+          },
+          "expect_code": 200,
+          "expect_body": "logout.xsl"
+        },
+        {
+          "name": "cgi-logout-admin-xml",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi/logout.cgi",
+          "method": "GET",
+          "headers": {
+            "Authorization": "Basic YWRtaW46"
+          },
+          "expect_code": 200,
+          "expect_body": "<root>"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "5d925eed883bbdd015d579b550b1ac008bbc7199bcfd69a2c010772b50413c36",
+      "tar_bytes": 24076288,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:45762a0e3cf140b3d3fa397b9e6c733ce145fab4baf0362ad23fea9be42a3887",
+        "verified_at": "2026-12-22T18:20:54Z",
+        "checks_total": 6,
+        "checks_passed": 6,
+        "results": [
+          {
+            "name": "web-index",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-logout-auth-required",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 401"
+          },
+          {
+            "name": "config-auth-required",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 401"
+          },
+          {
+            "name": "cgi-logout-admin",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-logout-admin-xml",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156591",
+      "title": "D-Link DCS-1100L / DCS-1130L 1.08.8707 shell-CGI eval command injection (QUERY_STRING / POST form)",
+      "verdict": "PASS",
+      "evidence": "CVE-2026-156591 reproduced on D-Link DCS-1100L/DCS-1130L 1.08.8707 firmware image: with the factory admin account (admin:<empty>, HTTP Basic) GET /cgi/logout.cgi?x=$(id > /var/www/mark_RV-d233acf59fb2ae81ee0f3d27) and POST /config/httpport.cgi body x=$(id > /var/www/post_RV-d233acf59fb2ae81ee0f3d27) executed as root (GET /mark_RV-d233acf59fb2ae81ee0f3d27 and /post_RV-d233acf59fb2ae81ee0f3d27 return 'uid=0 gid=0 groups=0'); without credentials both endpoints return 401 and create no marker",
+      "poc": "poc/cve-2026-156591.py",
+      "report": "REPORT-CVE-2026-156591.md",
+      "verified_on": "sha256:45762a0e3cf140b3d3fa397b9e6c733ce145fab4baf0362ad23fea9be42a3887",
+      "verified_at": "2026-12-22T18:21:25Z",
+      "nonce": "RV-d233acf59fb2ae81ee0f3d27",
+      "pcap": "evidence/CVE-2026-156591.pcap",
+      "pcap_sha256": "a196e5f3c6220b01792bc51bea39dd8a3f5544b49718f84e6cfbfdb37b7ffd75",
+      "pcap_packets": 148
+    }
+  ]
+}
