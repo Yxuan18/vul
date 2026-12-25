@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Twenty CRM",
+  "version": "2.73.0",
+  "image": {
+    "tag": "twenty:2.73.0",
+    "digest": "sha256:7145dca6640f824ffdb94dea632154871cdd048769f7b4cbb331937d65a16d15",
+    "role": "repro",
+    "tar_sha256": "db995730fa4fbd2d0e3aec9e7008ad70a33c3f65dda2334f84a28ed86d56d186",
+    "tar_bytes": 1307849216
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158336",
+      "title": "Twenty CRM < 2.74.0 工作区邀请劫持：未验证邮箱注册即泄露 personalInviteToken 并以邀请角色加入工作区",
+      "verdict": "PASS",
+      "evidence": "personalInviteToken leaked by signUp/signIn/currentUser (49b501090d036e...); signUpInWorkspace(token) and password sign-in both joined workspace 4f6dbb0e-463b-4bec-aac9-c239dcb72de5 as role Admin (01a2a639-c328-77e9-b289-4efd8faf4997); outsider controls denied",
+      "poc": "poc/cve-2026-158336.py",
+      "report": "REPORT-CVE-2026-158336.md",
+      "verified_on": "sha256:7145dca6640f824ffdb94dea632154871cdd048769f7b4cbb331937d65a16d15",
+      "pcap": "evidence/CVE-2026-158336.pcap",
+      "pcap_sha256": "d478e29d3f0eefae27c11d30a43e65cbc53dd8d7db8675ef34d3ebf44171afeb",
+      "pcap_packets": 271,
+      "verified_at": "2026-12-24T04:05:35Z",
+      "nonce": "RV-799fada36eeeb5d107064b1a"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-158241.pcap	4d7c22e80b743f3cd297106bd491313735facc7dd95f2d05747346c0a66ccd80	174	lo	tcp port 28080 or tcp port 28081 or tcp port 28082	2026-12-23T17:42:10Z	2026-12-23T17:42:14Z	rv-CVE-2026-158241-1798047730-1564719	RV-ef6921342a7231b335b4364b

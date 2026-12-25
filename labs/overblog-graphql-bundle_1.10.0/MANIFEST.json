@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "overblog/graphql-bundle",
+  "version": "1.10.0",
+  "image": {
+    "tag": "overblog-graphql-bundle:1.10.0",
+    "digest": "sha256:b6ba0f5f7c90f407a44f0f6490c8ad45fc0e4dfa8dc2934adb0662e9c2a18d7e",
+    "role": "repro",
+    "tar_sha256": "ef724c48f24f3fe0ff849bdccb331e0d0bf1267e68eced4426c283add09010b2",
+    "tar_bytes": 569001984
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158282",
+      "title": "overblog/graphql-bundle < 1.11.0 AccessResolver::processFilter() 非严格模式下把 hasAccess() 返回的 Promise 当真值，绕过异步访问策略泄露受保护标量/列表项/连接边",
+      "verdict": "PASS",
+      "evidence": "overblog/graphql-bundle 1.10.0 (same Symfony app): AccessResolver::processFilter() keeps protected values when promised access resolves false - viewer.email=alice@acme.internal, viewer.apiToken=tok_viewer_9f3c2f158282, list secrets sec-1(sk_live_51H8xQ2eZvKYlo2C158282)/sec-3(AKIAIOSFODNN7EXAMPLE158282), connection edges sec-1/sec-3; fixed 1.11.0 denies the same queries (null + 'Access denied to this field.'); static access:false, strict-mode promise-false and sync object access controls denied on both",
+      "poc": "poc/cve-2026-158282.py",
+      "report": "REPORT-CVE-2026-158282.md",
+      "verified_on": "sha256:b6ba0f5f7c90f407a44f0f6490c8ad45fc0e4dfa8dc2934adb0662e9c2a18d7e",
+      "verified_at": "2026-12-24T03:13:35Z",
+      "nonce": "RV-28d5aba6f2a366fd6db3e818",
+      "pcap": "evidence/CVE-2026-158282.pcap",
+      "pcap_sha256": "849141f85d4e99dc1a99245b600ccf8c8fcb677b3d959fd83e2a7f082205985d",
+      "pcap_packets": 144
+    },
+    {
+      "id": "CVE-2026-158283",
+      "title": "overblog/graphql-bundle < 1.11.0 GraphController::createResponse() 允许 GET 请求执行 GraphQL mutation，构成 CSRF（顶层 GET 导航在受害者会话下改数据）",
+      "verdict": "PASS",
+      "evidence": "overblog/graphql-bundle 1.10.0 GraphController::createResponse() executes a GraphQL mutation received over GET: GET /?query=mutation{updateDisplayName(name:\"csrf-158283-RV-6410e06eb\")} (session cookie 'PHPSESSID=victim-session-158283', Referer attacker page) returned HTTP 200 and changed profile.displayName to csrf-158283-RV-6410e06eb (updatedVia=GET); fixed 1.11.0 rejects the same GET mutation with HTTP 405 'Can only perform a mutation operation from a POST request.' and leaves state unchanged while POST mutations and GET queries still work",
+      "poc": "poc/cve-2026-158283.py",
+      "report": "REPORT-CVE-2026-158283.md",
+      "verified_on": "sha256:b6ba0f5f7c90f407a44f0f6490c8ad45fc0e4dfa8dc2934adb0662e9c2a18d7e",
+      "discovered_from": "CVE-2026-158282",
+      "verified_at": "2026-12-24T03:13:41Z",
+      "nonce": "RV-6410e06eb62671e4238c760f",
+      "pcap": "evidence/CVE-2026-158283.pcap",
+      "pcap_sha256": "9e1178db5084c3de6e0e5e28cc7b9bd387a87628b106ad04feef2dc4c7d8e5f7",
+      "pcap_packets": 156
+    }
+  ]
+}

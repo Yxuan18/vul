@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "serverless-aws-static-file-handler",
+  "version": "5.0.3",
+  "image": {
+    "tag": "serverless-aws-static-file-handler:5.0.3",
+    "digest": "sha256:77ad66e427c5b2c2d95fead96cdbe6810aa74081bfbaa69ec47c480f0431fec3",
+    "role": "repro",
+    "tar_sha256": "c1c64969147f81705ddac770bd9bde2b283e8ea0dc776251c95e0460e0517975",
+    "tar_bytes": 234918400
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158273",
+      "title": "serverless-aws-static-file-handler < 5.0.4：StaticFileHandler.get() 把请求路径拼接到 clientFilesPath 前无 containment 检查，未认证攻击者用 ../ 路径遍历读取 Lambda 可访问的文件（应用源码与打包 secrets）",
+      "verdict": "PASS",
+      "evidence": "serverless-aws-static-file-handler 5.0.3 的 StaticFileHandler.get() 在 /../secret.txt、/../.env、/../config/prod-secrets.json、/../src/server.js、/../../../../etc/passwd 上均返回 200 并回显 docroot 外内容（TRAVERSAL-PROOF / ENV-DB-PASSWORD-PROOF / CONFIG-APIKEY-PROOF / 应用源码 / root:x:0:0）；对照：/index.html 正常 200、/nope.html 404、5.0.4 修复版对同样遍历路径 404 且不泄露、5.0.4 正常静态文件仍 200",
+      "poc": "poc/cve-2026-158273.py",
+      "report": "REPORT-CVE-2026-158273.md",
+      "verified_on": "sha256:77ad66e427c5b2c2d95fead96cdbe6810aa74081bfbaa69ec47c480f0431fec3",
+      "verified_at": "2026-12-23T19:33:38Z",
+      "nonce": "RV-10cc995795fb09184802b558",
+      "pcap": "evidence/CVE-2026-158273.pcap",
+      "pcap_sha256": "cc159a8a31ee3e6506d0d47a7b9c22abbf6c232892d716df73e790c4c7e3684a",
+      "pcap_packets": 100
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "software": "TOTOLINK N350RT",
+  "version": "9.3.5u.6469",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "n350rt_full:9.3.5u.6469",
+      "digest": "sha256:fe9ec9c4455e1f2bc11bf643fbeba02e8d089ff9f04c342423ee66991c45bced",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "TOTOLINK",
+        "product": "N350RT (hardware model C8351R / IP04423; MediaTek MT7628NN, MIPS32r2 LE, uClibc 0.9.33.2)",
+        "version": "9.3.5u.6469_B20251023",
+        "filename": "TOTOLINK_C8351R_N350RT_IP04423_MT7628NN_SPI_4M32M_V9.3.5u.6469_B20251023_ALL.web",
+        "source": "https://www.totolink.vn/product/n350rt.html -> Firmware -> N350RT_V9.3.5u.6469_EN.zip (containing C8351R_N350RT_V9.3.5u.6469_Upgrade_B202603201832.exe, a PyInstaller one-file Windows upgrade tool embedding the .web firmware image as a zlib stream at offset 0x1f340c)",
+        "sha256": "3a1c229b224b6781025b17ed5ebfadbce0e361bffc44cfd0a6e3967178d02ab5",
+        "rootfs_sha256": "9b3e1b42b0b02735a729902a1bbfee3124536595a37f8ea88cdd2873982b2d23",
+        "extraction_tool": "Python 3 zlib stream carve of the PyInstaller archive to recover the .web image (3,862,087 bytes); squashfs 4.0 (xz) carved at .web offset 0xfef30 (2,817,815 bytes); work/tools/extract_rootfs.py using PySquashfsImage 0.9.0 (preserves file modes and symlink targets); 80 directories, 470 regular files, 216 symlinks",
+        "modifications": [
+          "Added /emu/busybox (x86_64 static busybox 1.38.0-3+b2 from Debian busybox-static, sha256 7608fb9732b11e9cd0f7cdeaa537ca61a4991907b83b2fdf6fcdcb577f07d932) plus 44 /emu/<applet> symlinks (sh, ash, mkdir, ls, cat, sed, awk, ...) used only by /entrypoint.sh and by the lighttpd CGI wrapper; original /bin/sh and /bin/ash symlinks retargeted to /emu/busybox because MIPS uClibc ELFs cannot be execve()d without host binfmt registration (intentionally not registered)",
+          "Added /emu/qemu-mipsel-static (qemu-user 7.2.22, Debian qemu-user-static 7.2+dfsg-7+deb12u18+b3, x86_64 static, sha256 695eaf6c502c7e6615199dd8e01979ee43c04f2d74d08bb4eb3534630e56f5ff) which executes the vendor MIPS LE binaries (lighttpd, cstecgi.cgi) in user mode; no host binfmt, no --privileged/--cap-add/--device/--network host",
+          "Added /lib/libnvram_hook.so (self-built freestanding MIPS LE uClibc-compatible shared object, zig 0.17.1 cc -target mipsel-linux-musleabi -nostdlib -fPIC -shared -ffreestanding, sha256 25a34661b4a39ab41877af04bd902955c69eaa3a008a648eee6d14eb45d22987) which implements the nvram_get/nvram_safe_get/nvram_set/... symbols of the original /lib/libshared.so against a NUL-separated key=value file /var/nvram.db, because the original library reads/writes the physical flash MTD via /dev/nvram ioctls that do not exist in a container; linked via patchelf --add-needed libnvram_hook.so (first DT_NEEDED) into /www/cgi-bin/cstecgi.cgi (sha256 e518a0b0... -> c6fd1e97...), /usr/sbin/nvram (5c8f4180... -> 0e5dbbb1...) and /usr/sbin/custom_info_to_nvram (2abdb9f6... -> bffeeddc...); all other original binaries (including /usr/sbin/lighttpd, sha256 bb0ee32b...) are untouched",
+          "Added /nvram_defaults.txt: the 734 factory NVRAM entries extracted from /lib/libshared.so router_defaults/tables_defaults tables and post-processed with the vendor /etc_ro/custom.conf via custom_info_to_nvram logic (sha256 60470bff44c5bebe6ca159d7b14c316b6fa1047677ac799533fb550089a8a983); copied to /var/nvram.db by entrypoint at every start (factory defaults include http_username=admin, http_passwd=admin, lan_ipaddr=192.168.0.1, cookie_key=0, ntp_server0/1/2=pool.ntp.org/cn.pool.ntp.org/europe.pool.ntp.org)",
+          "Added /entrypoint.sh (PID1, 1656 bytes, sha256 ee3d789089676df17f7a5edd33ed4dde7ca938190209dd10ec3c2bd3da620e2d): creates the /var and /tmp subdirectories the vendor init scripts would create, links /etc_ro files into /etc, writes /etc/ld.so.cache from /etc_ro, copies /nvram_defaults.txt to /var/nvram.db, removes /var/kkkkkk, generates /tmp/lighttpd.conf from the vendor /lighttp/lighttpd.conf (only cgi.assign and PATH are adapted to run under qemu-user), and then execs /emu/qemu-mipsel-static /usr/sbin/lighttpd -D -f /tmp/lighttpd.conf on port 80",
+          "Image is FROM scratch and only adds /emu/*, /lib/libnvram_hook.so, /nvram_defaults.txt and /entrypoint.sh; the original rootfs (all 470 files + 216 symlinks, incl. /www/cgi-bin/cstecgi.cgi, /usr/sbin/lighttpd, /lib/libshared.so, /etc_ro/custom.conf) is kept unmodified and uncropped; /dev, /proc, /sys and /etc/{hosts,hostname,resolv.conf} are bind-mounted by Docker at run time"
+        ],
+        "requested_version": "9.3.5u.6466_B20250825",
+        "fallback": true,
+        "fallback_reason": "The requested versions 9.3.5u.6466_B20250825 and 9.3.5u.6468_84ad6c0_B20250827 are no longer on the vendor download center: https://www.totolink.vn/product/n350rt.html lists only 9.3.5u.5812, 9.3.5u.6095 and the newest 9.3.5u.6469, direct requests for plausible 6466/6468 file names fall through to the site 404 page (HTTP 302), archive.org was unreachable and public search/GitHub only cite the 6466 file name without a mirror. The newest available firmware of the same product and branch (V9.3.5u.6469_B20251023) was used instead; static disassembly confirms all three vulnerable code paths (dispatcher /var/kkkkkk bypass, setPasswordCfg strcpy and loginAuth strcpy, getNtpCfg sprintf overrun) are present in this build, and all three were dynamically reproduced.",
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mipsel",
+        "limitations": [
+          "With qemu-user emulation, this is not whole-system emulation: there is no guest kernel, no bootloader, no device tree, no MT7628NN Wi-Fi/switch/USB drivers and no kernel modules",
+          "There is no MTD flash and no /dev/nvram: the vendor NVRAM ioctl interface (libshared.so, 0x28/0x1e/0xa/0x14/0x18) is emulated by /lib/libnvram_hook.so backed by a container-local NUL-separated file /var/nvram.db initialised with the 734 factory defaults from libshared.so + custom.conf (equivalent to vendor custom_info_to_nvram on first boot)",
+          "Only the vendor web stack (/usr/sbin/lighttpd + /www/cgi-bin/cstecgi.cgi) is started by /entrypoint.sh; the other vendor daemons of /etc/init.d (udhcpd, dnsmasq, telnetd, upnpd, igmp, ...) are not run, so network/interface/statistics handlers may fail or return defaults. The reproduced vulnerabilities only involve the CGI dispatcher and NVRAM-backed handlers",
+          "No radio, no Ethernet ports, no hardware ioctl/watchdog/LED; portLinkStatus, uptime and similar fields are qemu/host derived (the uptime value is read from /proc/uptime of the container)",
+          "Docker mounts /dev, /proc, /sys and /etc/{hosts,hostname,resolv.conf} over the rootfs paths; the emulated processes run as root inside the container",
+          "The vendor lighttpd configuration uses cgi.assign to launch CGI via /emu/qemu-mipsel-static (and .sh via /emu/busybox); PATH is set to /emu:/usr/sbin:/usr/bin:/sbin:/bin in the generated /tmp/lighttpd.conf; the vendor config itself (/lighttp/lighttpd.conf) is unmodified in the image and is only adapted at runtime",
+          "Not persistent: /var (a tmpfs-like directory in the image) and /tmp live inside the container; every container start re-creates /var/nvram.db from /nvram_defaults.txt and removes /var/kkkkkk, so state returns to factory defaults on restart (the 158535 chain therefore starts from the factory admin/admin password and sets it to empty via setPasswordCfg)",
+          "Weak default credentials admin/admin (factory nvram defaults); lighttpd listens on container port 80 and is published only on 127.0.0.1 by the documented run command. NEVER expose this emulation to the public Internet or to untrusted networks",
+          "The vendor notify_rc() path writes /tmp/rc_notification/* and sends SIGUSR1 to lighttpd, which makes the emulated lighttpd do a graceful self-restart; the PoCs retry requests for up to a few seconds to tolerate this"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-root",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "login.html"
+        },
+        {
+          "name": "web-login-page",
+          "protocol": "http",
+          "port": 80,
+          "path": "/login.html",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "login"
+        },
+        {
+          "name": "cgi-auth-required",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"getLanCfg\"}",
+          "expect_code": 200,
+          "expect_body": "token invalid"
+        },
+        {
+          "name": "cgi-getinitcfg-whitelisted",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"getInitCfg\"}",
+          "expect_code": 200,
+          "expect_body": "V9.3.5u.6469"
+        },
+        {
+          "name": "cgi-sysstatus-whitelisted",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cgi-bin/cstecgi.cgi",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"topicurl\":\"getSysStatusCfg\"}",
+          "expect_code": 200,
+          "expect_body": "hardModel"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:fe9ec9c4455e1f2bc11bf643fbeba02e8d089ff9f04c342423ee66991c45bced",
+        "verified_at": "2026-12-23T16:49:43Z",
+        "checks_total": 6,
+        "checks_passed": 6,
+        "results": [
+          {
+            "name": "web-root",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "web-login-page",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-auth-required",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-getinitcfg-whitelisted",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cgi-sysstatus-whitelisted",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      },
+      "tar_sha256": "ba54cabeca9c919774b3ff9e04b3d50a0cb11b4b4c5afcf26dd8d1d84ccd1ef1",
+      "tar_bytes": 22626816
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-158535",
+      "verdict": "PASS",
+      "evidence": "未认证 getLanCfg: 之前 {'errcode':-1,'errmsg':'token invalid'} -> 之后返回 lanIp=192.168.0.1 等配置; getInitCfg 在 http_passwd 为空时创建 /var/kkkkkk（getLanCfg/getWanCfg 无 token 均成功, 改口令后仍成功）",
+      "verified_on": "sha256:fe9ec9c4455e1f2bc11bf643fbeba02e8d089ff9f04c342423ee66991c45bced",
+      "poc": "poc/cve-2026-158535.py",
+      "verified_at": "2026-12-23T16:52:09Z",
+      "nonce": "RV-40442f27a59059e2e567075c",
+      "pcap": "evidence/CVE-2026-158535.pcap",
+      "pcap_sha256": "3466c5848daedaffe7a732d6927840cf298206e6f1aa8ebc4f090b7cbf638b19",
+      "pcap_packets": 96,
+      "title": "CVE-2026-158535 —— TOTOLINK N350RT 9.3.5u.6469 cstecgi.cgi 请求分发器 /var/kkkkkk 条件导致未认证访问（复现报告）",
+      "report": "REPORT-CVE-2026-158535.md"
+    },
+    {
+      "id": "CVE-2026-158533",
+      "verdict": "PASS",
+      "evidence": "setPasswordCfg 存入 600 字节 http_passwd 后，未认证 loginAuth 触发 strcpy 溢出，CGI 崩溃（lighttpd HTTP 500 + 日志 'CGI pid ... died with signal 11'）；对照组同请求为正常 JSON",
+      "verified_on": "sha256:fe9ec9c4455e1f2bc11bf643fbeba02e8d089ff9f04c342423ee66991c45bced",
+      "poc": "poc/cve-2026-158533.py",
+      "verified_at": "2026-12-23T16:52:19Z",
+      "nonce": "RV-00de4cea5e741aced9a9e22e",
+      "pcap": "evidence/CVE-2026-158533.pcap",
+      "pcap_sha256": "d635072a4fe5ad871d3b9bf5cc8efd6744cfa27ff58945d41782dde2a8ff2019",
+      "pcap_packets": 70,
+      "title": "CVE-2026-158533 —— TOTOLINK N350RT 9.3.5u.6469 setPasswordCfg 存储超长 admpass 导致 loginAuth 栈溢出（复现报告）",
+      "report": "REPORT-CVE-2026-158533.md"
+    },
+    {
+      "id": "CVE-2026-158534",
+      "verdict": "PASS",
+      "evidence": "setNtpCfg 存入 63+63+63 字节 ntp_server0..2 后，getNtpCfg 的 sprintf(191B->128B 栈缓冲) 触发越界写，CGI 崩溃（lighttpd HTTP 500 + 日志 'CGI pid ... died with signal 11'）；对照组同请求正常返回 JSON",
+      "verified_on": "sha256:fe9ec9c4455e1f2bc11bf643fbeba02e8d089ff9f04c342423ee66991c45bced",
+      "verified_at": "2026-12-23T16:52:28Z",
+      "nonce": "RV-fed0438cfe2099b9e1c41fa4",
+      "poc": "poc/cve-2026-158534.py",
+      "pcap": "evidence/CVE-2026-158534.pcap",
+      "pcap_sha256": "e79aac8af28a6e1ef718dd3fd4a7c8e94ac71dfb8e8375dd8f64d6815ee2472a",
+      "pcap_packets": 60,
+      "title": "CVE-2026-158534 —— TOTOLINK N350RT 9.3.5u.6469 getNtpCfg 的 server 字段 sprintf 越界写（复现报告）",
+      "report": "REPORT-CVE-2026-158534.md"
+    }
+  ]
+}

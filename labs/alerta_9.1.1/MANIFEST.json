@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Alerta",
+  "version": "9.1.1",
+  "image": {
+    "tag": "alerta:9.1.1",
+    "digest": "sha256:7d2fb17f11e538495ce788bd25231e0b335ced90c013cd70e4719375fe06c37c",
+    "role": "repro",
+    "tar_sha256": "845647c3d161ef8706ce9da55c9050e1336172c46876aefa9963ce369af084e2",
+    "tar_bytes": 638545920
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158241",
+      "title": "Alerta < 9.1.2 builds password reset links from the client Referer header, letting unauthenticated attackers poison reset e-mails and take over accounts including administrators",
+      "verdict": "PASS",
+      "evidence": "alerta 9.1.1 POST /auth/forgot with Referer http://attacker.example e-mailed a valid reset link http://attacker.example/reset/<token(58 chars)> to admin@alerta.io; POST /auth/reset/<token> set the admin password, Basic GET /users -> 200 with new password and 401 with old; 9.1.2 same forged Referer e-mailed link on https://alerta.dashboard.example",
+      "poc": "poc/cve-2026-158241.py",
+      "report": "REPORT-CVE-2026-158241.md",
+      "verified_on": "sha256:7d2fb17f11e538495ce788bd25231e0b335ced90c013cd70e4719375fe06c37c",
+      "verified_at": "2026-12-23T17:42:14Z",
+      "nonce": "RV-9fc64ec89839ea748284a8bd",
+      "pcap": "evidence/CVE-2026-158241.pcap",
+      "pcap_sha256": "4d7c22e80b743f3cd297106bd491313735facc7dd95f2d05747346c0a66ccd80",
+      "pcap_packets": 174
+    }
+  ]
+}

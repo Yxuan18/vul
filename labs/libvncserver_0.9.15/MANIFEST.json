@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "LibVNCServer",
+  "version": "0.9.15",
+  "image": {
+    "tag": "libvncserver:0.9.15",
+    "digest": "sha256:391c985eb931299b31a85d97ac4e30d17a553f234bbdffb55b60dd90f3bbebe9",
+    "role": "repro",
+    "tar_sha256": "c8fa6c76863d4acd2ece6677482121f0d08aaf070455ff25300762b35836ea9c",
+    "tar_bytes": 82539008
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157866",
+      "title": "LibVNCServer 0.9.15 Tight encoder heap buffer overflow: client SetPixelFormat 8 bpp / depth 24 drives Pack24() out-of-bounds read and ~128 KiB heap overflow, crashing the VNC server",
+      "verdict": "PASS",
+      "evidence": "libvncserver 0.9.15: 8bpp/depth24 SetPixelFormat + Tight FramebufferUpdateRequest delivered 4 bytes then killed the server (control 32bpp Tight rect decoded OK: 196608 bytes); fresh connections refused afterwards (ConnectionRefusedError: [Errno 111] Connection refused)",
+      "poc": "poc/cve-2026-157866.py",
+      "report": "REPORT-CVE-2026-157866.md",
+      "verified_on": "sha256:391c985eb931299b31a85d97ac4e30d17a553f234bbdffb55b60dd90f3bbebe9",
+      "verified_at": "2026-12-23T16:23:53Z",
+      "nonce": "RV-0b4c6fae3bd3e40c33d0bd08",
+      "pcap": "evidence/CVE-2026-157866.pcap",
+      "pcap_sha256": "d7d4770abe58d94bc366781f1a6ff5bd8b9cbe294577ff1f4d19e593ece0d29d",
+      "pcap_packets": 105
+    }
+  ]
+}

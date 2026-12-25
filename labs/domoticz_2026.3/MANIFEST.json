@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Domoticz",
+  "version": "2026.3",
+  "image": {
+    "tag": "domoticz:2026.3",
+    "digest": "sha256:6b20b6a6d628a196470e78c958348aae629ed14aaba551a6ebb352b25e035d35",
+    "role": "repro",
+    "tar_sha256": "f64f2babbdb95f239b567983e7e61eeccbf976a978e72f35cc9463ae029990b5",
+    "tar_bytes": 169571840
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157061",
+      "verdict": "PASS",
+      "evidence": "2026.3: 匿名 GET /json.htm?type=command&param=getsettings -> 401；首参加绕过标记 x=?param=logincheck 后同请求 -> 200 返回 settings（8 个敏感键 EmailUsername/EmailPassword/EmailServer/EmailPort/PushoverAPI/PushbulletAPI/ProwlAPI/SecPassword），gethardware 亦 200；events evparam=create 以 name=../../lua/dzr_time_<r> 穿越写入 scripts/lua，整分钟由经典 Lua 引擎执行，getlog 回显 uid=0(root) gid=0(root) 与容器 hostname，事件已删除无残留；同请求打 2026.4 对照实例全部 401",
+      "title": "Domoticz 2026.3 Web JSON API 认证绕过（x=?param=logincheck 原始 URI 白名单前缀）→ getsettings/gethardware 泄露配置 + events 路径穿越写 scripts/lua 执行 Lua（CVE-2026-157061）",
+      "verified_on": "sha256:6b20b6a6d628a196470e78c958348aae629ed14aaba551a6ebb352b25e035d35",
+      "verified_at": "2026-12-23T19:02:09Z",
+      "nonce": "RV-ded53a41a53467ac0d1b3fe2",
+      "poc": "poc/cve-2026-157061.py",
+      "report": "REPORT-CVE-2026-157061.md",
+      "pcap": "evidence/CVE-2026-157061.pcap",
+      "pcap_sha256": "aaa1544982de8aae285d596cd576c0a0ad8fae24a742e8baa6dc471bed8c63b3",
+      "pcap_packets": 291
+    },
+    {
+      "id": "CVE-2026-71994",
+      "verdict": "PASS",
+      "evidence": "认证 admin 会话下 GET getdevices&order=Name -> 200 Devices、order=<20 个 A> -> 200；order=<2000 个 A> 溢出 char szOrderBy[50] 后连接被断开（RemoteDisconnected），随后 getversion 连接被拒（Connection reset by peer），Domoticz 2026.3 进程崩溃；两个对照请求的正常响应在 PCAP 中",
+      "title": "Domoticz ≤2026.4 getdevices 的 order 参数栈溢出（CWebServer::GetJSonDevices szOrderBy[50] sprintf，认证后可崩溃 Domoticz 进程）（CVE-2026-71994）",
+      "verified_on": "sha256:6b20b6a6d628a196470e78c958348aae629ed14aaba551a6ebb352b25e035d35",
+      "poc": "poc/cve-2026-71994.py",
+      "report": "REPORT-CVE-2026-71994.md",
+      "pcap": "evidence/CVE-2026-71994.pcap",
+      "pcap_sha256": "ae934a4a36d634561f81ebc7dde9fe7c2e3e38c8bb779f367499b344d5a65ea1",
+      "pcap_packets": 54,
+      "verified_at": "2026-12-23T19:05:01Z",
+      "nonce": "RV-6eb9575044c51f2f20f8023b",
+      "discovered_from": "CVE-2026-157061"
+    }
+  ]
+}

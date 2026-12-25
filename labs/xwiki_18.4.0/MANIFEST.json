@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "xwiki-platform",
+  "version": "18.4.0",
+  "image": {
+    "tag": "xwiki:18.4.0",
+    "digest": "sha256:bea34086a97d378824985ad5fcb1728259d073a7ff7b7f246dbeaa587d1fb75b",
+    "role": "repro",
+    "tar_sha256": "5c70a02f5782c50c98caa24cf1e302c18e793662978858bf29c2c83ef4e1bf14",
+    "tar_bytes": 1725819904
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155750",
+      "title": "XWiki Platform 18.4.0 存储型 XSS：普通用户可手写 Live Data macro 的 HTML 并把 data-config-content-trusted 置为 true，绕过 HTML 净化器让 Live Data 以可信 HTML 渲染不可信内容",
+      "verdict": "PASS",
+      "evidence": "regular user XSSAttacker (no script right) saved XSSProof.LiveData; anonymous GET /bin/view/XSSProof/LiveData returns HTTP 200 with attacker <div class=\"liveData loading\" id=\"demo\" data-config-content-trusted=\"true\"> and the injected <img onerror=...> payload (nonce RV-201fcad06d677be23394f3e7) inside data-config; served liveData.js reads the flag from the element attribute; control: <script> stripped by sanitizer, legit macro uses old div attribute form",
+      "verified_on": "sha256:bea34086a97d378824985ad5fcb1728259d073a7ff7b7f246dbeaa587d1fb75b",
+      "poc": "poc/cve-2026-155750.py",
+      "report": "REPORT-CVE-2026-155750.md",
+      "verified_at": "2026-12-23T19:45:36Z",
+      "nonce": "RV-201fcad06d677be23394f3e7",
+      "pcap": "evidence/CVE-2026-155750.pcap",
+      "pcap_sha256": "266e3f7e26bb491750745eabb4edbb92678b89f30d0f554e79a589b82b770e28",
+      "pcap_packets": 217
+    }
+  ]
+}

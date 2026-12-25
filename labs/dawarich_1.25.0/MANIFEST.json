@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Dawarich",
+  "version": "1.25.0",
+  "image": {
+    "tag": "docker.1ms.run/freikin/dawarich:1.25.0",
+    "digest": "sha256:d346b2a5dff1caf066ccafb17440761f23d505187a8b08f2fb2a7a50b41a709e",
+    "role": "repro",
+    "tar_sha256": "92b8a5f0883617f78cc7a520a6364e0ad05744ddda2e5c9e3189707c3109090f",
+    "tar_bytes": 1284888576
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158232",
+      "title": "Dawarich < 1.26.0 parses uploaded OwnTracks .rec records with bare Oj.load in object mode, letting an authenticated user instantiate arbitrary Ruby objects and reach RCE in the background import worker",
+      "verdict": "PASS",
+      "evidence": "authenticated upload of exploit.rec -> Import::ProcessJob -> OwnTracks::RecParser Oj.load(object mode) -> ActiveSupport::CodeGenerator class_eval -> `id` executed in the worker; GET /pwn-RV-1ffd17f73c98c1c0b9c6ab29.txt returned 'uid=0(root) gid=0(root) groups=0(root)|93620a9cc3b1|RV-1ffd17f73c98c1c0b9c6ab29'; control upload wrote no marker",
+      "poc": "poc/cve-2026-158232.py",
+      "report": "REPORT-CVE-2026-158232.md",
+      "verified_on": "sha256:d346b2a5dff1caf066ccafb17440761f23d505187a8b08f2fb2a7a50b41a709e",
+      "verified_at": "2026-12-23T18:01:47Z",
+      "nonce": "RV-1ffd17f73c98c1c0b9c6ab29",
+      "pcap": "evidence/CVE-2026-158232.pcap",
+      "pcap_sha256": "67b0f4d3c3ffe3fdac067aa69588afab5c46c742dcab09c19a415c7f222ea8a2",
+      "pcap_packets": 104
+    }
+  ]
+}

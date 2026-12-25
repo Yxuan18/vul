@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Camunda Zeebe",
+  "version": "8.9.0",
+  "image": {
+    "tag": "camunda:8.9.0",
+    "digest": "sha256:da2f00f0901e1f68d32f1851f2cb9a4c1c35e243d6b8a14d0954e86ddae63766",
+    "role": "repro",
+    "tar_sha256": "9e33ffec194f44fa74da6507c6b81b96aba2335d2d10bc16fb393ff796b89e2b",
+    "tar_bytes": 753142784
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-77229",
+      "verdict": "PASS",
+      "evidence": "Zeebe 8.9.0 broker deserialized crafted SWIM gossip msg via Namespaces.BASIC SimpleImmutableEntry/JavaSerializer and executed CC 3.1-RC1 gadget: HTTP GET /RV-58bb72cfe0909818e7457ce7000000 from 172.17.0.2 (Java/21.0.10), nonce=RV-58bb72cfe0909818e7457ce7",
+      "verified_on": "sha256:da2f00f0901e1f68d32f1851f2cb9a4c1c35e243d6b8a14d0954e86ddae63766",
+      "verified_at": "2026-12-24T03:11:21Z",
+      "nonce": "RV-58bb72cfe0909818e7457ce7",
+      "poc": "poc/cve-2026-77229.py",
+      "pcap": "evidence/CVE-2026-77229.pcap",
+      "pcap_sha256": "3b45d83543428413f3638892da75afba7ed29756f15ef2edf4d2bc84cb513f11",
+      "pcap_packets": 9,
+      "title": "Camunda Zeebe 8.9.0 cluster transport Kryo deserialization via Namespaces.BASIC SimpleImmutableEntry JavaSerializer leads to broker RCE",
+      "report": "REPORT-CVE-2026-77229.md"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Amazon Deep Java Library (DJL)",
+  "version": "0.38.0",
+  "image": {
+    "tag": "djl:0.38.0",
+    "digest": "sha256:618b8aa372ac3aec55b0b06e0df5f59c0f6a2ca9171088748db998a95dc241f9",
+    "role": "repro",
+    "tar_sha256": "6503923ccb37e1084010b4eb3f0e35dfe2abcb8058727d5ffe22f210f269adf8",
+    "tar_bytes": 318498816
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158040",
+      "title": "DJL 0.38.0 and earlier executes bundled precompiled Java classes/JARs from a model package during model load (RCE)",
+      "verdict": "PASS",
+      "evidence": "DJL 0.38.0 loaded bundled class from model package (translator=evil.EvilTranslator) and executed static initializer: marker shows uid=10001 and nonce=RV-0999b194a3203eab8e0084f5; fixed 0.39.0 control blocked it",
+      "poc": "poc/cve-2026-158040.py",
+      "report": "REPORT-CVE-2026-158040.md",
+      "verified_on": "sha256:618b8aa372ac3aec55b0b06e0df5f59c0f6a2ca9171088748db998a95dc241f9",
+      "verified_at": "2026-12-23T17:20:54Z",
+      "nonce": "RV-0999b194a3203eab8e0084f5",
+      "pcap": "evidence/CVE-2026-158040.pcap",
+      "pcap_sha256": "0b6331f6070101f13b41b2b2d6d0c080c9194dba0c1a48fda965d9b72860a0e3",
+      "pcap_packets": 77
+    },
+    {
+      "id": "CVE-2026-129266",
+      "verdict": "PASS",
+      "evidence": "DJL 0.38.0 read /app/secrets/app-secret.env and /etc/passwd through the crafted model package (synsetUrl=file:// and synsetFileName=<abs>) and returned the file contents as classification class names; 0.39.0 refused both",
+      "verified_on": "sha256:618b8aa372ac3aec55b0b06e0df5f59c0f6a2ca9171088748db998a95dc241f9",
+      "verified_at": "2026-12-23T17:21:25Z",
+      "nonce": "RV-38afa11591df125f674efce1",
+      "poc": "poc/cve-2026-129266.py",
+      "pcap": "evidence/CVE-2026-129266.pcap",
+      "pcap_sha256": "e52520524bac581a120bce9fab3a6a5f48b266969d424ad3317263b27ef4c3a3",
+      "pcap_packets": 111,
+      "title": "DJL 0.38.0 arbitrary local file read via crafted model package metadata (synsetUrl file:// and synsetFileName outside model dir)",
+      "report": "REPORT-CVE-2026-129266.md",
+      "discovered_from": "CVE-2026-158040"
+    }
+  ]
+}

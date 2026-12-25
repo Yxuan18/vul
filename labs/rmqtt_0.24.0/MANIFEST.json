@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "rmqtt",
+  "version": "0.24.0",
+  "image": {
+    "tag": "rmqtt:0.24.0",
+    "digest": "sha256:2290264d2fa904d180069d117f6aa465eb415b92dc4ca32e307d2496601e1db0",
+    "role": "repro",
+    "tar_sha256": "372c255930e4da4b1699e6061ed61337c80f864e2c7e3593e9e4f8fd248a6912",
+    "tar_bytes": 42697728
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158237",
+      "verdict": "PASS",
+      "evidence": "attacker(user=attacker) 复用 victim(user=victim) 的 ClientId=victim-client + CleanSession=0 接管会话：CONNACK SessionPresent=1、victim 被踢断(FIN/EOF)，随后收到 ACL 拒绝订阅的 secrets/after 与离线排队 secrets/queued 消息（均含本次 nonce=RV-aa96a9d4fec36d0690c63161）；对照 C1 attacker 用自身 client id 订阅 secrets/# 被拒(SUBACK=0x80)且收不到消息，C2 victim 用户名+错误口令 CONNACK rc=5 被拒",
+      "verified_on": "sha256:2290264d2fa904d180069d117f6aa465eb415b92dc4ca32e307d2496601e1db0",
+      "verified_at": "2026-12-23T20:00:21Z",
+      "nonce": "RV-aa96a9d4fec36d0690c63161",
+      "poc": "poc/cve-2026-158237.py",
+      "pcap": "evidence/CVE-2026-158237.pcap",
+      "pcap_sha256": "8d0c2f6c5d9181eddb67c401c1c0910f22af4fd6970e22cfe9dca7fb3197f227",
+      "pcap_packets": 290,
+      "title": "RMQTT 0.24.0 跨用户名会话接管（CWE-639）：已认证 attacker 复用 victim 的 ClientId + CleanSession=0 接管持久会话，victim 被踢断并收到 ACL 拒绝订阅的 secrets/# 排队与后续消息",
+      "report": "REPORT-CVE-2026-158237.md"
+    },
+    {
+      "id": "CVE-2026-151646",
+      "verdict": "PASS",
+      "evidence": "client id \"+\" 把 rmqtt-acl 的 devices/%c/# 规则展开成 devices/+/#，attacker 越权订阅 devices/dev2/secret（SUBACK=0x01）并收到 dev2 的消息，且能向 devices/dev2/cmd 发布被 dev2 收到（均含 nonce=RV-f6fdd02e1c06a29780d35462）；对照 C1 dev1 订阅 devices/dev2/secret 被拒 0x80、C2 普通 client id 被拒 0x80 且收不到消息",
+      "verified_on": "sha256:2290264d2fa904d180069d117f6aa465eb415b92dc4ca32e307d2496601e1db0",
+      "verified_at": "2026-12-23T20:02:04Z",
+      "nonce": "RV-f6fdd02e1c06a29780d35462",
+      "poc": "poc/cve-2026-151646.py",
+      "pcap": "evidence/CVE-2026-151646.pcap",
+      "pcap_sha256": "e8e3296ee175527d4294e24e7026c206821a39138ad6d91ad011485bc719877c",
+      "pcap_packets": 75,
+      "title": "RMQTT 0.24.0 rmqtt-acl %c 占位符规则放大（CWE-863 类授权绕过）：client id 含 + / # 使 devices/%c/# 展开为 devices/+/#，已认证客户端越权订阅/发布其他设备的隔离 topic",
+      "discovered_from": "CVE-2026-158237",
+      "report": "REPORT-CVE-2026-151646.md"
+    }
+  ]
+}

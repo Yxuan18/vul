@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "custom-merge",
+  "version": "1.0.0",
+  "image": {
+    "tag": "custom-merge:1.0.0",
+    "digest": "sha256:251f50b918e09441846c773533fe621e7bd4724b432d187289eb6d7a8a8c802f",
+    "role": "repro",
+    "tar_sha256": "21ce7ce87286443f3dcf515b63724b4ad27d7fc35bc88b71c36075f6d0eed87a",
+    "tar_bytes": 234066432
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158337",
+      "verdict": "PASS",
+      "evidence": "custom-merge@1.0.0 merge(): JSON source 的自有 __proto__ 键使 Object.prototype 被写入 polluted=yes/isAdmin=true；触发前 C1 /inspect 干净、C2 /admin 403、C3 正常合并无污染；触发后独立请求 /inspect 返回 proto_polluted=true/polluted=yes，/admin(X-User: alice) 由 403 变为 200 ADMIN-PANEL-ACCESS-GRANTED",
+      "title": "CVE-2026-158337 —— custom-merge 1.0.0 merge() 原型污染（CWE-1321）",
+      "verified_on": "sha256:251f50b918e09441846c773533fe621e7bd4724b432d187289eb6d7a8a8c802f",
+      "poc": "poc/cve-2026-158337.py",
+      "report": "REPORT-CVE-2026-158337.md",
+      "verified_at": "2026-12-23T19:34:59Z",
+      "nonce": "RV-75dc777450bbbd0dc6c8aed2",
+      "pcap": "evidence/CVE-2026-158337.pcap",
+      "pcap_sha256": "55bc310a387213b470b133ec10dab7c7a87eb81461fdfd430a96e04e05eed45b",
+      "pcap_packets": 84
+    }
+  ]
+}

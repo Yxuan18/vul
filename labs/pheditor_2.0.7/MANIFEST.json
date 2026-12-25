@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "pheditor",
+  "version": "2.0.7",
+  "image": {
+    "tag": "pheditor:2.0.7",
+    "digest": "sha256:33f1e0d7c84baa918f1a1ca6cd30d7d932f1553a88fa057d8b77b539272b2be8",
+    "role": "repro",
+    "tar_sha256": "294d11c1bcf2eb9b6ff51beaf8c82f0d4e9e3a63103e7010a54a6678f912e6df",
+    "tar_bytes": 514121216
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-102659",
+      "verdict": "PASS",
+      "evidence": "Pheditor 2.0.7 /v207: unauthenticated POST pheditor_password=<wrong> + pheditor_new_password/pheditor_confirm_password reached the forced password-change branch without verifying the current password, rewrote PASSWORD inside pheditor.php, login with the attacker password returned an authenticated admin session (64-hex token) and action=save wrote a probe file into the docroot (nonce read back over HTTP); controls: 2.0.7 with changed password rejected, 2.0.8 fixed rejected (admin login still works), tags 2.0.1/2.0.5 have no forced-change flow (default 'admin' login only), tag 2.0.6 also exploitable; unauth action=save 403",
+      "title": "CVE-2026-102659 - Pheditor 2.0.7 forced password-change flow skips the current-password check: unauthenticated admin password reset and authenticated session (CWE-1392)",
+      "verified_on": "sha256:33f1e0d7c84baa918f1a1ca6cd30d7d932f1553a88fa057d8b77b539272b2be8",
+      "verified_at": "2026-12-23T16:11:54Z",
+      "nonce": "RV-96b18012428e7a7a879d64be",
+      "poc": "poc/cve-2026-102659.py",
+      "report": "REPORT-CVE-2026-102659.md",
+      "pcap": "evidence/CVE-2026-102659.pcap",
+      "pcap_sha256": "a0eacf91c8cf175df4ff1ed156985f0d93c10f66c71d05ce71f82bf616062229",
+      "pcap_packets": 335
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "FABRIC AMHandlers",
+  "version": "2.0.2",
+  "image": {
+    "tag": "amhandlers:2.0.2",
+    "digest": "sha256:67079cf0c0f0bfab9a4c26361f68347649f1df47d792de2dbc4c75dbbd30dd1b",
+    "role": "repro",
+    "tar_sha256": "05ddf94ce80b4e27ea3fced6bc0847343cb0619b9df8596b0748632b6214c2c3",
+    "tar_bytes": 977183232
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157999",
+      "title": "FABRIC AMHandlers 1.5.0-2.0.2 POA cpupin/numatune caller values reach an Ansible shell task on the worker node (authenticated command injection, CWE-78)",
+      "verdict": "PASS",
+      "evidence": "AMHandlers 2.0.2 POA cpupin/numatune ran injected shell commands on the worker as uid=1000(fabric-am) (marker files carry nonce=RV-f19e405dba642679a771566f + id output); legit POA ok; 2.1.0 rejected both payloads with Invalid vcpu/node_set and legit POA still ok",
+      "poc": "poc/cve-2026-157999.py",
+      "report": "REPORT-CVE-2026-157999.md",
+      "verified_on": "sha256:67079cf0c0f0bfab9a4c26361f68347649f1df47d792de2dbc4c75dbbd30dd1b",
+      "verified_at": "2026-12-23T17:39:33Z",
+      "nonce": "RV-f19e405dba642679a771566f",
+      "pcap": "evidence/CVE-2026-157999.pcap",
+      "pcap_sha256": "f2ccbbbc598063e97a4c6da0f0361f7e4ad10ba95e6195ec4135dbe47d809af7",
+      "pcap_packets": 120
+    }
+  ]
+}

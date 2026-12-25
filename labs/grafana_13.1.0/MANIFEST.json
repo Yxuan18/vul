@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "grafana",
+  "version": "13.1.0",
+  "image": {
+    "tag": "grafana:13.1.0",
+    "digest": "sha256:60f8b291b002b2fc9b4c1ab9749aa109e255333e2a0c7a6d2febbd13bcfa1ee5",
+    "role": "repro",
+    "tar_sha256": "1738c40828fa19e78ce02fdc4ac61ef6f67de4297818bce7def7f437f7ef7ae4",
+    "tar_bytes": 1567998464
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-142621",
+      "verdict": "PASS",
+      "evidence": "Grafana 13.1.0 同一确定性 SQL expression (WITH RECURSIVE + GROUP BY) 返回被竞争条件破坏的错误结果: 顺序 16/120 错误、16 并发 228/960 错误 (正确应为 a=8.5,c=8; 样本 ['[[7.875], [8]]', '[[6.25], [8]]']); fixed(version=13.1.13): seq 120/120 correct, par(16w) 960/960 correct, corrupted=0 errors=0 elapsed=3.2s; 未观察到进程崩溃/RCE",
+      "verified_on": "sha256:60f8b291b002b2fc9b4c1ab9749aa109e255333e2a0c7a6d2febbd13bcfa1ee5",
+      "verified_at": "2026-12-23T20:15:11Z",
+      "nonce": "RV-17b5ca42443f7cbbc91283fc",
+      "poc": "poc/cve-2026-142621.py",
+      "pcap": "evidence/CVE-2026-142621.pcap",
+      "pcap_sha256": "e0fb2db022b94d7f77db3c7b3d6dd07e7e6f3aaaf9a32a2d61a025316047a648",
+      "pcap_packets": 25664,
+      "title": "Grafana 13.1.0 SQL expressions 的 grouped aggregation 并发执行与 recursive CTE 共享 plan 状态产生数据竞争（CWE-362），同一确定性 SQL expression 在重复/并发请求下返回被破坏的错误结果，13.1.13 修复版结果确定",
+      "report": "REPORT-CVE-2026-142621.md"
+    }
+  ]
+}

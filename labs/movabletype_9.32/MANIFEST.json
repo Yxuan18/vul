@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Movable Type",
+  "version": "9.3.2",
+  "image": {
+    "tag": "movabletype:9.3.2",
+    "digest": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
+    "role": "repro",
+    "tar_sha256": "96d7d7c5a48e1ca55ea79db28adb1b4b088b8aee910d2b26873cf744a5b0ff52",
+    "tar_bytes": 471626752
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-139968",
+      "title": "Movable Type <= 9.3.2 unauthenticated remote Perl code execution in the listing framework (__legacy list filter registry poisoning)",
+      "verdict": "PASS",
+      "evidence": "MT 9.3.2 匿名 GET /mt-data-api.cgi/v2/sites/1/assets?items=__legacy 触发注册表投毒+handler_to_coderef eval，注入 Perl 执行 id 并写出 /rce-RV-8a8a8ee689746a80869aec03.txt（HTTP 200，body 含 uid= 与 nonce RV-8a8a8ee689746a80869aec03）",
+      "poc": "poc/cve-2026-139968.py",
+      "report": "REPORT-CVE-2026-139968.md",
+      "verified_on": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
+      "verified_at": "2026-12-23T19:25:46Z",
+      "nonce": "RV-8a8a8ee689746a80869aec03",
+      "pcap": "evidence/CVE-2026-139968.pcap",
+      "pcap_sha256": "da22f2d8b1a74125f2561c79af3337f9026df2b49ee6306bb2532f718db974ce",
+      "pcap_packets": 44
+    }
+  ]
+}

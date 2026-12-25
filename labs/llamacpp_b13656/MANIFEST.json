@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "llama.cpp",
+  "version": "b13656",
+  "image": {
+    "tag": "llamacpp:rpc-b13656",
+    "digest": "sha256:e850af80a8e5083a3e3afe9357eee5472894b3f2f9ce97b58738b508300ef0b4",
+    "role": "repro",
+    "tar_sha256": "7a279bdead25d113e790be829949985b42d9fea16aff6293a0aaed7d971a8af4",
+    "tar_bytes": 180975104
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158483",
+      "title": "llama.cpp ggml-rpc server heap out-of-bounds read/write via undersized nb[0] tensor strides in GRAPH_COMPUTE",
+      "verdict": "PASS",
+      "evidence": "b13656 ggml-rpc-server: valid DUP accepted, Q8_0 nb[0]=1 DUP and F32 nb[0]=0 RMS_NORM graphs each aborted the server (2 new ASAN heap-buffer-overflow reports + SIGABRT rc=134: OOB READ size 34 in ggml_compute_forward_dup, OOB WRITE size 1024 in ggml_compute_forward_rms_norm_f32); PR #34105 patched control rejected both graphs ('nb[0] ... is smaller than the ... type size') and stayed alive",
+      "poc": "poc/cve-2026-158483.py",
+      "report": "REPORT-CVE-2026-158483.md",
+      "verified_on": "sha256:e850af80a8e5083a3e3afe9357eee5472894b3f2f9ce97b58738b508300ef0b4",
+      "verified_at": "2026-12-23T18:23:03Z",
+      "nonce": "RV-524a27dfe166ca1d714d3586",
+      "pcap": "evidence/CVE-2026-158483.pcap",
+      "pcap_sha256": "f081bc717b299899f48fdb52c141c2822e7fecc408eb5f078ad787aeef12807e",
+      "pcap_packets": 123
+    },
+    {
+      "id": "CVE-2026-155920",
+      "title": "llama.cpp ggml-rpc server heap out-of-bounds read/write via zero-stride Q8_0 tensors (nb[0]=0) in GRAPH_COMPUTE",
+      "verdict": "PASS",
+      "evidence": "b13656 ggml-rpc-server: valid DUP accepted; Q8_0 nb[0]=0 tensors (nbytes computes to 0, bounds check skipped) with out-of-buffer data pointers feeding GGML_OP_DUP aborted the server twice (2 new ASAN heap-buffer-overflow reports + SIGABRT rc=134: OOB READ size 34 and OOB WRITE size 34 in ggml_compute_forward_dup); PR #34105 patched control rejected both graphs ('nb[0] = 0 is smaller than the q8_0 type size') and stayed alive",
+      "poc": "poc/cve-2026-155920.py",
+      "report": "REPORT-CVE-2026-155920.md",
+      "verified_on": "sha256:e850af80a8e5083a3e3afe9357eee5472894b3f2f9ce97b58738b508300ef0b4",
+      "verified_at": "2026-12-23T18:23:48Z",
+      "nonce": "RV-7400ec2121056e65ca002dd7",
+      "pcap": "evidence/CVE-2026-155920.pcap",
+      "pcap_sha256": "be0ac5690d5515c9ad70ae57817d7b574f1621164d0548930d5f4a77116e873f",
+      "pcap_packets": 107,
+      "discovered_from": "CVE-2026-158483"
+    }
+  ]
+}

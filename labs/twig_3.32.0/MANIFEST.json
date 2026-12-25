@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "software": "twig",
+  "version": "3.32.0",
+  "image": {
+    "tag": "twig:3.32.0",
+    "digest": "sha256:caeb90e597f658e1378f42813861da27a52945cd1573cf0cfd68a765133eb825",
+    "role": "repro",
+    "tar_sha256": "eb74d5149c592ba54af7f688e2c5e1c7693e7cb0630aad07326c4e9dd3b57d24",
+    "tar_bytes": 549613056
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156287",
+      "title": "Twig < 3.32.1 deprecated {% sandbox %} 标签与 include(..., sandboxed: true) 用单个共享 sandbox flag，并发交错渲染时先离开的渲染清掉 flag，另一仍在沙箱段内的渲染 include 不可信模板不再检查，模板可调用任意 PHP 函数（RCE）",
+      "verdict": "PASS",
+      "evidence": "twig/twig 3.32.0 的 HTTP 靶上，{% sandbox %}(victim) 与 include(..., sandboxed: true)(leaver) 两个 Fiber 交错渲染：leaver 先离开清掉共享 sandbox flag 后，victim 内 include 的不可信 payload.twig 执行 map('system') -> command_stdout='uid=0(root) gid=0(root) groups=0(root)'，/tmp 标记='TWIG-SBX-RCE-156287'；单渲染对照 C1 被 SecurityNotAllowedFilterError 拦下（无输出/无标记）；3.32.1 同一交错 payload 被拦下（SecurityNotAllowedFilterError，无命令输出/无标记）",
+      "poc": "poc/cve-2026-156287.py",
+      "report": "REPORT-CVE-2026-156287.md",
+      "verified_on": "sha256:caeb90e597f658e1378f42813861da27a52945cd1573cf0cfd68a765133eb825",
+      "verified_at": "2026-12-23T19:23:37Z",
+      "nonce": "RV-b07b2da98c169044798cf6f1",
+      "pcap": "evidence/CVE-2026-156287.pcap",
+      "pcap_sha256": "c118c299ae57f87db89d1fbd6a3d15a9aef470893954043aaadeead29b2f46d2",
+      "pcap_packets": 40
+    },
+    {
+      "id": "CVE-2026-156285",
+      "title": "Twig < 3.32.1 embed 标签的 block 忽略外层 {% autoescape 'js' %} 策略，用模板默认策略（HTML）转义，JS 上下文中的 ${...} 模板字面量未被转义（XSS，CWE-79）",
+      "verdict": "PASS",
+      "evidence": "twig/twig 3.32.0 的 embed block 忽略外层 autoescape 'js' 策略：渲染输出为原始 $'{alert(document.domain)}'（payload_unescaped=True，output='X[const name = ${alert(document.domain)};]\\nY'），直接 autoescape 对照 C1 正确 JS 转义；3.32.1 同一 embed 模板被 JS 转义（${...）",
+      "poc": "poc/cve-2026-156285.py",
+      "report": "REPORT-CVE-2026-156285.md",
+      "verified_on": "sha256:caeb90e597f658e1378f42813861da27a52945cd1573cf0cfd68a765133eb825",
+      "discovered_from": "CVE-2026-156287",
+      "verified_at": "2026-12-23T19:24:47Z",
+      "nonce": "RV-737aea8e79e23e08ca412a1c",
+      "pcap": "evidence/CVE-2026-156285.pcap",
+      "pcap_sha256": "615b81f6e073c4bf912206eb10fc480ba043f26153c6299fa5f94615d838a3a8",
+      "pcap_packets": 30
+    },
+    {
+      "id": "CVE-2026-156286",
+      "title": "Twig < 3.32.1 定义在 {% autoescape 'js' %} 标签内的 macro 忽略该 autoescape 策略，用模板默认策略（HTML）转义，JS 模板字面量中的 ${...} 未转义（XSS，CWE-79）",
+      "verdict": "PASS",
+      "evidence": "twig/twig 3.32.0 的 autoescape 'js' 内 macro 忽略该策略：渲染输出为原始 $'{alert(document.domain)}'（payload_unescaped=True，output='const name = ${alert(document.domain)};'），直接 autoescape 对照 C1 正确 JS 转义；3.32.1 同一 macro 模板被 JS 转义（${...）",
+      "poc": "poc/cve-2026-156286.py",
+      "report": "REPORT-CVE-2026-156286.md",
+      "verified_on": "sha256:caeb90e597f658e1378f42813861da27a52945cd1573cf0cfd68a765133eb825",
+      "discovered_from": "CVE-2026-156287",
+      "verified_at": "2026-12-23T19:24:51Z",
+      "nonce": "RV-1bdef710bd9c8081a36e8605",
+      "pcap": "evidence/CVE-2026-156286.pcap",
+      "pcap_sha256": "c25fcd2cf66622d30eefa13a8abbfbfc6d80c160dcc919da136df040d8004770",
+      "pcap_packets": 30
+    },
+    {
+      "id": "CVE-2026-156288",
+      "title": "Twig < 3.32.1 sandbox 模式下 __toString() 许可检查不覆盖运算符结果：数组并集 [obj] + [] 后可把被策略拒绝的对象传给 join 等过滤器触发 __toString（CWE-693）",
+      "verdict": "PASS",
+      "evidence": "twig/twig 3.32.0 sandbox 内不可信模板 ([obj] + [])|join 绕过 __toString 许可检查：直接 join 对照 C1 抛 SecurityNotAllowedMethodError（Twig\\Sandbox\\SecurityNotAllowedMethodError），而数组并集结果输出 'UNIT288[GUESSME]'（泄露策略拒绝的 __toString()）；3.32.1 同一 ([obj] + [])|join 被沙箱拦下（SecurityNotAllowedMethodError）",
+      "poc": "poc/cve-2026-156288.py",
+      "report": "REPORT-CVE-2026-156288.md",
+      "verified_on": "sha256:caeb90e597f658e1378f42813861da27a52945cd1573cf0cfd68a765133eb825",
+      "discovered_from": "CVE-2026-156287",
+      "verified_at": "2026-12-23T19:24:54Z",
+      "nonce": "RV-775463620f618a3574c86312",
+      "pcap": "evidence/CVE-2026-156288.pcap",
+      "pcap_sha256": "97b8a8890456128f1004c0ef0430f1d9e21de1512662c94f74795c2fae45e2e9",
+      "pcap_packets": 32
+    }
+  ]
+}

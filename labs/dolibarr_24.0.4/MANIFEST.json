@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "dolibarr",
+  "version": "24.0.4",
+  "image": {
+    "tag": "dolibarr:24.0.4",
+    "digest": "sha256:640e59f3c2a032a19be36648c97de82dfad8ce256e15617ff5f7e7cc9f232912",
+    "role": "repro",
+    "tar_sha256": "183736fc405f2c37fca4dc176854efd2dba47c57e19ca2849c344f181678f137",
+    "tar_bytes": 1241133056
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158236",
+      "title": "Dolibarr before 24.0.5 missing authorization in actions_massactions.inc.php: action=assignsalerepresentative/affectuser with confirm=yes skips the per-object access check and lets a restricted user assign itself to any third party or private project",
+      "verdict": "PASS",
+      "evidence": "restricted user restricted (id 2) posted action=assignsalerepresentative&confirm=yes toselect[]=1&commercial[]=2 and action=affectuser&confirm=yes toselect[]=1&usertoaffect=2 to /societe/list.php and /projet/list.php; before: all 8 target pages denied (\"Access denied.\"); after: third party card shows 'Globex Private Thirdparty B', document download returns GLOBEX-B-PRIVATE-DOC-MARKER-9f2a6c1d, project card shows 'Apollo Secret Private Project', tasks page shows 'Apollo Secret Task', project document returns APOLLO-PROJECT-PRIVATE-DOC-MARKER-4b7e03d5",
+      "poc": "poc/cve-2026-158236.py",
+      "report": "REPORT-CVE-2026-158236.md",
+      "verified_on": "sha256:640e59f3c2a032a19be36648c97de82dfad8ce256e15617ff5f7e7cc9f232912",
+      "verified_at": "2026-12-23T19:05:16Z",
+      "nonce": "RV-cecc768ca0d93b548c3dd67b",
+      "pcap": "evidence/CVE-2026-158236.pcap",
+      "pcap_sha256": "992710a2332cc8deac8258ebc82f064db52dacf8360757c26a446c9a5bf983de",
+      "pcap_packets": 317
+    }
+  ]
+}

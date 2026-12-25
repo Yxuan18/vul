@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "NASA CryptoLib",
+  "version": "1.5.1",
+  "image": {
+    "tag": "cryptolib:1.5.1",
+    "digest": "sha256:357898a9e400a51cfe1f278b869850a81eecf0998743d992eac0a24a67760c99",
+    "role": "repro",
+    "tar_sha256": "efc67b09f39cac5fef59d7306a14770809f9a3aa98453bb418438ceaac872b97",
+    "tar_bytes": 516785664
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157171",
+      "title": "NASA CryptoLib <= 1.5.1 Crypto_AOS_ProcessSecurity() 帧 Pad Length 字段整数下溢：pdu_len-padding 无符号回绕为 4294901801 导致 memcpy 约 4GB 越界读（远程可利用，v1.5.2 修复）",
+      "verdict": "PASS",
+      "evidence": "1.5.1 收到 Pad Length=0xFFFF 的 64B AOS 帧时 pdu_len(40)-padding(65535) 无符号下溢为 -65495（无符号 0xFFFF0029 = 4294901801），memcpy(pp_processed_frame->aos_pdu,...,4294901801) 触发 ASan heap-buffer-overflow memcpy @ crypto_aos.c:1884 in Crypto_AOS_ProcessSecurity；对照 C1 合法帧返回 0、C2 修复版 1.5.2 返回 -100 不崩溃",
+      "poc": "poc/cve-2026-157171.py",
+      "report": "REPORT-CVE-2026-157171.md",
+      "verified_on": "sha256:357898a9e400a51cfe1f278b869850a81eecf0998743d992eac0a24a67760c99",
+      "verified_at": "2026-12-23T19:42:17Z",
+      "nonce": "RV-132dd91de31274a40b991bcc",
+      "pcap": "evidence/CVE-2026-157171.pcap",
+      "pcap_sha256": "f974f7f55c52ca7b35d664096f29eca1057b1c8edf68f2a7199baef417658a96",
+      "pcap_packets": 36
+    },
+    {
+      "id": "CVE-2026-157172",
+      "title": "NASA CryptoLib <= 1.5.1 Crypto_TM_Do_Decrypt() 使用帧内 Pad Length 值做 pdu_len-padding 与 max_frame_size-padding-fecf_len 减法下溢，导致堆越界写与约 64KB PDU 拷贝（远程可利用，v1.5.2 修复）",
+      "verdict": "PASS",
+      "evidence": "1.5.1 收到 Pad Length=0xFFFF 的 64B TM 帧时 Crypto_TM_Do_Decrypt 取 padding=0xFF(255)>max_frame_size(64)，max_frame_size-padding-fecf_len=-193 使 memmove 写 2 字节越过堆缓冲区（ASan heap-buffer-overflow WRITE @ crypto_tm.c:1725），随后 pdu_len(40)-255 下溢为 65321；对照 C1 合法帧返回 0、C2 修复版 1.5.2 返回 -100 不崩溃",
+      "poc": "poc/cve-2026-157172.py",
+      "report": "REPORT-CVE-2026-157172.md",
+      "verified_on": "sha256:357898a9e400a51cfe1f278b869850a81eecf0998743d992eac0a24a67760c99",
+      "verified_at": "2026-12-23T19:42:18Z",
+      "nonce": "RV-9d3f24b35a6dca426a37f8f1",
+      "pcap": "evidence/CVE-2026-157172.pcap",
+      "pcap_sha256": "080022d41b2ea8582094bf61173c72349873ff6052feb71ec645257fe0531e5d",
+      "pcap_packets": 36
+    }
+  ]
+}

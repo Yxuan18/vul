@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "graphql-docs",
+  "version": "6.0.0",
+  "image": {
+    "tag": "graphql-docs:6.0.0",
+    "digest": "sha256:ec11a9c7f60b152c68751c0f19e2c514506721ad38fd6a84cc0f7efdaf8ad129",
+    "role": "repro",
+    "tar_sha256": "f9dcc3f5aaf1afb1d6be37a111d405e7deaa2d379680f21af30a109fd78de2b1",
+    "tar_bytes": 1153170432
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158288",
+      "title": "graphql-docs < 6.0.1 GraphQLDocs::App#serve_asset 路径遍历：未认证请求 /assets/../.. 读取 layouts/assets 之外的任意 Rack 进程可读文件",
+      "verdict": "PASS",
+      "evidence": "graphql-docs 6.0.0 GraphQLDocs::App#serve_asset 对 /assets/../../../../../../../../app/secret.txt 与 /etc/passwd 返回 200 并读出内容（GQLDOCS-TRAVERSAL-SECRET-158288、root:x:0:0:），正常资产 200、不存在资产 404；6.0.1 修复版对同一遍历请求返回 404 Asset not found、正常资产仍 200",
+      "poc": "poc/cve-2026-158288.py",
+      "report": "REPORT-CVE-2026-158288.md",
+      "verified_on": "sha256:ec11a9c7f60b152c68751c0f19e2c514506721ad38fd6a84cc0f7efdaf8ad129",
+      "verified_at": "2026-12-23T19:52:54Z",
+      "nonce": "RV-64eee86326773615a18d11a8",
+      "pcap": "evidence/CVE-2026-158288.pcap",
+      "pcap_sha256": "ff670178f0e437242dd6e07a269c6e155ab1d01db31f4df3569b77c2bba89bb6",
+      "pcap_packets": 90
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Hanko (teamhanko/hanko) authentication backend - Flow API third-party OAuth account linking",
+  "version": "3.0.5",
+  "image": {
+    "tag": "hanko-lab:3.0.5",
+    "digest": "sha256:a32186079eb20229ef0dbc552739c4e4f150f4da4531dec32dcf41cfdac4f646",
+    "role": "repro",
+    "tar_sha256": "bdbfeae4be7c4acfb3e78959df703e772b49217cd4af6c9fba3ee52c0dd3dbd0",
+    "tar_bytes": 580525056
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157933",
+      "title": "Hanko before 3.1.0 Flow API OAuth/OIDC account linking skips email verification (LinkAccount isFlow) allowing account takeover with an unverified victim email",
+      "verdict": "PASS",
+      "evidence": "vuln v3.0.5 Flow API login with custom_mockidp identity (email=victim@example.org, email_verified=false) linked to existing victim account: /thirdparty/callback issued one-time hanko_token, exchange_token reached success (claims.subject=04806386-fb6d-4f4e-925b-d740f9d01be8, amr=ext:custom_mockidp) and session replay GET /me 200 victim email verified; attacker identities attached; controls: /me w/o creds 401, fixed v3.1.0 callback error=unverified_email no token",
+      "poc": "poc/cve-2026-157933.py",
+      "report": "REPORT-CVE-2026-157933.md",
+      "verified_on": "sha256:a32186079eb20229ef0dbc552739c4e4f150f4da4531dec32dcf41cfdac4f646",
+      "verified_at": "2026-12-23T17:56:02Z",
+      "nonce": "RV-50cad9029e1bfa5e46713ade",
+      "pcap": "evidence/CVE-2026-157933.pcap",
+      "pcap_sha256": "d22e04cce6fe1f07fe6c8f9cb5db6415ab22712d107bf43b49d5d0cfba88c64b",
+      "pcap_packets": 78
+    }
+  ]
+}

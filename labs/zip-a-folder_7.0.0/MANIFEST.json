@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "zip-a-folder",
+  "version": "7.0.0",
+  "image": {
+    "tag": "zip-a-folder:7.0.0",
+    "digest": "sha256:661eb8b2af6f77b439b4ffa3224617241f39714fc776fa970b70988d6b525c13",
+    "role": "repro",
+    "tar_sha256": "b5b30ec89f6cd9f7c2287bb92e883ee8f2c873bca776719e01c42a6f8dd4f08d",
+    "tar_bytes": 234289152
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158338",
+      "title": "zip-a-folder 7.0.0 collectGlobEntries() 路径遍历：调用方控制的 source 绝对路径 glob 让 zip()/tar() 打包工作目录之外的任意可读文件（任意文件泄露）",
+      "verdict": "PASS",
+      "evidence": "7.0.0 的 POST /archive 接受绝对路径 glob /srv/secret*.txt，返回 zip/tar 内含 ../../../srv/secret.txt 与 ZIPAFOLDER-SECRET-158338；对照 '*.txt' 仅含 ['hello.txt', 'notes.txt']；7.0.1 修复版以 'escapes the working directory' 拒绝同一 pattern",
+      "verified_on": "sha256:661eb8b2af6f77b439b4ffa3224617241f39714fc776fa970b70988d6b525c13",
+      "poc": "poc/cve-2026-158338.py",
+      "pcap": "evidence/CVE-2026-158338.pcap",
+      "pcap_sha256": "8cb2698d82eadab44cf3b1cff6c88dac53eaa59013e674ab34087f6b38eb2121",
+      "pcap_packets": 90,
+      "nonce": "RV-0b606d81aaa24830710bac61",
+      "report": "REPORT-CVE-2026-158338.md",
+      "verified_at": "2026-12-23T19:30:08Z"
+    }
+  ]
+}

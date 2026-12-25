@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "FUXA",
+  "version": "1.3.4",
+  "image": {
+    "tag": "fuxa:1.3.4",
+    "digest": "sha256:b4f2adaa6469dfa34736c0b587ef8e5ca48664ebcd97c3be9d54e357e634dcb9",
+    "role": "repro",
+    "tar_sha256": "371e0ce61487518e58dc548f488db179f066810d28b424bea81c6cc413e68ecf",
+    "tar_bytes": 636030976
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157867",
+      "title": "FUXA 1.3.4 GET /api/daq 未校验 sids length（CWE-834）：sids 传带巨大 length 的 JSON 对象使 for 循环无界迭代，服务端停止响应合法客户端并因 JS heap OOM 崩溃（1.3.5 修复）",
+      "verdict": "PASS",
+      "evidence": "FUXA 1.3.4 GET /api/daq 接受非数组 sids：{\"length\":3} 返回 3 项 [[null],[null],[null]]（200，正常 sids=[] 与 1 项数组均快速 200，对照成立）；发送 sids={\"length\":4294967295} 后客户端 3.003s 内无响应（timeout），随后 25 次 GET /api/version 探测中连续失败 25 次（timeout=True refused=True，窗口 42.64s）→ 随后连接被拒（node 进程 JS heap OOM 崩溃，容器退出）",
+      "verified_on": "sha256:b4f2adaa6469dfa34736c0b587ef8e5ca48664ebcd97c3be9d54e357e634dcb9",
+      "verified_at": "2026-12-23T19:55:07Z",
+      "nonce": "RV-53c92d975dc21b24bb472605",
+      "poc": "poc/cve-2026-157867.py",
+      "report": "REPORT-CVE-2026-157867.md",
+      "pcap": "evidence/CVE-2026-157867.pcap",
+      "pcap_sha256": "0e5f2d6cc94ead12e09ff144c68bcb8365f2ccad22105cbc8089c21a09bd3723",
+      "pcap_packets": 325
+    }
+  ]
+}

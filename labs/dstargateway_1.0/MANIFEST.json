@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "DStarGateway",
+  "version": "1.0",
+  "image": {
+    "tag": "dstargateway:1.0",
+    "digest": "sha256:4d5e42ae128680b88efe014ebfa8e9b3c33bf31be8119f378fb91adb3983f009",
+    "role": "repro",
+    "tar_sha256": "2a3fd33fb8dbac613b2f525b744d75af8cbe518e813fce90f86ff70705a148c3",
+    "tar_bytes": 119683584
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158299",
+      "title": "DStarGateway 0.5-1.0 CStringUtils::stringToPort() 未捕获 boost::bad_lexical_cast（CWE-248）：未认证 ircDDB 用户发送 NATTRAVERSAL_DEXTRA/NATTRAVERSAL_DPLUS 私信且端口 >= 4294967296 即终止网关进程",
+      "verdict": "PASS",
+      "evidence": "IRC user uRV-20d7af6f2b822e0c15441184 sent PRIVMSG dgwuser-4 :NATTRAVERSAL_DEXTRA4294967296 over the published ircDDB port; gateway process exited rc=2 with uncaught boost::bad_lexical_cast (\"Unhandled exception occured bad lexical cast: source type value could not be interpreted as target || Unhandled ex bad lexical cast: source type value could not be interpreted as target\"); benign control NATTRAVERSAL_DEXTRA44444 kept gateway alive",
+      "poc": "poc/cve-2026-158299.py",
+      "report": "REPORT-CVE-2026-158299.md",
+      "verified_on": "sha256:4d5e42ae128680b88efe014ebfa8e9b3c33bf31be8119f378fb91adb3983f009",
+      "verified_at": "2026-12-24T02:58:10Z",
+      "nonce": "RV-20d7af6f2b822e0c15441184",
+      "pcap": "evidence/CVE-2026-158299.pcap",
+      "pcap_sha256": "1aa5b19ccb27dc6c07d7f150eba52e0c669c05e68a958602795fce68020b98d2",
+      "pcap_packets": 26
+    }
+  ]
+}

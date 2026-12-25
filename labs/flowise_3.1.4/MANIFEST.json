@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "flowise",
+  "version": "3.1.4",
+  "image": {
+    "tag": "docker.1ms.run/flowiseai/flowise:3.1.4",
+    "digest": "sha256:589c136529645025d8a686a11fa2933461a06ec1e3860a36b368f8d82fd6fad6",
+    "role": "repro",
+    "tar_sha256": "44f5bff6af37da31d2344ea2d17e8dfbe9f42f65867555ddc8ed69cd329cbd9a",
+    "tar_bytes": 6233221120
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158234",
+      "verdict": "PASS",
+      "evidence": "Flowise 3.1.4 匿名 GET /api/v1/public-chatflows/:id 与 /api/v1/public-chatbotConfig/:id 返回 200，原样泄露 Custom Function code 输入密钥、CustomMCP mcpServerConfig 内 Bearer token、inputParams 缺失条目的 password 值；对照：isPublic=false 匿名 401、已声明 password/headers Authorization/credential 引用均被剥离",
+      "title": "Flowise 3.1.4 未认证公开 chatflow 端点泄露节点 secret（sanitizeFlowDataForPublicEndpoint 覆盖不全，CWE-212）",
+      "verified_on": "sha256:589c136529645025d8a686a11fa2933461a06ec1e3860a36b368f8d82fd6fad6",
+      "verified_at": "2026-12-23T20:18:03Z",
+      "nonce": "RV-7e44409b9534c8a10cd91fdb",
+      "poc": "poc/cve-2026-158234.py",
+      "report": "REPORT-CVE-2026-158234.md",
+      "pcap": "evidence/CVE-2026-158234.pcap",
+      "pcap_sha256": "333ae6a23f56442b8e05107fddd46c695cf48dac422d40f85ed090b416676b36",
+      "pcap_packets": 79
+    },
+    {
+      "id": "CVE-2026-156573",
+      "verdict": "PASS",
+      "evidence": "Flowise 3.1.4 匿名 GET /api/v1/public-chatbotConfig/:id 对 isPublic=false 的 chatflow 返回 200，响应含其 flowData（Custom Function code 输入密钥、CustomMCP Bearer token、系统提示词 canary）；对照：同 chatflow 匿名 /api/v1/public-chatflows/:id 返回 401",
+      "title": "Flowise 3.1.4 GET /api/v1/public-chatbotConfig/:id 未校验 isPublic，匿名可读非公开 chatflow 的 flowData（CVE-2026-156573）",
+      "verified_on": "sha256:589c136529645025d8a686a11fa2933461a06ec1e3860a36b368f8d82fd6fad6",
+      "verified_at": "2026-12-23T20:19:28Z",
+      "nonce": "RV-c6d8f668a9245c3dc0ee34e2",
+      "poc": "poc/cve-2026-156573.py",
+      "report": "REPORT-CVE-2026-156573.md",
+      "pcap": "evidence/CVE-2026-156573.pcap",
+      "pcap_sha256": "acade9db5d0e75f0c2bca877ff3d23de5cf656984946e58bf594049fed4e9143",
+      "pcap_packets": 29,
+      "discovered_from": "CVE-2026-158234"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "cyberpanel",
+  "version": "1.9.1",
+  "image": {
+    "tag": "cyberpanel:1.9.1",
+    "digest": "sha256:351c9e52fe4686df0c973bb442f43682ff57efe035e661fc618a8348d57c36b3",
+    "role": "repro",
+    "tar_sha256": "6bf44700690e20d8554da5739f5ce0948c4881781f5176008bb9706c9cfe2199",
+    "tar_bytes": 813919232
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157164",
+      "title": "CyberPanel <= 1.9.1 Cloud API leaveSwarm (highAvailability/haManager.py) OS command injection via commands parameter",
+      "verdict": "PASS",
+      "evidence": "POST /cloudAPI/ leaveSwarm with admin API token executed 'commands' via subprocess.call(shell=True); canary exec-RV-c556307bba1105a4587f52eb.txt written by uid=0 inside container: CB-CVE-2026-157164 | uid=0(root) gid=0(root) groups=0(root) | 9af27542bdb6 |",
+      "poc": "poc/cve-2026-157164.py",
+      "verified_on": "sha256:351c9e52fe4686df0c973bb442f43682ff57efe035e661fc618a8348d57c36b3",
+      "verified_at": "2026-12-23T16:54:08Z",
+      "nonce": "RV-c556307bba1105a4587f52eb",
+      "pcap": "evidence/CVE-2026-157164.pcap",
+      "pcap_sha256": "d29d5cc8d76cb06cc8a3c104caaaf44296f5c0b04cfe73c8306db8a0975b385f",
+      "pcap_packets": 42,
+      "report": "REPORT-CVE-2026-157164.md"
+    },
+    {
+      "id": "CVE-2026-147806",
+      "verdict": "PASS",
+      "evidence": "POST /backup/restoreStatus (no login, only CSRF token) with backupFile=/canary/evid-RV-407fbe67226197618e7c9e39-x returned status='{\"status\": \"PTSTATUS-RV-407fbe67226197618e7c9e39 Done\\\\n\", \"restoreStatus\": 1, \"running\": \"Completed\", \"error_message\": \"None\", \"abort\": 1}' and deleted that absolute directory via sudo rm -rf",
+      "verified_on": "sha256:351c9e52fe4686df0c973bb442f43682ff57efe035e661fc618a8348d57c36b3",
+      "verified_at": "2026-12-23T16:54:36Z",
+      "nonce": "RV-407fbe67226197618e7c9e39",
+      "poc": "poc/cve-2026-147806.py",
+      "pcap": "evidence/CVE-2026-147806.pcap",
+      "pcap_sha256": "fda533463d48eda8c38ac2a6439e4554159b1efd7b769a94b494de2eb9c6dbcd",
+      "pcap_packets": 42,
+      "title": "CyberPanel 1.9.1 backup restoreStatus absolute path traversal: unauthenticated read of <path>/status and sudo rm -rf of arbitrary directory",
+      "discovered_from": "CVE-2026-157164",
+      "report": "REPORT-CVE-2026-147806.md"
+    }
+  ]
+}

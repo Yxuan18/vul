@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "software": "nfdump",
+  "version": "1.7.8",
+  "image": {
+    "tag": "nfdump:1.7.8",
+    "digest": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+    "role": "repro",
+    "tar_sha256": "52bc5076ba3c28f5061abecec6d82b73bd2210d413ae2d0364482eb3c7964313",
+    "tar_bytes": 95513600
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-102694",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: NetFlow v9 template id 258 with IPFIX-only field type 292 (subTemplateListType) + data flowset (subTemplateID 4369) -> SIGSEGV/NULL deref in GetSubTemplateSequencer (exit 139, signal 11, asan=False); the same 2 datagrams on 1.7.9 udp/19996 left the collector alive; nonce-carrying valid v9 control flow processed by both before trigger",
+      "title": "CVE-2026-102694 —— nfdump 1.7.8 nfcapd NetFlow v9 模板 IPFIX sub-template 字段触发 sequencer 空指针解引用 SIGSEGV（复现报告）",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-23T18:36:45Z",
+      "nonce": "RV-076a20361554c7c427fee119",
+      "poc": "poc/cve-2026-102694.py",
+      "report": "REPORT-CVE-2026-102694.md",
+      "pcap": "evidence/CVE-2026-102694.pcap",
+      "pcap_sha256": "d16f192ccd6cc6efe95806bffe8a5c89c51543ab196db8f7e4331016e70b9985",
+      "pcap_packets": 9
+    },
+    {
+      "id": "CVE-2026-102733",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: NetFlow v9 options template id 257 (scope len 65532 + NBAR desc len 4 wraps uint16 offset so desc.offset=65532 while optionSize=3) followed by 24B option data -> heap OOB read past the 65535-byte UDP receive buffer (guardmalloc: guardmalloc: SIGSEGV at 0x70b4b64fc014 - guard page of allocation user=0x70b4b64ec000 base=0x70b4b64ec000 size=65535: ac), collector died (name=vuln pid=10 port=19995 bin=/opt/nfdump-1.7.8/bin/nfcapd exit_code=139 signal=11 at=2026-12-23T18:37:02Z); same datagrams on 1.7.9 udp/19996 logged 'option template field length exceeds uint16 range' and stayed alive; nonce-carrying valid v9 control flow processed by both before trigger",
+      "title": "CVE-2026-102733 —— nfdump 1.7.8 nfcapd NetFlow v9 option 模板字段长度累加器 16 位回绕导致堆越界读 SIGSEGV（复现报告）",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-23T18:37:06Z",
+      "nonce": "RV-e3f9cb8feb3273a86c792938",
+      "poc": "poc/cve-2026-102733.py",
+      "report": "REPORT-CVE-2026-102733.md",
+      "pcap": "evidence/CVE-2026-102733.pcap",
+      "pcap_sha256": "18cbffa95643e0979310b7cbcb5e0ca64a57520c2f0004baa4926653afc23f60",
+      "pcap_packets": 9
+    },
+    {
+      "id": "CVE-2026-102691",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: NetFlow v9 NBAR options template id 258 (optionSize 5, elementSize 8) + 13090 records (65474B datagram): arrayRecordHeader.size (uint16) wraps at record 8191, attacker id bytes eeff overwrite header.elementSize -> 65518; NBAR array record in the spool file has header type=12 size=42922 numElements=13090 elementSize=65518 (hits=1); same datagrams on 1.7.9 udp/19996 logged 'nbar record count ... would overflow array header - truncating to ...' and stayed alive; nonce-carrying valid v9 control flow processed by both",
+      "title": "CVE-2026-102691 —— nfdump 1.7.8 nfcapd NBAR option data 数组记录头 uint16 size 回绕导致记录头被流量数据覆写（复现报告）",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-23T18:37:28Z",
+      "nonce": "RV-e9bd8e985996767bd7ede3b1",
+      "poc": "poc/cve-2026-102691.py",
+      "report": "REPORT-CVE-2026-102691.md",
+      "pcap": "evidence/CVE-2026-102691.pcap",
+      "pcap_sha256": "1691a3293104fac9a9a6cf436302f45e5d5a62d175b464cc14b250c294fd47aa",
+      "pcap_packets": 9
+    }
+  ]
+}

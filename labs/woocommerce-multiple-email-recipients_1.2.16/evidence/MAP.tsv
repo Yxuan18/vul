@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-144413.pcap	07f450c241e42fc0e07e303489e0bc5efd2e2f39de2985a7d4a849fb1cfe5f3a	328	any	tcp port 28080	2026-12-23T17:18:30Z	2026-12-23T17:18:32Z	rv-CVE-2026-144413-1798046310-1513680	RV-8667e4a716b575a3d3519f7e

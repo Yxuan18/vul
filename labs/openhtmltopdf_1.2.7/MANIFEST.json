@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "software": "openhtmltopdf",
+  "version": "1.2.7",
+  "image": {
+    "tag": "openhtmltopdf:1.2.7",
+    "digest": "sha256:d787632b550b6475917a86927f3594ddcbbfba36ec66029ae4850b43aac19c52",
+    "role": "repro",
+    "tar_sha256": "6f04f16f4e7f4bb5b424735a402103014bb648527b3220c677fa20455228bf77",
+    "tar_bytes": 315115008
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157869",
+      "verdict": "PASS",
+      "evidence": "openhtmltopdf 1.2.7 pdf 渲染自接触 poly image-map <area shape=poly coords=2,4,2,1,4,0,2,2,7,2,4,5> 在 8s 内无响应（HTTP 0, 8.01s）；/stats 显示渲染任务 id=2 仍 RUNNING elapsed_ms=8010 cpu_ms=7986（约一个核 100% CPU 忙循环）；rect 对照 C1 ok、触发后 C2 仍 200；1.2.8 同一 payload 1.48s 返回 HTTP 200",
+      "verified_on": "sha256:d787632b550b6475917a86927f3594ddcbbfba36ec66029ae4850b43aac19c52",
+      "verified_at": "2026-12-23T18:57:29Z",
+      "nonce": "RV-1926086e5769bce9cfb07d92",
+      "poc": "poc/cve-2026-157869.py",
+      "pcap": "evidence/CVE-2026-157869.pcap",
+      "pcap_sha256": "573937efd4f1fa6e1c03e48025dbdf5e4b6ed2a9ebe38e22170715448a70ac0b",
+      "pcap_packets": 70,
+      "title": "openhtmltopdf-pdfbox 1.1.6–1.2.7 image-map 自接触多边形（area shape=poly）在 KongAlgo 耳切三角剖分中无退出条件，渲染线程 100% CPU 永不返回（CWE-835）",
+      "report": "REPORT-CVE-2026-157869.md"
+    },
+    {
+      "id": "CVE-2026-157870",
+      "verdict": "PASS",
+      "evidence": "openhtmltopdf 1.2.7 pdf 渲染 background-size:0px 0px + repeat 的背景图：请求 12.0s 无响应=True（HTTP 0）；/stats 显示触发任务 RUNNING elapsed_ms=12030 cpu_ms=8595；渲染线程随后以 java.lang.OutOfMemoryError: Java heap space 结束（18.2s 后观测到）；16px 对照 C1 正常 200、触发后 C2 仍 200；1.2.8 同一 payload 1.71s 返回 HTTP 200",
+      "verified_on": "sha256:d787632b550b6475917a86927f3594ddcbbfba36ec66029ae4850b43aac19c52",
+      "verified_at": "2026-12-23T18:57:29Z",
+      "nonce": "RV-1355346f101d34a2c2a49630",
+      "poc": "poc/cve-2026-157870.py",
+      "pcap": "evidence/CVE-2026-157870.pcap",
+      "pcap_sha256": "50667f996d1418bf5f99320bab0a7331bd18b3b738a88ac01619a1236277af59",
+      "pcap_packets": 121,
+      "title": "openhtmltopdf-core 1.1.6–1.2.7 重复背景图被 background-size 缩到 0px 后平铺步进为 0 死循环并耗尽堆（OutOfMemoryError，CWE-835）",
+      "report": "REPORT-CVE-2026-157870.md"
+    },
+    {
+      "id": "CVE-2026-157871",
+      "verdict": "PASS",
+      "evidence": "openhtmltopdf 1.2.7 pdf 渲染 858 字节嵌套 13 层 page-break-after:avoid run 耗时 16.78s（返回 200），深度 8 对照 2.57s（6.5×），/stats 显示渲染任务 cpu_ms=15201 / elapsed_ms=16774；1.2.8 同一 payload 1.59s 返回 HTTP 200",
+      "verified_on": "sha256:d787632b550b6475917a86927f3594ddcbbfba36ec66029ae4850b43aac19c52",
+      "verified_at": "2026-12-23T18:57:29Z",
+      "nonce": "RV-965f292a30c7d2952ce55916",
+      "poc": "poc/cve-2026-157871.py",
+      "pcap": "evidence/CVE-2026-157871.pcap",
+      "pcap_sha256": "bbdb3c475196eaa6f23a75fe45abc400d179036677bd07255a7cb8ca52bc4c2b",
+      "pcap_packets": 80,
+      "title": "openhtmltopdf-core 1.1.6–1.2.7 嵌套 page-break-after: avoid run 跨页重排最多两次，布局时间随嵌套深度指数增长（CWE-407）",
+      "report": "REPORT-CVE-2026-157871.md"
+    },
+    {
+      "id": "CVE-2026-157872",
+      "verdict": "PASS",
+      "evidence": "openhtmltopdf-java2d 1.2.7 image 模式渲染 4000px/90 层嵌套 opacity 元素（1198 字节）1.77s 内抛 java.lang.OutOfMemoryError: 'Java heap space'，栈位于 Java2DOutputDevice.pushOpacity；同一 HTML 走 pdf 模式 200（C2），单层 opacity image 模式 200（C1）；1.2.8 同一 payload 3.83s 返回 HTTP 200",
+      "verified_on": "sha256:d787632b550b6475917a86927f3594ddcbbfba36ec66029ae4850b43aac19c52",
+      "verified_at": "2026-12-23T18:57:29Z",
+      "nonce": "RV-94ede5f21ae77f47120b2033",
+      "poc": "poc/cve-2026-157872.py",
+      "pcap": "evidence/CVE-2026-157872.pcap",
+      "pcap_sha256": "c36ea7f7e580c7a350ba210a68cc12871cd2b3d16228e17bc361fa58b7a3106c",
+      "pcap_packets": 73,
+      "title": "openhtmltopdf-java2d 1.1.111–1.2.7 每个 opacity<1 元素分配整页离屏图像且嵌套同时保留，无数量/大小上限致 OutOfMemoryError（CWE-770）",
+      "report": "REPORT-CVE-2026-157872.md"
+    },
+    {
+      "id": "CVE-2026-157879",
+      "verdict": "PASS",
+      "evidence": "openhtmltopdf 1.2.7 pdf 渲染 rowspan='2000000000' 表格（296 字节）12.83s 内抛 java.lang.OutOfMemoryError: 'Java heap space'，栈位于 TableSectionBox.ensureRows<-addCell；rowspan=2 对照 200、触发后 C2 仍 200；1.2.8 同一 payload 1.70s 返回 HTTP 200",
+      "verified_on": "sha256:d787632b550b6475917a86927f3594ddcbbfba36ec66029ae4850b43aac19c52",
+      "verified_at": "2026-12-23T18:57:29Z",
+      "nonce": "RV-1f20b71d776cf000d38cc47b",
+      "poc": "poc/cve-2026-157879.py",
+      "pcap": "evidence/CVE-2026-157879.pcap",
+      "pcap_sha256": "d532b55baaf88b3e0edd841e6cd9a952b4dde0479e684d19405cd5b630b5a753",
+      "pcap_packets": 73,
+      "title": "openhtmltopdf-core 1.1.6–1.2.7 表格单元格接受任意正 rowspan 并为声称跨度分配 grid 行，超大 rowspan 致 OutOfMemoryError（CWE-1284）",
+      "report": "REPORT-CVE-2026-157879.md"
+    }
+  ]
+}

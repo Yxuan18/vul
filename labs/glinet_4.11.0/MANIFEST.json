@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "software": "GL.iNet GL-MT3000",
+  "version": "4.11.0",
+  "image": {
+    "tag": "gl-mt3000:4.11.0",
+    "digest": "sha256:a42574b0b5d0ff2c0cb600e8d76b1d53f5d9b418a7fb198353e6615871ceb1c4",
+    "role": "firmware",
+    "fidelity": "rootfs-userspace",
+    "firmware": {
+      "vendor": "GL.iNet",
+      "product": "GL-MT3000",
+      "version": "4.11.0",
+      "requested_version": "4.11.0",
+      "fallback": false,
+      "filename": "mt3000-4.11.0_release3-1147-0924-1790238340.tar",
+      "source": "https://fw.gl-inet.com/firmware/mt3000/release/mt3000-4.11.0_release3-1147-0924-1790238340.tar (listed by https://firmware-api.gl-inet.com/cloud-api/model/info?model=mt3000, stage RELEASE, release_time 2026-09-28)",
+      "sha256": "7f0cf627d6ad778c11ae0fefe668ac3c6eedd3164f6c215281649b2656afcc0e",
+      "rootfs_sha256": "cc731ef40523100b12fc3228ec607a9727c4b253e33b9a3e030fc71b2f10843c",
+      "extraction_tool": "tar + unsquashfs 4.5.1 (squashfs-tools 1:4.5.1-1, Debian bookworm) on sysupgrade-glinet_gl-mt3000/root (squashfs, aarch64) inside the sysupgrade tar; kernel is a FIT image and is not booted under qemu-user",
+      "modifications": [
+        "added /usr/bin/qemu-aarch64-static (QEMU user-mode 7.2.22, x86_64 static, sha256 4f55e2e88dc05dc0f619562d5795b8eb25ed2ad2547504fb4835207a6911c350) so the aarch64 vendor userland runs in an x86_64 container",
+        "added /usr/local/lib/lua/5.4/lab/cloud_bridge.lua (LAB HTTP bridge replacing the GL.iNet cloud MQTT transport; dispatches the cloud command payload to the vendor's original commands.astrowarp.* handlers)",
+        "added /usr/local/lib/lab/x86_64/busybox (x86_64 static BusyBox 1.35.0, sha256 3d9f2889d6782537624a4e1a10e68a2ddd53e0ee8bac02676f27308f42ec6bf6) and applet symlinks in /usr/local/lib/lab/x86_64/bin (id cat echo ls sh ash printf head tail grep sed awk wc env printenv whoami hostname uname sleep)",
+        "re-pointed the /bin/sh symlink from the vendor aarch64 busybox to the LAB x86_64 busybox (qemu-user cannot nested-exec aarch64 binaries without host binfmt_misc, so the vendor Lua os.execute()/system() shell has to be a host-arch binary)",
+        "image config (docker import --change): ENTRYPOINT /usr/bin/qemu-aarch64-static /usr/bin/eco /usr/local/lib/lua/5.4/lab/cloud_bridge.lua ; ENV PATH prepends /usr/local/lib/lab/x86_64/bin ; EXPOSE 8080/tcp ; WORKDIR /",
+        "no vendor file inside the squashfs rootfs was edited or removed: vendor Lua 5.4 bytecode (cloud/astrowarp.lua incl. commands.astrowarp.virtual_ip_info), /usr/bin/eco, /usr/bin/lua5.4, /www and /etc/config/* are byte-identical to the vendor firmware"
+      ],
+      "restart": true
+    },
+    "emulation": {
+      "mode": "qemu-user",
+      "arch": "aarch64",
+      "limitations": [
+        "qemu-user user-mode emulation only: the vendor Linux kernel / MT7981 device tree is NOT booted, so kernel modules (mt_wifi, nf_tables/netfilter, MPTCP/mptun), netlink, MTD/NVRAM, wireless and hardware ioctls are unavailable",
+        "no netfilter inside the unprivileged container: the vendor handler's netfilter (iptables) commands fail; this does not affect the command injection - the injected shell commands still execute",
+        "the real firmware reads device identity from /proc/gl-hw-info/*; procfs cannot be extended inside an unprivileged container, so the vendor gl-cloud MQTT daemon is not run and its cloud MQTT transport is replaced by the LAB HTTP bridge",
+        "the GL.iNet cloud back end (api.gl-inet.cn / api.goodcloud.xyz auth + TLS MQTT broker) is a closed SaaS endpoint and is not contacted; the lab bridge reproduces gl-cloud's topic layout (/sys/<model>/<version>/<mac>/command/<feature>/<command>/request) and g_commands dispatch",
+        "nested execve performed by qemu-user needs host binfmt_misc (not available without root): /bin/sh and a PATH prefix shim are x86_64 BusyBox, so shell builtins and the shimmed applets (id, cat, echo, ...) run while vendor aarch64 binaries (e.g. the netfilter CLI) fail to exec inside that shell",
+        "no ubusd / procd / oui-httpd / nginx: only the lab bridge serving the vendor /www static Web UI and the cloud-command endpoint on port 8080 is started; there is no authenticated vendor Web UI backend",
+        "no wireless/ethernet hardware, LEDs, buttons, watchdog or GPIO; container filesystem changes are lost when the container is removed",
+        "not a full-system emulation: rootfs completeness is the vendor squashfs, execution completeness is user-mode only"
+      ]
+    },
+    "checks": [
+      {
+        "name": "vendor-webui-root",
+        "protocol": "http",
+        "port": 8080,
+        "path": "/",
+        "expect_code": 200,
+        "expect_body": "Admin Panel"
+      },
+      {
+        "name": "vendor-webui-robots",
+        "protocol": "http",
+        "port": 8080,
+        "path": "/robots.txt",
+        "expect_code": 200,
+        "expect_body": "User-agent"
+      },
+      {
+        "name": "lab-bridge-health",
+        "protocol": "http",
+        "port": 8080,
+        "path": "/health",
+        "expect_code": 200,
+        "expect_body": "gl-cloud-lab-bridge"
+      },
+      {
+        "name": "astrowarp-virtual-ip-info-endpoint",
+        "protocol": "http",
+        "port": 8080,
+        "path": "/sys/MT3000/4.11.0/02:00:00:00:00:01/command/astrowarp/virtual_ip_info/request",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"astrowarp\":{\"virtual_ip_info\":{\"data\":[]}}}",
+        "expect_code": 200,
+        "expect_body": "\"code\":0"
+      },
+      {
+        "name": "tcp-bridge-8080",
+        "protocol": "tcp",
+        "port": 8080
+      }
+    ],
+    "tar_sha256": "b2dec4d691dcf28c5c58bcc69ea608fe113fda17e120f6107d9398b9a51eff77",
+    "tar_bytes": 300841984,
+    "verification": {
+      "ok": true,
+      "image_digest": "sha256:a42574b0b5d0ff2c0cb600e8d76b1d53f5d9b418a7fb198353e6615871ceb1c4",
+      "verified_at": "2026-12-23T17:31:35Z",
+      "checks_total": 5,
+      "checks_passed": 5,
+      "results": [
+        {
+          "name": "vendor-webui-root",
+          "ok": true,
+          "protocol": "http",
+          "port": 8080,
+          "observed": "HTTP 200"
+        },
+        {
+          "name": "vendor-webui-robots",
+          "ok": true,
+          "protocol": "http",
+          "port": 8080,
+          "observed": "HTTP 200"
+        },
+        {
+          "name": "lab-bridge-health",
+          "ok": true,
+          "protocol": "http",
+          "port": 8080,
+          "observed": "HTTP 200"
+        },
+        {
+          "name": "astrowarp-virtual-ip-info-endpoint",
+          "ok": true,
+          "protocol": "http",
+          "port": 8080,
+          "observed": "HTTP 200"
+        },
+        {
+          "name": "tcp-bridge-8080",
+          "ok": true,
+          "protocol": "tcp",
+          "port": 8080,
+          "observed": "tcp connect ok"
+        }
+      ],
+      "restart_ok": true
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156901",
+      "title": "GL.iNet GL-MT3000 4.11.0 AstroWarp cloud API virtual_ip_info command injection (root RCE)",
+      "verdict": "PASS",
+      "evidence": "virtual_ip_info injection executed as uid=0 in firmware rootfs: GET /lab_proof_RV-802f52c27e046c30a33a8495.txt -> 'uid=0(root) gid=0(root) groups=0(root)'; control benign input -> HTTP 404",
+      "verified_on": "sha256:a42574b0b5d0ff2c0cb600e8d76b1d53f5d9b418a7fb198353e6615871ceb1c4",
+      "verified_at": "2026-12-23T17:33:41Z",
+      "nonce": "RV-802f52c27e046c30a33a8495",
+      "poc": "poc/cve-2026-156901.py",
+      "report": "REPORT-CVE-2026-156901.md",
+      "pcap": "evidence/CVE-2026-156901.pcap",
+      "pcap_sha256": "8512132ba9fb2813d03115a918bf78b8ae91421657925aa0fc6bfeb8a3b48f83",
+      "pcap_packets": 76
+    }
+  ]
+}

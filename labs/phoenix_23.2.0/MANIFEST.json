@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Arize Phoenix",
+  "version": "23.2.0",
+  "image": {
+    "tag": "phoenix:23.2.0",
+    "digest": "sha256:748030e9fd673cda4a5ec4b758a5227502864dc3efadf28c9984cf14cbc98b0c",
+    "role": "repro",
+    "tar_sha256": "5cff3c9fda811429c84c79a08fbc71ec4ae7514552eb344caaf82bdcd5e1a411",
+    "tar_bytes": 972653056
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157865",
+      "verdict": "PASS",
+      "evidence": "phoenix 23.2.0 unauthenticated POST /auth/password-reset-email with Referer http://attacker.example e-mailed a valid reset link http://attacker.example/reset-password-with-token?token=<196 chars> to admin@phoenix.lab; POST /auth/password-reset with that token set the admin password; POST /auth/login + GET /v1/users + POST /v1/users succeeded as ADMIN and the old password got 401; with PHOENIX_CSRF_TRUSTED_ORIGINS the same forged Referer got HTTP 401 and no mail",
+      "verified_on": "sha256:748030e9fd673cda4a5ec4b758a5227502864dc3efadf28c9984cf14cbc98b0c",
+      "verified_at": "2026-12-23T18:50:56Z",
+      "nonce": "RV-1c2910caa444c1c5d42cd273",
+      "poc": "poc/cve-2026-157865.py",
+      "pcap": "evidence/CVE-2026-157865.pcap",
+      "pcap_sha256": "921e14a361a1e206914f1017442f38f988bad8c7ba5a0bcc5a0330d9e637aaf0",
+      "pcap_packets": 296,
+      "title": "Arize Phoenix 23.2.0 builds the e-mailed password reset link from the client-supplied Referer header, letting an unauthenticated attacker send the admin a valid reset token that points at the attacker host and take over the account",
+      "report": "REPORT-CVE-2026-157865.md"
+    }
+  ]
+}

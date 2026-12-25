@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "WooCommerce Multiple Email Recipients (Barn2, WordPress plugin)",
+  "version": "1.2.16",
+  "image": {
+    "tag": "woocommerce-multiple-email-recipients:1.2.16",
+    "digest": "sha256:9ed642683b6449d57cc560b24008c854f444762dea8ae20976a0f3bb1f8eb959",
+    "role": "repro",
+    "tar_sha256": "56a580345edcab1efcfebc000be9f1cc82077a04c872d0bce55c97d1751f2ccc",
+    "tar_bytes": 1424295936
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-144413",
+      "verdict": "PASS",
+      "evidence": "unauth lost-pw POST _wmep_email_2 -> customer_reset_password To: 'admin@wmep.test, attacker@wmep.test' (key leaked) -> admin password reset -> login + /wp-admin/users.php 200; controls: fixed 1.3.0 no attacker mail, no-param no attacker mail",
+      "verified_on": "sha256:9ed642683b6449d57cc560b24008c854f444762dea8ae20976a0f3bb1f8eb959",
+      "verified_at": "2026-12-23T17:20:56Z",
+      "nonce": "RV-5d92091b7538e260ce8ebdf5",
+      "poc": "poc/cve-2026-144413.py",
+      "pcap": "evidence/CVE-2026-144413.pcap",
+      "pcap_sha256": "07f450c241e42fc0e07e303489e0bc5efd2e2f39de2985a7d4a849fb1cfe5f3a",
+      "pcap_packets": 328,
+      "title": "WooCommerce Multiple Email Recipients <=1.2.16 (WordPress): unauthenticated privilege escalation / admin account takeover via _wmep_email_2 recipient injection into customer_reset_password",
+      "report": "REPORT-CVE-2026-144413.md"
+    }
+  ]
+}

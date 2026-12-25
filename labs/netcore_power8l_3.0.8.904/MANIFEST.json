@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "software": "Netcore POWER 8L",
+  "version": "3.0.8.904",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "netcore_power8l_full:3.0.8.904",
+      "digest": "sha256:b35105363ad75843eedb07babdc4f4058b7e4e45a2103c5804989a5bccd3fbff",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "Netcore (磊科)",
+        "product": "Netcore POWER 8L",
+        "version": "3.0.8.904",
+        "filename": "netcore-POWER8L-V3-0-8-904.bin",
+        "source": "Netcore (磊科) 官方固件下载页「POWER 8L升级固件」的下载路径 /media/upload/安全修复固件/netcore-POWER8L-V3-0-8-904.bin（本地页面快照 fw2758.html；固件文件 sha256 已核对）",
+        "sha256": "99baa14a6dd54d2928ae8a7d1e01bd01fdba76a574e171e8103cdd6dad561d14",
+        "rootfs_sha256": "c2a8770d82382435c3f0d398afcf4947fbd29410e5c517db1afc341045d4456c",
+        "extraction_tool": "work/extract_rootfs.py + PySquashfsImage 0.9.0 (squashfs 4.0 xz)；固件尾部数据另存 trailer.bin",
+        "modifications": [
+          "镜像内 COPY 原厂 rootfs 到 /rootfs（解包自 rootfs.squashfs，154MB：bin/boa、web/、web/cgi-bin/cgitest.cgi、app/*/webs/app.cgi、lib/libnorouter.so 等原厂二进制，未删除/裁剪任何文件）",
+          "镜像内 /rootfs/qemu-mipsel-static：qemu-user 7.2.22 mipsel 静态二进制（自 qemu-user-static 7.2+dfsg-7+deb12u18+b3 deb 提取），用于 chroot 内直接运行原厂 MIPS 二进制；未在宿主注册 binfmt",
+          "构建时对 /rootfs/lib/libnorouter.so 打两处仿真兼容补丁（文件偏移 0x1df38、0x1e958：socket 协议号 0x1f/0x1e → 0 即宿主 NETLINK_ROUTE；0x1e170、0x1e230：recvfrom flags 0 → MSG_DONTWAIT 0x40）。原因：厂商私有 netlink 协议在宿主内核不存在导致 socket 失败、boa 把 fd=-1 写入 fd_set 位图崩溃；补丁不涉及 CGI/handler 代码",
+          "docker/prep_runtime.sh（entrypoint 启动时运行，只写容器内 /rootfs 运行期目录）：按原厂 /etc/rcS 的 userspace 步骤创建 /var、/tmp 目录树，cp -rf /cfg /var/cfg（删 VERSION），建立 /var/app/*→/app/* 链接，写 /var/boa.conf（模板串取自原厂 bin/switch 的 'Port %d / Listen %s / ServerName netcore ...' 模板）",
+          "docker/entrypoint.sh（PID1）：exec chroot /rootfs /qemu-mipsel-static /bin/boa -p /web -f /var/boa.conf；不运行原厂 /etc/rcS、/bin/switch 等其它守护进程",
+          "Dockerfile 内 mknod /rootfs/dev/{null,zero,random,urandom,tty,console} 并创建空目录 /rootfs/var/boa；容器内以 root 运行"
+        ],
+        "requested_version": "3.0.8.904",
+        "fallback": false,
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mipsel (MIPS32r2 little-endian, uClibc 0.9.33)",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机仿真：无 guest 内核、无 MTD/闪存分区、无 Netcore 厂商内核模块；原厂 /etc/rcS 与 /bin/switch 等除 boa 外的守护进程未运行",
+          "厂商私有 netlink 协议（30/31，libnorouter.so 发起，依赖厂商内核模块）在宿主内核不存在；已改为宿主 NETLINK_ROUTE + MSG_DONTWAIT 使 boa 不崩溃，但 sendto 得到 EOPNOTSUPP，boa/norouter 依赖该 dump 的接口/网络状态表为空",
+          "因接口状态表为空，libnorouter nc_uiname2if() 返回 NULL：传入合法 uiname（如 WAN1）也会在 strcmp 处 si_addr=0x10 崩溃；公告中『合法 uiname 不崩溃』的对照组在本仿真无法复现（报告已写明）",
+          "boa 静态 noauth 表（rodata 0x411e28）只放行 /router/get_wan_type.cgi 等少数 action；plugin_update_status_set.cgi、plugin_local_debug_set.cgi 未登录时被 302 到 /init/index.html。登录/token 依赖 libnorouter nos_*/web_login_* 的 UNIX socket IPC（switch/nos 守护进程），本仿真不可用，无法建立会话",
+          "无真实 LAN/WAN 接口（br0、eth0、pppoe 等），依赖接口的 CGI handler 会失败或取默认值；容器网络栈由宿主内核提供",
+          "默认配置为出厂态（/var/cfg 由 prep_runtime 从 /cfg 复制）；每次容器启动重建运行期磁盘状态（无持久化卷）",
+          "容器只运行 boa Web 服务（端口 80）；/dev 由镜像内 mknod 静态节点提供，/proc、/sys 由 Docker 挂载"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-root-redirect",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 302
+        },
+        {
+          "name": "web-init-index",
+          "protocol": "http",
+          "port": 80,
+          "path": "/init/index.html",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "磊科智能路由"
+        },
+        {
+          "name": "web-jquery-static",
+          "protocol": "http",
+          "port": 80,
+          "path": "/javascript/jquery-1.7.2.min.js",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "jQuery v1.7.2"
+        },
+        {
+          "name": "tcp-http-port",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "85cd8940835d9fb19054b9239a740f88774479a6276ca7e783f0fdcd55909b4a",
+      "tar_bytes": 237556224,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:b35105363ad75843eedb07babdc4f4058b7e4e45a2103c5804989a5bccd3fbff",
+        "verified_at": "2026-12-24T04:33:44Z",
+        "checks_total": 4,
+        "checks_passed": 4,
+        "results": [
+          {
+            "name": "web-root-redirect",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 302"
+          },
+          {
+            "name": "web-init-index",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "web-jquery-static",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-http-port",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-158151",
+      "title": "Netcore POWER 8L 3.0.8.904 的 get_wan_type.cgi 经 uiname 进入 detect_connect_type/nc_uiname2if，NULL 结果被 strcmp 解引用（CWE-476）",
+      "verdict": "PASS",
+      "evidence": "GET /router/get_wan_type.cgi?uiname=AAAAAAAA -> 连接被关闭且无任何 HTTP 响应（CGI 子进程 SIGSEGV），前后 /init/index.html 均 200（boa 父进程存活）；fault 位置与公告一致：libc strcmp(0x3fc55d30) a0=0x10",
+      "poc": "poc/cve-2026-158151.py",
+      "report": "REPORT-CVE-2026-158151.md",
+      "verified_on": "sha256:b35105363ad75843eedb07babdc4f4058b7e4e45a2103c5804989a5bccd3fbff",
+      "verified_at": "2026-12-24T04:40:52Z",
+      "nonce": "RV-ba6602775e9338fa5a3d8d9d",
+      "pcap": "evidence/CVE-2026-158151.pcap",
+      "pcap_sha256": "44b2dc584b47a0bbd41bf5d4e0b5a0326c122741a18adf1f49d5ca58cb834a6b",
+      "pcap_packets": 36
+    }
+  ]
+}

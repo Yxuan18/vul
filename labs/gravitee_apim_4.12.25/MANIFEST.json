@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Gravitee API Management (APIM) Gateway",
+  "version": "4.12.25",
+  "image": {
+    "tag": "gravitee-apim:4.12.25",
+    "digest": "sha256:32f8c9db20bda8ab8ff58be5f583dd826007649c04fe5c1ae84a28eb746cf62e",
+    "role": "repro",
+    "tar_sha256": "e5110ee0b22e98c9b4c215ee3a6f37ce6f504f923820e38d33942386c9c98b96",
+    "tar_bytes": 561567744
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158335",
+      "title": "Gravitee APIM Gateway < 4.12.26 plan selection-rule SpEL injection lets a plan manager execute OS commands as the Gateway service account",
+      "verdict": "PASS",
+      "evidence": "selectionRule SpEL evaluated by real PlanBasedAuthenticationHandler.canHandleSelectionRule: exec('id') output contains uid= -> HTTP 200 canHandle:true (403 for false / echo-hello controls), and exec('sh -c id>/var/lib/gravitee-plan/pwned-<nonce>.txt') wrote uid=1001(graviteeio) inside the gateway container; fixed 4.12.26 rejects the same payload with EL1004E",
+      "poc": "poc/cve-2026-158335.py",
+      "report": "REPORT-CVE-2026-158335.md",
+      "verified_on": "sha256:32f8c9db20bda8ab8ff58be5f583dd826007649c04fe5c1ae84a28eb746cf62e",
+      "verified_at": "2026-12-23T17:58:51Z",
+      "nonce": "RV-41b531f271196206c5a5c33e",
+      "pcap": "evidence/CVE-2026-158335.pcap",
+      "pcap_sha256": "c88a73d7a7d357ddf504794f1424a83c6e0dde21ce4345e89371dfe346f8b90e",
+      "pcap_packets": 132
+    }
+  ]
+}

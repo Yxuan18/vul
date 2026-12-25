@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "OpenJPEG",
+  "version": "2.5.4",
+  "image": {
+    "tag": "openjpeg-jpip:2.5.4",
+    "digest": "sha256:39666013bfe3fa6fe16de68d6d81f66a07059d9aac84aa15fc16d1ce1b4fe845",
+    "role": "repro",
+    "tar_sha256": "99180c4e519330563690b9d3c6814de083b0916116f8336084bf1f5963eac5dc",
+    "tar_bytes": 102725120
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157917",
+      "verdict": "PASS",
+      "evidence": "3-byte JPIP response (control body=000200) overflowed: aux channel cid=6b2c1463643c9869 sent 48 extra 1000-byte frames (47616 bytes of heap out of the 3-byte buffer, 10475 nonzero)",
+      "verified_on": "sha256:39666013bfe3fa6fe16de68d6d81f66a07059d9aac84aa15fc16d1ce1b4fe845",
+      "poc": "poc/cve-2026-157917.py",
+      "verified_at": "2026-12-23T18:35:17Z",
+      "nonce": "RV-0a69cde20f02fa4a2a378ecc",
+      "pcap": "evidence/CVE-2026-157917.pcap",
+      "pcap_sha256": "0fa33c774627664b1caaa6b1f90d7f41a5172d671a9b2ec2dad0e2d67b6794af",
+      "pcap_packets": 252,
+      "report": "REPORT-CVE-2026-157917.md",
+      "title": "OpenJPEG 2.5.4 OpenJPIP opj_server aux_streaming() integer underflow (remlen wraps below 992) makes the aux TCP transport send heap memory past the 3-byte JPIP response buffer to the client (CWE-191)"
+    },
+    {
+      "id": "CVE-2026-157918",
+      "verdict": "PASS",
+      "evidence": "aux channel cid=6b2c146c643c9869: after sending the cid and resetting the aux TCP connection before the 8-byte ACK the OpenJPIP server died (recv_ack -> memcmp(NULL,...) SIGSEGV): JPIP HTTP port refused connections; control (wrong cid + RST) kept the server alive",
+      "verified_on": "sha256:39666013bfe3fa6fe16de68d6d81f66a07059d9aac84aa15fc16d1ce1b4fe845",
+      "verified_at": "2026-12-23T18:35:28Z",
+      "nonce": "RV-23bd36560b6ae2ba7dbe7028",
+      "poc": "poc/cve-2026-157918.py",
+      "pcap": "evidence/CVE-2026-157918.pcap",
+      "pcap_sha256": "b9b5045cac9d4ae21a3f8e8e06a2a572fb8090695c8c30ed279b7b12d665dbe4",
+      "pcap_packets": 118,
+      "report": "REPORT-CVE-2026-157918.md",
+      "title": "OpenJPEG 2.5.4 OpenJPIP opj_server recv_ack() passes the NULL receive_stream() result to memcmp(); RST of the aux TCP connection after sending the channel ID crashes the server (CWE-476)"
+    }
+  ]
+}

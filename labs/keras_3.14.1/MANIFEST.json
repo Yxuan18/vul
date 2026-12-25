@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "keras",
+  "version": "3.14.1",
+  "image": {
+    "tag": "keras:3.14.1",
+    "digest": "sha256:7de481c20cc99f1610ebfbf60cea45849f0320dbc699b07027e3731687dde7d0",
+    "role": "repro",
+    "tar_sha256": "4604998af666bd25fc9506ebf8c10e1e24983697f908ea7fa667439bd4bc9caa",
+    "tar_bytes": 733433344
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-18339",
+      "title": "keras <= 3.14.1 KerasFileEditor 打开恶意 .weights.h5/.keras 文件导致内存耗尽（np.prod(shape) int64 溢出绕过 4 GiB 上限、无解压比/累计内存预算，几十 KB 文件可让检视进程分配 GB 级内存，3.15.0 修复）",
+      "verdict": "PASS",
+      "evidence": "keras 3.14.1 KerasFileEditor: 对照 good 文件 200 (peak 193.3 MB); overflow shape=(2**31,2**32) 经 np.prod int64 溢出绕过 4GiB 上限 -> ValueError: array is too big; `arr.size * arr.dtype.itemsize` is larger than the; 80762 字节的 mem_gb.weights.h5 使检视子进程峰值 RSS 1353.0 MB (200 ok); 124739 字节的 mem_multi.weights.h5 (3x1.2GB) -> peak 1351.7 MB / MemoryError: Unable to allocate 1.12 GiB for an array with shape (150000000,) and data type float64; fixed http=500 guard_hit=True error=ValueError: HDF5 dataset too large to load safely (73786976294838206464 bytes; limit is 4294967296).",
+      "poc": "poc/cve-2026-18339.py",
+      "report": "REPORT-CVE-2026-18339.md",
+      "verified_on": "sha256:7de481c20cc99f1610ebfbf60cea45849f0320dbc699b07027e3731687dde7d0",
+      "verified_at": "2026-12-23T19:52:31Z",
+      "nonce": "RV-d563895c1eead937e1c0d862",
+      "pcap": "evidence/CVE-2026-18339.pcap",
+      "pcap_sha256": "bac57593f1e29d1e18cca6853b02286764657b79ef9f0a9802460a26397c454f",
+      "pcap_packets": 82
+    }
+  ]
+}

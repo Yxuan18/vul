@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "rConfig Core",
+  "version": "8.3.8",
+  "image": {
+    "tag": "rconfig:8.3.8",
+    "digest": "sha256:c1b3b9285d80e16129bf33bacac98a792c90d15ed77992c8e449c9f62d32a953",
+    "role": "repro",
+    "tar_sha256": "1a79ab73ee91770a244e4b1d27532074faa4d6b66abc66a16a702a9e7d3176e2",
+    "tar_bytes": 2002084864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158271",
+      "verdict": "PASS",
+      "evidence": "rConfig Core 8.3.8 sign-in pages compile server text as Vue templates: stored banner (PATCH /api/settings/banner/1) and unauthenticated /password/reset/<token> both executed injected JS in headless Chromium on /login and /password/reset (data-xss=RV-61544b5070cfb11218f73f1a, script read the page's meta csrf-token and fetched /api/auth/providers?xss=RV-61544b5070cfb11218f73f1a, same-origin fetch seen in the PCAP); default-banner control and upstream 8.3.10-template control executed nothing (17/17 checks)",
+      "verified_on": "sha256:c1b3b9285d80e16129bf33bacac98a792c90d15ed77992c8e449c9f62d32a953",
+      "verified_at": "2026-12-23T17:10:24Z",
+      "nonce": "RV-61544b5070cfb11218f73f1a",
+      "poc": "poc/cve-2026-158271.py",
+      "pcap": "evidence/CVE-2026-158271.pcap",
+      "pcap_sha256": "7b278bcfdea125320a9dc83f5bf0124cce651a09c9238620825f1fd6c76205f3",
+      "pcap_packets": 2030,
+      "title": "rConfig Core 8.3.8 sign-in page Vue template injection XSS (login banner / password reset token)",
+      "report": "REPORT-CVE-2026-158271.md"
+    },
+    {
+      "id": "CVE-2026-158270",
+      "verdict": "PASS",
+      "evidence": "rConfig Core 8.3.8 SocialiteController::redirect() fetched SAML2 IdP metadata from https://127.0.0.1:8443 with TLS verification disabled: the host's self-signed cert for idp.attacker.test is rejected by a verifying curl (exit 60) yet GET /auth/redirect/saml2 answered HTTP 302 Location=https://idp.attacker.test/sso (SAMLRequest for the attacker IdP, metadata download logged by the lab IdP); upstream 8.3.9 controller control: HTTP 500 and no metadata fetch (9/9 checks)",
+      "verified_on": "sha256:c1b3b9285d80e16129bf33bacac98a792c90d15ed77992c8e449c9f62d32a953",
+      "verified_at": "2026-12-23T17:09:25Z",
+      "nonce": "RV-71e6311e41bf632641f97459",
+      "poc": "poc/cve-2026-158270.py",
+      "pcap": "evidence/CVE-2026-158270.pcap",
+      "pcap_sha256": "05abf3b1d6b9503871efb87029896952650ad00ced5d21143506508179ad9b59",
+      "pcap_packets": 36,
+      "title": "rConfig Core 8.3.8 SocialiteController::redirect() downloads SAML2 IdP metadata with TLS verification disabled",
+      "report": "REPORT-CVE-2026-158270.md"
+    }
+  ]
+}

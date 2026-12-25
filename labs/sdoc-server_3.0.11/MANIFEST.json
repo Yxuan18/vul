@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "sdoc-server",
+  "version": "3.0.11",
+  "image": {
+    "tag": "sdoc-server:3.0.11",
+    "digest": "sha256:4b7b4e369e1bd3f5f63f73a1b6bd4ad44e44576f9e6b6e36ee89e96a64b026ed",
+    "role": "repro",
+    "tar_sha256": "b2aeb865d61874928334ed0c80691c1c430a1e1a52c7fea3a4466dd96af07386",
+    "tar_bytes": 747351552
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157897",
+      "title": "SeaDoc sdoc-server <= 3.0.11 原型污染：socket.io update-document 的 Slate set_node 路径 [index,\"__proto__\"] 写入 Object.prototype，绕过 auth.js 授权检查读取他人文档与访问 system info 端点",
+      "verdict": "PASS",
+      "evidence": "sdoc-server 3.0.11: socket.io update-document set_node path [index,\"__proto__\"] polluted Object.prototype; GET /api/v1/docs/system/info/ flipped 403->200 with alice's own doc JWT and GET /api/v1/docs/22222222-2222-4222-8222-222222222222/ flipped 403->200 returning VICTIM-SECRET-157897",
+      "verified_on": "sha256:4b7b4e369e1bd3f5f63f73a1b6bd4ad44e44576f9e6b6e36ee89e96a64b026ed",
+      "poc": "poc/cve-2026-157897.py",
+      "report": "REPORT-CVE-2026-157897.md",
+      "verified_at": "2026-12-23T20:19:49Z",
+      "nonce": "RV-4b6f0236f54ae2b0374ff274",
+      "pcap": "evidence/CVE-2026-157897.pcap",
+      "pcap_sha256": "716cc6bf2d15e49feba616e0a96c490f1ee4c5eaf37817c61c2e929eb6a47d60",
+      "pcap_packets": 126
+    }
+  ]
+}

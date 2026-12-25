@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "kodbox",
+  "version": "1.70.03",
+  "image": {
+    "tag": "kodbox:1.70.03",
+    "digest": "sha256:1fb0850e7b8a9a2d753171ad5980bddc75c171d925e0463c2342f9e8282b0486",
+    "role": "repro",
+    "tar_sha256": "e32c28150e643fce8d3f23a6f3160c52d94bcae980d9a0c5a0ef7a5a35e0c421",
+    "tar_bytes": 981455872
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158243",
+      "title": "Kodbox < 1.71.04 KodSSO::checkToken() Host header spoofing authentication bypass to bundled Adminer",
+      "verdict": "PASS",
+      "evidence": "Kodbox 18170 未认证伪造 X-Forwarded-Host 指向攻击者 172.17.0.1:18999，KodSSO 回连 apiCheckToken 接受伪造管理员 JSON -> Set-Cookie 凭据 -> Adminer 界面 200 -> 读 sqlite 库表（回连 4 次）；对照被拒 302；修复实例 18171 被挡",
+      "poc": "poc/cve-2026-158243.py",
+      "report": "REPORT-CVE-2026-158243.md",
+      "verified_on": "sha256:1fb0850e7b8a9a2d753171ad5980bddc75c171d925e0463c2342f9e8282b0486",
+      "verified_at": "2026-12-23T17:31:59Z",
+      "nonce": "RV-a5e6d949e72dbe2bd6eed6d5",
+      "pcap": "evidence/CVE-2026-158243.pcap",
+      "pcap_sha256": "2069f2f605c883f64d89ae6bab065b8ae70221e641969f021c3836ae03fab2a6",
+      "pcap_packets": 209
+    }
+  ]
+}

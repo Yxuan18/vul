@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "keras",
+  "version": "3.12.2",
+  "image": {
+    "tag": "keras:3.12.2",
+    "digest": "sha256:2ae8244fb27d8be984c8cc49fd3177e89a57fb7a016d5a3376809f961eacdc87",
+    "role": "repro",
+    "tar_sha256": "5f5592a9b89e51e474b724d5113bd1aca67467c28358185786f16eb04772d911",
+    "tar_bytes": 731725312
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-14284",
+      "title": "keras < 3.12.3 / < 3.15.0: Model.from_config / Sequential.from_config 对缺 module 键的 Lambda 层配置走 legacy 反序列化，safe_mode 为 None(falsy) 被绕过，marshalled Python 字节码在模型构图时执行（RCE）",
+      "verdict": "PASS",
+      "evidence": "keras 3.12.2 的 Model.from_config / Sequential.from_config 对缺 module 键的 Lambda 配置走 legacy 反序列化，safe_mode 为 None(falsy) 被绕过，目标进程执行 id/uname/passwd 并回显 uid=0(root) 与 KERAS-RCE-MARKER-14284；对照 C1 正常 200、C2 带 module 键被 SafeModeScope 拦下、C3 修复版 3.12.3 被拦下",
+      "verified_on": "sha256:2ae8244fb27d8be984c8cc49fd3177e89a57fb7a016d5a3376809f961eacdc87",
+      "poc": "poc/cve-2026-14284.py",
+      "report": "REPORT-CVE-2026-14284.md",
+      "verified_at": "2026-12-23T16:02:24Z",
+      "nonce": "RV-adc8b773b95afb92e50abac7",
+      "pcap": "evidence/CVE-2026-14284.pcap",
+      "pcap_sha256": "ff503210726592b0b66e3041845fa98f51c87b52ddf0df892a751327f4a28878",
+      "pcap_packets": 82
+    }
+  ]
+}

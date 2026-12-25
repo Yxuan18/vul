@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "software": "Movable Type",
+  "version": "9.3.2",
+  "image": {
+    "tag": "movabletype:9.3.2",
+    "digest": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
+    "role": "repro",
+    "tar_sha256": "5cc9582f359971372fd817a1d00a195a2397a695a1b8dd3704157327700c8054",
+    "tar_bytes": 471626752
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-144980",
+      "discovered_from": "CVE-2026-139968",
+      "title": "CVE-2026-144980 —— Movable Type ≤ 9.3.2 未认证 Data API 用户列表隐藏字段 oracle（CWE-203）",
+      "verdict": "PASS",
+      "evidence": "匿名 GET /mt-data-api.cgi/v2/users?items=[{type:content,option:contains,string:...}] 成为隐藏字段 oracle：邮箱全串 totalResults=1、前缀 'admin@example' totalResults=1、不存在串 totalResults=0，而响应体始终不含 email 字段（totalResults=1）→ 未认证即可逐字符还原管理员隐藏邮箱（CWE-203 可观测差异）",
+      "poc": "poc/cve-2026-144980.py",
+      "report": "REPORT-CVE-2026-144980.md",
+      "verified_on": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
+      "verified_at": "2026-12-24T03:52:14Z",
+      "nonce": "RV-a8a6703808fb7dcb4b3a10c0",
+      "pcap": "evidence/CVE-2026-144980.pcap",
+      "pcap_sha256": "dcd6dd48f5bcf1e819a52375b600abd673234c1279b61041409c8fb302076844",
+      "pcap_packets": 48
+    }
+  ]
+}

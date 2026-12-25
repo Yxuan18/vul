@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-142621.pcap	e0fb2db022b94d7f77db3c7b3d6dd07e7e6f3aaaf9a32a2d61a025316047a648	25664	lo	tcp port 13001 or tcp port 13002	2026-12-23T20:15:03Z	2026-12-23T20:15:10Z	rv-CVE-2026-142621-1798056903-2160334	RV-76f3a9a030acba994d0b7842

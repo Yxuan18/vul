@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "GeoDirectory - WP Business Directory Plugin and Classified Listings Directory (WordPress plugin)",
+  "version": "2.8.211",
+  "image": {
+    "tag": "wordpress-geodirectory:2.8.211",
+    "digest": "sha256:cda9df5b1827343c6324026c35d9c5b8dc2fdf05d07a78056686327a000c4e48",
+    "role": "repro",
+    "tar_sha256": "9c06fb5ecdb27555329f727cd332164bb06e24b085bc168f0df25fc8ca45ccd1",
+    "tar_bytes": 1965963264
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-149925",
+      "title": "GeoDirectory <= 2.8.211 (WordPress plugin): unauthenticated stored DOM-based XSS via post_content carousel indicators class attribute",
+      "verdict": "PASS",
+      "evidence": "stored DOM XSS reproduced on GeoDirectory 2.8.211: unauthenticated guest listing #12 stored pending, admin preview rendered data-indicators-class break-out; after approval headless Chromium set title='XSSPWNRVd1508898ad', injected <img onerror> and called back /xss-probe.php with nonce (2 hits); fixed control: fixed gd=2.8.213 stored_exec_markup=False sanitized=True chromium_title='PoC rvd1503ef5f listing - GeoDirectory Lab 2.8.",
+      "poc": "poc/cve-2026-149925.py",
+      "report": "REPORT-CVE-2026-149925.md",
+      "verified_on": "sha256:cda9df5b1827343c6324026c35d9c5b8dc2fdf05d07a78056686327a000c4e48",
+      "verified_at": "2026-12-24T03:46:08Z",
+      "nonce": "RV-d1508898ad6adfeaa9538a50",
+      "pcap": "evidence/CVE-2026-149925.pcap",
+      "pcap_sha256": "ed4d6c630bee96a48e5f36758fcb7b36143dfc7e5269d3c5cd9a74f938759870",
+      "pcap_packets": 142
+    }
+  ]
+}

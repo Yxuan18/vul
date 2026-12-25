@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "cdrkit",
+  "version": "1.1.11",
+  "image": {
+    "tag": "cdrkit:1.1.11",
+    "digest": "sha256:2a6fbadae4ab603c76e1512244eeab4d90c31b5f5c5644bd5dc7eba8c2e35bd9",
+    "role": "repro",
+    "tar_sha256": "dd4a732e35b3d84eb77d564e0c8f05e86e4c5632b5b191f11c1ab8221f2a1798",
+    "tar_bytes": 387113984
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158269",
+      "title": "cdrkit 1.1.11 icedax process_cddb_titles() 对 DTITLE 行做无界 strcat 写 global.disctitle 堆缓冲区溢出（CDDBP 响应触发）",
+      "verdict": "PASS",
+      "evidence": "Debian icedax 1.1.11 (9:1.1.11-3.4) 处理 mock CDDBP 服务器多条超长 DTITLE 行时，process_cddb_titles() 无界 strcat 越过 global.disctitle 堆块触发堆破坏：trigger icedax rc=134 (realloc(): invalid next size)，gdb 栈 process_cddb_titles<-request_titles<-FixupTOC；对照短 DTITLE rc=0 且 'CDDBP titles: resolved'、Album title 'Short Artist'（nonce=RV-6d222b497e8b5ac24890232f）",
+      "poc": "poc/cve-2026-158269.py",
+      "report": "REPORT-CVE-2026-158269.md",
+      "verified_on": "sha256:2a6fbadae4ab603c76e1512244eeab4d90c31b5f5c5644bd5dc7eba8c2e35bd9",
+      "verified_at": "2026-12-23T19:43:34Z",
+      "nonce": "RV-6d222b497e8b5ac24890232f",
+      "pcap": "evidence/CVE-2026-158269.pcap",
+      "pcap_sha256": "ff7637c51f0ef94092ac29a11de2aa02526c416f3e60e1b8b9d1e02ba1701a54",
+      "pcap_packets": 182
+    },
+    {
+      "id": "CVE-2026-158268",
+      "verdict": "PASS",
+      "evidence": "Debian icedax 1.1.11 (9:1.1.11-3.4) 处理 mock CDDBP 服务器连续无分隔符 DTITLE 续行时，process_cddb_titles() 对 global.creator realloc(strlen+clen-1) 少分配 2 字节，strcat 越界写坏相邻堆块：trigger icedax rc=134 (malloc(): invalid next size)，gdb 栈 realloc<-process_cddb_titles<-request_titles<-FixupTOC；对照短 DTITLE rc=0 且 'CDDBP titles: resolved'、Album title 'Short Artist'（nonce=RV-d76fc74d8574f5f0c4687113）",
+      "verified_on": "sha256:2a6fbadae4ab603c76e1512244eeab4d90c31b5f5c5644bd5dc7eba8c2e35bd9",
+      "verified_at": "2026-12-23T19:45:01Z",
+      "nonce": "RV-d76fc74d8574f5f0c4687113",
+      "poc": "poc/cve-2026-158268.py",
+      "pcap": "evidence/CVE-2026-158268.pcap",
+      "pcap_sha256": "b493227d9807b18171c5804bfc7d3038549005f043a8a495bc0e682178791721",
+      "pcap_packets": 122,
+      "title": "cdrkit 1.1.11 icedax process_cddb_titles() 对无分隔符续行 DTITLE 做 realloc(strlen+clen-1) 欠分配（少 2 字节）后 strcat 越界写堆",
+      "discovered_from": "CVE-2026-158269",
+      "report": "REPORT-CVE-2026-158268.md"
+    }
+  ]
+}

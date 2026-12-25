@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "software": "Edimax BR-6428nS V2",
+  "version": "1.16",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "edimax_br6428ns_v2_full:1.16",
+      "digest": "sha256:9cc9f47502994352bf36201642fdbbe25fb20c6692efa1659eb54f3c95909538",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "Edimax",
+        "product": "BR-6428nS V2 (N300 wireless router; Realtek RTL8196C, MIPS32 big-endian, uClibc, /bin/webs = Boa 0.94.14rc21 derivative)",
+        "version": "1.16",
+        "filename": "BR6428NSv2_v1.16.bin",
+        "source": "Edimax 官方下载 https://download.edimax.com/mw/cufiles/files/download/Firmware/BR6428NSv2_v1.16.zip （Edimax 支持站下载列表 /edimax/download/ajax_download/get_download_list/2/global/download/br-6428ns_v2/br-6428ns_v2/3/ 中 Firmware 条目 “To revise CGI Vulnerability (Version : v1.16) 2015-10-12”，2026-12-23 下载，zip sha256 cc295ca1b392ac43e15cc043407a3c7bec5efc1ebdf1f05e7efedd4cb260e7de）",
+        "sha256": "93bcbbd9ea689ccbd3e69a835617eddba15dd7cba4233769e30dce2aae69b6c1",
+        "rootfs_sha256": "9640c8b7b57166998515c789f523db438b1dd2d3074d23708955d8af004a325d",
+        "extraction_tool": "python3 (定位 .bin 偏移 0xb0000 的 squashfs 2.0 big-endian 超级块并切出 rootfs.squashfs) + squashfs-tools 3.4 unsquashfs（自行编译；数据块为裸 LZMA1 lc=3 lp=0 pb=2，给 unsquashfs 打 LZMA 解压补丁并修复其 modern-glibc 下的分配缺陷）；解出 299 文件 / 33 目录 / 65 符号链接",
+        "requested_version": "1.16",
+        "fallback": false,
+        "restart": true,
+        "modifications": [
+          "未删改任何原厂文件内容、未裁包瘦身：镜像是原厂 squashfs rootfs 全量（299 文件/33 目录/65 符号链接）之外只新增下面所列内容；解包时 29 个原厂设备节点（/dev/mtdblock0、/dev/mtdblock1、/dev/ttyS0、/dev/console ...）因非 root 无法 mknod 而未落入 rootfs，/dev/mtdblock0 改由 entrypoint 以常规文件模拟（见下）。",
+          "新增 /emu/qemu-mips-static（qemu-user 7.2.22，Debian qemu-user-static 7.2+dfsg-7+deb12u18+b3 的 qemu-mips-static，x86_64 静态），不注册宿主 binfmt，不使用 --privileged/--cap-add/--device/--network host。",
+          "新增 /emu/busybox（x86_64 静态 busybox:musl 1.38.0，sha256 3d366d1a2e500f188f0fe72e5fa2020db800c3f1654c697e55026c565f642a42），entrypoint 在 /emu 建立 applet 符号链接并把 /emu 置于 PATH 首位。",
+          "把原厂 /bin/sh（符号链接 -> busybox，MIPS）替换为 2 行 exec shim：'#!/emu/busybox sh' + 'exec /emu/busybox sh \"$@\"'。原因：qemu-user 在未注册 binfmt_misc 时无法 execve 另一个 MIPS ELF（实测 execve(\"/bin/sh\",...) = ENOEXEC），原厂 webs 的 system()/popen() 路径需要 shell；原厂 /bin/busybox 本身未改动。",
+          "新增 /emu/firmware.bin（= 原厂 BR6428NSv2_v1.16.bin, sha256 93bcbbd9...），entrypoint 首次启动时按原厂 flash 布局写入 /dev/mtdblock0 偏移 0x10000。",
+          "新增 /entrypoint.sh（PID1）：重建容器内 /var/{run,log,tmp,state} 与 /var/log；把 /dev/mtdblock0 建成 4 MiB 常规文件模拟 SPI NOR flash（偏移 0x6000 写 /etc/config.bin —— 原厂 40 KiB “hw setting + default config” 区，偏移 0x10000 写固件镜像）；随后以守护循环启动原厂 /emu/qemu-mips-static /bin/webs（Boa 0.94.14rc21，监听 80），webs 进程退出（崩溃或正常退出）约 1-2 秒后自动重启并记录 /var/log/webs.exit；ulimit -c 0 关闭 core 落盘。",
+          "未运行原厂 /etc/init.d/rcS、/bin/init.sh、/bin/init_ap.sh 等启动脚本（它们依赖 mount/insmod/交换机与无线硬件）；只启动原厂 /bin/webs。不申请任何额外容器权限。"
+        ]
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mips (MIPS32 big-endian, o32, uClibc)",
+        "limitations": [
+          "qemu-user 用户态仿真，不是整机/内核级仿真：无 guest 内核、无 MTD/flash 驱动与 ioctl 语义、无内核模块、无无线射频/交换芯片/GPIO/watchdog/LED。",
+          "原厂 /dev/mtdblock0（真机为 MTD 块设备）在本镜像中是 4 MiB 常规文件（含容器 /dev tmpfs 内），由 entrypoint 按原厂布局初始化（0x6000 起 /etc/config.bin，0x10000 起固件镜像）；webs 的 apmib 读写落到该文件，擦除/坏块等真实 MTD 行为不存在。",
+          "qemu-user 未注册 binfmt_misc 时无法 execve 另一个 MIPS ELF：因此 /bin/sh 换成 x86 busybox sh 的 shim，原厂 shell 脚本（/web/FUNCTION_SCRIPT、/bin/killapp.sh、/bin/reboot.sh 等）里的 MIPS-only 命令（flash、iptables、sbin/reboot 等）会失败并打印语法/执行错误；常用命令由 /emu 的 x86 busybox applet 提供（PATH=/emu 优先）。",
+          "未对齐内存访问：原厂代码存在未对齐访问，真实 MIPS Linux 内核对未对齐访问有内核级仿真，而 qemu-user 会直接向 guest 投递 SIGBUS（SOL_BUS/BUS_ADRALN，si_addr=0x004dd19b，见 strace 记录）。原厂 webs 的 SIGBUS handler 打印 “caught SIGBUS, dumping core in /tmp” 后 abort()。这使任何通过标签检查的 /goform/formUploadConfig 上传（包括设备自身导出的合法配置）在返回响应之后都会 SIGBUS 结束进程（随后被 entrypoint 守护循环重启）。",
+          "单进程 webs：/bin/webs 崩溃后由 entrypoint 守护循环约 1-2 秒内自动重启（真机由 cleanlog.sh/init 逻辑拉起）；重启后配置从 /dev/mtdblock0 重新加载，flash 内容在容器存活期内保持（容器重启不重置 /dev 文件；删除/重建容器才回到出厂 flash 状态）。",
+          "容器内 /etc/hosts、/etc/resolv.conf 等由 Docker 挂载覆盖；时区 UTC（无 NTP）；无 br0/eth0 网络接口配置，依赖接口状态/无线的页面为默认值。",
+          "未启动原厂其它服务（telnetd、upnpd、dhcpd、dnsmasq 等）；/bin/reboot.sh 的 reboot 在容器内无 CAP_SYS_BOOT 权限（返回 EPERM），不会真正重启容器。",
+          "容器默认发布端口（-P）会把 80 映射到宿主所有接口：该 Web 管理界面默认口令弱（admin:1234，且在 401 realm 中明文回显），仅可用于本地隔离实验，严禁暴露到公网或不可信网络。"
+        ]
+      },
+      "checks": [
+        {
+          "name": "web-wizard-detect",
+          "protocol": "http",
+          "port": 80,
+          "path": "/detect.asp",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "routermode"
+        },
+        {
+          "name": "web-admin-401",
+          "protocol": "http",
+          "port": 80,
+          "path": "/index.asp",
+          "method": "GET",
+          "expect_code": 401
+        },
+        {
+          "name": "goform-saveconfig",
+          "protocol": "http",
+          "port": 80,
+          "path": "/goform/formSaveConfig",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          "body": "save=1&submit-url=/index.asp",
+          "expect_code": 200
+        },
+        {
+          "name": "goform-setwan-redirect",
+          "protocol": "http",
+          "port": 80,
+          "path": "/goform/setWAN",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          "body": "wanMode=2&pppUserName=checkuser&submit-url=/index.asp",
+          "expect_code": 302
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "tar_sha256": "f6437394a8eabc3a6fb4d31ded2187f8fa3bdac91e1531770255bbeb955ee7a5",
+      "tar_bytes": 20503552,
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:9cc9f47502994352bf36201642fdbbe25fb20c6692efa1659eb54f3c95909538",
+        "verified_at": "2026-12-23T16:53:31Z",
+        "checks_total": 5,
+        "checks_passed": 5,
+        "results": [
+          {
+            "name": "web-wizard-detect",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "web-admin-401",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 401"
+          },
+          {
+            "name": "goform-saveconfig",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "goform-setwan-redirect",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 302"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-156911",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /goform/formUpload with crafted 131088-byte cr6g image (16-bit checksum rebalanced) -> HTTP 200 Upgrade page; emulated flash /dev/mtdblock0@0x10000 now byte-identical to the uploaded image (sha256 a29ae9466aefe914df401fd0715df4fb9f145ad82b0a49cd83c67c7a4c68c038); control all-zero payload -> HTTP 200 InvalidSomething/FileFormat page and flash unchanged",
+      "verified_on": "sha256:9cc9f47502994352bf36201642fdbbe25fb20c6692efa1659eb54f3c95909538",
+      "verified_at": "2026-12-23T17:01:35Z",
+      "nonce": "RV-baa01e68b3427b869367e789",
+      "poc": "poc/cve-2026-156911.py",
+      "pcap": "evidence/CVE-2026-156911.pcap",
+      "pcap_sha256": "eda9b78854c164f57d62a859de7dc3a0fd2b9060ec7f149bc0fc543bbcd7ee09",
+      "pcap_packets": 50,
+      "title": "CVE-2026-156911 —— Edimax BR-6428nS V2 1.16 /goform/formUpload 未认证任意固件刷写（复现报告）",
+      "report": "REPORT-CVE-2026-156911.md"
+    },
+    {
+      "id": "CVE-2026-156912",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /goform/formUploadConfig with crafted config archive (SSID edimax.setup -> PWNED-TEST, 8-bit checksum rebalanced) returned HTTP 200 page showText(Reloadsuccess); after webs restart the device's own export POST /goform/formSaveConfig decodes to SSID=PWNED-TEST; control (same change, checksum not rebalanced) -> HTTP 200 Invalidconfig page and SSID stays edimax.setup",
+      "verified_on": "sha256:9cc9f47502994352bf36201642fdbbe25fb20c6692efa1659eb54f3c95909538",
+      "verified_at": "2026-12-23T17:01:35Z",
+      "nonce": "RV-4e32f77254714e6830b1a8d0",
+      "poc": "poc/cve-2026-156912.py",
+      "pcap": "evidence/CVE-2026-156912.pcap",
+      "pcap_sha256": "291bec6a0fcbf81d6fd171466c5cd41e125a8c8e64c38b7e23821e7ee1e87e04",
+      "pcap_packets": 118,
+      "title": "CVE-2026-156912 —— Edimax BR-6428nS V2 1.16 /goform/formUploadConfig 缺失认证（未认证配置恢复）（复现报告）",
+      "report": "REPORT-CVE-2026-156912.md"
+    },
+    {
+      "id": "CVE-2026-156913",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /goform/setWAN wanMode=2 with 128-byte pppUserName drops the connection and kills the single-process /bin/webs (emulated device unreachable, supervisor logged '2026-12-23T17:00:00Z webs process terminated; restarting' and restarted it); the identical request with 127 bytes returns HTTP 302 (-> /probe.asp) and the service stays alive with no restart",
+      "verified_on": "sha256:9cc9f47502994352bf36201642fdbbe25fb20c6692efa1659eb54f3c95909538",
+      "verified_at": "2026-12-23T17:01:35Z",
+      "nonce": "RV-ed156042b9b0896ed6829e0d",
+      "poc": "poc/cve-2026-156913.py",
+      "pcap": "evidence/CVE-2026-156913.pcap",
+      "pcap_sha256": "7b9be65d55ece86c45d46ed2f10b36e88c35414ea9307563fd8d58630865d221",
+      "pcap_packets": 80,
+      "title": "CVE-2026-156913 —— Edimax BR-6428nS V2 1.16 /goform/setWAN pppUserName 栈缓冲区溢出（越界写）（复现报告）",
+      "report": "REPORT-CVE-2026-156913.md"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-158288.pcap	ff670178f0e437242dd6e07a269c6e155ab1d01db31f4df3569b77c2bba89bb6	90	lo	tcp port 19292 or tcp port 19293	2026-12-23T19:52:52Z	2026-12-23T19:52:54Z	rv-CVE-2026-158288-1798055572-2122920	RV-78c73ba5bc81a41981465868

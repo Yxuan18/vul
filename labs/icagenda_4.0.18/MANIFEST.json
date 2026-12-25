@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "iCagenda",
+  "version": "4.0.18",
+  "image": {
+    "tag": "icagenda:4.0.18",
+    "digest": "sha256:c2b5e131c70d18491dbc5716faa958149374b9515b92286c7f4968a1e6886c8f",
+    "role": "repro",
+    "tar_sha256": "c170f8447a7bd63d6b81d9575e42940b8655a87a9640a5618b56c0de557c4c03",
+    "tar_bytes": 1044293120
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-154499",
+      "title": "iCagenda 3.2.0-4.0.18 (Joomla extension) authentication bypass: approval email leaks the manager username and stored password hash, and the ic_autologin system plugin logs in any request with a matching username+hash (no expiry/single use, also in the administrator application)",
+      "verdict": "PASS",
+      "evidence": "frontend submission mailed approval link with icu=admin and bcrypt icp=$2y$10$...; opening the leaked link yielded an administrator site session and the same icu/icp pair authenticated /administrator/ (user list exposed) and stayed reusable; tampered hash and patched 4.0.19 rejected the same request, 4.0.19 mail used a single-use ict token",
+      "poc": "poc/cve-2026-154499.py",
+      "report": "REPORT-CVE-2026-154499.md",
+      "verified_on": "sha256:c2b5e131c70d18491dbc5716faa958149374b9515b92286c7f4968a1e6886c8f",
+      "verified_at": "2026-12-23T16:30:54Z",
+      "nonce": "RV-f204d87403a5fb9d804959aa",
+      "pcap": "evidence/CVE-2026-154499.pcap",
+      "pcap_sha256": "cbf7c7b55f2128e78c2b6ae1af5e59a1679aa3cd6f2a1ab6401991bd219a6758",
+      "pcap_packets": 548
+    }
+  ]
+}

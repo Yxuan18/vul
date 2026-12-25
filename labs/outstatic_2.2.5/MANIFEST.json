@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "outstatic",
+  "version": "2.2.5",
+  "image": {
+    "tag": "outstatic:2.2.5",
+    "digest": "sha256:7105d84e2982c014a203311dfa71acca4789736aff00a451f21615da1031fa4a",
+    "role": "repro",
+    "tar_sha256": "4525f83e042051e7d9f3bc70c20005b0ac5668974bb984745ef296b96a8a4945",
+    "tar_bytes": 1050228736
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158278",
+      "verdict": "PASS",
+      "evidence": "Outstatic 2.2.5 /api/outstatic/media/* XSS confirmed: signed-in editor session (real GitHub OAuth flow, login=editor) opening /api/outstatic/media/attacker/evil-repo/main/poc-RV-13e1f6c89a85d4f58fc85e11.html got HTTP 200 from the app origin with NO Content-Type, NO CSP and NO X-Content-Type-Options (body = attacker HTML, 1725 bytes byte-identical); headless Chromium executed the injected script (title='XSS-RV-13e1f6c89a85d4f58fc85e11-AUTHED-200-TOKEN-YES-EXFIL-200'), read session login=editor and repo-scoped token=gho_labEditorR... from same-origin /api/outstatic/user and exfiltrated nonce+token (mock-GitHub log shows leak-RV-13e1f6c89a85d4f58fc85e11-tok-...); 2.2.6 controls: attacker path 403 Forbidden, configured-repo HTML served application/octet-stream + nosniff + CSP sandbox + attachment and browser executed nothing; unauthenticated request 401; nonce=RV-13e1f6c89a85d4f58fc85e11 (20/20 checks)",
+      "verified_on": "sha256:7105d84e2982c014a203311dfa71acca4789736aff00a451f21615da1031fa4a",
+      "verified_at": "2026-12-23T16:35:03Z",
+      "nonce": "RV-13e1f6c89a85d4f58fc85e11",
+      "poc": "poc/cve-2026-158278.py",
+      "pcap": "evidence/CVE-2026-158278.pcap",
+      "pcap_sha256": "5315a1ab78257fe8141c311a850c53fc07fd8a244892c9e8f6e577d0e112d34d",
+      "pcap_packets": 300,
+      "title": "Outstatic < 2.2.6 /api/outstatic/media/* serves attacker GitHub HTML without Content-Type/CSP (same-origin XSS, editor session + GitHub token theft)",
+      "report": "REPORT-CVE-2026-158278.md"
+    }
+  ]
+}

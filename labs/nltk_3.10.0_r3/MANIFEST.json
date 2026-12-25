@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "software": "nltk",
+  "version": "3.10.0-rc1",
+  "image": {
+    "tag": "nltk:3.10.0-rc1-r3",
+    "role": "repro",
+    "digest": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+    "tar_sha256": "829c5c227dacc581199dd4817f09d0e7aee2a11d78c58f89419365a55b1bb2d5",
+    "tar_bytes": 231579648
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-14599",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 Expression.simplify 对嵌套重复 lambda (\\Y.(Y & Y))^24(P(a)) 指数级 beta 归约：8s 期限未返回被终止（timed_out）；3.10.4 同一表达式立即抛 ValueError MAX_SIMPLIFY_SIZE(10000) 拒绝；对照普通归约与 depth=5 两版本一致",
+      "title": "CVE-2026-14599 —— nltk 3.10.0-rc1 Expression.simplify 嵌套重复 lambda 指数级 beta 归约资源耗尽 DoS（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:13:49Z",
+      "nonce": "RV-e777a2dddac0b625cac3c53f",
+      "poc": "poc/cve-2026-14599.py",
+      "report": "REPORT-CVE-2026-14599.md",
+      "pcap": "evidence/CVE-2026-14599.pcap",
+      "pcap_sha256": "e136052c9dc4f1ad47e25d1c3a2e66ed1378dd48797b8aa1e1f34283ef83d8ab",
+      "pcap_packets": 81
+    },
+    {
+      "id": "CVE-2026-14590",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 NomBank 解析器不校验字段：非数字 sentnum 抛内部 ValueError invalid literal for int()、无 '-' 参数抛 not enough values to unpack，NombankCorpusReader.instances() 遇单行畸形整份迭代中止；3.10.4 同一输入统一为 ValueError: Badly formatted nombank line；合法行与 2 条合法语料两版本一致",
+      "title": "CVE-2026-14590 —— nltk 3.10.0-rc1 NomBank 实例解析器不校验字段，畸形行泄漏内部异常并中止语料迭代（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:14:05Z",
+      "nonce": "RV-84e6ff0a826a959700300e6b",
+      "poc": "poc/cve-2026-14590.py",
+      "report": "REPORT-CVE-2026-14590.md",
+      "pcap": "evidence/CVE-2026-14590.pcap",
+      "pcap_sha256": "deabfb15c0d810c28c67fc402a4740f69ef19a471fb5df3d756f6add2b887787",
+      "pcap_packets": 129
+    },
+    {
+      "id": "CVE-2026-14589",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 PropBank 解析器不校验字段：非数字 sentnum 抛内部 ValueError invalid literal for int()、畸形 inflection 抛 Bad propbank inflection string、无 '-' 参数抛 not enough values to unpack，PropbankCorpusReader.instances() 遇单行畸形整份迭代中止；3.10.4 同一输入统一为 ValueError: Badly formatted propbank line；合法行与 2 条合法语料两版本一致",
+      "title": "CVE-2026-14589 —— nltk 3.10.0-rc1 PropBank 实例解析器不校验字段，畸形行泄漏内部异常并中止语料迭代（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:14:25Z",
+      "nonce": "RV-1367b3e8e0b9a084863c500a",
+      "poc": "poc/cve-2026-14589.py",
+      "report": "REPORT-CVE-2026-14589.md",
+      "pcap": "evidence/CVE-2026-14589.pcap",
+      "pcap_sha256": "76cb89dcf17055b86451b4fec2f91f905f2700248bd80724cadd12984e6dbbbe",
+      "pcap_packets": 162
+    },
+    {
+      "id": "CVE-2026-14577",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 nltk.metrics.aline.align 相似度矩阵二次耗时（n=96 0.565s -> n=192 1.726s，比值 3.05），n=520 在 8s 期限未返回被终止（timed_out）；3.10.4 同一输入立即抛 ValueError MAX_ALIGN_INPUT_LEN(512)；对照 pata/bata 两版本对齐一致",
+      "title": "CVE-2026-14577 —— nltk 3.10.0-rc1 语音对齐 aline.align 相似度矩阵二次耗时与无深度上限递归 DoS（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:14:44Z",
+      "nonce": "RV-950a0677c125585fb22d332c",
+      "poc": "poc/cve-2026-14577.py",
+      "report": "REPORT-CVE-2026-14577.md",
+      "pcap": "evidence/CVE-2026-14577.pcap",
+      "pcap_sha256": "ac6fe7f69bfa848b2d83521d3641be5f0a0ea61c7981e4e434e17a3211162683",
+      "pcap_packets": 77
+    },
+    {
+      "id": "CVE-2026-12837",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 Alignment.fromstring('0-0 100000000-1') 首次 __getitem__ 时 _build_index 按最大左下标分配稠密列表 -> MemoryError（约 8.7s，RLIMIT_AS 截断）；3.10.4 稀疏索引同一输入 2 个 pair、range=[0,1]、索引 0.000s；对照 0-0 1-1 两版本一致",
+      "title": "CVE-2026-12837 —— nltk 3.10.0-rc1 GIZA 词对齐字符串解析按最大左下标稠密分配导致无界内存 DoS（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:14:57Z",
+      "nonce": "RV-4d927a0255bdc132c5d9cf23",
+      "poc": "poc/cve-2026-12837.py",
+      "report": "REPORT-CVE-2026-12837.md",
+      "pcap": "evidence/CVE-2026-12837.pcap",
+      "pcap_sha256": "2ffd7c7047afc8d9a795362d34d2a65d7a31d0d88ee897dbfe0e3a228cb28a9a",
+      "pcap_packets": 62
+    },
+    {
+      "id": "CVE-2026-12829",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 VADER polarity_scores 对互异词文本二次耗时（n=16000 1.81s -> n=32000 7.44s，212889 字节，比值 4.10），单请求即可占满一个 CPU 核数秒；3.10.4 同一输入 0.826s（提速 9.0 倍）；对照小文本两版本分数一致",
+      "title": "CVE-2026-12829 —— nltk 3.10.0-rc1 VADER 情感分析 polarity_scores 二次复杂度远程 CPU DoS（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:15:16Z",
+      "nonce": "RV-0d49a92d22eea1948c1f3d54",
+      "poc": "poc/cve-2026-12829.py",
+      "report": "REPORT-CVE-2026-12829.md",
+      "pcap": "evidence/CVE-2026-12829.pcap",
+      "pcap_sha256": "9ae836a3f593628bbc27dad433df15213062b281bdd6ee994b6863c4233e08d0",
+      "pcap_packets": 69
+    },
+    {
+      "id": "CVE-2026-12637",
+      "verdict": "PASS",
+      "evidence": "nltk 3.10.0-rc1 TextTilingTokenizer.tokenize 段落分隔 regex 二次回溯（spaces=20000 1.054s -> spaces=40000 3.033s，比值 2.88），spaces=80000 在 8s 期限未返回被终止；3.10.4 同一输入 0.213s 完成并分 3 段；对照正常文档两版本一致",
+      "title": "CVE-2026-12637 —— nltk 3.10.0-rc1/3.10.0 TextTilingTokenizer.tokenize 段落分隔 regex 二次回溯 ReDoS（复现报告）",
+      "verified_on": "sha256:fdcb16c81af4c7c38e50301ef361e5f8de9ae92fc074ac06670bc2f87072d9fc",
+      "verified_at": "2026-12-24T04:15:35Z",
+      "nonce": "RV-1c8fe94c130135e979221c4c",
+      "poc": "poc/cve-2026-12637.py",
+      "report": "REPORT-CVE-2026-12637.md",
+      "pcap": "evidence/CVE-2026-12637.pcap",
+      "pcap_sha256": "f4b9e91f4204e3d55b8e9edeff92e5cb4dc0c41ca265a251048f5fc845d81493",
+      "pcap_packets": 79
+    }
+  ]
+}

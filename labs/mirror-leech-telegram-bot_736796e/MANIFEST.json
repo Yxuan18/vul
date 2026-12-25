@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "mirror-leech-telegram-bot",
+  "version": "736796e0",
+  "image": {
+    "tag": "mirror-leech-bot:736796e",
+    "digest": "sha256:e204d327459df948303f904e2decf9dc42a22b6d429518d421a64cf3139d746f",
+    "role": "repro",
+    "tar_sha256": "30f525f8cae26d09b7c37f28c8d0add5187e6efdeac6ab5f1dc9ba870373ef92",
+    "tar_bytes": 735284224
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158238",
+      "title": "CVE-2026-158238 - mirror-leech-telegram-bot 736796e0 YtDlp.new_event() passes -opt to Python eval(): non-owner authorized-chat member RCE via /ytdl or /ytdlleech (CWE-95)",
+      "verdict": "PASS",
+      "evidence": "authorized-chat non-owner (/ytdl, uid 2000002 in chat -1001234567890) with -opt payload reached real YtDlp.new_event() eval(): OS command `id` wrote marker (content uid=0(root)) and eval'd payload performed HTTP callback GET /cve158238-trigger?nonce=RV-4dc5b181b7918096724709c7 to host (pcap frame 26); /ytdlleech variant likewise (frame 86); controls: unauthorized-chat member rejected by real CustomFilters.authorized (no exec, no callback), fixed commit bdbf0d0 safe_eval rejected the payload (malformed node or string, no exec).",
+      "verified_on": "sha256:e204d327459df948303f904e2decf9dc42a22b6d429518d421a64cf3139d746f",
+      "verified_at": "2026-12-24T03:29:41Z",
+      "nonce": "RV-4dc5b181b7918096724709c7",
+      "poc": "poc/cve-2026-158238.py",
+      "pcap": "evidence/CVE-2026-158238.pcap",
+      "pcap_sha256": "a67f68d38b5d936631db499af4c7a12cf960f6aaa1dba06fd3b32243269c3299",
+      "pcap_packets": 108,
+      "report": "REPORT-CVE-2026-158238.md"
+    }
+  ]
+}

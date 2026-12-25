@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "libparistraceroute",
+  "version": "0.93",
+  "image": {
+    "tag": "libparistraceroute:0.93",
+    "digest": "sha256:5b8ed6a8843471945b0fa0ec0132e133a6fbf82c2096681b2144f99dd055d8bd",
+    "role": "repro",
+    "tar_sha256": "1e32a748b133fd953ef5c3977ebdf08b0d2132c2bec42f138c82eecc6e186337",
+    "tar_bytes": 446997504
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157932",
+      "title": "libparistraceroute 0.93 whois_callback_find_server() 用 strcpy 把 WHOIS server 名拷进 50 字节栈数组 whois_server[]（伪造 whois.iana.org 应答可栈溢出崩溃/破坏控制流）",
+      "verdict": "PASS",
+      "evidence": "libparistraceroute 0.93 whois()/whois_callback_find_server 在伪造 whois.iana.org 应答返回超长 server name 时 strcpy 写穿 50B whois_server[] 栈数组，harness 以 SIGABRT/stack smashing 崩溃；对照(合法短 whois.iana.org 应答)正常完成两跳 whois 且不崩溃；0.94 修复版同恶意应答不崩溃",
+      "verified_on": "sha256:5b8ed6a8843471945b0fa0ec0132e133a6fbf82c2096681b2144f99dd055d8bd",
+      "poc": "poc/cve-2026-157932.py",
+      "report": "REPORT-CVE-2026-157932.md",
+      "verified_at": "2026-12-23T19:41:05Z",
+      "nonce": "RV-58ad28903aaaf10e026b4666",
+      "pcap": "evidence/CVE-2026-157932.pcap",
+      "pcap_sha256": "1af9aecac36af2c2ad061894d2811f0c33c1152e30850e7aa7983d4b7eb83c65",
+      "pcap_packets": 140
+    },
+    {
+      "id": "CVE-2020-37294",
+      "title": "libparistraceroute 0.93 whois_query() 对无换行超长 WHOIS 应答越界写 1000 字节栈缓冲 buffer[]（TCP 43 应答可栈溢出崩溃/破坏控制流）",
+      "verdict": "PASS",
+      "evidence": "libparistraceroute 0.93 whois_query() 收到 3000+ 字节无换行应答时在第 2 次 recv 处越界写 buffer+1000（默认 fortify 构建 SIGABRT 'buffer overflow detected'；关闭 fortify 的同一源码构建 里该越界写真正落地，覆盖 canary 与栈上局部变量，进程失控不返回、被 5s 超时终止）；对照(短行带换行应答)正常返回 exit 0 并打印全部行；0.94 修复版同恶意应答不崩溃",
+      "verified_on": "sha256:5b8ed6a8843471945b0fa0ec0132e133a6fbf82c2096681b2144f99dd055d8bd",
+      "poc": "poc/cve-2020-37294.py",
+      "report": "REPORT-CVE-2020-37294.md",
+      "verified_at": "2026-12-23T19:41:17Z",
+      "nonce": "RV-5d3435a6b1a3b27d2efe8965",
+      "pcap": "evidence/CVE-2020-37294.pcap",
+      "pcap_sha256": "ab4b7238a9313978caf61360b596a1129b8a244f0339a804c593e647aa7a99f3",
+      "pcap_packets": 148
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Mage AI",
+  "version": "0.9.81",
+  "image": {
+    "tag": "mage-ai:0.9.81",
+    "digest": "sha256:32cd96db695069e4d90ec2475b338ee826c1801d1f71cab0a7f1dc9d0a68f623",
+    "role": "repro",
+    "tar_sha256": "a32826bd92ee6112f520c40d9dce0734ba4e44e27ab38181b885ea1f4adaf724",
+    "tar_bytes": 1500113408
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158329",
+      "verdict": "PASS",
+      "evidence": "auth enforced on regular API (GET /api/pipeline_schedules -> 401) while unauth event API leaked schedule token 3f9a1c7d.../d9c3 + trigger variables, created/bound matcher #2 to schedule #1, updated it and POST /api/events started pipeline run #1 (event marker cve-2026-158329-marker-RV-d8e6b8e86ea63453329bf388) without any credentials",
+      "title": "CVE-2026-158329 —— Mage AI 0.9.81 事件处理接口缺失认证（复现报告）",
+      "verified_on": "sha256:32cd96db695069e4d90ec2475b338ee826c1801d1f71cab0a7f1dc9d0a68f623",
+      "verified_at": "2026-12-24T03:21:08Z",
+      "nonce": "RV-d8e6b8e86ea63453329bf388",
+      "poc": "poc/cve-2026-158329.py",
+      "report": "REPORT-CVE-2026-158329.md",
+      "pcap": "evidence/CVE-2026-158329.pcap",
+      "pcap_sha256": "7a8c9aea0b099e6835e55609f8d3e5a5a44d275897d62a693db4cffdbd0e74b4",
+      "pcap_packets": 89
+    },
+    {
+      "id": "CVE-2026-142690",
+      "verdict": "PASS",
+      "evidence": "authenticated owner POST /api/projects with repo_path='../../app/mage_project/pipelines' accepted (HTTP 200) and created project dir listed by GET /api/pipelines as cve2026142690RV9be1188844a6e32be6461a (path traversal resolved through ../ levels)",
+      "title": "CVE-2026-142690 —— Mage AI 0.9.81 项目创建接口路径穿越（扩展复现报告）",
+      "verified_on": "sha256:32cd96db695069e4d90ec2475b338ee826c1801d1f71cab0a7f1dc9d0a68f623",
+      "verified_at": "2026-12-24T03:27:39Z",
+      "nonce": "RV-9be1188844a6e32be6461a71",
+      "poc": "poc/cve-2026-142690.py",
+      "report": "REPORT-CVE-2026-142690.md",
+      "pcap": "evidence/CVE-2026-142690.pcap",
+      "pcap_sha256": "08114e6c32166a39b9c14c755d318dd165724486d08a1cabff625d305ac77800",
+      "pcap_packets": 7,
+      "discovered_from": "CVE-2026-158329"
+    }
+  ]
+}

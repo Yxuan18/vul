@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "software": "community_store",
+  "version": "2.8.1",
+  "image": {
+    "tag": "community-store:2.8.1",
+    "digest": "sha256:fe139c64cf29833447e0f4c1be5e9cf3190428eeacb90b5e73ecfb7b29781e83",
+    "role": "repro",
+    "tar_sha256": "62003c6dddd61d67ed13a08f522f531d7cfe4804df383695b05a03e1ea4a289c",
+    "tar_bytes": 1011301376
+  },
+  "sources": {
+    "concrete_cms_9.5.8.zip": "34001e73441c1e45397d026daf08a24109c7c00385bce98a6756f72f93f1d1b7",
+    "community_store-v2.8.1.zip": "41eb72bd3b59b59dae8554a76374e13d9c7343598c164a1b8c03dee2f9e43657",
+    "community_store-v2.8.2.zip": "6b631fd6ccbf51d7abf2af4e73f38020933b258611adc92864955683eb889e98"
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158257",
+      "verdict": "PASS",
+      "evidence": "community_store 2.8.1: Cart::add() 接受别家产品选项 po1=1(priceAdjust=-100) -> 产品A(100.00) 购物车 subTotal/total 10000->0 分, itemCount=1; 对照 C0 正常加购总额 10000 分; 修复版 2.8.2 同一请求 error=1 被拒且总额保持 10000 分",
+      "verified_at": "2026-12-24T03:07:42Z",
+      "nonce": "RV-895d4f9b7547d0ef15a8d7be",
+      "poc": "poc/cve-2026-158257.py",
+      "pcap": "evidence/CVE-2026-158257.pcap",
+      "pcap_sha256": "94e9bb177a6fdda0f4143960efb6700383b427379542cdfd88d3e9ac20ce6759",
+      "pcap_packets": 88,
+      "report": "REPORT-CVE-2026-158257.md",
+      "title": "Community Store for Concrete CMS 2.8.1: Cart::add() 未校验 option item/group 归属，未认证购物者可提交 po 字段引用其他产品的负价选项篡改订单总额（CWE-20）",
+      "verified_on": "sha256:fe139c64cf29833447e0f4c1be5e9cf3190428eeacb90b5e73ecfb7b29781e83"
+    }
+  ]
+}

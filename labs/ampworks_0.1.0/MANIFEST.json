@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "ampworks",
+  "version": "0.1.0",
+  "image": {
+    "tag": "ampworks:0.1.0",
+    "digest": "sha256:9cddad04b852d3323639a4fd7f78ac8c79a9363ae94c4557ab438dc9825da3ca",
+    "role": "repro",
+    "tar_sha256": "2bacb3cb7d0a10b549e6c07a4f03829944874a414002fc937ba786927147871b",
+    "tar_bytes": 1289714688
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158297",
+      "title": "ampworks < 0.1.1 dQdV GUI upload_data 回调把 Dash changedPropIds 里的 prop_id 交给 eval()（CWE-95 代码注入），未校验 Host/Origin 头，配合 DNS rebinding 可让 GUI 进程执行任意 Python 代码",
+      "verdict": "PASS",
+      "evidence": "ampworks 0.1.0 dQdV GUI 的 upload_data 回调把 changedPropIds 里的 prop_id 交给 eval()：POST /_dash-update-component 带恶意 changedPropIds（eval 表达式）与 Host: evil.example（未校验 Host）使 GUI 进程执行 id/uname/hostname 并把输出写到 assets，GET /assets/pwn_RV7ae894ad84b303d060c6223a 读回 uid= 与 AMPWORKS-RCE-MARKER-158297；对照 C1 合法 trigger id 正常 200 且无文件，C2 任意 Host 被接受，C3 修复版 0.1.1 拒绝 evil Host(403) 且不 eval",
+      "pcap": "evidence/CVE-2026-158297.pcap",
+      "pcap_sha256": "aaaf9365ae4964b0bc0322a83c73b2c40a8e64e4a51d7355aab9960cf163cbd9",
+      "pcap_packets": 126,
+      "poc": "poc/cve-2026-158297.py",
+      "report": "REPORT-CVE-2026-158297.md",
+      "verified_on": "sha256:9cddad04b852d3323639a4fd7f78ac8c79a9363ae94c4557ab438dc9825da3ca",
+      "verified_at": "2026-12-23T20:12:12Z",
+      "nonce": "RV-7ae894ad84b303d060c6223a"
+    }
+  ]
+}

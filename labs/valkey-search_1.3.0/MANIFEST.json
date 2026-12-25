@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "valkey-search",
+  "version": "1.3.0",
+  "image": {
+    "tag": "valkey-search:1.3.0",
+    "digest": "sha256:4a3bba7e551ccaadf71872715b79bdd90b7d46bb955d3404bb65edcd5b792102",
+    "role": "repro",
+    "tar_sha256": "6da8be56159e8fe1bed7fd39b8d539e33ebfc6b057a61744b58cef087bdc1584",
+    "tar_bytes": 176275456
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158720",
+      "title": "valkey-search 1.1.0 through 1.3.0 uncontrolled recursion in expression operator chains crashes valkey-server via FT.AGGREGATE APPLY/FILTER",
+      "verdict": "PASS",
+      "evidence": "valkey-server crashed on FT.AGGREGATE APPLY with 150000-term '+' chain (connection lost, PING failed after trigger (connection refused/reset)); small 100-term chain returned 100 and 1200-deep parentheses rejected at depth limit 1000",
+      "poc": "poc/cve-2026-158720.py",
+      "report": "REPORT-CVE-2026-158720.md",
+      "verified_on": "sha256:4a3bba7e551ccaadf71872715b79bdd90b7d46bb955d3404bb65edcd5b792102",
+      "verified_at": "2026-12-24T02:59:48Z",
+      "nonce": "RV-ce0d9e7a8ce732cd58e06397",
+      "pcap": "evidence/CVE-2026-158720.pcap",
+      "pcap_sha256": "3e710c40d7c20f95f58d14b93e941cec077bdc4dbe20ed7589a3e503f0a01a40",
+      "pcap_packets": 71
+    },
+    {
+      "id": "CVE-2026-148946",
+      "verdict": "PASS",
+      "evidence": "Scanner::PopDouble FT.AGGREGATE APPLY parse time grows quadratically: 50k leaves=0.124s, 100k=0.437s (x3.5), 200k=1.676s (x3.8; 50k->200k x13.5); same-length string literal=0.003s; PING from a second client blocked 1.374s during the 200k parse (main thread DoS)",
+      "title": "valkey-search 1.1.0 through 1.3.0 Scanner::PopDouble quadratic-time expression parsing blocks the server main thread (CWE-407)",
+      "verified_on": "sha256:4a3bba7e551ccaadf71872715b79bdd90b7d46bb955d3404bb65edcd5b792102",
+      "verified_at": "2026-12-24T03:02:26Z",
+      "nonce": "RV-c36e6606d7735c5b510050a7",
+      "poc": "poc/cve-2026-148946.py",
+      "report": "REPORT-CVE-2026-148946.md",
+      "pcap": "evidence/CVE-2026-148946.pcap",
+      "pcap_sha256": "de6522cf3bd59ef1774935aaa5421ef1adf68eb911f7a7ff8e34a194e68fbbc9",
+      "pcap_packets": 102,
+      "discovered_from": "CVE-2026-158720"
+    }
+  ]
+}

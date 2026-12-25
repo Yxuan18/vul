@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Perforce Helix Authentication Service",
+  "version": "2026.1",
+  "image": {
+    "tag": "helix-auth-service:2026.1",
+    "digest": "sha256:b1eafecbcc443343372075412463347deb51e014a0ac6933f081bd25dc41172b",
+    "role": "repro",
+    "tar_sha256": "3300404ef992068fab108372c132a3cbde8d4919692434ae5f73078a9e1cda00",
+    "tar_bytes": 446415872
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-149110",
+      "title": "Perforce Helix Authentication Service 2026.1 SAML assertion forgery using the publicly shipped sample IdP signing key",
+      "verdict": "PASS",
+      "evidence": "sample-key forged SAML Response accepted at http://127.0.0.1:3300/saml/validate: HTTP 200 nameID=admin@example.com sessionIndex=REQ-CVE-2026-149110 issuer=urn:auth-service:idp; controls rejected (random key HTTP 400, tampered HTTP 400, empty HTTP 400)",
+      "poc": "poc/cve-2026-149110.py",
+      "report": "REPORT-CVE-2026-149110.md",
+      "verified_on": "sha256:b1eafecbcc443343372075412463347deb51e014a0ac6933f081bd25dc41172b",
+      "verified_at": "2026-12-23T19:11:15Z",
+      "nonce": "RV-69d24f44d65df14338be8323",
+      "pcap": "evidence/CVE-2026-149110.pcap",
+      "pcap_sha256": "070eb72591f4aa97fe56943bfad270dbddf9215fda7ce031c546b47880178a5f",
+      "pcap_packets": 58
+    }
+  ]
+}

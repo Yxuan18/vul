@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "DB-GPT",
+  "version": "0.8.3",
+  "image": {
+    "tag": "dbgpt:0.8.3",
+    "digest": "sha256:be951803f6304e9e714f8aa2e796688b69407742d3b66769d479fa371420466e",
+    "role": "repro",
+    "tar_sha256": "3b076e32b85c2312771ce738fe188ab231c655ea7c72fa49f7ed40d8fa4a9888",
+    "tar_bytes": 1209673728
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158531",
+      "title": "DB-GPT 0.8.3 Datasource Management API missing authorization on db_name (db_connect_edit/delete/refresh/summary)",
+      "verdict": "PASS",
+      "evidence": "DB-GPT v0.8.3 /api/v1/chat/db/edit (user-id: mallory) rewrote alice's datasource comment to pwned-by-mallory-RV-91370bd9c and anonymous /api/v1/chat/db/delete removed alice_reporting_mysql from alice's listing, while mallory's /chat/db/list never showed alice's datasources",
+      "poc": "poc/cve-2026-158531.py",
+      "report": "REPORT-CVE-2026-158531.md",
+      "verified_on": "sha256:be951803f6304e9e714f8aa2e796688b69407742d3b66769d479fa371420466e",
+      "verified_at": "2026-12-24T03:29:28Z",
+      "nonce": "RV-91370bd9c8ab8c369262bf59",
+      "pcap": "evidence/CVE-2026-158531.pcap",
+      "pcap_sha256": "0f706d04c11638f37145b380abd312d90c5a6d406bfff4a68b05cfad09caeed4",
+      "pcap_packets": 88
+    },
+    {
+      "id": "CVE-2026-158532",
+      "title": "DB-GPT 0.8.3 Editor API missing authorization on db_name (api_editor_v1.py)",
+      "verdict": "PASS",
+      "evidence": "editor API (/api/v1/editor/db/tables + /api/v1/editor/sql/run) on DB-GPT v0.8.3 served db_name=dbgpt (internal metadata DB) and db_name=alice_private to user mallory / anonymous: connect_config leaked alice's db_pwd and SELECT secret FROM sales returned ALICE_ONLY_SALES_9f31c2ab77, while mallory's /chat/db/list hides both datasources",
+      "poc": "poc/cve-2026-158532.py",
+      "report": "REPORT-CVE-2026-158532.md",
+      "verified_on": "sha256:be951803f6304e9e714f8aa2e796688b69407742d3b66769d479fa371420466e",
+      "verified_at": "2026-12-24T03:29:08Z",
+      "nonce": "RV-f0ad5543be3610cb53d5c077",
+      "pcap": "evidence/CVE-2026-158532.pcap",
+      "pcap_sha256": "e5b8143c5bd3b8b7eb930f170f287e7fbeb6a5495f3f06a1db32fe29ddbe82bc",
+      "pcap_packets": 70
+    }
+  ]
+}

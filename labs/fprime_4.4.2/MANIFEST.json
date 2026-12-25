@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "fprime",
+  "version": "4.4.2",
+  "image": {
+    "tag": "fprime-cfdp:4.4.2",
+    "digest": "sha256:d712252db834b2967bdf07b64663cf1f6df700249f0cad5c9bf07a8ce5daf2c9",
+    "role": "repro",
+    "tar_sha256": "4c22015fca380721a28b49161ec43f4f6e6252fecf0e93a32a617707f446052c",
+    "tar_bytes": 84481024
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158339",
+      "verdict": "PASS",
+      "evidence": "F Prime 4.4.2 CfdpManager class-1 CFDP RX created files outside the intended receive dir rx/ via the Metadata PDU destination filename: '../escaped_rel_RV-14148546b34c07db1681b499.txt' -> share/escaped_rel_RV-14148546b34c07db1681b499.txt, '/share/escaped_abs_RV-14148546b34c07db1681b499.txt' -> share/escaped_abs_RV-14148546b34c07db1681b499.txt, and overwrote pre-existing share/victim_RV-14148546b34c07db1681b499.txt with attacker content; control name rx_legend_RV-14148546b34c07db1681b499.txt stayed in rx/; downlink reaction events carry the traversal names",
+      "verified_on": "sha256:d712252db834b2967bdf07b64663cf1f6df700249f0cad5c9bf07a8ce5daf2c9",
+      "verified_at": "2026-12-23T17:59:12Z",
+      "nonce": "RV-14148546b34c07db1681b499",
+      "poc": "poc/cve-2026-158339.py",
+      "pcap": "evidence/CVE-2026-158339.pcap",
+      "pcap_sha256": "ed2e246f26e9780f0e7724496467dbf7f1833ccb8cf9c8894f0fd9a9abcee5c1",
+      "pcap_packets": 137,
+      "title": "NASA F Prime 4.4.2 Svc::Ccsds::CfdpManager CFDP Metadata PDU destination filename path traversal allows arbitrary file create/overwrite (CWE-22)",
+      "report": "REPORT-CVE-2026-158339.md"
+    }
+  ]
+}

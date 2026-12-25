@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "OceanWP WordPress theme",
+  "version": "4.2.9",
+  "image": {
+    "tag": "wordpress-oceanwp:4.2.9",
+    "digest": "sha256:3b885da0dddfed5817ba34c347e0dfccc38c899d07470897e6fee99c7e834512",
+    "role": "repro",
+    "tar_sha256": "c9b8d5539953cb5e60e4ce28cadeae6c9e78edbabe71ab05bdca9e81b2237c6c",
+    "tar_bytes": 1775584768
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-129324",
+      "verdict": "PASS",
+      "evidence": "OceanWP 4.2.9: contributor post_content payload (a.mfp-inline + data-mfp-src) survived wp_kses_post, admin published, headless Chromium (admin) clicked the image link -> Magnific inline popup parsed data-mfp-src as HTML, <img src=x onerror> executed with admin session: DOM marker/title=OWXSS-RV-29017fa902733af33009a112, admin rest-nonce 1fbd4e309e read, callback /?owxss_cb=RV-29017fa902733af33009a112&admin_nonce=1fbd4e309e with admin cookie (pcap 5253 frames); before-click control clean and OceanWP 4.3.0 control shows no execution",
+      "verified_on": "sha256:3b885da0dddfed5817ba34c347e0dfccc38c899d07470897e6fee99c7e834512",
+      "verified_at": "2026-12-24T03:51:17Z",
+      "nonce": "RV-29017fa902733af33009a112",
+      "poc": "poc/cve-2026-129324.py",
+      "pcap": "evidence/CVE-2026-129324.pcap",
+      "pcap_sha256": "c327dfcf38a95d609bdd821a916f172febf95cd4f2584b4d28f26ac50374bb13",
+      "pcap_packets": 5253,
+      "title": "OceanWP <= 4.2.9 stored DOM-based XSS via post_content (a.mfp-inline / a[data-mfp-src]) - lightbox parses data-mfp-src as HTML, executes in admin session",
+      "report": "REPORT-CVE-2026-129324.md"
+    }
+  ]
+}

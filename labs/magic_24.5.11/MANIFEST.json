@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Magic",
+  "version": "24.5.11",
+  "image": {
+    "tag": "magic:24.5.11",
+    "digest": "sha256:2c9f92a1a363b6ecb74488f8c54ed82961e6df0fc85ac888921d02f18ac790f7",
+    "role": "repro",
+    "tar_sha256": "42e322993c3413d1bd780e4b69a9839d951430e28d604908769fbe7971a0d5d9",
+    "tar_bytes": 583064576
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158714",
+      "title": "Magic < 24.5.15 Hyperlambda sandbox whitelist reaches the magic database through data.connect, letting a sandboxed user rewrite a scheduled task that the scheduler then executes without the whitelist",
+      "verdict": "PASS",
+      "evidence": "alice (role user) sandbox whitelist [data.connect,data.read,data.update] reached the magic database (data.connect:magic) and rewrote tasks.housekeeping; Scheduler.ExecuteTaskAsync evaluated the tampered Hyperlambda with skipWhitelist and created /magic/modules/proof/pwned-RV-bfb9f7340e1a64ec4d930954 returning PWNED-RV-bfb9f7340e1a64ec4d930954; unauthenticated call rejected (HTTP 401) and sandboxed io.file.save rejected (state=rejected)",
+      "poc": "poc/cve-2026-158714.py",
+      "report": "REPORT-CVE-2026-158714.md",
+      "verified_on": "sha256:2c9f92a1a363b6ecb74488f8c54ed82961e6df0fc85ac888921d02f18ac790f7",
+      "verified_at": "2026-12-23T18:08:52Z",
+      "nonce": "RV-bfb9f7340e1a64ec4d930954",
+      "pcap": "evidence/CVE-2026-158714.pcap",
+      "pcap_sha256": "5139bc1f48cdcc3b5a117bdb757764fbe60353a7497bb6d92b3a6239741d2e2a",
+      "pcap_packets": 108
+    }
+  ]
+}

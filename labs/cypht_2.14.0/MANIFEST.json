@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "cypht",
+  "version": "2.14.0",
+  "image": {
+    "tag": "cypht:2.14.0",
+    "digest": "sha256:e838dcd01a51196f4ce7273cffece16a5ea04678dcb6156e4a25d632ed95a2bc",
+    "role": "repro",
+    "tar_sha256": "8b063a6af6822135b800fc64f40f52d91fb454740c76dfafd2fdbfb6f812b832",
+    "tar_bytes": 559634944
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157894",
+      "title": "Cypht < 2.15.0 Hm_IMAP / Hm_SMTP 对 TLS 连接硬编码 verify_peer=false 与 verify_peer_name=false，MITM 可用任意证书拦截 TLS 会话并窃取邮件凭据与内容（CWE-295）",
+      "verdict": "PASS",
+      "evidence": "Cypht 2.14.0 的 Hm_IMAP/Hm_SMTP 以 verify_peer=false 连自签名且 CN/SAN=mail.attacker-mitm.invalid 的 MITM 服务器：IMAP STARTTLS 握手成功并明文 LOGIN(victim@example.test/S3cr3tMailP4ss-157894) 被 MITM 记录，隐式 TLS 同样成功，SMTP AUTH 凭据同样泄露，并读出 MITM 提供的邮件正文；对照 PHP 默认校验握手失败、Cypht 2.15.0 握手被拒且凭据未发送",
+      "poc": "poc/cve-2026-157894.py",
+      "report": "REPORT-CVE-2026-157894.md",
+      "verified_on": "sha256:e838dcd01a51196f4ce7273cffece16a5ea04678dcb6156e4a25d632ed95a2bc",
+      "verified_at": "2026-12-23T20:05:35Z",
+      "nonce": "RV-073039c05e3e41285df61bcf",
+      "pcap": "evidence/CVE-2026-157894.pcap",
+      "pcap_sha256": "e4e42abe616d5923ccf16f7d65e17b4f4ac0789d3fd9c7037199e1224913d2a8",
+      "pcap_packets": 291
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "PiGallery2",
+  "version": "3.8.0",
+  "image": {
+    "tag": "pigallery2:3.8.0",
+    "digest": "sha256:40d11b3c7b8096d0e6dcab8b01fe8721cb6b0a84c7dfc4f42c98d4cdc93c7cf9",
+    "role": "repro",
+    "tar_sha256": "c28ad1d765fffb976c772bddb2fe09ec173c2595ddd1f246c63a30f3a9ff3437",
+    "tar_bytes": 932311040
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157907",
+      "verdict": "PASS",
+      "evidence": "OIDC login with email admin@attacker-mail.test (no preferred_username) mapped to local admin: callback 302, session user name=admin role=4, admin-only /pgapi/user/list HTTP 200 with user rows; controls: no-session 401 and non-matching email local-part callback 401 CREDENTIAL_NOT_FOUND",
+      "title": "CVE-2026-157907 —— PiGallery2 3.8.0 OIDC 按邮箱 local-part 映射本地用户导致管理员账号接管（复现报告）",
+      "verified_on": "sha256:40d11b3c7b8096d0e6dcab8b01fe8721cb6b0a84c7dfc4f42c98d4cdc93c7cf9",
+      "verified_at": "2026-12-23T18:06:43Z",
+      "nonce": "RV-363ef4d36da2354be655c680",
+      "poc": "poc/cve-2026-157907.py",
+      "report": "REPORT-CVE-2026-157907.md",
+      "pcap": "evidence/CVE-2026-157907.pcap",
+      "pcap_sha256": "ff7cac3ee189854782f1786f183c6606ab7e2ffba785ec752280fa3ad19a423b",
+      "pcap_packets": 150
+    },
+    {
+      "id": "CVE-2026-157906",
+      "verdict": "PASS",
+      "evidence": "authenticated GET /pgapi/gallery/content/xss-lab.svg returns HTTP 200 Content-Type=image/svg+xml (inline) with a <script> in the body and no Content-Security-Policy / Content-Disposition / X-Content-Type-Options; unauthenticated request is 401",
+      "title": "CVE-2026-157906 —— PiGallery2 3.8.0 gallery 内 SVG 内联下发导致存储型 XSS（扩展候选复现）",
+      "verified_on": "sha256:40d11b3c7b8096d0e6dcab8b01fe8721cb6b0a84c7dfc4f42c98d4cdc93c7cf9",
+      "verified_at": "2026-12-23T18:06:44Z",
+      "nonce": "RV-776134d1551975b90c67a767",
+      "poc": "poc/cve-2026-157906.py",
+      "report": "REPORT-CVE-2026-157906.md",
+      "pcap": "evidence/CVE-2026-157906.pcap",
+      "pcap_sha256": "c9bbe45967b62f9f7680c1cc482e0c9be1252820ed50235d221ac19c991a9212",
+      "pcap_packets": 42,
+      "discovered_from": "CVE-2026-157907"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "Lucee",
+  "version": "5.4.4.21",
+  "image": {
+    "tag": "lucee:5.4.4.21",
+    "digest": "sha256:7321504b8b406b35d57f4832859533949dcb0f40e06c926f94c67548ed064dfc",
+    "role": "repro",
+    "tar_sha256": "47d7dfe6cd38c0e1b2055d30b7de0bccafe2a2075bacd8f19fd4a70d2c66e557",
+    "tar_bytes": 586388480
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157914",
+      "verdict": "PASS",
+      "evidence": "未认证 Admin.cfc invoke（错误口令）调用 cfadmin schedule：update+run 使 Lucee 抓取攻击者 URL 并写入 /var/www/rce_RV-89d8e0247b4d41381ca5b061.cfm，请求该 .cfm 返回 WEBSHELL-RV-89d8e0247b4d41381ca5b061 与 uid=0(root)；对照 getmappings 错误口令被拒 HTTP 500",
+      "verified_on": "sha256:7321504b8b406b35d57f4832859533949dcb0f40e06c926f94c67548ed064dfc",
+      "verified_at": "2026-12-23T16:09:35Z",
+      "nonce": "RV-89d8e0247b4d41381ca5b061",
+      "poc": "poc/cve-2026-157914.py",
+      "pcap": "evidence/CVE-2026-157914.pcap",
+      "pcap_sha256": "5bdf320c8e0090cda1065993cc97ceec1c7ccd1a05e1e35878ea6877505b6a3b",
+      "pcap_packets": 69,
+      "title": "Lucee 5.4.4.21 Admin.cfc invoke() 缺失认证 → cfadmin schedule 写 webshell 未认证 RCE",
+      "report": "REPORT-CVE-2026-157914.md"
+    }
+  ]
+}

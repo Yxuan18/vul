@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "OpenDeepWiki",
+  "version": "2.0.6",
+  "image": {
+    "tag": "opendeepwiki:2.0.6",
+    "digest": "sha256:c6f2be25d8d873ad84b6cdfb974847eeac168dcbeb43d1dafebf345d69db9fe2",
+    "role": "repro",
+    "tar_sha256": "5c30b183b6644622962ff28e42fcc54072f191162bf7b37975407b439828afc1",
+    "tar_bytes": 423412224
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158247",
+      "title": "OpenDeepWiki < 2.0.7 missing authorization lets unauthenticated users read private repository docs, tree, branches and metadata",
+      "verdict": "PASS",
+      "evidence": "v2.0.6 unauth: GET /api/v1/repos/demo/private-wiki/docs/overview exists=true with CONFIDENTIAL_PRIVATE_WIKI_MARKER_7Q4X, tree exists=true, branches=main, /list leaks private gitUrl/hasPassword, /assign 200, incremental-update 200; v2.0.7 same anon requests denied (docs/tree exists=false, /list total=1, inc-update 401); checks 20/20",
+      "poc": "poc/cve-2026-158247.py",
+      "report": "REPORT-CVE-2026-158247.md",
+      "verified_on": "sha256:c6f2be25d8d873ad84b6cdfb974847eeac168dcbeb43d1dafebf345d69db9fe2",
+      "verified_at": "2026-12-23T18:26:31Z",
+      "nonce": "RV-ae4517e1131a77e2731ac500",
+      "pcap": "evidence/CVE-2026-158247.pcap",
+      "pcap_sha256": "e059e69734d8b975b54715378fca17642eddde9509aeadafb37970ce056dca49",
+      "pcap_packets": 114
+    },
+    {
+      "id": "CVE-2026-119597",
+      "verdict": "PASS",
+      "evidence": "HS256 token forged with public default Jwt:SecretKey accepted by v2.0.6: /api/admin/users 200 (admin@routin.ai), /api/admin/settings 200; anon and wrong-key 401; v2.0.7 rejects the forged token (401); checks 8/8",
+      "verified_on": "sha256:c6f2be25d8d873ad84b6cdfb974847eeac168dcbeb43d1dafebf345d69db9fe2",
+      "verified_at": "2026-12-23T18:26:46Z",
+      "nonce": "RV-b64eb48336dc0bd97db5a730",
+      "poc": "poc/cve-2026-119597.py",
+      "pcap": "evidence/CVE-2026-119597.pcap",
+      "pcap_sha256": "b984fcb7b0470b0eb0336352066fa39336f4f9a2c0b56b443b4940624c153fd4",
+      "pcap_packets": 50,
+      "title": "OpenDeepWiki <= 2.0.6 hard-coded default JWT signing key allows forging Admin tokens and accessing /api/admin",
+      "report": "REPORT-CVE-2026-119597.md",
+      "discovered_from": "CVE-2026-158247"
+    }
+  ]
+}

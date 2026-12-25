@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Flowable REST",
+  "version": "8.0.0",
+  "image": {
+    "tag": "flowable/flowable-rest:8.0.0",
+    "digest": "sha256:d7440cbedfb299215721dcf9aca5318a1be225b6a96f50e28039ebf8d388afd7",
+    "role": "repro"
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-77208",
+      "title": "Flowable REST <= 8.0.0 authenticated RCE via serializable variable deserialization (ObjectInputStream without class allow-list)",
+      "verdict": "PASS",
+      "evidence": "authenticated serializable upload executed OS command as uid=100(flowable) (HTTP 500 InvocationTargetException + container marker /tmp/fl77208-rce.txt)",
+      "poc": "poc/cve-2026-77208.py",
+      "report": "REPORT-CVE-2026-77208.md",
+      "verified_on": "sha256:d7440cbedfb299215721dcf9aca5318a1be225b6a96f50e28039ebf8d388afd7",
+      "verified_at": "2026-12-23T17:35:53Z",
+      "nonce": "RV-685f00d4832b6965d7f885eb",
+      "pcap": "evidence/CVE-2026-77208.pcap",
+      "pcap_sha256": "cf8b214dadf01966c075e26e0700ebe0b92956f1a78f5b8d4cafec411209909f",
+      "pcap_packets": 83
+    },
+    {
+      "id": "CVE-2026-77209",
+      "title": "Flowable REST <= 8.0.0 authenticated SQL injection in management table data ORDER BY (orderAscendingColumn/orderDescendingColumn) -> H2 RCE",
+      "verdict": "PASS",
+      "evidence": "ORDER BY SQLi on /management/tables/ACT_RU_TASK/data stacked CREATE ALIAS and ran OS commands as uid=100(flowable) (output reflected in the SQL conversion error)",
+      "poc": "poc/cve-2026-77209.py",
+      "report": "REPORT-CVE-2026-77209.md",
+      "verified_on": "sha256:d7440cbedfb299215721dcf9aca5318a1be225b6a96f50e28039ebf8d388afd7",
+      "verified_at": "2026-12-23T17:35:56Z",
+      "nonce": "RV-20916bdc8a8c1daf778b499c",
+      "pcap": "evidence/CVE-2026-77209.pcap",
+      "pcap_sha256": "029dffd936ee5d9a49ccf3920770ea7e14f5f5c9babe907d630931b92ecaaacc",
+      "pcap_packets": 132
+    }
+  ]
+}

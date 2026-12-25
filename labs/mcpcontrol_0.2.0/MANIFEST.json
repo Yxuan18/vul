@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "MCPControl",
+  "version": "0.2.0",
+  "image": {
+    "tag": "mcpcontrol:0.2.0",
+    "digest": "sha256:efaabf163ac6e8f7201f370896377246d8bbd0b8d8f98236ac64995bcc3b5fd7",
+    "role": "repro",
+    "tar_sha256": "744f11a01ef5d1d004192770651eafa8836893519996fdcb3b229698f6f66d95",
+    "tar_bytes": 376218112
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-157062",
+      "title": "CVE-2026-157062 —— MCPControl 0.2.0 SSE 传输 HTTP 服务器（src/server.ts createHttpServer）缺少认证：未携带任何凭据即可建立 MCP 会话、枚举 23 个系统操控工具并调用 tools/call",
+      "verdict": "PASS",
+      "evidence": "匿名(无任何凭据)访问 v0.2.0 SSE 端点: GET /mcp -> HTTP 200 endpoint event /mcp?sessionId=f9df88a7-ead4-4f5e-b93b-ce1fd042c5fa; initialize 返回 serverInfo={'name': 'mcp-control', 'version': '0.1.21-alpha.2'}; tools/list 返回 23 个系统操控工具 (get_screenshot...); tools/call get_screen_size/get_cursor_position 被服务端分发并回包; 对照: 无 sessionId=400 / 伪 sessionId=404; auth-patched 对照构建匿名访问=401",
+      "verified_on": "sha256:efaabf163ac6e8f7201f370896377246d8bbd0b8d8f98236ac64995bcc3b5fd7",
+      "poc": "poc/cve-2026-157062.py",
+      "verified_at": "2026-12-23T19:48:54Z",
+      "nonce": "RV-c6a56e12572637381f865ff9",
+      "pcap": "evidence/CVE-2026-157062.pcap",
+      "pcap_sha256": "8c561ab7f078a8f933d332487307dc9c764b17c66e0d93faa1f2ae9960a2c4cc",
+      "pcap_packets": 102,
+      "report": "REPORT-CVE-2026-157062.md"
+    }
+  ]
+}

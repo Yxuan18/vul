@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "inscriptis",
+  "version": "2.7.7",
+  "image": {
+    "tag": "inscriptis:2.7.7",
+    "digest": "sha256:cdd5cc93dcece8bbbd1a8c676f00ab3d3566894ce8ef49a3cdbd4ce55480c8f1",
+    "role": "repro",
+    "tar_sha256": "d273df192e3dd0528ad07d303daa7cf86564595394ec067864f13480bc0ad066",
+    "tar_bytes": 155609088
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158252",
+      "verdict": "PASS",
+      "evidence": "inscriptis 2.7.7 Canvas 无界换行：18586B 输入→32001279B 输出(1721.8x)；12000 个 sibling 块 696026B 输入令 get_text() 子进程 MemoryError(HTTP 507)；对照正常 HTML 200/19B；修复版 2.9.0 同一载荷 MarginOutputLimitError(HTTP 422) 秒拒",
+      "verified_on": "sha256:cdd5cc93dcece8bbbd1a8c676f00ab3d3566894ce8ef49a3cdbd4ce55480c8f1",
+      "verified_at": "2026-12-23T19:41:41Z",
+      "nonce": "RV-531dedcc54e55203695a8e1c",
+      "poc": "poc/cve-2026-158252.py",
+      "pcap": "evidence/CVE-2026-158252.pcap",
+      "pcap_sha256": "a46484eca6ff1d755664647ac3cc11f4e631950b99895bb9524710cf42b29f66",
+      "pcap_packets": 795,
+      "title": "inscriptis < 2.9.0 Canvas.open_block()/close_block() 对块边距换行累计无上限：重复 sibling 块配大 margin-top/margin-bottom 令 get_text() 分配巨量输出（GB 级）耗尽内存（CWE-770）",
+      "report": "REPORT-CVE-2026-158252.md"
+    },
+    {
+      "id": "CVE-2026-158253",
+      "verdict": "PASS",
+      "evidence": "inscriptis 2.7.7 Prefix padding 无界累加：1730B 输入→32000023B 输出(18497.1x)；40 层嵌套 + 400 行 4866B 输入令 get_text() 子进程 MemoryError(HTTP 507)；对照正常 HTML 200/19B；修复版 2.9.0 同载荷仅 ~100KB 输出（256 字符截断）",
+      "verified_on": "sha256:cdd5cc93dcece8bbbd1a8c676f00ab3d3566894ce8ef49a3cdbd4ce55480c8f1",
+      "verified_at": "2026-12-23T19:41:54Z",
+      "nonce": "RV-f8fd930a3b041c440009c6e6",
+      "poc": "poc/cve-2026-158253.py",
+      "pcap": "evidence/CVE-2026-158253.pcap",
+      "pcap_sha256": "c0f63cc5f36e401cb9613ad81f079d665d14bfdc365b9faf9fbc544997d05377",
+      "pcap_packets": 341,
+      "title": "inscriptis < 2.8.0 Prefix.register_prefix() 对嵌套 padding-left 累计无上限：几十层大 padding 元素包裹重复行把 KB 级输入放大成 GB 级输出耗尽内存（CWE-770）",
+      "report": "REPORT-CVE-2026-158253.md"
+    }
+  ]
+}

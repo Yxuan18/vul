@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "software": "ovos-tts-plugin-cotovia",
+  "version": "0.4.3",
+  "image": {
+    "tag": "ovos-tts-plugin-cotovia:0.4.3",
+    "digest": "sha256:c0699281caba509d05c6b3389c8298a9279a6622c4b2d9027d73f838a2b57e92",
+    "role": "repro",
+    "tar_sha256": "5b6ea3f31534c0626eab5b1dd072fbe501290ebdfe0baafb7b91cad6a3d689de",
+    "tar_bytes": 212764672
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158298",
+      "title": "ovos-tts-plugin-cotovia 0.4.3 OS command injection in CotoviaTTSPlugin.get_tts() (subprocess.call shell=True) via unauthenticated ovos-tts-server utterance",
+      "verdict": "PASS",
+      "evidence": "unauthenticated /v2/synthesize executed injected shell commands via $() and backticks (id -> uid=0(root) gid=0(root) groups=0(root); hostname -> 9b2193e51861) with nonce RV-e0ef41153efa91f806434313; benign/escaped controls fired no callback",
+      "poc": "poc/cve-2026-158298.py",
+      "report": "REPORT-CVE-2026-158298.md",
+      "verified_on": "sha256:c0699281caba509d05c6b3389c8298a9279a6622c4b2d9027d73f838a2b57e92",
+      "verified_at": "2026-12-23T15:59:50Z",
+      "nonce": "RV-e0ef41153efa91f806434313",
+      "pcap": "evidence/CVE-2026-158298.pcap",
+      "pcap_sha256": "af02ec91369a23d3519dd215d28690768f170c480840b04048706f7ecaf9f7ad",
+      "pcap_packets": 58
+    }
+  ]
+}
