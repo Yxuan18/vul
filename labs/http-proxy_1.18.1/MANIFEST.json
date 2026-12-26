@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "software": "http-proxy",
+  "version": "1.18.1",
+  "image": {
+    "tag": "http-proxy:1.18.1",
+    "digest": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 228966038,
+      "after_bytes": 130206308,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "drop-npm-corepack-node-headers",
+        "pinned-offline-tarball-deps",
+        "prune-package-tests-docs",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a"
+    },
+    "tar_sha256": "837100aac0dcb25bd2623efd08911c084f4e85f7f035d91191549198cd0e650d",
+    "tar_bytes": 130271744
+  },
+  "cves": [
+    {
+      "id": "CVE-2023-54429",
+      "verdict": "PASS",
+      "evidence": "http-proxy 1.18.1: single GET / with 'Trailer: X-Checksum' (no chunked TE) killed the Node.js proxy process (pid 53 -> 61, supervisor restart); controls: plain GET / HTTP 200 Backend OK, chunked+Trailer HTTP 200, pid stayed 53 before trigger; restarted proxy serves HTTP 200 again; nonce=RV-938a857bb2a00b70abf33fec",
+      "verified_on": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a",
+      "verified_at": "2026-12-26T02:03:54Z",
+      "nonce": "RV-938a857bb2a00b70abf33fec",
+      "poc": "poc/cve-2023-54429.py",
+      "pcap": "evidence/CVE-2023-54429.pcap",
+      "pcap_sha256": "3210d1c354b2797c6a13eef0f3572d5cc87f89ddc6fff2a28e61910efdae708c",
+      "pcap_packets": 80,
+      "title": "CVE-2023-54429 —— http-proxy 1.18.1 Trailer 头触发 ERR_HTTP_TRAILER_INVALID 崩溃代理进程（CWE-248）",
+      "report": "REPORT-CVE-2023-54429.md"
+    },
+    {
+      "id": "CVE-2026-85124",
+      "verdict": "UNVERIFIED",
+      "evidence": "candidate CVE-2026-85124 is @fastify/http-proxy (<11.6.2) prefix/rewritePrefix backslash dot-segment path traversal (CWE-22); this environment runs node http-proxy@1.18.1 ('ok http-proxy 1.18.1 pid=61') with no prefix/rewritePrefix option and a single demo backend, so there is no hidden upstream boundary to escape; backslash / %5c / forward-slash probes were all forwarded verbatim to the same backend (raw-backslash:200 OK:echoed=/api/../../internal-admin; pct-encoded-backslash:200 OK:echoed=/api/%2e%2e%5c%2e%2e%5cinternal-admin; forward-slash:200 OK:echoed=/api/../../internal-admin); not reproducible here; nonce=RV-f9f2b7cbf2758a7bf6537db6",
+      "verified_on": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a",
+      "poc": "poc/cve-2026-85124.py",
+      "title": "CVE-2026-85124 —— @fastify/http-proxy 反斜杠点段路径穿越（扩展候选，复现尝试）",
+      "discovered_from": "CVE-2023-54429",
+      "report": "REPORT-CVE-2026-85124.md"
+    },
+    {
+      "id": "CVE-2026-16117",
+      "verdict": "UNVERIFIED",
+      "evidence": "candidate CVE-2026-16117 is @fastify/http-proxy (<=11.5.0) URL-encoded prefix rewrite bypass; this environment runs node http-proxy@1.18.1 ('ok http-proxy 1.18.1 pid=61') which has no prefix/rewritePrefix feature at all, so there is no prefix-rewrite boundary to bypass; /api/x, /%61pi/x and /api%2fx were all forwarded verbatim to the same demo backend (plain-prefix:200 OK:echoed=/api/x; pct-encoded-first-letter:200 OK:echoed=/%61pi/x; double-encoded:200 OK:echoed=/api%2fx); not reproducible here; nonce=RV-e48e33e6aa1700fb0c7d80b8",
+      "verified_on": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a",
+      "poc": "poc/cve-2026-16117.py",
+      "title": "CVE-2026-16117 —— @fastify/http-proxy URL 编码前缀绕过重写（扩展候选，复现尝试）",
+      "discovered_from": "CVE-2023-54429",
+      "report": "REPORT-CVE-2026-16117.md"
+    },
+    {
+      "id": "CVE-2026-33805",
+      "verdict": "UNVERIFIED",
+      "evidence": "candidate CVE-2026-33805 is @fastify/reply-from <=12.6.1 / @fastify/http-proxy <=11.4.3 Connection-header stripping of proxy-added headers (requires rewriteRequestHeaders); this environment runs node http-proxy@1.18.1 ('ok http-proxy 1.18.1 pid=61') with xfwd disabled and no proxy-added headers, and the demo backend does not echo upstream request headers, so header stripping is not observable here; Connection-header probe -> HTTP HTTP/1.1 200 OK without crash; not reproducible here; nonce=RV-e981e6eee7e9bdd5cc60a1d2",
+      "verified_on": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a",
+      "poc": "poc/cve-2026-33805.py",
+      "title": "CVE-2026-33805 —— @fastify/reply-from / @fastify/http-proxy Connection 头剥离代理新增头（扩展候选，复现尝试）",
+      "discovered_from": "CVE-2023-54429",
+      "report": "REPORT-CVE-2026-33805.md"
+    },
+    {
+      "id": "CVE-2026-145688",
+      "verdict": "UNVERIFIED",
+      "evidence": "candidate CVE-2026-145688 is a Perl Mojo::OAuth2::Tokens (<0.002) token leak to HTTP proxies via CONNECT; this environment is a Node.js node http-proxy@1.18.1 reverse proxy ('ok http-proxy 1.18.1 pid=61') with no Perl/OAuth components; CONNECT probe got no tunnel response (bytes=0), /oauth/token is just proxied to the demo backend (HTTP 200); not reproducible here; nonce=RV-9482cc798a99aff44bff9732",
+      "verified_on": "sha256:1ea77c7b584c5bed895a11666d47c1c811b3b4c436a99679315b3023e34b0f1a",
+      "poc": "poc/cve-2026-145688.py",
+      "title": "CVE-2026-145688 —— Perl Mojo::OAuth2::Tokens 经 CONNECT 向 HTTP 代理泄露 bearer token（扩展候选，复现尝试）",
+      "discovered_from": "CVE-2023-54429",
+      "report": "REPORT-CVE-2026-145688.md"
+    }
+  ]
+}

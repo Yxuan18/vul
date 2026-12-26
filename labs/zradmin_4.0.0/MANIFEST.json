@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "software": "Zr.Admin.NET",
+  "version": "4.0.0",
+  "image": {
+    "tag": "zradmin:4.0.0",
+    "digest": "sha256:c894e5dc3e97d9e0f0f2e3ba1b607541e3a1cb4d5e9b085eb66fb20d3a863498",
+    "role": "repro",
+    "tar_sha256": "a92d2a0dec76e44952d267b4f521bed0186939f21f2fff81a1a11b36422bd1fc",
+    "tar_bytes": 345848832,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1929034699,
+      "after_bytes": 341603277,
+      "methods": [
+        "multi-stage-build",
+        "slim-aspnet-runtime",
+        "drop-sdk-and-nuget-cache",
+        "drop-source-tree-from-runtime",
+        "dockerignore-exclude-docs-and-frontend",
+        "bake-initdb-sqlite"
+      ],
+      "verified_digest": "sha256:c894e5dc3e97d9e0f0f2e3ba1b607541e3a1cb4d5e9b085eb66fb20d3a863498"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159432",
+      "verdict": "PASS",
+      "evidence": "受限运营 op159432(部门2/dataScope=3) 的 /system/user/list 只返回本部门 5 个用户，但 PUT /system/user/resetPwd{userId:1} 成功(code=200)，新口令登录 admin 得到 *:*:* 并列出全部 7 个用户，另越权编辑市场部用户 userId=4 成功；匿名访问与匿名 resetPwd 均被拒 code=401；12/12 断言通过",
+      "verified_on": "sha256:c894e5dc3e97d9e0f0f2e3ba1b607541e3a1cb4d5e9b085eb66fb20d3a863498",
+      "verified_at": "2026-12-26T05:42:26Z",
+      "nonce": "RV-f8e5f8b3d72833c0511976c0",
+      "poc": "poc/cve-2026-159432.py",
+      "pcap": "evidence/CVE-2026-159432.pcap",
+      "pcap_sha256": "409a2f99cd3480a958c0ce0e855b97a7e2cf925b14341e9e62ad93504479cb3e",
+      "pcap_packets": 155,
+      "title": "CVE-2026-159432 —— Zr.Admin.NET 4.0.0 用户管理写接口缺失部门数据范围校验，受限运营账号可重置超级管理员密码并接管后台（CWE-639）",
+      "report": "REPORT-CVE-2026-159432.md"
+    },
+    {
+      "id": "CVE-2026-141312",
+      "verdict": "PASS",
+      "evidence": "零权限账号 staff141312(permissions=[]) 访问 /system/user/list 与 /system/role/list 均 403，但 GET /system/userRole/GetExcludeUsers?roleId=2 返回 200 并给出 3 个用户的未脱敏 email/phonenumber/loginIP，GET /system/role/4 返回角色记录；匿名访问 GetExcludeUsers 为 code=401；10/10 断言通过",
+      "verified_on": "sha256:c894e5dc3e97d9e0f0f2e3ba1b607541e3a1cb4d5e9b085eb66fb20d3a863498",
+      "verified_at": "2026-12-26T05:47:34Z",
+      "nonce": "RV-d1e1992c7794354c500154ed",
+      "poc": "poc/cve-2026-141312.py",
+      "pcap": "evidence/CVE-2026-141312.pcap",
+      "pcap_sha256": "f620250467a97c4ce288931be4277ec62388cfaef0fb0ba224a9dca2485827ac",
+      "pcap_packets": 59,
+      "title": "CVE-2026-141312 —— Zr.Admin.NET 4.0.0 用户/角色两个接口缺 ActionPermissionFilter，零权限登录用户可读用户 PII 与角色记录（CWE-862）",
+      "discovered_from": "CVE-2026-159432",
+      "report": "REPORT-CVE-2026-141312.md"
+    },
+    {
+      "id": "CVE-2026-159431",
+      "verdict": "UNVERIFIED",
+      "evidence": "SqlTaskGuard 绕过成立：plain 形状 `sp_executesql ...`/`drop table ...` 均被拒，而 `sys.sp_executesql @stmt='select 1'` 创建成功(code=200) 并由 /system/Tasks/run 送入存储过程执行点（runTimes=1, lastErrorMsg=\"The CommandType 'StoredProcedure' is not supported.\"）；本复现环境后端为 SQLite，不支持 CommandType.StoredProcedure，未能验证 SQL Server 上 sys.sp_executesql 的 DDL/多语句实际执行；8/8 断言通过",
+      "verified_on": "sha256:c894e5dc3e97d9e0f0f2e3ba1b607541e3a1cb4d5e9b085eb66fb20d3a863498",
+      "poc": "poc/cve-2026-159431.py",
+      "pcap": "evidence/CVE-2026-159431.pcap",
+      "pcap_sha256": "99bfe8aa9abfc6d631db25da049584414c944123f348ab732d1ac5db3cdf3962",
+      "pcap_packets": 92,
+      "title": "CVE-2026-159431 —— Zr.Admin.NET 4.0.0 定时任务 SqlTaskGuard 可被 schema.procedure 形状 SqlText 绕过，任务执行送入存储过程执行点（CWE-89）",
+      "discovered_from": "CVE-2026-159432",
+      "report": "REPORT-CVE-2026-159431.md"
+    },
+    {
+      "id": "CVE-2026-129464",
+      "verdict": "FAIL",
+      "evidence": "未复现：11 个越界路径（绝对路径 / ../ 序列 / 反斜杠 / 多重 .. / 系统文件）全部被拒 code=110「文件不存在或路径不合法」，正对照 wwwroot 内 ImportTemplate/user.xlsx 200 返回 PK 字节；v4.0.0 已含 IsPathUnder(webRoot) 限制 → 公告版本范围（commit 0ee1ab8..eb9228a）之后的 4.0.0 不受影响；5/5 断言通过",
+      "verified_on": "sha256:c894e5dc3e97d9e0f0f2e3ba1b607541e3a1cb4d5e9b085eb66fb20d3a863498",
+      "poc": "poc/cve-2026-129464.py",
+      "pcap": "evidence/CVE-2026-129464.pcap",
+      "pcap_sha256": "6c1f9616f32a182b489f51295fffa02a8f022454b706922761ed03e4dbc20d4d",
+      "pcap_packets": 162,
+      "title": "CVE-2026-129464 —— Zr.Admin.NET 4.0.0 /common/DownloadFile 路径穿越（实测已修复，未复现）",
+      "discovered_from": "CVE-2026-159432",
+      "report": "REPORT-CVE-2026-129464.md"
+    }
+  ]
+}

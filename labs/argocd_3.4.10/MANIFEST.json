@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "3.4.10",
+  "image": {
+    "tag": "argocd:3.4.10",
+    "digest": "sha256:322fec2e50c62cb7836860d48aea33122d398998fc913f8cf7351f124348ff72",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 565570830,
+      "after_bytes": 429623180,
+      "methods": [
+        "multi-stage-strip-argocd-helm-kustomize-binaries",
+        "slim-base-debian-bookworm-slim",
+        "drop-unused-argocd-suite-controllers-dex-notifications-ui-git-lfs",
+        "apt-no-install-recommends-cleanup",
+        "minimal-in-memory-k8s-api-helper"
+      ],
+      "verified_digest": "sha256:322fec2e50c62cb7836860d48aea33122d398998fc913f8cf7351f124348ff72"
+    },
+    "tar_sha256": "c23d3387c01fe0e717e7ef5c9a03937ee08a650a64a26c20bf203586778e0dbd",
+    "tar_bytes": 434975232
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159564",
+      "title": "Argo CD Kustomize helmCharts releaseName argument injection in repo-server leads to command execution via helm --post-renderer=/bin/sh",
+      "verdict": "PASS",
+      "evidence": "Argo CD v3.4.10: authenticated attacker with applications,get on default/kustomize-app uploaded a Kustomization via GetManifestsWithFiles with helmCharts releaseName --post-renderer=/bin/sh; repo-server ran `kustomize build --enable-helm` -> `helm template --post-renderer=/bin/sh`, /bin/sh executed $(...) from the rendered ConfigMap as uid=999(argocd) and wrote /tmp/argocd_159564_proof_RV-9edd9b2476f835554fd303cd.txt (nonce=RV-9edd9b2476f835554fd303cd, repo-credentials.txt content + env); controls: no-token grpc 16, restricted-app grpc 7 permission denied, benign releaseName grpc 0 no exec",
+      "poc": "poc/cve-2026-159564.py",
+      "report": "REPORT-CVE-2026-159564.md",
+      "verified_on": "sha256:322fec2e50c62cb7836860d48aea33122d398998fc913f8cf7351f124348ff72",
+      "verified_at": "2026-12-25T19:47:05Z",
+      "nonce": "RV-9edd9b2476f835554fd303cd",
+      "pcap": "evidence/CVE-2026-159564.pcap",
+      "pcap_sha256": "b37ab4ec05d9f02db3f84ead45cf46d3cee3cb7fa501ae837ab7364dea07675f",
+      "pcap_packets": 94
+    }
+  ]
+}

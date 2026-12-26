@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "phpRedisAdmin",
+  "version": "1.29.0",
+  "image": {
+    "tag": "phpredisadmin:1.29.0",
+    "digest": "sha256:6ef434f311fbda2c7dc59bdef6ebf90a119bc32be7d6f46dca7b32b87c074090",
+    "role": "repro",
+    "tar_sha256": "d5e6db2de811facbf4471ba093099e1943a72df6265d02076ad553b0089f8ce2",
+    "tar_bytes": 133022208,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 540943939,
+      "after_bytes": 129556553,
+      "methods": [
+        "multi-stage-build",
+        "php-cli-copy-into-trixie-slim",
+        "drop-phpize-deps-and-apache",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-info-locale",
+        "drop-composer-cache"
+      ],
+      "verified_digest": "sha256:6ef434f311fbda2c7dc59bdef6ebf90a119bc32be7d6f46dca7b32b87c074090"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159430",
+      "verdict": "PASS",
+      "evidence": "export.php (phpRedisAdmin 1.29.0) returned raw newline + injected line 'SET cve159430:proof:RV-11001fe004552e6357003011 injected-RV-11001fe004552e6357003011' (addslashes leaves \\n); replaying export with redis-cli in the container set cve159430:proof:RV-11001fe004552e6357003011='injected-RV-11001fe004552e6357003011'; controls: anon 302 login, wrong password rejected, benign export one line, JSON export escaped \\n, proof key absent before replay",
+      "verified_on": "sha256:6ef434f311fbda2c7dc59bdef6ebf90a119bc32be7d6f46dca7b32b87c074090",
+      "verified_at": "2026-12-26T07:14:03Z",
+      "nonce": "RV-11001fe004552e6357003011",
+      "poc": "poc/cve-2026-159430.py",
+      "pcap": "evidence/CVE-2026-159430.pcap",
+      "pcap_sha256": "21decc49a7d5f430130600a6cf7b052077846b27534d918490c55f77968cdcd3",
+      "pcap_packets": 132,
+      "title": "phpRedisAdmin 1.29.0 export_redis() leaves newlines unescaped (addslashes only), allowing Redis command injection when an administrator replays the export with redis-cli (CVE-2026-159430, CWE-77)",
+      "report": "REPORT-CVE-2026-159430.md"
+    }
+  ]
+}

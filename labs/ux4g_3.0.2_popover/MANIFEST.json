@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "ux4g",
+  "version": "3.0.2",
+  "image": {
+    "tag": "ux4g:3.0.2_popover",
+    "digest": "sha256:08ecc7ff3159f4444b993e202ccb522fe83b335a5a10026586e68947dda9330c",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1005718847,
+      "after_bytes": 579304600,
+      "methods": [
+        "slim-base-debian-bookworm-slim",
+        "apt-no-install-recommends-same-layer-cleanup",
+        "prune-chromium-gpu-vulkan-mesa-llvm-libs",
+        "drop-docs-man-locale-icons-x11-zoneinfo",
+        "drop-apt-lists-cache-and-pycache"
+      ],
+      "verified_digest": "sha256:08ecc7ff3159f4444b993e202ccb522fe83b335a5a10026586e68947dda9330c"
+    },
+    "tar_sha256": "5366c1ed5c8d7497532866fc6b39648278d67335bc4016cec7ff425fbedc711d",
+    "tar_bytes": 585049088
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158622",
+      "title": "CVE-2026-158622 —— UX4G Design System (ux4g-web-components 3.0.2) Popover 组件属性/引用元素未净化导致的 DOM XSS（复现报告）",
+      "verdict": "PASS",
+      "evidence": "UX4G Popover 3.0.2 DOM XSS confirmed: attacker text escaped into the trigger attributes / rich <template> is re-parsed as live HTML by the popover -- data-ux-action-html (attr), data-ux-content with data-ux-html=true (html) and data-ux-content-id (content-id) all rendered a live <img src=x onerror=...> inside .ux4g-popover, set body[data-xss=1] and exfiltrated document.cookie (ux4g_session=VICTIM-SESSION-158622) to /cb with nonce RV-d63b02fdaa342e679eef413b; controls: benign 3.0.2 popover and the same payloads on 3.4.0 stay inert (escaped text / onerror stripped), no execution, no beacon; 3.0.3 only escapes action-html, content-id still executes",
+      "verified_on": "sha256:08ecc7ff3159f4444b993e202ccb522fe83b335a5a10026586e68947dda9330c",
+      "verified_at": "2026-12-26T07:52:49Z",
+      "nonce": "RV-d63b02fdaa342e679eef413b",
+      "poc": "poc/cve-2026-158622.py",
+      "pcap": "evidence/CVE-2026-158622.pcap",
+      "pcap_sha256": "747cf98ce754bea9d67f891b3f85df0e5691917d5b85c976ff0a70554947467f",
+      "pcap_packets": 190,
+      "report": "REPORT-CVE-2026-158622.md"
+    }
+  ]
+}

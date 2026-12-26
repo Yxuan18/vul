@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "software": "JetBrains Hub",
+  "version": "2026.2.52586",
+  "image": {
+    "tag": "jetbrains-hub:2026.2.52586-dos",
+    "digest": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1442732772,
+      "after_bytes": 587780723,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "dropped-jdk-jmods-man-legal",
+        "dropped-wizard-webapp",
+        "dropped-original-caches-and-volumes"
+      ],
+      "verified_digest": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2"
+    },
+    "tar_sha256": "d03329860ef22904ee4663c1bfd1434e2ad12523e9648c447c5721d3de49940d",
+    "tar_bytes": 591641088
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159713",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /hub/api/rest/users/me?fields=x(@p);@p:f0(@p),...,f4(@p) -> HTTP 500 4.3s（Hub JVM 堆耗尽，日志 OutOfMemoryError: Java heap space）; k=4 -> HTTP 200 0.45s，基线 fields=id,name 0.009s；k=1 对照 0.007s；endpoint=http://127.0.0.1:32779/hub/api/rest/users/me",
+      "verified_on": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+      "verified_at": "2026-12-26T03:18:14Z",
+      "nonce": "RV-5a031ad984996ca275ded0ff",
+      "poc": "poc/cve-2026-159713.py",
+      "pcap": "evidence/CVE-2026-159713.pcap",
+      "pcap_sha256": "dbe6049f4111ce77c280233803e8ad185da55d9bc821aa8b4e5df653d365e17d",
+      "pcap_packets": 70,
+      "title": "JetBrains Hub <2026.3.2121 REST API recursive named-projection field expansion: unauthenticated single request exhausts JVM heap (CWE-770)",
+      "report": "REPORT-CVE-2026-159713.md"
+    },
+    {
+      "id": "CVE-2026-159714",
+      "verdict": "UNVERIFIED",
+      "evidence": "前置条件不存在：实例只配置了内置 Hub 认证模块（CoreauthmoduleJSON，无 Google Workspace/ExternalOAuth2 认证模块），用户组只有内置组（'{\"type\":\"UsergroupsPage\",\"skip\":0,\"top\":100,\"total\":2,\"usergroups\":[{\"type\":\"userGroup\",\"id\":\"ec6a5fcf-c6cf-4c01-b6e0-87'），无法构造 Google Workspace 组名同步导致的权限提升（authmodules HTTP 200，usergroups HTTP 200）；镜像为默认初始化配置，未接外部 IdP",
+      "title": "CVE-2026-159714 —— JetBrains Hub 2026.2.52586 Google Workspace 组同步按名称匹配（候选复现尝试）",
+      "verified_on": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+      "poc": "poc/cve-2026-159714.py",
+      "report": "REPORT-CVE-2026-159714.md",
+      "discovered_from": "CVE-2026-159713"
+    },
+    {
+      "id": "CVE-2026-151789",
+      "verdict": "UNVERIFIED",
+      "evidence": "未能建立/观察到 OAuth pending redirect URI 夹带：默认实例只有内置 OAuth service（无已注册回调 URI 的应用），未认证 /hub/api/rest/oauth2/auth 直接 303 到 /hub/auth/oauth/error?message_token=... （HTTP 303，Location='http://127.0.0.1:32779/hub/auth/oauth/error?message_token=VpIwdQTN2141oQfByQl6Lb8vp&client'），重复 redirect_uri 参数（参数污染）同样只到错误页（HTTP 303），没有进入“管理员审批 pending redirect URI”流程",
+      "title": "CVE-2026-151789 —— JetBrains Hub 2026.2.52586 OAuth redirect URI 夹带（pending redirect URI 审批流，候选复现尝试）",
+      "verified_on": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+      "poc": "poc/cve-2026-151789.py",
+      "report": "REPORT-CVE-2026-151789.md",
+      "discovered_from": "CVE-2026-159713"
+    },
+    {
+      "id": "CVE-2026-151787",
+      "verdict": "UNVERIFIED",
+      "evidence": "未复现 OAuth 登录 CRLF 注入/审计日志伪造：/hub/api/rest/oauth2/auth 携带 %0d%0a 载荷的 3 次请求均只返回 HTTP [303, 303, 303]（303 -> /hub/auth/oauth/error），响应头/体无 CRLF 注入迹象，管理员审计事件 total 38->38 无伪造记录（也无注入标记）；默认实例只有内置 Hub OAuth service，没有可走的 OAuth 登录/应用流程",
+      "title": "CVE-2026-151787 —— JetBrains Hub 2026.2.52586 OAuth 登录 CRLF 注入 / 审计日志伪造（候选复现尝试）",
+      "verified_on": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+      "poc": "poc/cve-2026-151787.py",
+      "report": "REPORT-CVE-2026-151787.md",
+      "discovered_from": "CVE-2026-159713"
+    },
+    {
+      "id": "CVE-2026-151790",
+      "verdict": "UNVERIFIED",
+      "evidence": "前置条件不存在：默认实例里 trusted=true 的服务数为 0，用户只有 2 个（admin/guest），用户永久令牌总数为 0；没有受信服务的永久令牌，也没有只有 Manage Service 权限的非管理员用户，无法构造“Manage Service 权限借受信服务永久令牌提权为管理员”的链路",
+      "title": "CVE-2026-151790 —— JetBrains Hub 2026.2.52586 受信服务永久令牌提权（候选复现尝试）",
+      "verified_on": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+      "poc": "poc/cve-2026-151790.py",
+      "report": "REPORT-CVE-2026-151790.md",
+      "discovered_from": "CVE-2026-159713"
+    },
+    {
+      "id": "CVE-2026-151791",
+      "verdict": "UNVERIFIED",
+      "evidence": "前置条件不存在：默认实例只有 2 个用户（admin/guest），永久令牌总数 0（被禁用的 0），没有“有服务/用户管理权限但不是管理员”的普通用户，也没有被禁用的、属于更高级服务/用户的永久令牌，无法构造“重新启用被禁用永久令牌”的越权场景",
+      "title": "CVE-2026-151791 —— JetBrains Hub 2026.2.52586 重新启用被禁用永久令牌（候选复现尝试）",
+      "verified_on": "sha256:02f45335ec6dcab56d861e88c6385e9aac1ba84f161028501008d762217f35b2",
+      "poc": "poc/cve-2026-151791.py",
+      "report": "REPORT-CVE-2026-151791.md",
+      "discovered_from": "CVE-2026-159713"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "software": "PGYER CodeFever",
+  "version": "2c86ec4",
+  "image": {
+    "tag": "codefever:2c86ec4",
+    "digest": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 978973888,
+      "after_bytes": 798476628,
+      "methods": [
+        "slim-base(bookworm-slim)",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-locale",
+        "multi-stage-trim-avatar-fonts-and-doc-tests",
+        "drop-composer-cache-and-ibtmp1",
+        "shrink-mariadb-innodb-log-to-8m"
+      ],
+      "verified_digest": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34"
+    },
+    "tar_sha256": "040dac5e8180c8cac3ad0d3858049345d04d93f19bd58d95e2574304fdafeb4c",
+    "tar_bytes": 809103872
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159635",
+      "verdict": "PASS",
+      "evidence": "tagList 对恶意 tag 执行 /usr/bin/git 命令：响应中出现新建 tag pwn-RV-b0a787cda46e46f83447772a-33（uid 来自 /usr/bin/id -u），对照无 pwn- tag",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "verified_at": "2026-12-26T02:50:34Z",
+      "nonce": "RV-b0a787cda46e46f83447772a",
+      "poc": "poc/cve-2026-159635.py",
+      "pcap": "evidence/CVE-2026-159635.pcap",
+      "pcap_sha256": "9a4c6a576adbe3ae0f344ad2bbecd5708aff3d079376154b0bc3985c3fe7da5b",
+      "pcap_packets": 109,
+      "title": "CVE-2026-159635 —— PGYER CodeFever (commit 8002c4a) GitCommand::showTagCommit tag 名命令注入（复现报告）",
+      "report": "REPORT-CVE-2026-159635.md"
+    },
+    {
+      "id": "CVE-2026-159636",
+      "verdict": "PASS",
+      "evidence": "Maintainer(role 4) 账号 esc45ab49d30130b706@example.invalid 通过 changeMemberRole(roleID=5) 自升为 Owner，随后 deleteRepository 成功删除仓库 e23815eb7f272a18e6ddad45e4028d63；对照为未提权前同一调用被拒 403/0x0106",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "verified_at": "2026-12-26T02:50:34Z",
+      "nonce": "RV-9661d3928fbba045ab49d301",
+      "poc": "poc/cve-2026-159636.py",
+      "pcap": "evidence/CVE-2026-159636.pcap",
+      "pcap_sha256": "d156aeef11581a9de48d41e723c84d095140ecd022d66a5b1a5b67b1f2fa60a2",
+      "pcap_packets": 152,
+      "title": "CVE-2026-159636 —— PGYER CodeFever (commit 8002c4a) 仓库成员角色越权提升（候选扩展复现报告）",
+      "discovered_from": "CVE-2026-159635",
+      "report": "REPORT-CVE-2026-159636.md"
+    },
+    {
+      "id": "CVE-2026-159634",
+      "verdict": "PASS",
+      "evidence": "攻击者对仓库A无任何权限（列举 A 的 webhooks 被拒 403/0x0106），但用 repository=B + A 的 rwKey=b5d1ab6a22161df63ac41a4c6fa7eeed 调 getWebhook 读到 A 的 url/secret，并用 editWebhook 把 A 的 webhook 改写为 http://127.0.0.1:9/hijacked-webhook",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "verified_at": "2026-12-26T02:50:35Z",
+      "nonce": "RV-77b149cd844f54a14ca98292",
+      "poc": "poc/cve-2026-159634.py",
+      "pcap": "evidence/CVE-2026-159634.pcap",
+      "pcap_sha256": "16d466926f45f20da2cfc7fcb06d8e7c42973d650b74744647086ef0f2a009e8",
+      "pcap_packets": 182,
+      "title": "CVE-2026-159634 —— PGYER CodeFever (commit 8002c4a) 仓库 Webhook 跨仓库越权访问（候选扩展复现报告）",
+      "discovered_from": "CVE-2026-159635",
+      "report": "REPORT-CVE-2026-159634.md"
+    },
+    {
+      "id": "CVE-2023-26817",
+      "verdict": "FAIL",
+      "evidence": "未观察到命令注入：恶意 email 账号 tagList 耗时 0.01s 与对照 0.01s 同量级；本镜像 commit 8002c4a 已包含 2023-02-07 的 wrapArgument 修复（26593d9/b1c2e7f），CVE-2023-26817 不可复现",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "poc": "poc/cve-2023-26817.py",
+      "title": "CVE-2023-26817 —— PGYER CodeFever 用户资料(邮箱)命令注入（候选扩展尝试复现报告，FAIL）",
+      "discovered_from": "CVE-2026-159635",
+      "report": "REPORT-CVE-2023-26817.md"
+    }
+  ]
+}

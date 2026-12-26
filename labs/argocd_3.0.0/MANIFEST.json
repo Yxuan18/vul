@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "3.0.0",
+  "image": {
+    "tag": "argocd:3.0.0",
+    "digest": "sha256:21c4466e9b185db2cce2b6bdd1855df182cfb458714f679482d56940af942c02",
+    "role": "repro",
+    "tar_sha256": "f865ecc51ac6998fc28da6b78893334c19ea3fc0da4a15553ac528bd97e92c1c",
+    "tar_bytes": 235310592,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 505544189,
+      "after_bytes": 232179820,
+      "methods": [
+        "multi-stage-build-from-official-argocd-v3.0.0",
+        "strip-argocd-multiplexed-binary",
+        "slim-base-debian-bookworm-slim-copy-tini-ca-from-upstream-no-apt",
+        "drop-unused-argocd-suite-components-helm-kustomize-ui-dex-notifications-controllers",
+        "minimal-in-memory-k8s-api-helper"
+      ],
+      "verified_digest": "sha256:21c4466e9b185db2cce2b6bdd1855df182cfb458714f679482d56940af942c02"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159577",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GitHub push webhook with pathless repository.html_url=https://github.com panics argocd-server v3.0.0 webhook worker goroutine (slice bounds out of range [1:0] at util/webhook getURLRegex urlObj.EscapedPath()[1:], no recover) and kills the process; before it /api/version returned 200 '{\"Version\":\"v3.0.0+e98f483\"}'; controls: push event with URL path https://github.com/attacker/repo got HTTP 200 and server stayed up, pathless URL without X-GitHub-Event got HTTP 400 and server stayed up; after the trigger TCP port is closed and /api/version fails in 6/6 probes; checks=7/7",
+      "verified_on": "sha256:21c4466e9b185db2cce2b6bdd1855df182cfb458714f679482d56940af942c02",
+      "verified_at": "2026-12-26T02:12:07Z",
+      "nonce": "RV-63d7535e4983451491254fd4",
+      "poc": "poc/cve-2026-159577.py",
+      "pcap": "evidence/CVE-2026-159577.pcap",
+      "pcap_sha256": "fa11c325d17dba5bca30c4fb8834b3595c0094cb6970914f0d1b7c79445db256",
+      "pcap_packets": 90,
+      "title": "CVE-2026-159577 —— Argo CD 3.0.0 未认证 /api/webhook 空路径仓库 URL 触发 webhook worker 越界 panic，崩溃 argocd-server（复现报告）",
+      "report": "REPORT-CVE-2026-159577.md"
+    },
+    {
+      "id": "CVE-2026-159566",
+      "verdict": "PASS",
+      "evidence": "unauthenticated empty gRPC-Web message (0-byte protobuf frame) to /repository.RepositoryService/GetAppDetails crashes argocd-server v3.0.0: nil source(nil) deref in pre-auth bug21955WorkaroundInterceptor (panic, process exits); before it /api/version returned 200 '{\"Version\":\"v3.0.0+e98f483\"}'; controls: ListRepositories and GetAppDetails(with empty source sub-message) got grpc-status 16 and the server stayed up; after the trigger the TCP port is closed and /api/version is unreachable in 6/6 probes; checks=8/8",
+      "verified_on": "sha256:21c4466e9b185db2cce2b6bdd1855df182cfb458714f679482d56940af942c02",
+      "verified_at": "2026-12-26T02:18:06Z",
+      "nonce": "RV-a5a120361be5f6eaeaabbed8",
+      "poc": "poc/cve-2026-159566.py",
+      "pcap": "evidence/CVE-2026-159566.pcap",
+      "pcap_sha256": "5822b8eb4b71f9e3d02a30cf17869c1edf8040818b9b03c7dae012f58b59f2d5",
+      "pcap_packets": 96,
+      "title": "CVE-2026-159566 —— Argo CD 3.0.0 认证前 repository URL 重写拦截器空指针解引用，未认证请求打死 argocd-server",
+      "discovered_from": "CVE-2026-159577",
+      "report": "REPORT-CVE-2026-159566.md"
+    },
+    {
+      "id": "CVE-2026-159568",
+      "verdict": "PASS",
+      "evidence": "admin (built-in role:admin, applications create) created Application xss-badge-rv345acfb9 with markup in status.health/sync/operationState.syncResult; unauthenticated GET /api/badge?name=xss-badge-rv345acfb9&revision=true&keepFullRevision=true returned image/svg+xml containing 3 raw <script> elements (no XML escaping, no blocking CSP); controls: benign app badge clean, attacker create 403, unauth /api/v1/applications 401, bad password 401, invalid badge name 400; checks=13/13",
+      "verified_on": "sha256:21c4466e9b185db2cce2b6bdd1855df182cfb458714f679482d56940af942c02",
+      "verified_at": "2026-12-26T02:19:58Z",
+      "nonce": "RV-345acfb901b90383a5d06ec0",
+      "poc": "poc/cve-2026-159568.py",
+      "pcap": "evidence/CVE-2026-159568.pcap",
+      "pcap_sha256": "b828a9c3d7ebc4912de593123455e5c1db9d5a296d6bce5f228088bf28f2fac0",
+      "pcap_packets": 132,
+      "title": "CVE-2026-159568 —— Argo CD 3.0.0 未认证 /api/badge 未转义 Application 状态字段导致存储型 XSS",
+      "discovered_from": "CVE-2026-159577",
+      "report": "REPORT-CVE-2026-159568.md"
+    }
+  ]
+}

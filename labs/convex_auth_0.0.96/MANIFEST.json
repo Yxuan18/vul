@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Convex Auth",
+  "version": "0.0.96",
+  "image": {
+    "tag": "convex-auth:0.0.96",
+    "digest": "sha256:fe8405cf0438a78ef6f40746a8d95887e737fdeea209d43eb1105d0fd060174b",
+    "role": "repro",
+    "tar_sha256": "3867e466eb1797177730a143d28f597a1ddb98d8759e782ec3d27e46e97254dc",
+    "tar_bytes": 250531328,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 292439854,
+      "after_bytes": 244268205,
+      "methods": [
+        "multi-stage-build",
+        "drop-npm-cache-and-build-tooling",
+        "drop-node-package-managers",
+        "flatten-export-import-single-layer"
+      ],
+      "verified_digest": "sha256:fe8405cf0438a78ef6f40746a8d95887e737fdeea209d43eb1105d0fd060174b"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159421",
+      "verdict": "PASS",
+      "evidence": "未认证攻击者：带 email=victim@example.com 10 次错码后 attemptsLeft=0、正确 4 位 OTP 也被限流拒绝（HTTP 400）；随后仅提交 {'params':{'code':..}}（无 email/phone/provider/verifier）继续穷举，限流行数保持 1->1、受害者行仍 attemptsLeft=0，第 3539 次猜测命中并取得受害者会话 token；/api/me 得 name=Victim User/email=victim@example.com/emailVerified=True/vaultKey=VICTIM-VAULT-KEY-0b5d7e21/userId=10000;users，/api/notes 得受害者私有笔记；对照：无/伪造 token 401、带 email 正确码被限流拒绝",
+      "title": "CVE-2026-159421 —— Convex Auth 0.0.96（@convex-dev/auth）仅带 code 参数的登录请求绕过登录限流并穷举 OTP 验证码导致未认证账号接管（复现报告）",
+      "verified_on": "sha256:fe8405cf0438a78ef6f40746a8d95887e737fdeea209d43eb1105d0fd060174b",
+      "verified_at": "2026-12-25T18:51:52Z",
+      "nonce": "RV-d9f686e6ed55a3c84d9c67d0",
+      "poc": "poc/cve-2026-159421.py",
+      "report": "REPORT-CVE-2026-159421.md",
+      "pcap": "evidence/CVE-2026-159421.pcap",
+      "pcap_sha256": "a4fdc2201c9c9dc4adf8cf40524d55d85ec8323b985146a2feb88844de581425",
+      "pcap_packets": 42755
+    }
+  ]
+}

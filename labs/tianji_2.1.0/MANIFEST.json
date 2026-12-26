@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "software": "Tianji",
+  "version": "2.1.0",
+  "image": {
+    "tag": "tianji:2.1.0",
+    "digest": "sha256:c733ce68abc14befb9b11f6245c75d6323822ea11e343c139fd4e3f2019d1f9c",
+    "role": "repro",
+    "tar_sha256": "e085cbebd160ddc6a5b72929f9342de9c66a3b149bc6ef2ee2dd5c5de410ffa1",
+    "tar_bytes": 1933945344,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3697092169,
+      "after_bytes": 1857157446,
+      "methods": [
+        "multi-stage-build",
+        "slim-node22-slim-base",
+        "drop-build-toolchain-and-unpruned-source-tree",
+        "server-only-prod-deps-offline-reinstall",
+        "drop-npm-corepack-docs-man-locale",
+        "prune-sourcemaps-and-tests"
+      ],
+      "verified_digest": "sha256:c733ce68abc14befb9b11f6245c75d6323822ea11e343c139fd4e3f2019d1f9c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159418",
+      "verdict": "PASS",
+      "evidence": "Tianji 2.1.0 http://127.0.0.1:33012: workspace writer script via monitor.testCustomScript called request() on http://127.0.0.1:8888/latest/meta-data/iam/security-credentials/tianji-lab-role (loopback-only fixture, unreachable from host), response JSON (marker=TIANJI-LAB-INTERNAL-METADATA, secret=MOCK-IMDS-SECRET-9c1f7a44-do-not-use, nonce=RV-7ab71385a61aa7992740b7e3) returned in logger; controls: no-token 401, non-member 403, fixed 2.1.1 blocked with 'Outbound URL must resolve to a public IP address.'",
+      "verified_on": "sha256:c733ce68abc14befb9b11f6245c75d6323822ea11e343c139fd4e3f2019d1f9c",
+      "verified_at": "2026-12-26T09:47:32Z",
+      "nonce": "RV-7ab71385a61aa7992740b7e3",
+      "poc": "poc/cve-2026-159418.py",
+      "pcap": "evidence/CVE-2026-159418.pcap",
+      "pcap_sha256": "a27678f1cae9214839a28ecf7cd3318ed48441bf6b99c3853eb3b966c4f0f0a4",
+      "pcap_packets": 104,
+      "title": "CVE-2026-159418 —— Tianji 2.1.0 自定义监控脚本 `request()` SSRF（CWE-918）（复现报告）",
+      "report": "REPORT-CVE-2026-159418.md"
+    },
+    {
+      "id": "CVE-2026-159638",
+      "verdict": "PASS",
+      "evidence": "Tianji 2.1.0 http://127.0.0.1:33014: readOnly workspace member B executed owner A's saved function worker via worker.execute (HTTP 200 status=Success), responsePayload={\"marker\": \"TIANJI-WORKER-EXEC-159638\", \"env_seen\": \"TEXT-ENV-RV-4dbe8890b9d42042fb00eb08\", \"kv_read\": \"written-by-execute:RV-4dbe8890b9d42042fb00eb08\", \"who\": \"readOnly-user-B\"}; controls: B worker.upsert 403, fixed 2.1.1 rejects B2 worker.execute 403 but allows owner A2; nonce in worker env=RV-4dbe8890b9d42042fb00eb08",
+      "verified_on": "sha256:c733ce68abc14befb9b11f6245c75d6323822ea11e343c139fd4e3f2019d1f9c",
+      "verified_at": "2026-12-26T09:52:07Z",
+      "nonce": "RV-4dbe8890b9d42042fb00eb08",
+      "poc": "poc/cve-2026-159638.py",
+      "pcap": "evidence/CVE-2026-159638.pcap",
+      "pcap_sha256": "4185bcb614f6935f027f91014f24c465eda49a00369109203b87132fb7cbbfb1",
+      "pcap_packets": 165,
+      "title": "CVE-2026-159638 —— Tianji 2.1.0 `worker.execute` 缺失授权：只读工作区成员可执行他人保存的 Worker（复现报告）",
+      "discovered_from": "CVE-2026-159418",
+      "report": "REPORT-CVE-2026-159638.md"
+    },
+    {
+      "id": "CVE-2026-142323",
+      "verdict": "PASS",
+      "evidence": "Tianji 2.1.0 http://127.0.0.1:33014: unauthenticated POST /api/billing/lemonsqueezy/webhook with body signed by HMAC-SHA256(empty key) returned HTTP 200 OK; workspace cmy48ox4t00332x2nb7ag082n tier escalated FREE->PRO and forged subscription sub_poc_1798278673541 stored (controls: wrong-key signature rejected; fixed 2.1.1 rejects the empty-key signature, tier FREE); nonce=RV-f6b748829ec668a5335c03b8",
+      "verified_on": "sha256:c733ce68abc14befb9b11f6245c75d6323822ea11e343c139fd4e3f2019d1f9c",
+      "verified_at": "2026-12-26T09:52:07Z",
+      "nonce": "RV-f6b748829ec668a5335c03b8",
+      "poc": "poc/cve-2026-142323.py",
+      "pcap": "evidence/CVE-2026-142323.pcap",
+      "pcap_sha256": "5a3810446deb44cc5d101f78289c788b4f66355f611da40064d15767ab8d9108",
+      "pcap_packets": 142,
+      "title": "CVE-2026-142323 —— Tianji ≤2.1.0 LemonSqueezy 计费 Webhook 签名为空密钥导致的认证绕过（复现报告）",
+      "discovered_from": "CVE-2026-159418",
+      "report": "REPORT-CVE-2026-142323.md"
+    }
+  ]
+}

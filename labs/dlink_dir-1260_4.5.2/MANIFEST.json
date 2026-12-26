@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "software": "D-Link DIR-1260",
+  "version": "4.5.2",
+  "images": [
+    {
+      "role": "firmware",
+      "tag": "dir1260_full:4.5.2",
+      "digest": "sha256:71c67ef819bed339079db76c96daa21247fd4ba58856a3b425091149efd58edc",
+      "fidelity": "rootfs-userspace",
+      "firmware": {
+        "vendor": "D-Link",
+        "product": "DIR-1260 (DIR_1260_MT7621D_NON4RU, MT7621D, MIPS32 rel2 little-endian, uClibc 1.0.38 userland)",
+        "version": "4.5.2",
+        "requested_version": "4.5.2",
+        "fallback": false,
+        "filename": "2026.06.19-16.06_DIR_1260_MT7621D_NON4RU_4.5.2_release.bin",
+        "source": "D-Link Russia official FTP https://ftp.dlink.ru/pub/Router/DIR-1260/Firmware/2026.06.19-16.06_DIR_1260_MT7621D_NON4RU_4.5.2_release.bin (directory listing /pub/Router/DIR-1260/Firmware/, 2026-06-23, 14M); vendor firmware used only for controlled vulnerability reproduction/research",
+        "sha256": "a7455b914543860feb722b982a7afc510d3857575acace4774b7801cd037e3a3",
+        "rootfs_sha256": "e5a406e788c2380ff9d5d664499366103536e70ceb8f9ffa7728b430a02eff12",
+        "extraction_tool": "python3 struct parse: uImage header at 0 (name DIR_1260_MT7621D, MIPS32-LE kernel image 3395960 bytes), SquashFS 4.0 (xz, block 524288) at offset 3407872, bytes_used=11646778 (= rootfs_sha256, sha256 of the vendor squashfs bytes); tools/extract_rootfs.py with PySquashfsImage (543 dirs, 1917 files, 287 symlinks, 137 device nodes skipped, 0 escaped symlinks); extracted rootfs re-extraction diff against docker/rootfs = 0 bytes",
+        "modifications": [
+          "Image adds /emu/qemu-mipsel-static (qemu-mipsel 7.2.22, Debian 1:7.2+dfsg-7+deb12u18+b3, x86_64 static, sha256 695eaf6c502c7e6615199dd8e01979ee43c04f2d74d08bb4eb3534630e56f5ff) to run the unmodified MIPS32-LE vendor binaries /usr/sbin/deuteron and /usr/sbin/anweb under qemu-user; no host binfmt_misc registration, no --privileged/--cap-add/--device/--network host",
+          "Image adds /emu/busybox (x86_64 busybox 1.35.0 static, Debian 1:1.35.0-4+deb12u1+b1, sha256 3d9f2889d6782537624a4e1a10e68a2ddd53e0ee8bac02676f27308f42ec6bf6) as the container shell for /entrypoint.sh; no vendor file is replaced or executed natively",
+          "Image adds /entrypoint.sh (PID1): wipes /tmp/var (on the device /tmp is a ramfs) and recreates the /tmp directory skeleton the vendor /sbin/init creates (rootfs /var -> /tmp/var, /etc/{default,hosts,ppp,resolv.conf.d,...} are symlinks into /tmp), then starts the unmodified /usr/sbin/deuteron -f (DMSD/Dsysinit/Dwatcher 3-in-1 service, /var/run/dmsd.sock) and /usr/sbin/anweb -D -m 80,443s -i 81 (civetweb web server; /cpe|/cpex|/login JSON-RPC forwarded to DMSD) under /emu/qemu-mipsel-static; the vendor /sbin/init, d_init and their init scripts are not executed and no kernel module is loaded",
+          "Image is FROM scratch: only the vendor rootfs at / plus /emu/* and /entrypoint.sh. The vendor rootfs (543 dirs, 1917 files, 287 symlinks, integral hash 82c8cd2647b642d63daa9820cf134f543bf688acd5070c0f69f557c35baf990a) is unmodified, nothing removed or trimmed; /dev, /proc, /sys and Docker-provided /etc/hosts are supplied at runtime",
+          "Image adds /emu/harness/cgi-bin/blocked.cgi (x86 busybox sh harness CGI, not vendor code) and an x86 busybox httpd on 8080/tcp started by /entrypoint.sh: if the SafeDNS-enabled precondition file /tmp/safedns_config (normally written by deuteron's safedns module) is missing it writes a minimal synthetic one, then exec()s the unmodified vendor /srv/anweb/blocked.cgi (SafeDNS block page) under /emu/qemu-mipsel-static. The harness exists because the MIPS anweb cannot fork/exec a target-arch CGI under qemu-user (nested execve -> ENOEXEC); it only supplies the CGI env (QUERY_STRING/REMOTE_ADDR) and the qemu invocation, the page bytes come from the vendor binary"
+        ],
+        "restart": true
+      },
+      "emulation": {
+        "mode": "qemu-user",
+        "arch": "mips (MIPS32 rel2 little-endian, MT7621D, uClibc 1.0.38)",
+        "limitations": [
+          "qemu-user user-mode emulation, not full-system emulation: no guest kernel, no device tree, no kernel modules (MT7621D wireless/switch/NAT/PPPoE/hw acceleration unavailable)",
+          "No MTD/flash partitions (mtd*, factory, devconf): the configuration database is the factory-default datamodel from the image (/etc/deuteron/dm.bin); the vendor /sbin/init + /sbin/d_init startup (flash config restore, devicemode permission loading, NVRAM) is not run, /entrypoint.sh only recreates the /tmp directory skeleton",
+          "Only the two vendor daemons needed for the /cpe HTTP/JSON-RPC path are started: /usr/sbin/deuteron (DMSD/Dsysinit/Dwatcher, qemu-user) and /usr/sbin/anweb (civetweb, qemu-user). tr069, dnsmasq, dropbear, iptables/firewall, wifi, PPP, USB and the other dsysinit-managed services are NOT started",
+          "In qemu-user there are no real network interfaces/netlink, so deuteron's device watcher actions (LinkUp/SSIDChanged/...) and firewall/WAN config operations are no-ops; the DMSD JSON-RPC over the AF_UNIX socket /var/run/dmsd.sock (used by /cpe) works",
+          "No wireless radio, no hardware ioctl/watchdog/LED; container processes run as root; no persistent volume (docker restart keeps the container overlay but /entrypoint.sh wipes /tmp/var at every boot, so runtime state resets; the factory dm.bin is restored on container recreate)",
+          "anweb binds 80, 443/tls, 81 (intercept), 4445 and SafeDNS intercept 5353/5454 inside the container; firmware-verify only exercises HTTP on 80 plus TCP connect on 80/81/443 (TLS/443 content, intercept and SafeDNS ports are bound but not exercised)",
+          "The vendor timezone file /tmp/localtime is intentionally left absent (a 0-byte TZif file makes a deuteron child abort with a GLib init_zone_from_iana_info assertion); date/timezone behaviour therefore differs from a real device",
+          "anweb CGI execution is not usable under qemu-user: GET /blocked.cgi on the vendor anweb returns HTTP 500 'CGI program \"/srv/anweb/blocked.cgi\" failed' (execle(blocked.cgi): Exec format error). The SafeDNS block page is therefore exposed by the disclosed harness (x86 busybox httpd 8080/tcp -> /emu/harness/cgi-bin/blocked.cgi -> qemu-mipsel /srv/anweb/blocked.cgi with a synthetic /tmp/safedns_config), not by anweb's own CGI handler",
+          "anweb's sysutils ping/traceroute popen(\"/bin/sh -c ...\") path cannot execute under qemu-user (same nested execve ENOEXEC limitation): sysutils requests reach action_work_handler and return an empty result, so command output of ping/traceroute/injected commands is not observable in this emulation"
+        ]
+      },
+      "checks": [
+        {
+          "name": "anweb-root-redirect",
+          "protocol": "http",
+          "port": 80,
+          "path": "/",
+          "method": "GET",
+          "expect_code": 303
+        },
+        {
+          "name": "anweb-wizard-page",
+          "protocol": "http",
+          "port": 80,
+          "path": "/wizard/index-wizard.html",
+          "method": "GET",
+          "expect_code": 200,
+          "expect_body": "wizardCtrl"
+        },
+        {
+          "name": "cpe-getconfig-model",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cpe",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"GetConfig\",\"params\":{\"ParameterNames\":[\"Device.DeviceInfo.\"],\"IgnoreAccessError\":true}}",
+          "expect_code": 200,
+          "expect_body": "DIR-1260"
+        },
+        {
+          "name": "cpe-login-wrong-password",
+          "protocol": "http",
+          "port": 80,
+          "path": "/cpe",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"Login\",\"params\":{\"Login\":\"root\",\"Password\":\"wrong-password\"}}",
+          "expect_code": 200,
+          "expect_body": "10001"
+        },
+        {
+          "name": "tcp-80",
+          "protocol": "tcp",
+          "port": 80
+        },
+        {
+          "name": "tcp-81",
+          "protocol": "tcp",
+          "port": 81
+        },
+        {
+          "name": "tcp-443",
+          "protocol": "tcp",
+          "port": 443
+        },
+        {
+          "name": "blocked-cgi-harness",
+          "protocol": "http",
+          "port": 8080,
+          "path": "/cgi-bin/blocked.cgi?redirecturl=/portal/index.html",
+          "method": "GET",
+          "expect_code": 403,
+          "expect_body": "getLocation('/portal/index.html')"
+        }
+      ],
+      "tar_sha256": "d1628f67ff2f708ed6f59f750f40ba0e74ceef739cf8b5e96615ababbe99e5c6",
+      "tar_bytes": 56827392,
+      "slimming": {
+        "profile": "firmware-lossless",
+        "before_bytes": 69924925,
+        "after_bytes": 54866447,
+        "methods": [
+          "scratch-carrier",
+          "drop-build-leftovers"
+        ],
+        "verified_digest": "sha256:71c67ef819bed339079db76c96daa21247fd4ba58856a3b425091149efd58edc",
+        "rootfs_unchanged": true
+      },
+      "verification": {
+        "ok": true,
+        "image_digest": "sha256:71c67ef819bed339079db76c96daa21247fd4ba58856a3b425091149efd58edc",
+        "verified_at": "2026-12-26T01:23:23Z",
+        "checks_total": 8,
+        "checks_passed": 8,
+        "results": [
+          {
+            "name": "anweb-root-redirect",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 303"
+          },
+          {
+            "name": "anweb-wizard-page",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cpe-getconfig-model",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "cpe-login-wrong-password",
+            "ok": true,
+            "protocol": "http",
+            "port": 80,
+            "observed": "HTTP 200"
+          },
+          {
+            "name": "tcp-80",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 80,
+            "observed": "tcp connect ok"
+          },
+          {
+            "name": "tcp-81",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 81,
+            "observed": "tcp connect ok"
+          },
+          {
+            "name": "tcp-443",
+            "ok": true,
+            "protocol": "tcp",
+            "port": 443,
+            "observed": "tcp connect ok"
+          },
+          {
+            "name": "blocked-cgi-harness",
+            "ok": true,
+            "protocol": "http",
+            "port": 8080,
+            "observed": "HTTP 403"
+          }
+        ],
+        "restart_ok": true
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "CVE-2026-159295",
+      "verdict": "PASS",
+      "evidence": "D-Link DIR-1260 /cpe auth bypass: wrong-password Login rejected 10001 and unauth SetParameterValues rejected 10003 (controls); passwordless Login(root) issued root AccessToken, token SetParameterValues(Device.DeviceInfo.DeviceName=poc_cve_2026_159295_RV-e45ea5f9599195a0c94fe6af) readback matched, and unauthenticated GetConfig returned protected configuration (2420B, ModelName DIR-1260); nonce=RV-e45ea5f9599195a0c94fe6af",
+      "verified_on": "sha256:71c67ef819bed339079db76c96daa21247fd4ba58856a3b425091149efd58edc",
+      "poc": "poc/cve-2026-159295.py",
+      "verified_at": "2026-12-26T01:25:01Z",
+      "nonce": "RV-e45ea5f9599195a0c94fe6af",
+      "pcap": "evidence/CVE-2026-159295.pcap",
+      "pcap_sha256": "da722ced941d5406817ca4f62368107bfdbd78db1979d3d5d28b1d99c2c68d94",
+      "pcap_packets": 144,
+      "title": "CVE-2026-159295 —— D-Link DIR-1260 4.5.2 anweb /cpe（cpe_end_point）JSON-RPC 鉴权绕过（复现报告）",
+      "report": "REPORT-CVE-2026-159295.md"
+    },
+    {
+      "id": "CVE-2026-159294",
+      "verdict": "PASS",
+      "evidence": "vendor /srv/anweb/blocked.cgi reflects redirecturl unescaped into a JS string: response line \"var loc = getLocation('http://attacker.test/');XSSMARK_RV_46de06549d60b6b37ffd2f8e(location.href);//')\" (marker XSSMARK_RV_46de06549d60b6b37ffd2f8e executed as JS statement after getLocation('...')); benign control value stays inside the string; nonce=RV-46de06549d60b6b37ffd2f8e",
+      "verified_on": "sha256:71c67ef819bed339079db76c96daa21247fd4ba58856a3b425091149efd58edc",
+      "poc": "poc/cve-2026-159294.py",
+      "verified_at": "2026-12-26T01:28:02Z",
+      "nonce": "RV-46de06549d60b6b37ffd2f8e",
+      "pcap": "evidence/CVE-2026-159294.pcap",
+      "pcap_sha256": "e0e4d7e9169fcd4b95967c41700f4404cded126b302bba78b92875c63df6a793",
+      "pcap_packets": 30,
+      "title": "CVE-2026-159294 —— D-Link DIR-1260 4.5.2 SafeDNS 拦截页 /blocked.cgi（redirecturl）反射型 XSS（复现报告）",
+      "discovered_from": "CVE-2026-159295",
+      "report": "REPORT-CVE-2026-159294.md"
+    },
+    {
+      "id": "CVE-2026-156215",
+      "verdict": "UNVERIFIED",
+      "evidence": "validation gap confirmed on vendor anweb: sysutils ping -c ';echo PWN_RV_97308cba808d14591' -> incorrect_params (control), traceroute -s / ping -I accepted by the handler (replies sysutils:{\"method\":\"traceroute\",\"result\":{\"end\":true}} / sysutils:{\"method\":\"ping\",\"result\":{\"end\":true}}) but the injected command produced no output: popen('/bin/sh -c ...') cannot exec the MIPS32 /bin/sh under qemu-user (nested execve ENOEXEC), so command execution could not be observed; nonce=RV-97308cba808d14591c3661b9",
+      "verified_on": "sha256:71c67ef819bed339079db76c96daa21247fd4ba58856a3b425091149efd58edc",
+      "poc": "poc/cve-2026-156215.py",
+      "pcap": "evidence/CVE-2026-156215.pcap",
+      "pcap_sha256": "bac684641f56b7bc6abcba10f7cf87d5337dad86a4c6333e249fba4847b23c6c",
+      "pcap_packets": 45,
+      "title": "CVE-2026-156215 —— D-Link DIR-1260 4.5.2 anweb /websocket `sysutils`（ping -I / traceroute -s）命令注入（复现报告）",
+      "discovered_from": "CVE-2026-159295",
+      "report": "REPORT-CVE-2026-156215.md"
+    }
+  ]
+}

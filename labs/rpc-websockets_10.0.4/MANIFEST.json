@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "rpc-websockets",
+  "version": "10.0.4",
+  "image": {
+    "tag": "rpc-websockets:10.0.4",
+    "digest": "sha256:6b8e43e27b85817d7f74bed40b3781a53603237523921366f4928b9ea9631cf2",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 248908147,
+      "after_bytes": 130851031,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "offline-tarball-deps",
+        "prune-node-modules-maps-docs-tests",
+        "drop-npm-corepack-node-headers",
+        "drop-type-only-deps",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:6b8e43e27b85817d7f74bed40b3781a53603237523921366f4928b9ea9631cf2"
+    },
+    "tar_sha256": "1d64d5718d8d6b8477076c533a081f930209451d71dd7d353814197496b81cda",
+    "tar_bytes": 131374592
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159427",
+      "verdict": "PASS",
+      "evidence": "rpc-websockets 10.0.4 Server._runMethod uncaught TypeError crash: ws rpc.on params=123 -> no JSON-RPC reply, /healthz down + TCP port closed; controls: params=[\"chat\"]=ok, params=\"chat\"=-32600, params=[\"no_such_event\"]=handled, pid 1 alive through all controls then died; nonce=RV-cbb9b2288e5476c562e2b927",
+      "verified_on": "sha256:6b8e43e27b85817d7f74bed40b3781a53603237523921366f4928b9ea9631cf2",
+      "verified_at": "2026-12-26T05:33:34Z",
+      "nonce": "RV-cbb9b2288e5476c562e2b927",
+      "poc": "poc/cve-2026-159427.py",
+      "pcap": "evidence/CVE-2026-159427.pcap",
+      "pcap_sha256": "7c84a81685c0ae021c3696295b2fce960f251cae04643220a1bac89d06ce45fa",
+      "pcap_packets": 79,
+      "title": "rpc-websockets 10.0.4 非可迭代 params 触发未捕获 TypeError 导致 Node 进程崩溃",
+      "report": "REPORT-CVE-2026-159427.md"
+    }
+  ]
+}

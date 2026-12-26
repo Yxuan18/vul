@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "software": "Zr.Admin.NET",
+  "version": "4.0.0",
+  "image": {
+    "tag": "zradmin:4.0.0_sqli",
+    "digest": "sha256:a15e92c3362bef7b02f41c7270963573ee033fcde7b7f07241bc33bc65dea21b",
+    "role": "repro",
+    "tar_sha256": "31f0af8f2965b33c2e581190edda32dfcc4db6308d382bc0befa46d65176bb1a",
+    "tar_bytes": 1863272448,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3432896864,
+      "after_bytes": 1853623299,
+      "methods": [
+        "multi-stage-build",
+        "drop-sdk-and-nuget-cache",
+        "drop-source-tree-and-docs",
+        "dockerignore-exclude-docs-and-frontend"
+      ],
+      "verified_digest": "sha256:a15e92c3362bef7b02f41c7270963573ee033fcde7b7f07241bc33bc65dea21b"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159431",
+      "verdict": "PASS",
+      "evidence": "SqlTaskGuard 被 `sys.sp_executesql @stmt='...'`（schema.procedure 形状）绕过：plain 的 sp_executesql/drop/xp_cmdshell 三种写法均被拒(code=0)，而注入任务创建成功(code=200)并由 /system/Tasks/run 在 SQL Server 上执行成功(lastRunStatus=0)；注入生效：改写了 target159431 口令，用本次 nonce 派生口令 Tgt4865df8f#Z 登录成功；再改写超管 admin 口令，用 Adm4865df8f#Z 登录成功且 /getInfo roles=['admin'] permissions=['*:*:*']；xp_cmdshell 信息项：lastRunStatus=1 lastErrorMsg=\"The specified option 'xp_cmdshell' is not supported by this edition of SQL Server and cannot be changed using sp_configure.\\nConfiguration option 'show advanced options' changed from 0 to 1. Run the RECONFIGURE statement to install.\"",
+      "verified_on": "sha256:a15e92c3362bef7b02f41c7270963573ee033fcde7b7f07241bc33bc65dea21b",
+      "verified_at": "2026-12-26T08:33:53Z",
+      "nonce": "RV-4e4c87a64059034e4865df8f",
+      "poc": "poc/cve-2026-159431.py",
+      "pcap": "evidence/CVE-2026-159431.pcap",
+      "pcap_sha256": "84806034bd565e16eb3b15acdfba02096c90bd2983db52e471247a97371c5b9d",
+      "pcap_packets": 314,
+      "title": "Zr.Admin.NET 4.0.0 定时任务 SQL 任务的 SqlTaskGuard 可被 schema.procedure 形状的 SqlText 绕过（SQL 注入，SQL Server 后端可改任意表/接管超管）",
+      "report": "REPORT-CVE-2026-159431.md"
+    },
+    {
+      "id": "CVE-2026-129464",
+      "verdict": "FAIL",
+      "evidence": "未复现：12 个越界路径（绝对路径 / ../ 序列 / 反斜杠 / 多重 .. / 系统文件）全部被拒 code=110「文件不存在或路径不合法」，正对照 wwwroot 内 ImportTemplate/user.xlsx 200 返回 PK 字节；v4.0.0 已含 FileUtil.IsPathUnder(webRoot) 限制 → 公告版本范围（commit 0ee1ab8..eb9228a）之后的 4.0.0 不受影响；5/5 断言通过",
+      "verified_on": "sha256:a15e92c3362bef7b02f41c7270963573ee033fcde7b7f07241bc33bc65dea21b",
+      "poc": "poc/cve-2026-129464.py",
+      "pcap": "evidence/CVE-2026-129464.pcap",
+      "pcap_sha256": "33e13f0d41c6d72b0a0125f4ab22e6b2288a1a118203c528f1904f94b469dca0",
+      "pcap_packets": 99,
+      "title": "Zr.Admin.NET GET /common/DownloadFile?path= 路径穿越读任意文件（公告范围 0ee1ab8..eb9228a）在 v4.0.0 已修复，未复现",
+      "discovered_from": "CVE-2026-159431",
+      "report": "REPORT-CVE-2026-129464.md"
+    },
+    {
+      "id": "CVE-2026-141312",
+      "verdict": "PASS",
+      "evidence": "零权限账号 staff141312(permissions=[]) 访问 /system/user/list 与 /system/role/list 均 403，但 GET /system/userRole/GetExcludeUsers?roleId=4 返回 200 并给出 4 个用户的未脱敏 email/phonenumber/loginIP，GET /system/role/5 返回自己的角色记录；匿名访问 GetExcludeUsers 为 code=401；12/12 必选断言通过",
+      "verified_on": "sha256:a15e92c3362bef7b02f41c7270963573ee033fcde7b7f07241bc33bc65dea21b",
+      "verified_at": "2026-12-26T08:43:42Z",
+      "nonce": "RV-b2ce7955eb543884854daf5d",
+      "poc": "poc/cve-2026-141312.py",
+      "pcap": "evidence/CVE-2026-141312.pcap",
+      "pcap_sha256": "1d41c0434b5cc3b3596854c958a1aa8e2601204f789852a46c1bd26eb981066d",
+      "pcap_packets": 162,
+      "title": "Zr.Admin.NET 4.0.0 零权限账号可通过无权限注解的 GetExcludeUsers / 角色详情接口读取用户 PII 与角色记录",
+      "discovered_from": "CVE-2026-159431",
+      "report": "REPORT-CVE-2026-141312.md"
+    },
+    {
+      "id": "CVE-2026-159432",
+      "verdict": "PASS",
+      "evidence": "受限运营 op159432(部门2/dataScope=3) 的 /system/user/list 只返回本部门用户，但 PUT /system/user/resetPwd{userId:1} 成功(code=200)，新口令登录 admin 得到 *:*:* 并看到全部用户，另越权编辑跨部门用户 other159432 成功；匿名访问与匿名 resetPwd 均被拒 code=401；13/13 断言通过",
+      "verified_on": "sha256:a15e92c3362bef7b02f41c7270963573ee033fcde7b7f07241bc33bc65dea21b",
+      "poc": "poc/cve-2026-159432.py",
+      "pcap": "evidence/CVE-2026-159432.pcap",
+      "pcap_sha256": "63e2067eb9db72663ac48f3eb1f51092eb0368c7797bfd4f425d8e5129e6ee0d",
+      "pcap_packets": 172,
+      "verified_at": "2026-12-26T08:43:42Z",
+      "nonce": "RV-c388e308c65f1cb142fcc0dc",
+      "title": "Zr.Admin.NET 4.0.0 部门数据权限（dataScope=本部门）在用户写接口失效：受限运营可越权重置超管口令并接管",
+      "discovered_from": "CVE-2026-159431",
+      "report": "REPORT-CVE-2026-159432.md"
+    }
+  ]
+}

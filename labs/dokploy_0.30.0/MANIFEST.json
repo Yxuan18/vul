@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Dokploy",
+  "version": "0.30.0",
+  "image": {
+    "tag": "dokploy:0.30.0",
+    "digest": "sha256:8aee2498cb77d95fbd6ad0d788e731021d57932b1a8f6f438dce467bf66ee0d8",
+    "role": "repro",
+    "tar_sha256": "50847e3e1d250d775451aaa7d8307b9cf138e276f3683698d8d1a10d362d9afa",
+    "tar_bytes": 232220160,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 264173252,
+      "after_bytes": 226806633,
+      "methods": [
+        "multi-stage-build",
+        "drop-upstream-source-tree-and-docs",
+        "single-runtime-layer"
+      ],
+      "verified_digest": "sha256:8aee2498cb77d95fbd6ad0d788e731021d57932b1a8f6f438dce467bf66ee0d8",
+      "rootfs_unchanged": true
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159640",
+      "title": "CVE-2026-159640 —— Dokploy 0.30.0 patch filePath 命令注入与路径穿越导致命令执行（复现报告）",
+      "verdict": "PASS",
+      "evidence": "Dokploy 0.30.0 patch filePath 命令注入/路径穿越：未认证创建被拒(401)；零 patch 与正常 patch deploy 无注入；filePath 含 ../×5 将 TRAVERSAL-RV-341dfc9b2317ed4b3865c8d4 写入 /tmp 并被读回；filePath 引号逃逸后 deploy 命令经 bash 执行，stdout 出现 INJECTED-RV-341dfc9b2317ed4b3865c8d4 与 id 输出(INJECTED-RV-341dfc9b2317ed4b3865c8d4)",
+      "poc": "poc/cve-2026-159640.py",
+      "verified_on": "sha256:8aee2498cb77d95fbd6ad0d788e731021d57932b1a8f6f438dce467bf66ee0d8",
+      "verified_at": "2026-12-25T23:38:35Z",
+      "nonce": "RV-341dfc9b2317ed4b3865c8d4",
+      "pcap": "evidence/CVE-2026-159640.pcap",
+      "pcap_sha256": "81566824d06f1ed7cbb144331242a4ae9cda2e7af8da2742c08bf0a2afdd99ad",
+      "pcap_packets": 94,
+      "report": "REPORT-CVE-2026-159640.md"
+    }
+  ]
+}

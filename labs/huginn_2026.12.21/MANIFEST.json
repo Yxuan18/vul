@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "software": "huginn",
+  "version": "2026.12.21",
+  "image": {
+    "tag": "huginn:2026.12.21",
+    "digest": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2095535437,
+      "after_bytes": 1195024229,
+      "methods": [
+        "flatten-single-layer",
+        "apt-mariadb-server-core-only",
+        "prune-nodejs-npm",
+        "prune-gcc-toolchain-headers",
+        "prune-gem-cache",
+        "prune-bootsnap-asset-cache",
+        "prune-static-archives-sanitizers",
+        "prune-docs-python-git"
+      ],
+      "verified_digest": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1"
+    },
+    "tar_sha256": "7cd89801e2332ad1e11b3b29b8430c3907d056a3afcbd41f4f75965368f6a05a",
+    "tar_bytes": 1221028352
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159646",
+      "title": "CVE-2026-159646 — Huginn 2026.12.21 LiquidInterpolatable#valid? 遇 Liquid 错误时放行，可关联他人 Agent/Scenario（CWE-639）",
+      "verdict": "PASS",
+      "evidence": "Huginn http://127.0.0.1:34211: Liquid error in PushbulletAgent before_validation made valid? return errors.empty?==true -> alice agent 28 saved with victim agent 27 as source and victim scenario 7; control without Liquid error was 422 'sources must be owned by you'; alice still 404 on victim agent; victim webhook event victim-event-7f3587 propagated into alice's agent (receive error log); nonce=RV-2f86f9c191659e3b8f0af68d",
+      "poc": "poc/cve-2026-159646.py",
+      "report": "REPORT-CVE-2026-159646.md",
+      "verified_on": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1",
+      "verified_at": "2026-12-26T04:18:18Z",
+      "nonce": "RV-2f86f9c191659e3b8f0af68d",
+      "pcap": "evidence/CVE-2026-159646.pcap",
+      "pcap_sha256": "951bd1258f2419223f2b504616ddcb64c9152a0dc702a79976890cdb0c93dd90",
+      "pcap_packets": 414
+    },
+    {
+      "id": "CVE-2026-159645",
+      "verdict": "PASS",
+      "evidence": "Huginn http://127.0.0.1:34211: alice WebhookAgent 33 (GET, event_headers=Cookie,Authorization) recorded bob's Cookie and Authorization headers in the event payload; alice read events.json, extracted bob's session cookie (len=487) and replayed it in a new session to reach bob's /agents page (Logout + bob's agents present); control without cookie redirected to /users/sign_in; nonce=RV-1e079557a857bd49b60969b6",
+      "title": "CVE-2026-159645 —— Huginn 2026.12.21 WebhookAgent#receive_web_request 将 Cookie/Authorization 头写入事件载荷（复现报告）",
+      "verified_on": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1",
+      "verified_at": "2026-12-26T04:25:14Z",
+      "nonce": "RV-1e079557a857bd49b60969b6",
+      "poc": "poc/cve-2026-159645.py",
+      "report": "REPORT-CVE-2026-159645.md",
+      "pcap": "evidence/CVE-2026-159645.pcap",
+      "pcap_sha256": "114e8146569f85cec3ba6baf9864bd08792581bef0ef184938d27c6eb8eace9f",
+      "pcap_packets": 257,
+      "discovered_from": "CVE-2026-159646"
+    },
+    {
+      "id": "CVE-2026-159648",
+      "verdict": "PASS",
+      "evidence": "Huginn http://127.0.0.1:34211: scenario 11 stored & rendered <span class=\"hover-help\" title=\"<img src=x onerror=alert(1)>\"> for victim bob after import (GET /scenarios/11 contains class=\"hover-help\" + title with onerror payload); served JS bundle wires .hover-help popovers with html:true; no browser was available to observe the actual hover execution; nonce=RV-29cd74fd8a18454555073a75",
+      "title": "CVE-2026-159648 —— Huginn 2026.12.21 分享 Scenario 的 Markdown 描述经 hover-help popover 造成存储型 XSS（复现报告）",
+      "verified_on": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1",
+      "verified_at": "2026-12-26T04:27:12Z",
+      "nonce": "RV-29cd74fd8a18454555073a75",
+      "poc": "poc/cve-2026-159648.py",
+      "report": "REPORT-CVE-2026-159648.md",
+      "pcap": "evidence/CVE-2026-159648.pcap",
+      "pcap_sha256": "b04ddfec92151276af38f265ce52dded26830d7b09f5c528d6c78386e298ae46",
+      "pcap_packets": 244,
+      "discovered_from": "CVE-2026-159646"
+    },
+    {
+      "id": "CVE-2026-159644",
+      "verdict": "PASS",
+      "evidence": "Huginn http://127.0.0.1:34211: PostAgent 38 (faraday follow_redirects + typhoeus) PUT to http://172.17.0.1:40807/r/1740f9 -> 307 Location: file:///app/public/cve-2026-159644-1740f9.txt -> libcurl wrote the request body; GET /cve-2026-159644-1740f9.txt returned 200 with proof content 'cve-2026-159644-1740f9-written-by-typhoeus-RV-63b316bac93ec8597cc0f317' (control before trigger = 404); nonce=RV-63b316bac93ec8597cc0f317",
+      "title": "CVE-2026-159644 —— Huginn 2026.12.21 WebRequestConcern#faraday 跟随非 HTTP 重定向，Typhoeus 写入任意本地文件（复现报告）",
+      "verified_on": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1",
+      "verified_at": "2026-12-26T04:30:30Z",
+      "nonce": "RV-63b316bac93ec8597cc0f317",
+      "poc": "poc/cve-2026-159644.py",
+      "report": "REPORT-CVE-2026-159644.md",
+      "pcap": "evidence/CVE-2026-159644.pcap",
+      "pcap_sha256": "21620fb39cd182043b6d4149702a6231e66b64fd546ac1e9cf11cb6c53b68169",
+      "pcap_packets": 204,
+      "discovered_from": "CVE-2026-159646"
+    },
+    {
+      "id": "CVE-2026-159647",
+      "verdict": "UNVERIFIED",
+      "evidence": "Huginn http://127.0.0.1:34211: alice created agent 40 with service_id=987654321 (nonexistent Service) and it persisted (validate_service_ownership returns early when service is nil) - the authorization-bypass precondition is reproduced; the CVE impact (victim's later Service claims that id, attacker reuses its OAuth token) cannot be exercised here because Services are only creatable via the OAuth callback flow and no provider/Service exists in this sandbox; nonce=RV-b2e696dff17d366506987f17",
+      "title": "CVE-2026-159647 —— Huginn 2026.12.21 Agent#validate_service_ownership 允许绑定不存在的 Service ID（复现报告）",
+      "verified_on": "sha256:4992391aaf155c9785e5517f5d303cb1955dd9f58ce01ca313f7357d516d12f1",
+      "poc": "poc/cve-2026-159647.py",
+      "report": "REPORT-CVE-2026-159647.md",
+      "discovered_from": "CVE-2026-159646"
+    }
+  ]
+}

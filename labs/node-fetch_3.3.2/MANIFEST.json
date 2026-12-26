@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "node-fetch",
+  "version": "3.3.2",
+  "image": {
+    "tag": "node-fetch:3.3.2",
+    "digest": "sha256:ded03db71cc30f0396e66475b6a4222a340c310fdcf9914bb64904d6ec73493c",
+    "role": "repro",
+    "tar_sha256": "de75a4c7d8560176cc77920a316a33262fe35c29bda18eef24de6af66811c257",
+    "tar_bytes": 139453952,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 240314410,
+      "after_bytes": 139299131,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "offline-tarball-deps",
+        "prune-node-modules-docs",
+        "drop-npm-corepack-node-headers",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:ded03db71cc30f0396e66475b6a4222a340c310fdcf9914bb64904d6ec73493c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2022-51037",
+      "title": "node-fetch 3.3.2 redirect response listener throws uncaught TypeError on credentialed Location URL, crashing the Node.js process (CWE-248)",
+      "verdict": "PASS",
+      "evidence": "node-fetch 3.3.2 uncaught TypeError 'url with embedded credentials' in fetch() redirect listener: follow of Location http://user:pass@... dropped the HTTP reply, child exited code=1 (pid 37->45->53, crashes 2->3->4); chain redirect also crashed; controls (plain 200, benign redirect, redirect=manual) left pid=37 crashes=2",
+      "poc": "poc/cve-2022-51037.py",
+      "report": "REPORT-CVE-2022-51037.md",
+      "verified_on": "sha256:ded03db71cc30f0396e66475b6a4222a340c310fdcf9914bb64904d6ec73493c",
+      "verified_at": "2026-12-26T06:55:48Z",
+      "nonce": "RV-8ca4c40472ee6da90179eb6a",
+      "pcap": "evidence/CVE-2022-51037.pcap",
+      "pcap_sha256": "9e3216092ccf2f60a0fdefc4431778a042a7dd8a7fd7163b42fde3a9342b0b59",
+      "pcap_packets": 130
+    },
+    {
+      "id": "CVE-2026-146588",
+      "verdict": "PASS",
+      "evidence": "node-fetch 3.3.2 isDomainOrSubdomain() ignores the port: redirect 127.0.0.1:9090 -> 127.0.0.1:9091/sink kept Authorization/Cookie and the sink echoed them (auth=Bearer session-token-RV-052a59225f206f93d4424457, cookie=session=RV-052a59225f206f93d4424457); cross-host redirect to 127.0.0.2:9091 stripped both; direct fetch delivered both (sanity)",
+      "verified_on": "sha256:ded03db71cc30f0396e66475b6a4222a340c310fdcf9914bb64904d6ec73493c",
+      "poc": "poc/cve-2026-146588.py",
+      "verified_at": "2026-12-26T06:57:05Z",
+      "nonce": "RV-052a59225f206f93d4424457",
+      "pcap": "evidence/CVE-2026-146588.pcap",
+      "pcap_sha256": "04c793f141ead4fc20a587c4a0f4951d3c385bbde6569f3b651182493458452f",
+      "pcap_packets": 40,
+      "title": "node-fetch 3.3.2 重定向敏感头判断只比较 hostname，跨端口跳转泄漏 Authorization/Cookie（发现自 CVE-2022-51037）",
+      "discovered_from": "CVE-2022-51037",
+      "report": "REPORT-CVE-2026-146588.md"
+    }
+  ]
+}

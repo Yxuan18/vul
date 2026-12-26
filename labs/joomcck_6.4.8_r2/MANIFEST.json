@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "JoomCCK",
+  "version": "6.4.8",
+  "image": {
+    "tag": "joomcck:6.4.8",
+    "digest": "sha256:5b4ef8d6b755d3399d2f173343f732952f92ab70a43f6184741163cec25b00d9",
+    "role": "repro",
+    "tar_sha256": "0036433eda2d8f11fd531405d26b86acb4ce594e9d3541576b95c6e564f4381d",
+    "tar_bytes": 917647872,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1685658093,
+      "after_bytes": 886279486,
+      "methods": [
+        "purge-unused-ffmpeg-dep-chain",
+        "apt-cache-doc-cleanup",
+        "flatten-export-import-single-layer"
+      ],
+      "verified_digest": "sha256:5b4ef8d6b755d3399d2f173343f732952f92ab70a43f6184741163cec25b00d9"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155579",
+      "verdict": "PASS",
+      "evidence": "unauthenticated guest stored unknown video-field keys via POST task=form.save and GET task=files.download&fid=7&rid=7 returned a ZIP containing etc_passwd_RV-553ef8bfc27f0e48bb4fb835.txt (/etc/passwd, 895 bytes) and etc_hostname_RV-553ef8bfc27f0e48bb4fb835.txt (/etc/hostname=6308803bb75a); controls: direct HTTP GET of /etc/passwd is 404, a record without the keys gives 303 'No file in storage', and patched 6.4.9 drops the keys and gives the same 303",
+      "verified_on": "sha256:5b4ef8d6b755d3399d2f173343f732952f92ab70a43f6184741163cec25b00d9",
+      "verified_at": "2026-12-25T20:00:03Z",
+      "nonce": "RV-553ef8bfc27f0e48bb4fb835",
+      "poc": "poc/cve-2026-155579.py",
+      "pcap": "evidence/CVE-2026-155579.pcap",
+      "pcap_sha256": "493b80eedaa01977b6163cb7e470065ae6ec6a034f797b2b2d4884566bb76996",
+      "pcap_packets": 217,
+      "title": "JoomCCK 1.0-6.4.8 (Joomla extension) unauthenticated arbitrary file read: the Video field stores unknown keys of the submitted field value, and the files.download task adds the referenced path (directory traversal via Path::clean) to the generated ZIP archive (6.4.9 drops unknown keys and validates file rows)",
+      "report": "REPORT-CVE-2026-155579.md"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "treg",
+  "version": "0.27.0",
+  "image": {
+    "tag": "treg:0.27.0",
+    "digest": "sha256:204c41556f26eda91b7c63cfe8512974291b39419966ff0c40483d43de081db5",
+    "role": "repro",
+    "tar_sha256": "09abded4bb9fb8182f9ce2dd58c8e979fbebb299f23b62c3f3b7c811953269d6",
+    "tar_bytes": 332299264,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 428199729,
+      "after_bytes": 321375482,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "drop-pip",
+        "drop-unused-optional-deps-numpy-pillow-obstore",
+        "drop-doc-man-locale",
+        "drop-python-test-dirs",
+        "no-pycache",
+        "drop-curl-from-final"
+      ],
+      "verified_digest": "sha256:204c41556f26eda91b7c63cfe8512974291b39419966ff0c40483d43de081db5"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159510",
+      "title": "treg (tools-registry) < 0.28.0 POST /run argument injection bypasses catalog CLI deny patterns and runs arbitrary commands as the treg server user",
+      "verdict": "PASS",
+      "evidence": "treg 0.27.0 POST /run bypasses catalog CLI deny patterns: /tools/gh/grant denied `gh alias set` (HTTP 403 catalog deny), /run executed it (HTTP 200) and ran `id` as the treg server user -> uid=999(treg) gid=999(treg) (nonce=RV-950ad448e0af0bd97eb056cc)",
+      "verified_on": "sha256:204c41556f26eda91b7c63cfe8512974291b39419966ff0c40483d43de081db5",
+      "verified_at": "2026-12-26T04:26:08Z",
+      "nonce": "RV-950ad448e0af0bd97eb056cc",
+      "poc": "poc/cve-2026-159510.py",
+      "pcap": "evidence/CVE-2026-159510.pcap",
+      "pcap_sha256": "3f98843d6648dbb25c476ff1690e1510d43941ced12115d1533cc57e69305a15",
+      "pcap_packets": 82,
+      "report": "REPORT-CVE-2026-159510.md"
+    }
+  ]
+}

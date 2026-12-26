@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "software": "AllData",
+  "version": "0.7.1",
+  "image": {
+    "tag": "alldata:0.7.1",
+    "digest": "sha256:08a407e052364a8ccc48a25fb7b1e66bb00e2c297d4a9c428e89cede148174fd",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1377909976,
+      "after_bytes": 531227042,
+      "methods": [
+        "multi-stage-build",
+        "slim-debian-bookworm-base",
+        "extract-jre-deb-only",
+        "drop-jdk-maven-source-m2",
+        "mariadb-server-core-and-client-core",
+        "apt-no-install-recommends-same-layer-clean",
+        "drop-doc-man-locale"
+      ],
+      "verified_digest": "sha256:08a407e052364a8ccc48a25fb7b1e66bb00e2c297d4a9c428e89cede148174fd"
+    },
+    "tar_sha256": "7b89d31ad5d2eb63d3b4a9b6f8f65c3225c71862e942955b0eb3c89d6110ce4d",
+    "tar_bytes": 534980608
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159270",
+      "verdict": "PASS",
+      "evidence": "未认证 /job/add(GLUE_SHELL, glueSource)+/job/start 触发作业执行器 bash 运行脚本，jobId=8 的任务日志含 ALLDATA-RCE-PROOF-RV-11f2e20b16cbcec5ee0db046 与 uid=0(root)/Linux 输出",
+      "verified_on": "sha256:08a407e052364a8ccc48a25fb7b1e66bb00e2c297d4a9c428e89cede148174fd",
+      "verified_at": "2026-12-26T04:21:35Z",
+      "nonce": "RV-11f2e20b16cbcec5ee0db046",
+      "poc": "poc/cve-2026-159270.py",
+      "title": "CVE-2026-159270 —— AllData (alldatacenter/alldata) 0.7.1 service-data-dts 未认证 GLUE_SHELL 任务命令注入/RCE 复现报告",
+      "report": "REPORT-CVE-2026-159270.md",
+      "pcap": "evidence/CVE-2026-159270.pcap",
+      "pcap_sha256": "ffe00e294231be19d6ae7988ea03b5048975f3a18699638be192f4348855a4c2",
+      "pcap_packets": 134
+    },
+    {
+      "id": "CVE-2026-159274",
+      "verdict": "PASS",
+      "evidence": "未认证 /metadata/getColumnsByQuerySql(querySql) 与 /metadata/getColumns(tableName) 存在 SQL 注入：注入 SLEEP(3) 后响应耗时 3.01s/3.18s（对照 0.03s/0.10s），数据源 id=8",
+      "verified_on": "sha256:08a407e052364a8ccc48a25fb7b1e66bb00e2c297d4a9c428e89cede148174fd",
+      "verified_at": "2026-12-26T04:29:47Z",
+      "nonce": "RV-3fbe46477fab028bf1b68983",
+      "poc": "poc/cve-2026-159274.py",
+      "pcap": "evidence/CVE-2026-159274.pcap",
+      "pcap_sha256": "f4a03dfe0dd0b373b7cdb2fb87310e4b2c5d8ce79c133d28521cd777c5748061",
+      "pcap_packets": 79,
+      "title": "CVE-2026-159274 —— AllData (alldatacenter/alldata) 0.7.1 service-data-dts 未认证 querySql/tableName SQL 注入复现报告",
+      "discovered_from": "CVE-2026-159270",
+      "report": "REPORT-CVE-2026-159274.md"
+    },
+    {
+      "id": "CVE-2026-111613",
+      "verdict": "PASS",
+      "evidence": "未认证 /jobJdbcDatasource/test 的 jdbcUrl/jdbcDriverClass 可控：攻击者 MySQL 服务器以 LOCAL INFILE 回传 data-dts 主机 /app/config/application.yml(3433B, 含 datasource.aes.key) 与 /etc/passwd(886B)",
+      "verified_on": "sha256:08a407e052364a8ccc48a25fb7b1e66bb00e2c297d4a9c428e89cede148174fd",
+      "verified_at": "2026-12-26T04:29:55Z",
+      "nonce": "RV-4d86c539b3e02e0a592f31b5",
+      "poc": "poc/cve-2026-111613.py",
+      "pcap": "evidence/CVE-2026-111613.pcap",
+      "pcap_sha256": "d6f5e92cbb5dd531618c8e7ace6a8437c20462120639bd9da3d217d86d391e24",
+      "pcap_packets": 331,
+      "title": "CVE-2026-111613 —— AllData (alldatacenter/alldata) 0.7.1 service-data-dts 未认证 JDBC 注入（allowLoadLocalInfile 任意文件读取）复现报告",
+      "discovered_from": "CVE-2026-159270",
+      "report": "REPORT-CVE-2026-111613.md"
+    }
+  ]
+}

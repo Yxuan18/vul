@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Convex Auth",
+  "version": "0.0.99",
+  "image": {
+    "tag": "convex-auth:0.0.99",
+    "digest": "sha256:bac109ad36c2ea9ada3fb57c6e5532b36696d183ea5356102a7622224314031c",
+    "role": "repro",
+    "tar_sha256": "28f2b23c9491eccfbdaa031df11eebc223eec56d4a31631ddcabf01d1c9da1d1",
+    "tar_bytes": 250536448,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 292446556,
+      "after_bytes": 244273528,
+      "methods": [
+        "multi-stage-build",
+        "drop-npm-cache-and-build-tooling",
+        "drop-node-package-managers",
+        "flatten-export-import-single-layer"
+      ],
+      "verified_digest": "sha256:bac109ad36c2ea9ada3fb57c6e5532b36696d183ea5356102a7622224314031c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159420",
+      "verdict": "PASS",
+      "evidence": "未认证攻击者：规范邮箱 victim@example.com 10 次失败后 attemptsLeft=0、正确重置码被限流拒绝；改用 profile 归一化等价变体（'victim@example.com'+空格/制表符、大小写）各自独立计数（authRateLimits 行数=1383）；不读邮箱，以变体邮箱穷举 4 位码：reset 流第 7480 次猜测（748 个变体）、email-verification 流第 6342 次猜测分别取得受害者会话 token，/api/me 得 name=Victim User/email=victim@example.com/vaultKey=VICTIM-VAULT-KEY-9c4e1b77/userId=10000;users，/api/notes 得受害者私有笔记；对照：无/伪造 token 401、规范邮箱正确码被限流拒绝",
+      "title": "CVE-2026-159420 —— Convex Auth 0.0.99（@convex-dev/auth）Password 邮箱验证/重置码失败计数按客户端 email 参数变体绕过导致未认证账号接管（复现报告）",
+      "verified_on": "sha256:bac109ad36c2ea9ada3fb57c6e5532b36696d183ea5356102a7622224314031c",
+      "verified_at": "2026-12-25T18:40:51Z",
+      "nonce": "RV-3d44e3ef08db21e53128eb81",
+      "poc": "poc/cve-2026-159420.py",
+      "report": "REPORT-CVE-2026-159420.md",
+      "pcap": "evidence/CVE-2026-159420.pcap",
+      "pcap_sha256": "9e6ad98cd7b69771a704475dd83c3e56660783f055b2ecfd6fa8309a033c40f2",
+      "pcap_packets": 166160
+    }
+  ]
+}

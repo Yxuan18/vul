@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "software": "Stock Management System",
+  "version": "1.0",
+  "image": {
+    "tag": "stock-management:1.0",
+    "digest": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 756431386,
+      "after_bytes": 585632667,
+      "methods": [
+        "slim-base-image",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-locale-info",
+        "shrink-mariadb-innodb-log-to-8m"
+      ],
+      "verified_digest": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976"
+    },
+    "tar_sha256": "c5ab19b93c33c67e34e4db432b58214b75fd41ee6db3826ed2183f73a5949bb9",
+    "tar_bytes": 593267712
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159336",
+      "verdict": "PASS",
+      "evidence": "no-cookie GET fetchProductData.php returned '[[\"7\",\"Half Pant\"],[\"8\",\"Polo T-shirt\"]]' (HTTP 302, Location='http://localhost/stock/index.php') equal to authenticated data; no-cookie POST createBrand.php -> '{\"success\":true,\"messages\":\"Successfully Added\"}', brand poc-RV-ace214dd36842cacdc0dc6a5-4qd5j3 persisted (id=19) and re-hidden unauth; control: bad login rejected, admin session fetchProductData.php HTTP 200",
+      "verified_on": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+      "poc": "poc/cve-2026-159336.py",
+      "verified_at": "2026-12-26T04:58:57Z",
+      "nonce": "RV-ace214dd36842cacdc0dc6a5",
+      "pcap": "evidence/CVE-2026-159336.pcap",
+      "pcap_sha256": "e747788d6500067c3a76b37c9f945f4e7799dd503b639a1bad9a948758bb078f",
+      "pcap_packets": 98,
+      "title": "CVE-2026-159336 —— itsourcecode Stock Management System 1.0 php_action/core.php 缺失认证（未认证访问 php_action/*）复现报告",
+      "report": "REPORT-CVE-2026-159336.md"
+    },
+    {
+      "id": "CVE-2026-159338",
+      "verdict": "PASS",
+      "evidence": "orders.php?o=editOrd&i=<sql-valid break-out> reflected the raw payload '<script>alert(\"RV-97bb583a070616036344f2bd\")</script>' in the hidden orderId input (HTTP 200, unescaped); control i=1 rendered value=\"1\" with no script",
+      "verified_on": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+      "verified_at": "2026-12-26T05:04:48Z",
+      "nonce": "RV-97bb583a070616036344f2bd",
+      "poc": "poc/cve-2026-159338.py",
+      "pcap": "evidence/CVE-2026-159338.pcap",
+      "pcap_sha256": "bc9bd541dd23b19e483e3b21e09ca06e8e1e51cd18727f24c836721c1dd49958",
+      "pcap_packets": 40,
+      "title": "CVE-2026-159338 —— itsourcecode Stock Management System 1.0 orders.php 参数 i 反射型 XSS（复现报告）",
+      "discovered_from": "CVE-2026-159336",
+      "report": "REPORT-CVE-2026-159338.md"
+    },
+    {
+      "id": "CVE-2026-159337",
+      "verdict": "PASS",
+      "evidence": "GET index.php/<path-info payload> reflected '<script>alert(\"RV-9709c0b93b67dcfd6f6b663b\")</script>' unescaped via $_SERVER['PHP_SELF'] into the login form action (HTTP 200); control plain index.php has action=\"/stock/index.php\" and no script",
+      "verified_on": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+      "verified_at": "2026-12-26T05:04:48Z",
+      "nonce": "RV-9709c0b93b67dcfd6f6b663b",
+      "poc": "poc/cve-2026-159337.py",
+      "pcap": "evidence/CVE-2026-159337.pcap",
+      "pcap_sha256": "034a37bfbc9cbd3e815c9350a5073915b8ce00188fce8cf2e63d4846576bff29",
+      "pcap_packets": 20,
+      "title": "CVE-2026-159337 —— itsourcecode Stock Management System 1.0 登录页 index.php 反射型 XSS（复现报告）",
+      "discovered_from": "CVE-2026-159336",
+      "report": "REPORT-CVE-2026-159337.md"
+    },
+    {
+      "id": "CVE-2026-144777",
+      "verdict": "PASS",
+      "evidence": "editPayment.php orderId=<id> AND SLEEP(2) delayed 2.00s (control orderId=<id> 0.00s, SLEEP(0) 0.00s, unmatched id 0.00s; all success:true) -> unquoted orderId SQL injection; lab order 8 created/removed via HTTP",
+      "verified_on": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+      "verified_at": "2026-12-26T05:04:48Z",
+      "nonce": "RV-9bdf21aaa65c08289708cf6d",
+      "poc": "poc/cve-2026-144777.py",
+      "pcap": "evidence/CVE-2026-144777.pcap",
+      "pcap_sha256": "563e28fb97cf747e5e1f0986e4a3b648d811615347f39c6b97d782a150758de5",
+      "pcap_packets": 84,
+      "title": "CVE-2026-144777 —— itsourcecode Stock Management System 1.0 php_action/editPayment.php 参数 orderId SQL 注入（复现报告）",
+      "discovered_from": "CVE-2026-159336",
+      "report": "REPORT-CVE-2026-144777.md"
+    },
+    {
+      "id": "CVE-2026-140272",
+      "verdict": "PASS",
+      "evidence": "removeProduct.php productId='7 AND SLEEP(2)' delayed 2.00s (SLEEP(0) 0.00s, unmatched id 0.00s, all success:true) -> unquoted productId SQL injection; products 7/8 still listed afterwards",
+      "verified_on": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+      "verified_at": "2026-12-26T05:04:49Z",
+      "nonce": "RV-19306a23838b72f68f011eb4",
+      "poc": "poc/cve-2026-140272.py",
+      "pcap": "evidence/CVE-2026-140272.pcap",
+      "pcap_sha256": "3dff58bc0cf417f2f4b82fe04f20f6334494e1f3ccc7f08f2fa5132dbe394256",
+      "pcap_packets": 58,
+      "title": "CVE-2026-140272 —— itsourcecode Stock Management System 1.0 php_action/removeProduct.php 参数 productId SQL 注入（复现报告）",
+      "discovered_from": "CVE-2026-159336",
+      "report": "REPORT-CVE-2026-140272.md"
+    },
+    {
+      "id": "CVE-2026-140271",
+      "verdict": "PASS",
+      "evidence": "removeOrder.php orderId='1 AND SLEEP(2)' delayed 4.00s (2 order_item rows x SLEEP(2); SLEEP(0) 0.00s, unmatched id 0.00s, all success:true) -> unquoted orderId SQL injection",
+      "verified_on": "sha256:2eb5c90b4cf15b601f561111527ae52e52dbc13327e649ed2ee5ed9e8f75f976",
+      "verified_at": "2026-12-26T05:04:49Z",
+      "nonce": "RV-569896a861fb9576419feef7",
+      "poc": "poc/cve-2026-140271.py",
+      "pcap": "evidence/CVE-2026-140271.pcap",
+      "pcap_sha256": "dd04e2dfc1550697b86e90f835f7c41aeee71884cf4681a242e6814d0f731f71",
+      "pcap_packets": 48,
+      "title": "CVE-2026-140271 —— itsourcecode Stock Management System 1.0 php_action/removeOrder.php 参数 orderId SQL 注入（复现报告）",
+      "discovered_from": "CVE-2026-159336",
+      "report": "REPORT-CVE-2026-140271.md"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "software": "WrenAI GenBI Classic",
+  "version": "0.29.2",
+  "image": {
+    "tag": "wrenai-genbi:0.29.2",
+    "digest": "sha256:6e41eb2b8911a83b1aded77501cd773bbbae8059bb849abc450c5663f2f21d57",
+    "role": "repro",
+    "tar_sha256": "71879b955d5e0ecb85b4108e4f050c32b974d14838fd3590542871194a2cbb94",
+    "tar_bytes": 626880512,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 708780576,
+      "after_bytes": 612824347,
+      "methods": [
+        "no-install-recommends",
+        "same-layer-apt-cache-docs-locale-cleanup",
+        "drop-postgresql-bitcode-pgxs-include",
+        "drop-debian-default-cluster"
+      ],
+      "verified_digest": "sha256:6e41eb2b8911a83b1aded77501cd773bbbae8059bb849abc450c5663f2f21d57"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159283",
+      "verdict": "PASS",
+      "evidence": "WrenAI GenBI Classic 0.29.2(wren-ui 0.32.2) /api/graphql 无认证：匿名 settings 泄露 legit_db 的 host/port/user/database；匿名 saveDataSource 成功把单例项目数据源换成 attacker_db(pwned-RV-db819455cd97223eb5268435)，随后匿名 listDataSourceTables 返回 attacker_cards、listModels 清空且 onboardingStatus ONBOARDING_FINISHED→DATASOURCE_SAVED；再发不可达端口(127.0.0.1:1)令项目被删、settings 报 No project found",
+      "verified_on": "sha256:6e41eb2b8911a83b1aded77501cd773bbbae8059bb849abc450c5663f2f21d57",
+      "verified_at": "2026-12-26T01:27:36Z",
+      "nonce": "RV-db819455cd97223eb5268435",
+      "poc": "poc/cve-2026-159283.py",
+      "pcap": "evidence/CVE-2026-159283.pcap",
+      "pcap_sha256": "40b5a7ccbc9f1d70da5010afaab00baee101723c5f3886420b3b65633940dae8",
+      "pcap_packets": 145,
+      "title": "CVE-2026-159283 —— WrenAI GenBI Classic 0.29.2 saveDataSource 缺失认证（复现报告）",
+      "report": "REPORT-CVE-2026-159283.md"
+    },
+    {
+      "id": "CVE-2026-159282",
+      "verdict": "PASS",
+      "evidence": "WrenAI GenBI 0.29.2(wren-ui 0.32.2) /api/v1/run_sql 无认证：匿名 POST 执行 SELECT ... FROM legit_orders 返回 HTTP 200 与 3 行真实记录 alice/bob/carol（金额 120.50/33.00/780.25，含 nonce 探针列）；无效 SQL 对照返回 400 INVALID_SQL_ERROR，整个请求未携带任何凭据",
+      "verified_on": "sha256:6e41eb2b8911a83b1aded77501cd773bbbae8059bb849abc450c5663f2f21d57",
+      "verified_at": "2026-12-26T01:27:57Z",
+      "nonce": "RV-6e9c8f62d182bbb2cac2c33c",
+      "poc": "poc/cve-2026-159282.py",
+      "pcap": "evidence/CVE-2026-159282.pcap",
+      "pcap_sha256": "dbd64e710e272914f8a15780cf00e230ff045f898080b77390103b2669aeead1",
+      "pcap_packets": 48,
+      "title": "CVE-2026-159282 —— WrenAI GenBI Classic 0.29.2 /api/v1/run_sql 缺失认证（复现报告）",
+      "discovered_from": "CVE-2026-159283",
+      "report": "REPORT-CVE-2026-159282.md"
+    },
+    {
+      "id": "CVE-2026-159284",
+      "verdict": "PASS",
+      "evidence": "WrenAI GenBI 0.29.2(wren-ui 0.32.2) 硬编码密钥：db.sqlite3 的 project.connection_info.password 以 '{base64(iv)}:{base64(ct)}' 密文存储（s7tEI6IMH9jClFBJW+9ghg==...)；容器内无 ENCRYPTION_* 覆盖项，用源码公开默认值 encryptionPassword='sementic'/encryptionSalt='layer'（PBKDF2-HMAC-SHA512 1000 次 + AES-256-CBC）离线解密得到数据源口令 'legit_pw'（容器=wrenai-genbi-repro）",
+      "verified_on": "sha256:6e41eb2b8911a83b1aded77501cd773bbbae8059bb849abc450c5663f2f21d57",
+      "verified_at": "2026-12-26T01:28:14Z",
+      "nonce": "RV-d1c1eac90bc18f071a28b8f8",
+      "poc": "poc/cve-2026-159284.py",
+      "pcap": "evidence/CVE-2026-159284.pcap",
+      "pcap_sha256": "9814cd9221361d2f01553c5c2ce4897ca4d58cb121e68fd0608389fa0b6fedb3",
+      "pcap_packets": 12,
+      "title": "CVE-2026-159284 —— WrenAI GenBI Classic 0.29.2 硬编码密钥加密数据源凭据（复现报告）",
+      "discovered_from": "CVE-2026-159283",
+      "report": "REPORT-CVE-2026-159284.md"
+    },
+    {
+      "id": "CVE-2026-159286",
+      "verdict": "UNVERIFIED",
+      "evidence": "WrenAI GenBI 0.29.2 /api/v1/run_sql 层无表级授权检查：匿名 SQL 引用未建模表 legit_customers 在本环境由 ibis-compat stub 直连 PostgreSQL 返回 2 行(alice/bob)；但真实语义层（MDL/wren-core 规划门）由 wren-engine-ibis 提供，本单容器环境的 ibis-compat stub 未实现该规划层，故无法确认真实栈是否放行未建模物理表 —— 该候选核心主张未验证",
+      "verified_on": "sha256:6e41eb2b8911a83b1aded77501cd773bbbae8059bb849abc450c5663f2f21d57",
+      "poc": "poc/cve-2026-159286.py",
+      "title": "CVE-2026-159286 —— WrenAI GenBI Classic 0.29.2 run_sql 未建模物理表“语义层绕过”（复现报告）",
+      "discovered_from": "CVE-2026-159283",
+      "report": "REPORT-CVE-2026-159286.md"
+    }
+  ]
+}

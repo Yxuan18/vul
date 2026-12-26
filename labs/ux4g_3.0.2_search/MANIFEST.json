@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "UX4G Web Components (UX4G Design System)",
+  "version": "3.0.2",
+  "image": {
+    "tag": "ux4g:3.0.2_search",
+    "digest": "sha256:1501240fd049f49ac1e5f0baff05203a73029e737b02cd49e4d7c3c258470fbc",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 151575532,
+      "after_bytes": 120937842,
+      "methods": [
+        "drop-npm-tarball-tree",
+        "ship-only-two-runtime-mjs-assets",
+        "slim-python-base",
+        "nonroot-minimal-layers"
+      ],
+      "verified_digest": "sha256:1501240fd049f49ac1e5f0baff05203a73029e737b02cd49e4d7c3c258470fbc"
+    },
+    "tar_sha256": "6fe27cdaabcd18238bf9fc44b841476c0d3a573810fa82116038b0c9caa535f5",
+    "tar_bytes": 125086208
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158623",
+      "title": "UX4G Web Components option-label highlighting DOM XSS: ux4g.filterCore.highlight() returns the Search / Dropdown / Combobox option label unescaped and is assigned with innerHTML (fixed in 3.0.3)",
+      "verdict": "PASS",
+      "evidence": "UX4G Web Components 3.0.2 option-label highlight DOM XSS (CVE-2026-158623): ux4g.filterCore.highlight() returns the option label unescaped and the Search component / [ux4g-dropdown-search] assign it with innerHTML; headless Chromium executed the injected onerror handler (document.title='xss-search-exec' / 'xss-dropdown-exec') and issued GET /hit?src=search&n=RV-490010d212bfdf686f4c83ba and GET /hit?src=dropdown&n=RV-490010d212bfdf686f4c83ba; controls: benign labels no beacon, fixed 3.0.3 (escaped highlight) no execution",
+      "poc": "poc/cve-2026-158623.py",
+      "pcap": "evidence/CVE-2026-158623.pcap",
+      "pcap_sha256": "223b23f48db94026e7d20798670d2c6851380f8874ffb608894b0744fcc6f3f5",
+      "pcap_packets": 232,
+      "report": "REPORT-CVE-2026-158623.md",
+      "verified_on": "sha256:1501240fd049f49ac1e5f0baff05203a73029e737b02cd49e4d7c3c258470fbc",
+      "verified_at": "2026-12-26T07:56:59Z",
+      "nonce": "RV-490010d212bfdf686f4c83ba"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "UX4G Web Components (UX4G Design System)",
+  "version": "3.0.3",
+  "image": {
+    "tag": "ux4g:3.0.3",
+    "digest": "sha256:528fb06cbe301602050c14b39dec2f2845f010fa7743ac2654285c452f461bf3",
+    "role": "repro",
+    "tar_sha256": "b222bca73ddf22a0921f0947c59104819951a2edcd7b9b86b971e1698c42173a",
+    "tar_bytes": 124774912,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 146629898,
+      "after_bytes": 120625880,
+      "methods": [
+        "drop-npm-tarball-tree",
+        "ship-only-two-runtime-mjs-assets",
+        "slim-python-base",
+        "nonroot-minimal-layers"
+      ],
+      "verified_digest": "sha256:528fb06cbe301602050c14b39dec2f2845f010fa7743ac2654285c452f461bf3"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158621",
+      "title": "UX4G Web Components context alert component DOM XSS: untrusted component attributes and file-upload error messages reach showContextAlert() innerHTML sink (fixed in 3.4.0)",
+      "verdict": "PASS",
+      "evidence": "UX4G Web Components 3.0.3 context alert DOM XSS (CVE-2026-158621): attacker payload in data-ux4g-title and in the file-upload error reason reaches showContextAlert()'s alert.innerHTML sink; headless Chromium executed the injected onerror handler (document.title='xss-attr-exec' / 'xss-upload-exec') and issued GET /hit?src=attr&n=RV-b5e8515284ea26d2d297184b and GET /hit?src=upload&n=RV-b5e8515284ea26d2d297184b; controls: benign title no beacon, fixed 3.4.0 (textContent) no execution",
+      "poc": "poc/cve-2026-158621.py",
+      "report": "REPORT-CVE-2026-158621.md",
+      "verified_on": "sha256:528fb06cbe301602050c14b39dec2f2845f010fa7743ac2654285c452f461bf3",
+      "verified_at": "2026-12-26T07:37:07Z",
+      "nonce": "RV-b5e8515284ea26d2d297184b",
+      "pcap": "evidence/CVE-2026-158621.pcap",
+      "pcap_sha256": "5fdef6c86eb519732939287c8c741fd30ca8d349a16f544315d62f37d680daff",
+      "pcap_packets": 183
+    }
+  ]
+}

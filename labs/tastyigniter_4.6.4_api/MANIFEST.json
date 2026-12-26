@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "software": "TastyIgniter",
+  "version": "4.6.4",
+  "image": {
+    "tag": "tastyigniter:4.6.4_api",
+    "digest": "sha256:0b476ae2512c1d879d1163c485d0241056ad5e69215919b986c64fcbacee2472",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1290578861,
+      "after_bytes": 1067101070,
+      "methods": [
+        "no-install-recommends",
+        "same-layer-apt-cleanup-and-autoremove",
+        "drop-docs-man-info-locale",
+        "drop-composer-cache",
+        "shrink-mariadb-innodb-redo-log-to-8m"
+      ],
+      "verified_digest": "sha256:0b476ae2512c1d879d1163c485d0241056ad5e69215919b986c64fcbacee2472"
+    },
+    "tar_sha256": "ea448f2e64ec5965f91fa44dbd410f8dfb90d713b289b0141cfea3d120bb9d90",
+    "tar_bytes": 1095963648
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159701",
+      "verdict": "PASS",
+      "evidence": "仅 Admin.Reviews 权限的员工(reviews@tastyigniter.lab) 直接用 token PATCH /api/customers/1 与 /api/locations/2 均 403，但经 PATCH /api/reviews/1 嵌套 customer.password 后受害客户旧口令由 201 变 422、新口令登录 201 并 /api/token/user 返回 custd@lab.example.com(customer_id=1)；嵌套 location 把未指派分店 2 电话由 5550000271 改为 5550009999；普通更新对照无副作用；17/17 项断言通过",
+      "verified_on": "sha256:0b476ae2512c1d879d1163c485d0241056ad5e69215919b986c64fcbacee2472",
+      "verified_at": "2026-12-26T02:11:02Z",
+      "nonce": "RV-17c65d52184036f76f357856",
+      "poc": "poc/cve-2026-159701.py",
+      "pcap": "evidence/CVE-2026-159701.pcap",
+      "pcap_sha256": "f6b7e09010bef94906f1b618ed9dfe28df090311a17fc4bbd470e9e4b209b8e4",
+      "pcap_packets": 241,
+      "report": "REPORT-CVE-2026-159701.md",
+      "title": "CVE-2026-159701 —— TastyIgniter core 4.6.4 / ti-ext-api 4.6.5 AbstractRepository::setModelAttributes 嵌套关系越权写（重置客户密码接管）（复现报告）"
+    },
+    {
+      "id": "CVE-2026-159702",
+      "verdict": "PASS",
+      "evidence": "低权限员工(staff@tastyigniter.lab, Waiter) 在 /admin/users/account onSave 顶层追加 super_user=1 后，/admin/users 由被拒变为 HTTP 200 并列出 admin@tastyigniter.lab，/admin/users/create 出现 User[super_user] 字段；对照（不带 super_user 的正常保存）仍被拒；8/8 项断言通过",
+      "verified_on": "sha256:0b476ae2512c1d879d1163c485d0241056ad5e69215919b986c64fcbacee2472",
+      "verified_at": "2026-12-26T02:13:52Z",
+      "nonce": "RV-94296474f72221e88b6592a8",
+      "poc": "poc/cve-2026-159702.py",
+      "pcap": "evidence/CVE-2026-159702.pcap",
+      "pcap_sha256": "c4fbd661de394042a2530407758417226736c0be612144974b1f9db4e027119a",
+      "pcap_packets": 159,
+      "title": "CVE-2026-159702 —— TastyIgniter core 4.6.4 / ti-ext-user 4.4.2 员工账号表单 mass assignment 提权为超级管理员（复现报告）",
+      "report": "REPORT-CVE-2026-159702.md",
+      "discovered_from": "CVE-2026-159701"
+    },
+    {
+      "id": "CVE-2026-159699",
+      "verdict": "PASS",
+      "evidence": "只被指派分店 1、只有 Admin.Reviews 的员工(reviews@tastyigniter.lab) 在评论列表看不到分店 2 的 Cust Two、打开 edit/2 报 could not be found，但向 /admin/igniter/local/reviews POST X-IGNITER-REQUEST-HANDLER: onDelete + checked[]=2 返回 200（[1]record deleted successfully.）；之后超管 edit/2 变 could not be found、列表里 Cust Two 消失而 review 1 仍在；10/10 项断言通过",
+      "verified_on": "sha256:0b476ae2512c1d879d1163c485d0241056ad5e69215919b986c64fcbacee2472",
+      "verified_at": "2026-12-26T02:14:11Z",
+      "nonce": "RV-475d09c79cc2137b0e3c2fce",
+      "poc": "poc/cve-2026-159699.py",
+      "pcap": "evidence/CVE-2026-159699.pcap",
+      "pcap_sha256": "687c8824a48f64e879740920544aa67f1f59bcec71a5c653a048557a3a7a5cb3",
+      "pcap_packets": 176,
+      "title": "CVE-2026-159699 —— TastyIgniter core 4.6.4 后台列表批量删除忽略地点范围限制（复现报告）",
+      "report": "REPORT-CVE-2026-159699.md",
+      "discovered_from": "CVE-2026-159701"
+    },
+    {
+      "id": "CVE-2026-159700",
+      "verdict": "PASS",
+      "evidence": "TastyIgniter 4.6.4 stored XSS (CVE-2026-159700): customer xss-86459f0604@lab.example.com name=\"<script>eval($('[id$=-table]').bootstrapTable(\"/\"'getData')[0].order.comment)</script>\" stored via storefront, admin opened coupon 3 edit page and historical table rendered raw <script> (table AJAX raw payload=True); script POSTed /admin/users/create with admin session (HTTP 200, X-Repro-Nonce=RV-46b940c11e898986459f0604), new super user zz-86459f0604@lab.example.com logged in and opened /admin/users/edit/1; controls: plain name produced no request, pre-XSS login refused; 14/14 checks",
+      "verified_on": "sha256:0b476ae2512c1d879d1163c485d0241056ad5e69215919b986c64fcbacee2472",
+      "verified_at": "2026-12-26T02:13:07Z",
+      "nonce": "RV-46b940c11e898986459f0604",
+      "poc": "poc/cve-2026-159700.py",
+      "pcap": "evidence/CVE-2026-159700.pcap",
+      "pcap_sha256": "516233e8ea2cf267dd742f05aa7e165685f93687fcac36ce73e69eec060a670e",
+      "pcap_packets": 1328,
+      "title": "CVE-2026-159700 —— TastyIgniter core 4.6.4 admin Table 组件存储型 XSS（创建超级管理员）（复现报告）",
+      "report": "REPORT-CVE-2026-159700.md",
+      "discovered_from": "CVE-2026-159701"
+    }
+  ]
+}

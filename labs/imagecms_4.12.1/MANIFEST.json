@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "ImageCMS",
+  "version": "4.12.1",
+  "image": {
+    "tag": "imagecms:4.12.1",
+    "digest": "sha256:77e9d72543fcfd2037a301a8ee3c48fd1722f414c4e88c0b68b8a181acb51ba9",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1017560474,
+      "after_bytes": 904670621,
+      "methods": [
+        "multi-stage-vendor-build",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-locale",
+        "drop-tests-and-install-dumps",
+        "copy-chown-instead-of-chown-r",
+        "innodb-log-8m"
+      ],
+      "verified_digest": "sha256:77e9d72543fcfd2037a301a8ee3c48fd1722f414c4e88c0b68b8a181acb51ba9"
+    },
+    "tar_sha256": "f8e9df328bf59a74e676c4104eb6da6b41bf11f5ce3d1d79f5f6eede7a1c9a77",
+    "tar_bytes": 924155904
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159350",
+      "verdict": "PASS",
+      "evidence": "unauthenticated akey=md5(1798256614)=6e7e8fef406efb65c76b59f3aad8bf49 accepted by dialog.php (RF session cookie, delta=0s vs Date header); created /uploads/cve-2026-159350-RV-425aa615bc03b186beda9a75.html via execute.php create_file (File successfully saved.), file served with text/html and the nonce payload; ajax_calls.php get_file read ../robots.txt (docroot, outside /uploads/); controls: no/wrong akey Access Denied, execute.php without session forbiden",
+      "verified_on": "sha256:77e9d72543fcfd2037a301a8ee3c48fd1722f414c4e88c0b68b8a181acb51ba9",
+      "verified_at": "2026-12-26T03:43:34Z",
+      "nonce": "RV-425aa615bc03b186beda9a75",
+      "poc": "poc/cve-2026-159350.py",
+      "pcap": "evidence/CVE-2026-159350.pcap",
+      "pcap_sha256": "7949b373bc9a55ffd9b16ba42f65e0488fdb735d0c0f79b3e039d56f30b83fce",
+      "pcap_packets": 144,
+      "title": "CVE-2026-159350 —— ImageCMS 4.12.1 内置 Responsive FileManager 访问密钥可预测（md5(time())）导致未认证文件写入（复现报告）",
+      "report": "REPORT-CVE-2026-159350.md"
+    }
+  ]
+}

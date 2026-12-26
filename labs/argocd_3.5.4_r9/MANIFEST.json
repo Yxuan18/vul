@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "3.5.4",
+  "image": {
+    "tag": "argocd:3.5.4_r9",
+    "digest": "sha256:7b87efed9ff7fc62149f13080492080619f6fb76c619ec8a804105013bd798b1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 599357802,
+      "after_bytes": 285527120,
+      "methods": [
+        "multi-stage-strip-argocd-binary",
+        "slim-base-debian-bookworm-slim",
+        "drop-unused-binaries-helm-kustomize-git-lfs",
+        "apt-no-install-recommends-cleanup",
+        "minimal-in-memory-k8s-api-helper"
+      ],
+      "verified_digest": "sha256:7b87efed9ff7fc62149f13080492080619f6fb76c619ec8a804105013bd798b1"
+    },
+    "tar_sha256": "acdb13c46d974f6af95a5e7b3a24cd71f9c47cb4562d1b0434d4d2ca16e3b78b",
+    "tar_bytes": 288982528
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159576",
+      "verdict": "PASS",
+      "evidence": "argocd-server v3.5.4 (enabled app namespaces: argocd only) — reader GET team-b/foreign-appset -> HTTP 500 \"namespace 'team-b' is not permitted\", unauth DELETE -> 401, reader DELETE -> 403 permission denied; attacker (RBAC applicationsets delete default/*) DELETE /api/v1/applicationsets/foreign-appset?appsetNamespace=team-b -> HTTP 200 and kube store team-b/foreign-appset 200->404, owned Application team-b/foreign-app 200->404; allowed-namespace delete control argocd/local-appset -> HTTP 200; checks=16/16",
+      "verified_on": "sha256:7b87efed9ff7fc62149f13080492080619f6fb76c619ec8a804105013bd798b1",
+      "verified_at": "2026-12-26T01:48:22Z",
+      "nonce": "RV-c0cb5f0bae59a195f4ca8ef0",
+      "poc": "poc/cve-2026-159576.py",
+      "pcap": "evidence/CVE-2026-159576.pcap",
+      "pcap_sha256": "63752c4e00635ca6aeee16bd05180b764940d711823f28da864261942fe0f7c5",
+      "pcap_packets": 194,
+      "title": "CVE-2026-159576 —— Argo CD 3.5.4 ApplicationSet 删除端点跳过 allowed-namespace 检查，可删他命名空间 ApplicationSet 及生成 Application",
+      "report": "REPORT-CVE-2026-159576.md"
+    },
+    {
+      "id": "CVE-2026-159568",
+      "verdict": "PASS",
+      "evidence": "admin (built-in role:admin, applications create) created Application xss-badge-rve1486b5c with markup in status.health/sync/operationState; unauthenticated GET /api/badge?name=xss-badge-rve1486b5c&revision=true&keepFullRevision=true returned image/svg+xml containing 3 raw <script> elements (no XML escaping, no blocking CSP); controls: benign app badge clean, reader create 403, unauth /api/v1/applications 401, bad password 401, invalid badge name 400; checks=13/13",
+      "verified_on": "sha256:7b87efed9ff7fc62149f13080492080619f6fb76c619ec8a804105013bd798b1",
+      "verified_at": "2026-12-26T01:48:22Z",
+      "nonce": "RV-e1486b5c66c792077f77456b",
+      "poc": "poc/cve-2026-159568.py",
+      "pcap": "evidence/CVE-2026-159568.pcap",
+      "pcap_sha256": "17b252edcc3d8d305b5f46994f39cd973ae46420265b8aaee98363510d4d93b0",
+      "pcap_packets": 138,
+      "title": "CVE-2026-159568 —— Argo CD 3.5.4 未认证 /api/badge 未转义 Application 状态字段导致存储型 XSS",
+      "discovered_from": "CVE-2026-159576",
+      "report": "REPORT-CVE-2026-159568.md"
+    },
+    {
+      "id": "CVE-2026-159566",
+      "verdict": "PASS",
+      "evidence": "unauthenticated empty gRPC-Web message (0-byte protobuf frame) to /repository.RepositoryService/GetAppDetails crashes argocd-server: nil source(nil) deref in pre-auth bug21955WorkaroundInterceptor (panic, process exits); before it /api/version returned 200 '{\"Version\":\"v3.5.4\"}'; controls ListRepositories and GetAppDetails(with empty source sub-message) got grpc-status 16 and the server stayed up; after the trigger the TCP port is closed and /api/version is unreachable in 5/6 probes; checks=7/7",
+      "verified_on": "sha256:7b87efed9ff7fc62149f13080492080619f6fb76c619ec8a804105013bd798b1",
+      "verified_at": "2026-12-26T01:48:22Z",
+      "nonce": "RV-4fda57d43dc1a6f5a587971c",
+      "poc": "poc/cve-2026-159566.py",
+      "pcap": "evidence/CVE-2026-159566.pcap",
+      "pcap_sha256": "c39e121a511132fb3e7a19225d745eaf2a93ee1be8af15c2bcc8e3cd34458b5e",
+      "pcap_packets": 86,
+      "title": "CVE-2026-159566 —— Argo CD 3.5.4 认证前 repository URL 重写拦截器空指针解引用，未认证请求打死 argocd-server",
+      "discovered_from": "CVE-2026-159576",
+      "report": "REPORT-CVE-2026-159566.md"
+    }
+  ]
+}

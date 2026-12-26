@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "ccsds CFDP module (eu.dariolucia.ccsds.cfdp)",
+  "version": "1.0.8",
+  "image": {
+    "tag": "ccsds:1.0.8",
+    "digest": "sha256:cebadd133c9454e766f92f7b58e93c1de2d4b2d2ff8b481282e2c0566ddc7dae",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 600012608,
+      "after_bytes": 63600587,
+      "methods": [
+        "multi-stage-maven-build",
+        "jlink-minimal-jre",
+        "alpine-runtime",
+        "drop-test-scope-and-source-jars"
+      ],
+      "verified_digest": "sha256:cebadd133c9454e766f92f7b58e93c1de2d4b2d2ff8b481282e2c0566ddc7dae"
+    },
+    "tar_sha256": "cd6fe0464865eb55ea5246aef31914494a5c5f2f0cef3bdee244b17c525ab678",
+    "tar_bytes": 64022016
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159629",
+      "verdict": "PASS",
+      "evidence": "ccsds CFDP 1.0.8 unauthenticated CFDP PDUs escaped filestore root /opt/cfdp/filestore: CREATE '../RV-c821cb0c627cc036574d74de_escaped.txt' SUCCESSFUL -> /opt/cfdp/RV-c821cb0c627cc036574d74de_escaped.txt created; RENAME '../sentinel_secret.txt'->'../RV-c821cb0c627cc036574d74de_renamed.txt' SUCCESSFUL; Copy File dst '../RV-c821cb0c627cc036574d74de_written.txt' wrote attacker payload at /opt/cfdp/RV-c821cb0c627cc036574d74de_written.txt and overwrote outside file; DELETE '../RV-c821cb0c627cc036574d74de_renamed.txt' SUCCESSFUL; CREATE_DIRECTORY '../RV-c821cb0c627cc036574d74de_escdir' SUCCESSFUL; controls: CREATE in-root SUCCESSFUL, DELETE 'sentinel_secret.txt' FILE_DOES_NOT_EXIST; nonce=RV-c821cb0c627cc036574d74de",
+      "verified_on": "sha256:cebadd133c9454e766f92f7b58e93c1de2d4b2d2ff8b481282e2c0566ddc7dae",
+      "verified_at": "2026-12-25T22:33:13Z",
+      "nonce": "RV-c821cb0c627cc036574d74de",
+      "poc": "poc/cve-2026-159629.py",
+      "pcap": "evidence/CVE-2026-159629.pcap",
+      "pcap_sha256": "c4a75ace033b9e874bcc126678b50c91eea061257ab6a4bfc763832d36533be9",
+      "pcap_packets": 28,
+      "title": "ccsds CFDP 1.0.8 FilesystemBasedFilestore.constructTarget() 路径穿越：未认证 Metadata PDU 的 Filestore Request TLV / Copy File 目的地文件名可越出 filestore root 增删改文件",
+      "report": "REPORT-CVE-2026-159629.md"
+    }
+  ]
+}

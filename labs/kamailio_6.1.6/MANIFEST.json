@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "software": "Kamailio",
+  "version": "6.1.6",
+  "image": {
+    "tag": "kamailio:6.1.6",
+    "digest": "sha256:56fd3ee75c206c2bf246e0bf1d5f1e526f4a00f679e7cc542cd98021f0d6a03e",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 617521286,
+      "after_bytes": 121766786,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "drop-build-toolchain-and-source",
+        "apt-no-install-recommends",
+        "single-layer-apt-cleanup",
+        "drop-doc-man-info",
+        "drop-dpkg-md5sums"
+      ],
+      "verified_digest": "sha256:56fd3ee75c206c2bf246e0bf1d5f1e526f4a00f679e7cc542cd98021f0d6a03e"
+    },
+    "tar_sha256": "838ca6970f19a42bc8bda43dc586bda09e6f6800e49a99f7441a8681f8cf5d89",
+    "tar_bytes": 125037568
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159624",
+      "verdict": "PASS",
+      "evidence": "SHA-512 digest auth (128-char response) -> post_auth() calc_response_sha512() wrote 129 bytes into 65-byte HASHHEX_SHA256 rspauth -> stack canary abort; Kamailio process set rebuilt: pids [21, 22, 23, 24, 25, 26] -> [28, 29, 30, 31, 32, 33] (uptime 19 -> 2, down_seen=False); controls: 32-char response 401 + unchanged pids, wrong 128-char digest 401 + unchanged pids; nonce=RV-80c1037d7b1ed9930ebcdf26",
+      "verified_on": "sha256:56fd3ee75c206c2bf246e0bf1d5f1e526f4a00f679e7cc542cd98021f0d6a03e",
+      "verified_at": "2026-12-26T02:46:08Z",
+      "nonce": "RV-80c1037d7b1ed9930ebcdf26",
+      "poc": "poc/cve-2026-159624.py",
+      "pcap": "evidence/CVE-2026-159624.pcap",
+      "pcap_sha256": "3c2431b91257d3d7ac1740270d0016c8f69bf570aa6cf8dc707f6dc86f66fe55",
+      "pcap_packets": 59,
+      "title": "Kamailio 6.1.6 auth 模块 SHA-512 Digest response 栈缓冲区溢出（128 字符 response 覆写 65 字节 HASHHEX_SHA256 缓冲）导致 SIP worker 崩溃",
+      "report": "REPORT-CVE-2026-159624.md"
+    },
+    {
+      "id": "CVE-2026-159625",
+      "verdict": "PASS",
+      "evidence": "imc #create with 800-char room name (room uri len 819) + failed #invite (self-looped target answered 404) -> imc_inv_callback() strncpy() copied 819 bytes into 256-byte from_uri_buf -> stack canary abort; Kamailio process set rebuilt: pids [28, 29, 30, 31, 32, 33] -> [35, 36, 37, 38, 39, 40] (uptime 5 -> 1, down_seen=True); control short room name (uri len < 256) stayed 200 OK with unchanged pids; nonce=RV-73ec5d41da35ed6e886532f9",
+      "verified_on": "sha256:56fd3ee75c206c2bf246e0bf1d5f1e526f4a00f679e7cc542cd98021f0d6a03e",
+      "verified_at": "2026-12-26T02:46:54Z",
+      "nonce": "RV-73ec5d41da35ed6e886532f9",
+      "poc": "poc/cve-2026-159625.py",
+      "pcap": "evidence/CVE-2026-159625.pcap",
+      "pcap_sha256": "9677452e6266a7a37f58268430305c01a6e65f9147af727aeb2a09d94cff5da3",
+      "pcap_packets": 62,
+      "title": "Kamailio 6.1.6 imc 模块 imc_inv_callback() 栈缓冲区溢出（超长房间名 #create + 失败 #invite）导致 SIP worker 崩溃",
+      "discovered_from": "CVE-2026-159624",
+      "report": "REPORT-CVE-2026-159625.md"
+    }
+  ]
+}

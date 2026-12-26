@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "TastyIgniter ti-theme-orange",
+  "version": "4.6.1",
+  "image": {
+    "tag": "tastyigniter:orange-4.6.1",
+    "digest": "sha256:f504ebbb604ada7128c5964383eafb6d56fc13d88db30fc8dacfa70d97c98d81",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1158835250,
+      "after_bytes": 615502590,
+      "methods": [
+        "squash-flatten via docker export/import (single layer; drops base-layer duplicates of replaced/deleted files)",
+        "drop /usr/src/php.tar.xz and /usr/local/include (PHP headers)",
+        "drop vendor tests/docs and phpunit/phpstan configs",
+        "base image already: no-install-recommends + same-layer apt cleanup + doc/man/info/locale removed + MariaDB redo log 8M"
+      ],
+      "verified_digest": "sha256:f504ebbb604ada7128c5964383eafb6d56fc13d88db30fc8dacfa70d97c98d81"
+    },
+    "tar_sha256": "971b4ca7223532c478f21efafced7cae38817807eec55f28d0f24634f0cf1331",
+    "tar_bytes": 638417408
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159698",
+      "title": "CVE-2026-159698 —— TastyIgniter ti-theme-orange 4.1.5-4.6.1 Checkout::onChoosePayment 订单金额与订单项失步（少付多拿，CWE-841，复现报告）",
+      "verdict": "PASS",
+      "evidence": "访客把 20 件(£13.99/件)的订单保存后把购物车减到 1 件，再触发 checkout::choose-payment stripe：订单 #3 的订单项仍是 20 件共 £279.80、订单行/总额仍 £279.80，但 orders.order_total 被写成 £13.99，Stripe 只为 £13.99 创建 PaymentIntent(amount=1399)；签名 webhook 被接受(200 Webhook Handled)，后台订单状态变为 Received、订单列表显示 Stripe Payment / £13.99；对照 1（1 件 £13.99 正常订单收款成功）、对照 2（对 £279.80 订单只付 £13.99 被拒、订单未 Received）；15/15 项断言通过",
+      "poc": "poc/cve-2026-159698.py",
+      "report": "REPORT-CVE-2026-159698.md",
+      "verified_on": "sha256:f504ebbb604ada7128c5964383eafb6d56fc13d88db30fc8dacfa70d97c98d81",
+      "verified_at": "2026-12-25T22:12:14Z",
+      "nonce": "RV-dc27d52284b06b47918dfa3c",
+      "pcap": "evidence/CVE-2026-159698.pcap",
+      "pcap_sha256": "76b17e422fe4b2db0427aa4b38a92569a96e9e7a0e5e1b4bda898b178b8dc945",
+      "pcap_packets": 483
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "facileManager",
+  "version": "6.0.10",
+  "image": {
+    "tag": "facilemanager:6.0.10",
+    "digest": "sha256:137693df9ac71150ef718cef4be3b83996dcc707c4f421277c08aef58e05d721",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 762143103,
+      "after_bytes": 642275069,
+      "methods": [
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-locale-info",
+        "shrink-mariadb-innodb-log-to-8m"
+      ],
+      "verified_digest": "sha256:137693df9ac71150ef718cef4be3b83996dcc707c4f421277c08aef58e05d721"
+    },
+    "tar_sha256": "50c48f6809855e2224b9a6f1ce150611ace189482bcd2eda6cbaed77300a7afa",
+    "tar_bytes": 649892864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159443",
+      "verdict": "PASS",
+      "evidence": "未认证（AUTHKEY=default）经 admin-servers.php?addserial 参数名 SQL 注入激活未批准服务器 atk-a87b103c(serial 619572702)，buildconf.php 回读 DB 版本/用户/库、fm_users admin bcrypt 哈希、SSH 私钥(ssh_key_priv 首行 -----BEGIN OPENSSH PRIVATE KEY-----/长度/末行) 与服务器列表(含 ns1)；对照：错误 key 被拒、注入前 buildconf=Server is not found.、SQL 放参数值不执行",
+      "title": "CVE-2026-159443 —— facileManager 6.0.10 (fmDNS 7.4.7) 未认证 SQL 注入（POST 参数名）读密码哈希/SSH 私钥并激活未批准服务器（复现报告）",
+      "verified_on": "sha256:137693df9ac71150ef718cef4be3b83996dcc707c4f421277c08aef58e05d721",
+      "verified_at": "2026-12-25T20:21:05Z",
+      "nonce": "RV-9f2b26b85c949dcb1fb67796",
+      "poc": "poc/cve-2026-159443.py",
+      "report": "REPORT-CVE-2026-159443.md",
+      "pcap": "evidence/CVE-2026-159443.pcap",
+      "pcap_sha256": "baa4c708d59421de85264cec1b30a5457724e03c97cad1fbf2c84c901f172bae",
+      "pcap_packets": 211
+    }
+  ]
+}

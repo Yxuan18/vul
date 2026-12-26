@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "bensonarts GalleryCMS",
+  "version": "2.0",
+  "image": {
+    "tag": "gallerycms:2.0",
+    "digest": "sha256:c31b195dd13198a17fc975172d09cfdeb8c2b818e652fe93087db79ce005cc90",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 515904305,
+      "after_bytes": 401137007,
+      "methods": [
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-doc-man-locale-info",
+        "drop-unused-mariadb-cli-binaries",
+        "copy-chown-instead-of-chown-layer"
+      ],
+      "verified_digest": "sha256:c31b195dd13198a17fc975172d09cfdeb8c2b818e652fe93087db79ce005cc90"
+    },
+    "tar_sha256": "985f7f4c57ebdacbe9d087d944dd14b09b9f2b4dced4bb82931368de60ceabd9",
+    "tar_bytes": 408420352
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159272",
+      "title": "GalleryCMS 2.0 application/config/config.php 硬编码会话加密密钥（encryption_key）导致未认证伪造 gcms_gcms_sess 会话 cookie 成为管理员",
+      "verdict": "PASS",
+      "evidence": "伪造 gcms_gcms_sess(md5 用公开 encryption_key 生成) 无需登录即通过 is_logged_in/is_admin: 对照无 cookie 与错误密钥均 302 跳 /album, 伪造 cookie 200 拿到 Create User 管理员表单并读到 admin@gallerycms.lab, 经 POST /user/add 创建真实管理员 atk-RV-780b18910b95cecd8afa553f@g.io 且该账号正常登录后仍可进管理员页; nonce=RV-780b18910b95cecd8afa553f",
+      "poc": "poc/cve-2026-159272.py",
+      "report": "REPORT-CVE-2026-159272.md",
+      "verified_on": "sha256:c31b195dd13198a17fc975172d09cfdeb8c2b818e652fe93087db79ce005cc90",
+      "verified_at": "2026-12-26T06:40:31Z",
+      "nonce": "RV-780b18910b95cecd8afa553f",
+      "pcap": "evidence/CVE-2026-159272.pcap",
+      "pcap_sha256": "e88473d178d60b3e18ee9085b4975fc67dcb08130ced04d7487f821b619ba622",
+      "pcap_packets": 94
+    }
+  ]
+}

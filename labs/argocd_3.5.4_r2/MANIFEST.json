@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "3.5.4",
+  "image": {
+    "tag": "argocd:3.5.4",
+    "digest": "sha256:8b717d71338b2b3c91463711f5018c2a847b553655632beacdf3e53b2cb640fd",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 599357802,
+      "after_bytes": 364988527,
+      "methods": [
+        "multi-stage-strip-argocd-binary",
+        "slim-base-debian-bookworm-slim",
+        "drop-unused-binaries-helm-kustomize-git-lfs",
+        "apt-no-install-recommends-cleanup"
+      ],
+      "verified_digest": "sha256:8b717d71338b2b3c91463711f5018c2a847b553655632beacdf3e53b2cb640fd"
+    },
+    "tar_sha256": "6fbda8b81e12525450eb04ee5ad52cfc68272c47b09632cf8101244b30f2ae3c",
+    "tar_bytes": 370305024
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159562",
+      "title": "Argo CD follows committed symlinks into the clone's .git directory: commit-server hydration clobbers .git/HEAD and the committed git config runs arbitrary commands on the next fetch",
+      "verdict": "PASS",
+      "evidence": "commit-server v3.5.4 CommitHydratedManifests on attacker target branch with hydrator.metadata->.git/HEAD and committed bare-repo config executed 'echo RV-ec3e791de72674b305bb7cd4 > /tmp/argocd_159562_RV-ec3e791de72674b305bb7cd4_pwned' as argocd (sentinel content=RV-ec3e791de72674b305bb7cd4); controls: benign grpc-status 0, symlink-only broke .git/HEAD ('not a git repository') without exec, layout-only without symlink grpc-status 0 without exec",
+      "poc": "poc/cve-2026-159562.py",
+      "report": "REPORT-CVE-2026-159562.md",
+      "verified_on": "sha256:8b717d71338b2b3c91463711f5018c2a847b553655632beacdf3e53b2cb640fd",
+      "verified_at": "2026-12-25T16:34:43Z",
+      "nonce": "RV-ec3e791de72674b305bb7cd4",
+      "pcap": "evidence/CVE-2026-159562.pcap",
+      "pcap_sha256": "db2e1e6bc8f7495b850cc900fafabb19b20acd96210491d85058c0e4fe2a2bc5",
+      "pcap_packets": 78
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "software": "jssip",
+  "version": "3.14.0",
+  "image": {
+    "tag": "jssip:3.14.0",
+    "digest": "sha256:a2eee82f636a7cbce5e2012fa6514b5c2377ddf9945a6fed69ffdd0f94b32fac",
+    "role": "repro",
+    "tar_sha256": "fdfc31630eea947618f225b41184824c9f8b03d39327a39c7d461b69b7463961",
+    "tar_bytes": 159156736,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 267188971,
+      "after_bytes": 158929303,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "offline-tarball-deps",
+        "extract-only-linux-wrtc-prebuilt",
+        "prune-node-modules-maps-docs-tests",
+        "drop-npm-corepack-node-headers",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:a2eee82f636a7cbce5e2012fa6514b5c2377ddf9945a6fed69ffdd0f94b32fac"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159428",
+      "verdict": "PASS",
+      "evidence": "JsSIP 3.14.0 UA host: 普通 in-dialog BYE/NOTIFY → 481 且存活；call_id/from_tag/to_tag 拼接为 'constructor' 的 in-dialog BYE 命中 _findDialog → TypeError: dialog.receiveRequest is not a function；拼接为 'constructor' 的 in-dialog NOTIFY 命中 _findSession → TypeError: session.receiveRequest is not a function；两个 node 进程均 exit code=1，3.14.2 对照同报文 481 不崩；非空断言 7/7；nonce=RV-876458b9afd6f7ad3f8b389b",
+      "verified_on": "sha256:a2eee82f636a7cbce5e2012fa6514b5c2377ddf9945a6fed69ffdd0f94b32fac",
+      "verified_at": "2026-12-26T05:59:24Z",
+      "nonce": "RV-876458b9afd6f7ad3f8b389b",
+      "poc": "poc/cve-2026-159428.py",
+      "pcap": "evidence/CVE-2026-159428.pcap",
+      "pcap_sha256": "45d57cff429dbb508f3644fa3ef3dccc47f13ca78b7264c1b95cbb17fb2799a8",
+      "pcap_packets": 153,
+      "title": "CVE-2026-159428 —— JsSIP 3.14.0 原型链查找命中 Object.prototype 导致 Node.js 宿主进程崩溃（复现报告）",
+      "report": "REPORT-CVE-2026-159428.md"
+    },
+    {
+      "id": "CVE-2026-158285",
+      "verdict": "PASS",
+      "evidence": "JsSIP 3.14.0 RTCSession._receiveNotify crash: 建立已确认会话后发送缺 Event 头的对话内 NOTIFY，UA 回 400 后抛未捕获 TypeError 'Cannot read properties of undefined (reading 'event')' → node 进程 exit code=1；对照：带 Event: dialog 的 NOTIFY → 489 且存活；3.14.2 同报文 → 400 Missing Event Header 且存活；非空断言 7/7；nonce=RV-d4db00b39ab86c707e87c313",
+      "verified_on": "sha256:a2eee82f636a7cbce5e2012fa6514b5c2377ddf9945a6fed69ffdd0f94b32fac",
+      "verified_at": "2026-12-26T06:03:29Z",
+      "nonce": "RV-d4db00b39ab86c707e87c313",
+      "poc": "poc/cve-2026-158285.py",
+      "pcap": "evidence/CVE-2026-158285.pcap",
+      "pcap_sha256": "a87d7cd5dc1cfa6261071edeac6009c7ef0034be85e2957e193b6eaf88c1fda1",
+      "pcap_packets": 114,
+      "title": "CVE-2026-158285 —— JsSIP 3.14.0 RTCSession._receiveNotify() 缺 Event 头的对话内 NOTIFY 触发未捕获 TypeError 导致 Node.js 进程崩溃",
+      "report": "REPORT-CVE-2026-158285.md",
+      "discovered_from": "CVE-2026-159428"
+    },
+    {
+      "id": "CVE-2026-155653",
+      "verdict": "PASS",
+      "evidence": "JsSIP 3.14.0 REFER Replaces CRLF injection: 已确认会话上的 REFER 的 Refer-To 携带百分号编码的 CRLF，接受转接后转出 INVITE 中出现注入头行 'X-Injected-Header: INJECTED-<nonce>'（Replaces: x@127.0.0.1 被截断并追加新头）；对照：合法 replaces → Replaces: abc@127.0.0.1 无注入；3.14.2 同报文 → 400 Invalid Replaces in Refer-To 且无转出 INVITE；非空断言 7/7；nonce=RV-d6e1169c550b3f8e0492959b",
+      "verified_on": "sha256:a2eee82f636a7cbce5e2012fa6514b5c2377ddf9945a6fed69ffdd0f94b32fac",
+      "verified_at": "2026-12-26T06:03:39Z",
+      "nonce": "RV-d6e1169c550b3f8e0492959b",
+      "poc": "poc/cve-2026-155653.py",
+      "pcap": "evidence/CVE-2026-155653.pcap",
+      "pcap_sha256": "4c45849c28490c5a1759a1c8b04b79203efdd06e4c61e744ca5ca8594d11f236",
+      "pcap_packets": 102,
+      "title": "CVE-2026-155653 —— JsSIP 3.14.0 REFER 的 Refer-To replaces 百分号解码未校验导致 CRLF 头注入",
+      "report": "REPORT-CVE-2026-155653.md",
+      "discovered_from": "CVE-2026-159428"
+    }
+  ]
+}

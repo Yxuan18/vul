@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "software": "HAProxy",
+  "version": "3.5.0",
+  "image": {
+    "tag": "haproxy:3.5.0",
+    "digest": "sha256:78ebd76561cbc29b6b7a826d82cb68412b9341295472d09951644b978a13bc1d",
+    "tar_sha256": "0db27349efd1a353c7f76a4aecc314944b855cb3b43068b1c33c69928897bcfc",
+    "tar_bytes": 111157760,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 554368037,
+      "after_bytes": 107957726,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "drop-build-toolchain-and-source",
+        "apt-no-install-recommends",
+        "single-layer-apt-cleanup",
+        "drop-doc-man-info",
+        "drop-dpkg-md5sums"
+      ],
+      "verified_digest": "sha256:78ebd76561cbc29b6b7a826d82cb68412b9341295472d09951644b978a13bc1d"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159626",
+      "title": "HAProxy 3.5.0-3.5.2 ssl_ocsp_create_request_details() heap buffer overflow via oversized client certificate serialNumber (do-ocsp-request) crashes worker",
+      "verdict": "PASS",
+      "evidence": "HAProxy 3.5.0 do-ocsp-request: client cert with 60000-byte serialNumber -> i2d_OCSP_REQUEST overflows 16KB trash buffer -> worker pid 21 crashed (worker pid changed 21 -> 25) -> restart new pid 25; control normal-serial cert HTTP 200 pid unchanged; nonce=RV-dbee94537be4e5e3e43f5870",
+      "poc": "poc/cve-2026-159626.py",
+      "report": "REPORT-CVE-2026-159626.md",
+      "verified_on": "sha256:78ebd76561cbc29b6b7a826d82cb68412b9341295472d09951644b978a13bc1d",
+      "verified_at": "2026-12-26T01:36:53Z",
+      "nonce": "RV-dbee94537be4e5e3e43f5870",
+      "pcap": "evidence/CVE-2026-159626.pcap",
+      "pcap_sha256": "c83e374c1c99b50b8550a426045ac5af7e8154da15bfa7539d62147e193a2226",
+      "pcap_packets": 68
+    },
+    {
+      "id": "CVE-2023-0056",
+      "verdict": "UNVERIFIED",
+      "evidence": "未能在本环境复现候选 CVE-2023-0056（HAProxy 3.5.0, Version=3.5.0-cf7df90c5e5f）：NVD CPE haproxy:haproxy:- 无版本区间；公告为 2023 年 Red Hat OpenShift HAProxy router 资源耗尽（CWE-400，OpenShift 4.10-4.12），需'认证用户在集群里运行恶意 server'且 HAProxy 以 router 身份连后端；本镜像只有 fe_ocsp 静态 TLS 前端（show stat: frontends=1 backends=0），缺少漏洞前提，未检出崩溃/资源耗尽；nonce=RV-b831509ea7ed041d8b785f23",
+      "title": "CVE-2023-0056 —— HAProxy 资源耗尽（OpenShift HAProxy router，恶意后端 server）候选复现尝试",
+      "verified_on": "sha256:78ebd76561cbc29b6b7a826d82cb68412b9341295472d09951644b978a13bc1d",
+      "poc": "poc/cve-2023-0056.py",
+      "report": "REPORT-CVE-2023-0056.md",
+      "discovered_from": "CVE-2026-159626"
+    },
+    {
+      "id": "CVE-2016-2102",
+      "verdict": "UNVERIFIED",
+      "evidence": "未能在本环境复现候选 CVE-2016-2102（HAProxy 3.5.0, Version=3.5.0-cf7df90c5e5f）：该 CVE 是 openstack-tripleo-image-elements 的 HAProxy stats 无认证部署配置问题（CWE-287），本镜像为上游 HAProxy 3.5.0 无 OpenStack 组件；明文/无证书/带证书 GET /stats 均无 stats 页面（仅静态 client-cert-ok 前端）；宿主 127.0.0.1:18421 的 runtime API 是种子复现用本地观测口（只绑 127.0.0.1，README 已警告），不是 TripleO 的 HTTP stats 页面；nonce=RV-6d056c18693882f16393d83c",
+      "title": "CVE-2016-2102 —— HAProxy statistics 在 openstack-tripleo-image-elements 中网络无认证（候选复现尝试）",
+      "verified_on": "sha256:78ebd76561cbc29b6b7a826d82cb68412b9341295472d09951644b978a13bc1d",
+      "poc": "poc/cve-2016-2102.py",
+      "report": "REPORT-CVE-2016-2102.md",
+      "discovered_from": "CVE-2026-159626"
+    }
+  ]
+}

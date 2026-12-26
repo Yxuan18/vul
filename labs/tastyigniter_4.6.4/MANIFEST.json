@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "TastyIgniter",
+  "version": "4.6.4",
+  "image": {
+    "tag": "tastyigniter:4.6.4",
+    "digest": "sha256:2bcd4a97a2383f9650d7afb8f9b875905197ed57e51dd2ec615316fd6b409259",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1291460994,
+      "after_bytes": 1067076520,
+      "methods": [
+        "no-install-recommends",
+        "same-layer-apt-cleanup-and-autoremove",
+        "drop-docs-man-info-locale",
+        "drop-composer-cache",
+        "shrink-mariadb-innodb-redo-log-to-8m"
+      ],
+      "verified_digest": "sha256:2bcd4a97a2383f9650d7afb8f9b875905197ed57e51dd2ec615316fd6b409259"
+    },
+    "tar_sha256": "178c79aa982d26d7a8cff371f36fb116804af0d657c693c499575509fe001e31",
+    "tar_bytes": 1095939072
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159702",
+      "title": "CVE-2026-159702 —— TastyIgniter core 4.6.4 / ti-ext-user 4.4.2 员工账号表单 mass assignment 提权为超级管理员（复现报告）",
+      "verdict": "PASS",
+      "evidence": "低权限员工(staff@tastyigniter.lab, Waiter) 在 /admin/users/account onSave 顶层追加 super_user=1 后，/admin/users 由被拒变为 HTTP 200 并列出 admin@tastyigniter.lab，/admin/users/create 出现 User[super_user] 字段；对照（不带 super_user 的正常保存）仍被拒；8/8 项断言通过",
+      "poc": "poc/cve-2026-159702.py",
+      "report": "REPORT-CVE-2026-159702.md",
+      "pcap": "evidence/CVE-2026-159702.pcap",
+      "verified_on": "sha256:2bcd4a97a2383f9650d7afb8f9b875905197ed57e51dd2ec615316fd6b409259",
+      "verified_at": "2026-12-25T21:12:30Z",
+      "nonce": "RV-889737b9ab5d851136508ee2",
+      "pcap_sha256": "a3be4ecf9458e7e1b3134f9b178050175e02625f18346d21aea0480616b407dd",
+      "pcap_packets": 146
+    }
+  ]
+}

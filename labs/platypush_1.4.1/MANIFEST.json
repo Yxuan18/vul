@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Platypush",
+  "version": "1.4.1",
+  "image": {
+    "tag": "platypush:1.4.1",
+    "digest": "sha256:ca5d7df75e6affd3531476422719abe97b244d22b6a318a69cd3fe58455374bf",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 307599847,
+      "after_bytes": 242423399,
+      "methods": [
+        "single-layer-apt-pip-cleanup",
+        "drop-pip-setuptools-wheel-pkg_resources",
+        "drop-doc-man",
+        "drop-pycache",
+        "apt-no-install-recommends"
+      ],
+      "verified_digest": "sha256:ca5d7df75e6affd3531476422719abe97b244d22b6a318a69cd3fe58455374bf"
+    },
+    "tar_sha256": "acd18712d28b8afaa546d85acad4abf0279ec378d8f25c88c4250c7247d6da7b",
+    "tar_bytes": 251624960
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159444",
+      "title": "Platypush < 1.4.2 Music notification stored XSS via v-html artist/title metadata leading to /execute shell.exec",
+      "verdict": "PASS",
+      "evidence": "Platypush 1.4.1 stored XSS (CVE-2026-159444): unauthenticated MPD metadata artist=<img src=x onerror=fetch(/execute shell.exec)> rendered by Notification v-html in Music panel -> owner browser POST /execute HTTP=200 body='{\"id\": \"f194d1212f33fa8bcdd5c36c2d90fb9c\", \"type\": \"response\", \"target\": \"http\", \"origin\":'; controls: unauth /execute 401, benign track no shell.exec; nonce=RV-d92a373e375f5fad1ed086f4",
+      "poc": "poc/cve-2026-159444.py",
+      "verified_on": "sha256:ca5d7df75e6affd3531476422719abe97b244d22b6a318a69cd3fe58455374bf",
+      "pcap": "evidence/CVE-2026-159444.pcap",
+      "pcap_sha256": "1b53a08c5cc08d5b0a6dcf297b46f25a27334cc59b88d983aa048f6901636dde",
+      "pcap_packets": 587,
+      "verified_at": "2026-12-25T23:52:00Z",
+      "nonce": "RV-d92a373e375f5fad1ed086f4",
+      "report": "REPORT-CVE-2026-159444.md"
+    }
+  ]
+}

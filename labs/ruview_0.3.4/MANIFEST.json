@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "RuView wifi-densepose-sensing-server",
+  "version": "0.3.4",
+  "image": {
+    "tag": "ruview:0.3.4",
+    "digest": "sha256:b49b3317757ac3cbe4e3cffabec826ee934b237dfd8dcead206e3a5dd1b39515",
+    "role": "repro",
+    "tar_sha256": "6762e6149063921de81f3cea6bfeaea1fd575c3bded9564ac17a3cccf21bbeac",
+    "tar_bytes": 97704960,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2651655815,
+      "after_bytes": 94064857,
+      "methods": [
+        "multi-stage-build",
+        "rust-builder-stage-excluded-from-runtime",
+        "slim-base-debian-bookworm-slim",
+        "only-sensing-server-crate-built",
+        "strip-binary",
+        "no-install-recommends",
+        "apt-lists-removed-in-same-layer",
+        "ui-assets-only-copied"
+      ],
+      "verified_digest": "sha256:b49b3317757ac3cbe4e3cffabec826ee934b237dfd8dcead206e3a5dd1b39515"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159508",
+      "title": "RuView wifi-densepose-sensing-server 0.3.1-0.3.4 require_bearer 缺失：未认证 WebSocket 流式接口泄露存在/姿态/生命体征",
+      "verdict": "PASS",
+      "evidence": "RUVIEW_API_TOKEN enforced: REST /api/v1/sensing/latest,/api/v1/pose/current,/api/v1/vital-signs -> 401 without token (200 with Bearer), yet unauthenticated WS /api/v1/stream/pose -> 101 + pose_data (persons=3, confidence=0.5399306959938701); WS /ws/sensing :19300 -> 101 + sensing_update (presence=True); WS /ws/sensing :19301 -> 101 + sensing_update (presence=True)",
+      "poc": "poc/cve-2026-159508.py",
+      "verified_on": "sha256:b49b3317757ac3cbe4e3cffabec826ee934b237dfd8dcead206e3a5dd1b39515",
+      "pcap": "evidence/CVE-2026-159508.pcap",
+      "pcap_sha256": "f73875b188d91c15eef3ea359fbcbe88704b98a442807be6c292f281bae51531",
+      "pcap_packets": 92,
+      "verified_at": "2026-12-26T07:10:37Z",
+      "nonce": "RV-a6d65be86167a98d403f9faa",
+      "report": "REPORT-CVE-2026-159508.md"
+    }
+  ]
+}

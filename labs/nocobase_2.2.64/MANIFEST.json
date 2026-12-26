@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "NocoBase",
+  "version": "2.2.64",
+  "image": {
+    "tag": "nocobase:2.2.64",
+    "digest": "sha256:d37d6b37425a702d8607a0b474d81fd04e097577a128389bab1188d067ae7ef9",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 921368491,
+      "after_bytes": 692513971,
+      "methods": [
+        "flatten-export-import-single-layer",
+        "drop-typescript-dts",
+        "drop-markdown-docs",
+        "drop-test-spec-files",
+        "drop-musl-native-binaries",
+        "drop-plugin-client-dist",
+        "drop-usr-doc-man-locale",
+        "drop-root-caches-corepack"
+      ],
+      "verified_digest": "sha256:d37d6b37425a702d8607a0b474d81fd04e097577a128389bab1188d067ae7ef9"
+    },
+    "tar_sha256": "296c7480863cb118a059e101e295db60e3598a918827faa21a96cd815eecb181",
+    "tar_bytes": 744082944
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159697",
+      "title": "NocoBase 2.2.64 @nocobase/plugin-file-manager (<2.2.65) attachments:create 越权改写本地存储 documentRoot/renameMode，任意文件写入并覆盖服务端模块实现 RCE",
+      "verdict": "PASS",
+      "evidence": "member 经 attachments:create?updateAssociationValues[]=storage 改写 local 存储 documentRoot/renameMode（对照: member storages:update 403），上传覆盖 /app/nocobase/node_modules/@nocobase/app/lib/index.js 后重启，payload 以 uid=0 执行并写出 /dist/zz-rce-proof-RV-edfcbbce232f7779c4e63057.txt",
+      "poc": "poc/cve-2026-159697.py",
+      "report": "REPORT-CVE-2026-159697.md",
+      "verified_on": "sha256:d37d6b37425a702d8607a0b474d81fd04e097577a128389bab1188d067ae7ef9",
+      "verified_at": "2026-12-25T17:55:42Z",
+      "nonce": "RV-edfcbbce232f7779c4e63057",
+      "pcap": "evidence/CVE-2026-159697.pcap",
+      "pcap_sha256": "79a0f84c8bfb1f330d5f20dd69686b428983277a6c4ec0630a18e4b38a168980",
+      "pcap_packets": 201
+    }
+  ]
+}

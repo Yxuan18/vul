@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "HarnessRouter",
+  "version": "0.44.4",
+  "image": {
+    "tag": "harnessrouter:0.44.4",
+    "digest": "sha256:9e7e470d11ab7c7f5fd7877670e5072d36a46b4a081de335f633d7fa0157c789",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2069814528,
+      "after_bytes": 286707459,
+      "methods": [
+        "multi-stage-rebuild",
+        "slim-node-base",
+        "drop-unrelated-components",
+        "single-runtime-stage"
+      ],
+      "verified_digest": "sha256:9e7e470d11ab7c7f5fd7877670e5072d36a46b4a081de335f633d7fa0157c789"
+    },
+    "tar_sha256": "8923ee7560257991856c6d57822d6d9ce02a3b33a6c17dfab562e8ff07c47fcc",
+    "tar_bytes": 294128640
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159334",
+      "title": "CVE-2026-159334 —— HarnessRouter 0.44.4 自托管 Console 使用公开的默认凭据（默认口令登录 + 可离线伪造会话 cookie）",
+      "verdict": "PASS",
+      "evidence": "未认证访问 /api/selfhost/session 401、访问 / 307→/login、错误口令登录 401（对照组均被拒）；公开默认凭据 harnessrouter/harnessrouter 登录 POST /api/selfhost/login 返回 200 {\"ok\":true} 并下发 hr_selfhost 会话 cookie；携该 cookie 重放 /api/selfhost/session 200 user=harnessrouter、/api/selfhost/profile 200 usingDefaultPassword=true、/ 页面 200；且以公开默认口令派生的签名 key 离线伪造的会话 cookie 同样被接受（200），错误 key 伪造与篡改 cookie 均 401。 nonce=RV-66bd52c18998575111bbd58d",
+      "poc": "poc/cve-2026-159334.py",
+      "verified_on": "sha256:9e7e470d11ab7c7f5fd7877670e5072d36a46b4a081de335f633d7fa0157c789",
+      "verified_at": "2026-12-26T01:43:04Z",
+      "nonce": "RV-66bd52c18998575111bbd58d",
+      "pcap": "evidence/CVE-2026-159334.pcap",
+      "pcap_sha256": "f36840d1f5e56237f81531581808765c8f8563c67cb9c8be6e8a13030474cb18",
+      "pcap_packets": 119,
+      "report": "REPORT-CVE-2026-159334.md"
+    }
+  ]
+}

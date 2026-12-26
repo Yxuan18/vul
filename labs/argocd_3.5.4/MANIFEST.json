@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "3.5.4",
+  "image": {
+    "tag": "argocd:3.5.4",
+    "digest": "sha256:8b717d71338b2b3c91463711f5018c2a847b553655632beacdf3e53b2cb640fd",
+    "role": "repro",
+    "tar_sha256": "21d34648e5550c07fe87f645189dedae2b5af359fbd4210206486bc6b0972a69",
+    "tar_bytes": 370305024,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 599357802,
+      "after_bytes": 364988527,
+      "methods": [
+        "multi-stage-strip-argocd-binary",
+        "slim-base-debian-bookworm-slim",
+        "drop-unused-binaries-helm-kustomize-git-lfs",
+        "apt-no-install-recommends-cleanup"
+      ],
+      "verified_digest": "sha256:8b717d71338b2b3c91463711f5018c2a847b553655632beacdf3e53b2cb640fd"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159572",
+      "title": "Argo CD repo-server GetManifestsWithFiles tar extraction follows symlink chains created by earlier entries, writing files outside the extraction directory",
+      "verdict": "PASS",
+      "evidence": "chained-symlink tar via GetManifestsWithFiles wrote /tmp/argocd_159572_escaped_RV-87e717796b1cb70e8a9d6e16.txt and /home/argocd/argocd_159572_escaped_RV-87e717796b1cb70e8a9d6e16.txt and overwrote /home/argocd/.profile outside repo-server workdir; benign stream grpc-status 0, zip-slip/direct-symlink rejected; post-extraction guard msg=streamed files contains out-of-bounds symlinks. file: x/link",
+      "poc": "poc/cve-2026-159572.py",
+      "report": "REPORT-CVE-2026-159572.md",
+      "verified_on": "sha256:8b717d71338b2b3c91463711f5018c2a847b553655632beacdf3e53b2cb640fd",
+      "verified_at": "2026-12-25T16:13:25Z",
+      "nonce": "RV-87e717796b1cb70e8a9d6e16",
+      "pcap": "evidence/CVE-2026-159572.pcap",
+      "pcap_sha256": "c24332917b23c48131bfe0a15db51dfab809aea5fad781a0120269b36a738848",
+      "pcap_packets": 76
+    }
+  ]
+}

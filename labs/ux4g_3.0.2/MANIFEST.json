@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "ux4g",
+  "version": "3.0.2",
+  "image": {
+    "tag": "ux4g:3.0.2",
+    "digest": "sha256:488ec55ad145fd034c5974375ddd9f073c4afa7c1a99befea63cfcb2610821ef",
+    "role": "repro",
+    "tar_sha256": "158d1038f3cd11a875deda316f6aa2cf87ad0ca999494da190df7bef57816d26",
+    "tar_bytes": 585018880,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1005689795,
+      "after_bytes": 579275582,
+      "methods": [
+        "slim-base-debian-bookworm-slim",
+        "apt-no-install-recommends-same-layer-cleanup",
+        "prune-chromium-gpu-vulkan-mesa-llvm-libs",
+        "drop-docs-man-locale-icons-x11-zoneinfo",
+        "drop-apt-lists-cache-and-pycache"
+      ],
+      "verified_digest": "sha256:488ec55ad145fd034c5974375ddd9f073c4afa7c1a99befea63cfcb2610821ef"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-158620",
+      "verdict": "PASS",
+      "evidence": "UX4G Select 3.0.2 DOM XSS confirmed: option label <img src=x onerror=...> rendered as a live element in .ux4g-select-option-label (single) and .ux4g-select-checkbox-label (multi), body[data-xss=1] set and the injected script exfiltrated document.cookie (ux4g_session=VICTIM-SESSION-158620) to /cb with nonce RV-3d916e471050f162de9cf902; controls: benign label on 3.0.2 and same payload on 3.0.3/3.4.0 stay text-only, no execution, no beacon",
+      "verified_on": "sha256:488ec55ad145fd034c5974375ddd9f073c4afa7c1a99befea63cfcb2610821ef",
+      "verified_at": "2026-12-26T07:38:55Z",
+      "nonce": "RV-3d916e471050f162de9cf902",
+      "poc": "poc/cve-2026-158620.py",
+      "pcap": "evidence/CVE-2026-158620.pcap",
+      "pcap_sha256": "f167e1cb4bb2a1badf1ca511e650ea18994570571a7be4ac58f871a75ddf7c81",
+      "pcap_packets": 118,
+      "title": "CVE-2026-158620 —— UX4G Design System (ux4g-web-components 3.0.2) Select 组件 option label 注入 innerHTML 的 DOM XSS（复现报告）",
+      "report": "REPORT-CVE-2026-158620.md"
+    }
+  ]
+}

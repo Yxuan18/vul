@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Convex Auth",
+  "version": "0.0.98",
+  "image": {
+    "tag": "convex-auth:0.0.98",
+    "digest": "sha256:743e9ac53734fcdd91c048df984dba0800eabee749bf31fad10ceb0dff90a54b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 292424529,
+      "after_bytes": 244252365,
+      "methods": [
+        "multi-stage-build",
+        "drop-npm-cache-and-build-tooling",
+        "drop-node-package-managers",
+        "flatten-export-import-single-layer"
+      ],
+      "verified_digest": "sha256:743e9ac53734fcdd91c048df984dba0800eabee749bf31fad10ceb0dff90a54b"
+    },
+    "tar_sha256": "ca3e3ec38a68c822622314c3a11ef53a78fc4fa928ebba531e156c230c7e4817",
+    "tar_bytes": 250516480
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159417",
+      "title": "CVE-2026-159417 —— Convex Auth 0.0.98（@convex-dev/auth）电话登录提供方接受 email 参数导致未认证账号接管（复现报告）",
+      "verdict": "PASS",
+      "evidence": "未认证攻击者 signIn(sms, email=+15550100002, phone=+15550100001) 使 OTP 发到攻击者手机号并把新账户绑定到受害者用户；验证后 /api/me 返回受害者 name=Victim User/vaultKey=VICTIM-VAULT-KEY-7f3a9c2e/userId=10000;users（email 被改写为 +15550100002），/api/notes 返回受害者私有笔记；对照：无/伪造 token 401、正常注册控制号只得空账号（userId=10006;users, vaultKey=null）、任意手机号 +15550100005 在攻击者账号被标记已验证",
+      "poc": "poc/cve-2026-159417.py",
+      "report": "REPORT-CVE-2026-159417.md",
+      "verified_on": "sha256:743e9ac53734fcdd91c048df984dba0800eabee749bf31fad10ceb0dff90a54b",
+      "verified_at": "2026-12-25T18:21:57Z",
+      "nonce": "RV-55532e8c1e66112e9be4fb99",
+      "pcap": "evidence/CVE-2026-159417.pcap",
+      "pcap_sha256": "32fafcb77f0d4e933e1f41f702868ea075e8905283ec1b18b398f3fef7aa3860",
+      "pcap_packets": 185
+    }
+  ]
+}

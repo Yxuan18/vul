@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "2.9.5",
+  "image": {
+    "tag": "argocd:2.9.5",
+    "digest": "sha256:ee676b0e0a649ed38c3c0da26bdc38e2133678a598718178279c927565cc14cf",
+    "role": "repro",
+    "tar_sha256": "393edbfa247119487a7761ae3ac253bccf0a279cbc2518c56f248f710e04f6fe",
+    "tar_bytes": 213396992,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 437575808,
+      "after_bytes": 209940432,
+      "methods": [
+        "multi-stage-build-from-official-argocd-v2.9.5",
+        "strip-argocd-multiplexed-binary",
+        "slim-base-debian-bookworm-slim-apt-no-install-recommends-cleanup",
+        "drop-unused-argocd-suite-components-helm-kustomize-git-gpg-dex-notifications-ui",
+        "minimal-in-memory-k8s-api-helper"
+      ],
+      "verified_digest": "sha256:ee676b0e0a649ed38c3c0da26bdc38e2133678a598718178279c927565cc14cf"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159580",
+      "title": "Argo CD ApplicationSet Bitbucket Cloud / Azure DevOps pull request generator bypasses the --allowed-scm-providers allowlist, leaks argocd-secret and mints admin tokens",
+      "verdict": "PASS",
+      "evidence": "Argo CD v2.9.5 (--allowed-scm-providers https://github.com): non-admin attacker created ApplicationSet bb-atk-rv-d267b0bfb45741c8a2efa41e with Bitbucket Cloud PR generator api=http://172.17.0.1:19000; controller bypassed allowlist and GET /repositories/attacker/rv-d267b0bfb45741c8a2efa41e-repo/pullrequests/ sent Authorization: Bearer <argocd-secret server.secretkey> to attacker host (match=True); leaked key forged admin:login JWT listing ('finance-app', 'restricted-app'); controls: GitHub PR generator refused ('scm provider not allowed'), no-token 401, attacker token cannot see finance-app/restricted-app; nonce=RV-d267b0bfb45741c8a2efa41e",
+      "poc": "poc/cve-2026-159580.py",
+      "report": "REPORT-CVE-2026-159580.md",
+      "verified_on": "sha256:ee676b0e0a649ed38c3c0da26bdc38e2133678a598718178279c927565cc14cf",
+      "verified_at": "2026-12-25T21:50:59Z",
+      "nonce": "RV-d267b0bfb45741c8a2efa41e",
+      "pcap": "evidence/CVE-2026-159580.pcap",
+      "pcap_sha256": "b2571de2849313d9606a4647adec2185e8cc17a03b5805ce74c201221e289961",
+      "pcap_packets": 124
+    }
+  ]
+}

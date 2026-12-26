@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "@libp2p/kad-dht",
+  "version": "16.4.15",
+  "image": {
+    "tag": "libp2p-kad-dht:16.4.15",
+    "digest": "sha256:a818e2e9f77a2b7206788de6d01dbff3ad2f7c5d8023c9e4715a90698aabe543",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 276883837,
+      "after_bytes": 246735216,
+      "methods": [
+        "multi-stage-build",
+        "slim-base-image(node:22-slim)",
+        "npm-ci-omit-dev",
+        "strip-sourcemaps-and-types",
+        "drop-npm-from-runtime",
+        "clear-npm-cache"
+      ],
+      "verified_digest": "sha256:a818e2e9f77a2b7206788de6d01dbff3ad2f7c5d8023c9e4715a90698aabe543"
+    },
+    "tar_sha256": "5ddc6e7a13d0d69c5e0a48f82fd8f00356858ddd98a578122f063b1212d6fa09",
+    "tar_bytes": 254612480
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159630",
+      "title": "CVE-2026-159630 —— @libp2p/kad-dht 16.4.15 入站 DHT RPC 无界重复 protobuf 字段导致内存耗尽与事件循环阻塞（复现报告）",
+      "verdict": "PASS",
+      "evidence": "16.4.15 DHT server 正常回显含 nonce 的小 PING（ttfb=10ms）；发送 4MiB / 2,097,144 个空 closer 重复字段的 /ipfs/kad/1.0.0 消息后：RSS 86MB→1204MB（+1117.9MB）、事件循环阻塞 lagMax=12658.4ms（/health 单次耗时最高 12657ms）；同 payload 打 16.4.16 对照节点：RSS 增长 10.5MB、lagMax=208.5ms 无阻塞",
+      "poc": "poc/cve-2026-159630.py",
+      "report": "REPORT-CVE-2026-159630.md",
+      "verified_on": "sha256:a818e2e9f77a2b7206788de6d01dbff3ad2f7c5d8023c9e4715a90698aabe543",
+      "verified_at": "2026-12-26T06:12:09Z",
+      "nonce": "RV-378b9d0ca2034a48e369487d",
+      "pcap": "evidence/CVE-2026-159630.pcap",
+      "pcap_sha256": "fbc91b1a2520de08d7f4d9d8952fb5a6441e453dbf9cad5a490678a2f92e7d90",
+      "pcap_packets": 2409
+    }
+  ]
+}

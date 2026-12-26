@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "JetBrains Hub",
+  "version": "2026.2.52586",
+  "image": {
+    "tag": "jetbrains-hub:2026.2.52586",
+    "digest": "sha256:be71306ca6518871a0dcd571c97dc24676db67954fbed2011bf2a81d491c7b69",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1441736916,
+      "after_bytes": 977206384,
+      "methods": [
+        "flatten-export-import-single-layer",
+        "drop-jdk-jmods",
+        "drop-jdk-man-and-include"
+      ],
+      "verified_digest": "sha256:be71306ca6518871a0dcd571c97dc24676db67954fbed2011bf2a81d491c7b69"
+    },
+    "tar_sha256": "fa454f4670ba20b198e1ad490ae0a630d1da7632f378468aa597d7ad786edb49",
+    "tar_bytes": 984746496
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159714",
+      "verdict": "PASS",
+      "evidence": "Hub Google Admins mapped to Google group name 'Administrators' (idpGroupName='Administrators', idpGroupId=null); two distinct Workspace groups share display name 'Administrators' (gid-1001 legit admins, gid-1002 attacker-created with attacker as member); after the Google sync attacker was added to 'Google Admins' (groups=['Registered Users', 'Google Admins']) and user creation flipped 403 -> 200, bystander (Engineering only) stayed 403 and out of the group",
+      "title": "CVE-2026-159714 —— JetBrains Hub 2026.2.52586 Google Workspace 组同步按名称而非 ID 匹配导致权限提升",
+      "verified_on": "sha256:be71306ca6518871a0dcd571c97dc24676db67954fbed2011bf2a81d491c7b69",
+      "verified_at": "2026-12-26T02:43:05Z",
+      "nonce": "RV-8b8f11c97e8d3ee909ef21bc",
+      "poc": "poc/cve-2026-159714.py",
+      "report": "REPORT-CVE-2026-159714.md",
+      "pcap": "evidence/CVE-2026-159714.pcap",
+      "pcap_sha256": "24d83ad5b22ff048f3c94cf5a4f9f8ce24f50d15410dc82f514e8faaf0f36a8b",
+      "pcap_packets": 249
+    }
+  ]
+}

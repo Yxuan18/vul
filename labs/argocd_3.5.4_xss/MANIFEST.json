@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Argo CD",
+  "version": "3.5.4",
+  "image": {
+    "tag": "argocd:3.5.4_xss",
+    "digest": "sha256:4c7990cac9fc179d8854f4c151b9a33bb22addb01280dfc64d68a3d62d6b5e33",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 599357802,
+      "after_bytes": 450368600,
+      "methods": [
+        "multi-stage-strip-argocd-helm-binaries",
+        "slim-base-debian-bookworm-slim",
+        "drop-unused-argocd-suite-controllers-dex-notifications-kustomize-git-lfs",
+        "apt-no-install-recommends-cleanup",
+        "minimal-in-memory-k8s-api-helper",
+        "local-busybox-helm-repo-and-redis-cache"
+      ],
+      "verified_digest": "sha256:4c7990cac9fc179d8854f4c151b9a33bb22addb01280dfc64d68a3d62d6b5e33"
+    },
+    "tar_sha256": "dafde59d90fc2c23e3237eeb57216b9dcef42e785715018dc83b13a54e6ac683",
+    "tar_bytes": 455788032
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-159537",
+      "verdict": "PASS",
+      "evidence": "Argo CD v3.5.4 stored XSS (CVE-2026-159537): Chart.yaml home=javascript:(()=>{const n=(((window.opener||window).location.... returned verbatim by RevisionChartDetails; UI rendered <a title='javascript:...' href=null> and clicking it executed the javascript: URL via window.open, issuing authenticated GET /api/v1/applications/xss-app (HTTP 200, X-Repro-Nonce=RV-9358be58df62d1e4d593d8cc) from the victim's browser session; controls: unauth API 401, benign https chart link produced no script/API beacon",
+      "verified_on": "sha256:4c7990cac9fc179d8854f4c151b9a33bb22addb01280dfc64d68a3d62d6b5e33",
+      "verified_at": "2026-12-25T20:47:34Z",
+      "nonce": "RV-9358be58df62d1e4d593d8cc",
+      "poc": "poc/cve-2026-159537.py",
+      "pcap": "evidence/CVE-2026-159537.pcap",
+      "pcap_sha256": "5b0033f4c78480f0c62c1db920d744b09ddd7a290ea8d31ebae9e141c318fbe8",
+      "pcap_packets": 742,
+      "title": "Argo CD web UI stored XSS via unvalidated Helm Chart.yaml home URL (javascript: link executed by window.open) in application details",
+      "report": "REPORT-CVE-2026-159537.md"
+    }
+  ]
+}

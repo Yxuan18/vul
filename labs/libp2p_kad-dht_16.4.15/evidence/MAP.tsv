@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-159630.pcap	fbc91b1a2520de08d7f4d9d8952fb5a6441e453dbf9cad5a490678a2f92e7d90	2409	any	tcp port 39301 or tcp port 39302 or tcp port 39303 or tcp port 39304	2026-12-26T06:11:42Z	2026-12-26T06:12:08Z	rv-CVE-2026-159630-1798265502-3691721	RV-926a38a5b88faca58d3c714d
