@@ -36,6 +36,20 @@
       "pcap_packets": 358,
       "title": "rConfig Core 8.3.8 Log Viewer 缺授权：任意已认证标准用户读取 access.log 中的 REST API token 并创建/删除管理员账号",
       "report": "REPORT-CVE-2026-159437.md"
+    },
+    {
+      "id": "CVE-2026-159435",
+      "title": "rConfig Core 8.3.8 ResetPasswordController 认证绕过：未审批 SSO 账号经密码重置直接建立已认证会话",
+      "verdict": "PASS",
+      "evidence": "rConfig Core 8.3.8: an unapproved SSO account (is_socialite=1, is_socialite_approved=0, role User) requested a password reset, POST /password/reset returned 302 /dashboard and the resulting session read GET /api/user/profile 200 (email=sso-cf398e24@lab.test, is_socialite=1, is_socialite_approved=0) although POST /login with the same credentials is refused by LoginController and the reversible ResetPasswordController is_socialite_approved patch blocks the same flow; 18/18 checks",
+      "pcap": "evidence/CVE-2026-159435.pcap",
+      "pcap_sha256": "7329a795296e52b356589ea234898ee2542480d6cd5c4db6d1ba3dec39f38000",
+      "pcap_packets": 238,
+      "poc": "poc/cve-2026-159435.py",
+      "verified_on": "sha256:6fdef326b097f8ab533118c20b81dc64d831045e42d2d28d08ffc7c02ef97164",
+      "verified_at": "2026-12-25T23:07:34Z",
+      "nonce": "RV-8556a4111fd589cc678a7a5a",
+      "report": "REPORT-CVE-2026-159435.md"
     }
   ]
 }
