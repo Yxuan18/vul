@@ -4,10 +4,21 @@
   "version": "1.7.8",
   "image": {
     "tag": "nfdump:1.7.8",
-    "digest": "sha256:2477c6371eb217ab6772f3b832c22cb06d73c0e2066e74b96fd30d8bafb1d104",
+    "digest": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
     "role": "repro",
-    "tar_sha256": "187f5cd9e4dc7e53f01d1f3918e48f161951829aa6c22d1e82cc2da2dfeb6c62",
-    "tar_bytes": 445377024
+    "tar_sha256": "fed2c4dcd5580dbecadc70433681c37a8ba1660288b5f9c9be042563b669208b",
+    "tar_bytes": 19711952,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 92323064,
+      "after_bytes": 92323064,
+      "methods": [
+        "no-image-slimming: reused r2 image digest e16bb9af verbatim (catalog slimmed=false)",
+        "external delivery tar xz-compressed to 19711952 bytes with image unchanged"
+      ],
+      "verified_digest": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "no_shrink_reason": "合并交付复用 r2 既有镜像（digest e16bb9af… 未重建、未裁剪），docker image inspect .Size=92323064 字节；仅外部交付 tar 经 xz 压缩到 19,711,952 字节，镜像内容与 digest 不变，故 before==after"
+    }
   },
   "cves": [
     {
@@ -17,11 +28,53 @@
       "evidence": "nfdump 1.7.8 nfcapd udp/19995: 34B IPFIX options-template (scope len 65535 + NBAR desc len 1 wrap uint16 offset/optionSize to 0) did not crash alone, then 21B data set -> integer div by zero, process died SIGFPE (exit 136, signal 8); same 2 datagrams on 1.7.9 udp/19996 logged 'option template field length exceeds uint16 range' and stayed alive; nonce-carrying valid IPFIX control flow processed by both before trigger",
       "poc": "poc/cve-2026-94552.py",
       "report": "REPORT-CVE-2026-94552.md",
-      "verified_on": "sha256:2477c6371eb217ab6772f3b832c22cb06d73c0e2066e74b96fd30d8bafb1d104",
-      "verified_at": "2026-12-22T22:32:26Z",
-      "nonce": "RV-58879f2c7c73e7d9cc923a7f",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-26T13:24:53Z",
+      "nonce": "RV-afb05f8d8e8f99a8bcd4fa2a",
       "pcap": "evidence/CVE-2026-94552.pcap",
-      "pcap_sha256": "0ff9030639997ca24c71eaf70843e73f370a811f8b2a695b71b88d6ab9b24bb7",
+      "pcap_sha256": "9426fb1a849b770474762fd922c8dca67d3a17aacedbda61fdd16eb7813e6a4c",
+      "pcap_packets": 9
+    },
+    {
+      "id": "CVE-2026-102691",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: NetFlow v9 NBAR options template id 258 (optionSize 5, elementSize 8) + 13090 records (65474B datagram): arrayRecordHeader.size (uint16) wraps at record 8191, attacker id bytes eeff overwrite header.elementSize -> 65518; NBAR array record in the spool file has header type=12 size=42922 numElements=13090 elementSize=65518 (hits=1); same datagrams on 1.7.9 udp/19996 logged 'nbar record count ... would overflow array header - truncating to ...' and stayed alive; nonce-carrying valid v9 control flow processed by both",
+      "title": "CVE-2026-102691 —— nfdump 1.7.8 nfcapd NBAR option data 数组记录头 uint16 size 回绕导致记录头被流量数据覆写（复现报告）",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-26T13:25:55Z",
+      "nonce": "RV-f029f6b073259a3e6d73f4da",
+      "poc": "poc/cve-2026-102691.py",
+      "report": "REPORT-CVE-2026-102691.md",
+      "pcap": "evidence/CVE-2026-102691.pcap",
+      "pcap_sha256": "c4dee3b0f09d8d2e337f0ecd68d77786d2f08b55e7414d86e9ce1e1a34d915d2",
+      "pcap_packets": 9
+    },
+    {
+      "id": "CVE-2026-102694",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: NetFlow v9 template id 258 with IPFIX-only field type 292 (subTemplateListType) + data flowset (subTemplateID 4369) -> SIGSEGV/NULL deref in GetSubTemplateSequencer (exit 139, signal 11, asan=False); the same 2 datagrams on 1.7.9 udp/19996 left the collector alive; nonce-carrying valid v9 control flow processed by both before trigger",
+      "title": "CVE-2026-102694 —— nfdump 1.7.8 nfcapd NetFlow v9 模板 IPFIX sub-template 字段触发 sequencer 空指针解引用 SIGSEGV（复现报告）",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-26T13:25:18Z",
+      "nonce": "RV-53090cdb8cc56cf48759486a",
+      "poc": "poc/cve-2026-102694.py",
+      "report": "REPORT-CVE-2026-102694.md",
+      "pcap": "evidence/CVE-2026-102694.pcap",
+      "pcap_sha256": "04d1ddf3b942a37e14c4948c7d5774b699199143098117e1938dda5c94af099a",
+      "pcap_packets": 9
+    },
+    {
+      "id": "CVE-2026-102733",
+      "verdict": "PASS",
+      "evidence": "nfdump 1.7.8 nfcapd udp/19995: NetFlow v9 options template id 257 (scope len 65532 + NBAR desc len 4 wraps uint16 offset so desc.offset=65532 while optionSize=3) followed by 24B option data -> heap OOB read past the 65535-byte UDP receive buffer (guardmalloc: guardmalloc: SIGSEGV at 0x7815f5b26014 - guard page of allocation user=0x7815f5b16000 base=0x7815f5b16000 size=65535: ac), collector died (name=vuln pid=10 port=19995 bin=/opt/nfdump-1.7.8/bin/nfcapd exit_code=139 signal=11 at=2026-12-26T13:25:34Z); same datagrams on 1.7.9 udp/19996 logged 'option template field length exceeds uint16 range' and stayed alive; nonce-carrying valid v9 control flow processed by both before trigger",
+      "title": "CVE-2026-102733 —— nfdump 1.7.8 nfcapd NetFlow v9 option 模板字段长度累加器 16 位回绕导致堆越界读 SIGSEGV（复现报告）",
+      "verified_on": "sha256:e16bb9af249052fe97524ecc3d7c84619d25e48245625f6e54130a65022b3b4b",
+      "verified_at": "2026-12-26T13:25:38Z",
+      "nonce": "RV-806401ae9c571b4216b7aba7",
+      "poc": "poc/cve-2026-102733.py",
+      "report": "REPORT-CVE-2026-102733.md",
+      "pcap": "evidence/CVE-2026-102733.pcap",
+      "pcap_sha256": "f513b8ae3e7cc7b98c02288563d7af56ae32b7124d306384c9b3ffa7125ea7d6",
       "pcap_packets": 9
     }
   ]

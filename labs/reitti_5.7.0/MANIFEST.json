@@ -4,39 +4,62 @@
   "version": "5.7.0",
   "image": {
     "tag": "reitti:5.7.0",
-    "digest": "sha256:9cf8315797fdbac90fb9a1ee2f52c31dcca363aaa17f78734a74bc6cc4aa6d27",
+    "digest": "sha256:a41bf7ffbf3bce011411d610505a8f69c771b16a8b10366c3488ae35158a29db",
     "role": "repro",
-    "tar_sha256": "646b69ee00270b4c6dfa3f8242a4200498b33d1f285fe351482d0c6ea098cbd5",
-    "tar_bytes": 2050210304
+    "tar_sha256": "22a7ef5dcf1fdfaf0f415a7ecbe07d3380e4b0bb77e070771df76636969d7a62",
+    "tar_bytes": 720441968,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2050210304,
+      "after_bytes": 2048143360,
+      "methods": [
+        "flatten-export-import"
+      ],
+      "verified_digest": "sha256:a41bf7ffbf3bce011411d610505a8f69c771b16a8b10366c3488ae35158a29db"
+    }
   },
   "cves": [
+    {
+      "id": "CVE-2026-150276",
+      "title": "CVE-2026-150276 —— Reitti 5.7.0 图片上传信任客户端扩展名导致同源存储型 XSS（复现报告）",
+      "verdict": "PASS",
+      "evidence": "Reitti 5.7.0: authenticated user bob uploaded filename poc-099e0b7a.html (Content-Type image/png) to upload-image -> HTTP 200, URL /api/v1/photos/reitti/memories/1/05885969-8bf6-425f-8d78-14f6f4690c51.html; photo served 200 text/html inline, no CSP, payload byte-identical; victim admin headless Chromium on that URL executed JS (title 'XSS-RV-690af2444524cb47099e0b7a-AUTHED-API-200', POST /login with session data+nonce); fixed 5.8.0 rejected same upload HTTP 400 (legit PNG still 200 image/png) (22/22 checks)",
+      "verified_on": "sha256:a41bf7ffbf3bce011411d610505a8f69c771b16a8b10366c3488ae35158a29db",
+      "poc": "poc/cve-2026-150276.py",
+      "report": "REPORT-CVE-2026-150276.md",
+      "verified_at": "2026-12-26T13:48:41Z",
+      "nonce": "RV-690af2444524cb47099e0b7a",
+      "pcap": "evidence/CVE-2026-150276.pcap",
+      "pcap_sha256": "5d0d1101cc587303d2ca72119e7f67f84c555667233225b9e16c8121b457e4d1",
+      "pcap_packets": 208
+    },
     {
       "id": "CVE-2026-150277",
       "verdict": "PASS",
       "evidence": "Reitti 5.7.0: ROLE_USER bob created shared=on style whose name broke out of <script> ('\"label\":\"</script><script>' in admin page); headless Chromium admin visit to /settings/map-styles executed the injected fetch POST /settings/users -> 200 and new ADMIN pwn_RV-ab6e1e5169baa7f6c4f35742 logged in on host; fixed 5.8.0: shared=on -> 403, no script, no admin created (20/20 checks)",
       "title": "CVE-2026-150277 —— Reitti 5.7.0 共享地图样式名存储型 XSS + shared 参数缺失授权（普通用户植入脚本，管理员会话执行）",
-      "verified_on": "sha256:9cf8315797fdbac90fb9a1ee2f52c31dcca363aaa17f78734a74bc6cc4aa6d27",
-      "verified_at": "2026-12-22T20:09:47Z",
+      "verified_on": "sha256:a41bf7ffbf3bce011411d610505a8f69c771b16a8b10366c3488ae35158a29db",
+      "verified_at": "2026-12-26T13:45:24Z",
       "nonce": "RV-ab6e1e5169baa7f6c4f35742",
       "poc": "poc/cve-2026-150277.py",
       "report": "REPORT-CVE-2026-150277.md",
       "pcap": "evidence/CVE-2026-150277.pcap",
-      "pcap_sha256": "1c4c6fad486f727a1e115d22e15dd2db23bf3b581e56774ef8d22a606e18f536",
-      "pcap_packets": 330
+      "pcap_sha256": "754e5764cefbb89325b4b36185dbb5589ed6def5dbb45b02995268c0328fc260",
+      "pcap_packets": 325
     },
     {
       "id": "CVE-2026-156675",
       "verdict": "PASS",
-      "evidence": "Reitti 5.7.0 BOLA: edit share link scoped to memory A read out-of-scope memory B block 2 (HTTP 200, secret-2cbeb1 in body) and B's PNG photo (200, bytes match); read-only link on A also read B's photo (200); other user bob read alice's photo (200) while /memories/4 pages were 404 and anon was 401; fixed 5.8.0 returned 404 for all reads (37/37)",
+      "evidence": "Reitti 5.7.0 BOLA: edit share link scoped to memory A read out-of-scope memory B block 1 (HTTP 200, secret-2cbeb1 in body) and B's PNG photo (200, bytes match); read-only link on A also read B's photo (200); other user bob read alice's photo (200) while /memories/2 pages were 404 and anon was 401; fixed 5.8.0 returned 404 for all reads (37/37)",
       "title": "CVE-2026-156675 —— Reitti 5.7.0 Memory 对象级授权缺失（BOLA）：magic-link 作用域绕过读取越权 memory 的块/照片 + 跨用户读取照片",
-      "verified_on": "sha256:9cf8315797fdbac90fb9a1ee2f52c31dcca363aaa17f78734a74bc6cc4aa6d27",
-      "verified_at": "2026-12-22T20:13:06Z",
+      "verified_on": "sha256:a41bf7ffbf3bce011411d610505a8f69c771b16a8b10366c3488ae35158a29db",
+      "verified_at": "2026-12-26T13:46:41Z",
       "nonce": "RV-bcb0f106b22f4ef5572cbeb1",
       "poc": "poc/cve-2026-156675.py",
       "report": "REPORT-CVE-2026-156675.md",
       "pcap": "evidence/CVE-2026-156675.pcap",
-      "pcap_sha256": "42391aada88f9b6b74f5e845b9e8a5f6ce7f172d15a630f527cc5fbce17806d3",
-      "pcap_packets": 430,
+      "pcap_sha256": "1e5aa27808e77492ae3dc9869abc8f11d91b6e20ef8d2e950b8fff92d074b50c",
+      "pcap_packets": 462,
       "discovered_from": "CVE-2026-150277"
     }
   ]

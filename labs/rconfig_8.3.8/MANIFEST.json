@@ -3,40 +3,77 @@
   "software": "rConfig Core",
   "version": "8.3.8",
   "image": {
-    "tag": "rconfig:8.3.8",
-    "digest": "sha256:c1b3b9285d80e16129bf33bacac98a792c90d15ed77992c8e449c9f62d32a953",
+    "tag": "rconfig:8.3.8_merged",
+    "digest": "sha256:dba009da4e49bf60fa484a4c86a987697c7c7b2c6d3f951034ed59f83ac6eb45",
     "role": "repro",
-    "tar_sha256": "1a79ab73ee91770a244e4b1d27532074faa4d6b66abc66a16a702a9e7d3176e2",
-    "tar_bytes": 2002084864
+    "tar_sha256": "284e6ff414ef08ba6748db034a2795a1315e8a2c8fd4bd8bc0d8642d5cd244b4",
+    "tar_bytes": 1934641664,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2002084864,
+      "after_bytes": 1880725413,
+      "methods": [
+        "flatten-export-import (base image lineage: pre-slim tar 2002084864 -> flattened image inspect 1880681607 bytes; recorded in prior slim log); merge-r2-lab-harness (added r2 entrypoint.sh access.log redirect + rconfig.env SANCTUM_STATEFUL_DOMAINS + /opt/rconfig-lab/cve159437 reversible control; +43806 bytes); kept-chromium-node-and-lab-idp (required by CVE-2026-158271/158270)"
+      ],
+      "verified_digest": "sha256:dba009da4e49bf60fa484a4c86a987697c7c7b2c6d3f951034ed59f83ac6eb45"
+    }
   },
   "cves": [
     {
       "id": "CVE-2026-158271",
       "verdict": "PASS",
-      "evidence": "rConfig Core 8.3.8 sign-in pages compile server text as Vue templates: stored banner (PATCH /api/settings/banner/1) and unauthenticated /password/reset/<token> both executed injected JS in headless Chromium on /login and /password/reset (data-xss=RV-61544b5070cfb11218f73f1a, script read the page's meta csrf-token and fetched /api/auth/providers?xss=RV-61544b5070cfb11218f73f1a, same-origin fetch seen in the PCAP); default-banner control and upstream 8.3.10-template control executed nothing (17/17 checks)",
-      "verified_on": "sha256:c1b3b9285d80e16129bf33bacac98a792c90d15ed77992c8e449c9f62d32a953",
-      "verified_at": "2026-12-23T17:10:24Z",
+      "evidence": "rConfig Core 8.3.8 sign-in pages compile server text as Vue templates: stored banner (PATCH /api/settings/banner/1) and unauthenticated /password/reset/<token> both executed injected JS in headless Chromium on /login and /password/reset (data-xss=RV-61544b5070cfb11218f73f1a, script read the page's meta csrf-token and fetched /api/auth/providers?xss=RV-61544b5070cfb11218f73f1a, same-origin fetch observed by the in-container victim browser harness; host-side PCAP carries the PoC's API traffic with the nonce); default-banner control and upstream 8.3.10-template control executed nothing (17/17 checks)",
       "nonce": "RV-61544b5070cfb11218f73f1a",
       "poc": "poc/cve-2026-158271.py",
-      "pcap": "evidence/CVE-2026-158271.pcap",
-      "pcap_sha256": "7b278bcfdea125320a9dc83f5bf0124cce651a09c9238620825f1fd6c76205f3",
-      "pcap_packets": 2030,
+      "report": "REPORT-CVE-2026-158271.md",
       "title": "rConfig Core 8.3.8 sign-in page Vue template injection XSS (login banner / password reset token)",
-      "report": "REPORT-CVE-2026-158271.md"
+      "verified_on": "sha256:dba009da4e49bf60fa484a4c86a987697c7c7b2c6d3f951034ed59f83ac6eb45",
+      "verified_at": "2026-12-26T13:56:03Z",
+      "pcap": "evidence/CVE-2026-158271.pcap",
+      "pcap_sha256": "34a354e670ec1b13bb42fbef7e2d00be9f9d4a51dc4ac92d5e35bc8873214c26",
+      "pcap_packets": 142
     },
     {
       "id": "CVE-2026-158270",
       "verdict": "PASS",
       "evidence": "rConfig Core 8.3.8 SocialiteController::redirect() fetched SAML2 IdP metadata from https://127.0.0.1:8443 with TLS verification disabled: the host's self-signed cert for idp.attacker.test is rejected by a verifying curl (exit 60) yet GET /auth/redirect/saml2 answered HTTP 302 Location=https://idp.attacker.test/sso (SAMLRequest for the attacker IdP, metadata download logged by the lab IdP); upstream 8.3.9 controller control: HTTP 500 and no metadata fetch (9/9 checks)",
-      "verified_on": "sha256:c1b3b9285d80e16129bf33bacac98a792c90d15ed77992c8e449c9f62d32a953",
-      "verified_at": "2026-12-23T17:09:25Z",
       "nonce": "RV-71e6311e41bf632641f97459",
       "poc": "poc/cve-2026-158270.py",
-      "pcap": "evidence/CVE-2026-158270.pcap",
-      "pcap_sha256": "05abf3b1d6b9503871efb87029896952650ad00ced5d21143506508179ad9b59",
-      "pcap_packets": 36,
+      "report": "REPORT-CVE-2026-158270.md",
       "title": "rConfig Core 8.3.8 SocialiteController::redirect() downloads SAML2 IdP metadata with TLS verification disabled",
-      "report": "REPORT-CVE-2026-158270.md"
+      "verified_on": "sha256:dba009da4e49bf60fa484a4c86a987697c7c7b2c6d3f951034ed59f83ac6eb45",
+      "verified_at": "2026-12-26T13:54:01Z",
+      "pcap": "evidence/CVE-2026-158270.pcap",
+      "pcap_sha256": "ee6ca06fa9622adb52fdc6f0743b9af6652528a9ba8e396478170420c4c771da",
+      "pcap_packets": 49
+    },
+    {
+      "id": "CVE-2026-159437",
+      "verdict": "PASS",
+      "evidence": "rConfig Core 8.3.8: standard user (role User, std-c4e8dc10@lab.test) read the REST API token (6c438201...c510) from storage/logs/access.log through the Log Viewer API (GET /log-viewer/api/files + /log-viewer/api/logs 200, no role check in AppServiceProvider::logViewerAuthCheck) and replayed it as ?apitoken= on /api/v1/users to create and then delete an Admin account (evil-c4e8dc10@lab.test, role Admin, logged in and passed admin-only /api/users) while its own session was refused (403/401) and the Admin-only Log Viewer control flipped 200->403; 22/22 checks",
+      "nonce": "RV-a4394783fdad33ff4779e357",
+      "poc": "poc/cve-2026-159437.py",
+      "report": "REPORT-CVE-2026-159437.md",
+      "title": "rConfig Core 8.3.8 Log Viewer 缺授权：任意已认证标准用户读取 access.log 中的 REST API token 并创建/删除管理员账号",
+      "verified_on": "sha256:dba009da4e49bf60fa484a4c86a987697c7c7b2c6d3f951034ed59f83ac6eb45",
+      "verified_at": "2026-12-26T13:54:28Z",
+      "pcap": "evidence/CVE-2026-159437.pcap",
+      "pcap_sha256": "220e674e5a2be212dee388777f86eb51b5d41510eff724d68fc307e09ab141f7",
+      "pcap_packets": 367
+    },
+    {
+      "id": "CVE-2026-159435",
+      "verdict": "PASS",
+      "evidence": "rConfig Core 8.3.8: an unapproved SSO account (is_socialite=1, is_socialite_approved=0, role User) requested a password reset, POST /password/reset returned 302 /dashboard and the resulting session read GET /api/user/profile 200 (email=sso-9b00ba61@lab.test, is_socialite=1, is_socialite_approved=0) although POST /login with the same credentials is refused by LoginController and the reversible ResetPasswordController is_socialite_approved patch blocks the same flow; 18/18 checks",
+      "nonce": "RV-8556a4111fd589cc678a7a5a",
+      "poc": "poc/cve-2026-159435.py",
+      "report": "REPORT-CVE-2026-159435.md",
+      "title": "rConfig Core 8.3.8 ResetPasswordController 认证绕过：未审批 SSO 账号经密码重置直接建立已认证会话",
+      "verified_on": "sha256:dba009da4e49bf60fa484a4c86a987697c7c7b2c6d3f951034ed59f83ac6eb45",
+      "verified_at": "2026-12-26T13:55:03Z",
+      "pcap": "evidence/CVE-2026-159435.pcap",
+      "pcap_sha256": "c1f8e72d9adb6f6c0ce3335121bbf93b0acaded0e68883e11286971a8fc0c979",
+      "pcap_packets": 239
     }
   ]
 }

@@ -3,26 +3,52 @@
   "software": "xwiki-platform",
   "version": "18.4.0",
   "image": {
-    "tag": "xwiki:18.4.0",
-    "digest": "sha256:bea34086a97d378824985ad5fcb1728259d073a7ff7b7f246dbeaa587d1fb75b",
+    "tag": "xwiki:18.4.0-r2",
+    "digest": "sha256:b9e4adc1ac412eadbbd8acec20de4a06909216ab785df6df62deb0b34496bc8c",
     "role": "repro",
-    "tar_sha256": "5c70a02f5782c50c98caa24cf1e302c18e793662978858bf29c2c83ef4e1bf14",
-    "tar_bytes": 1725819904
+    "tar_sha256": "28fd4d2280909beedbf60e316cd5b6e13da753fada30c959a1930d4174a5b512",
+    "tar_bytes": 634831388,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2329252864,
+      "after_bytes": 1942794240,
+      "methods": [
+        "docker-export-rootfs-flatten-to-single-layer (348b2877 -> b9e4adc1)",
+        ".slimwork/oci_build.py OCI+docker-archive rebuild of same rootfs",
+        "external delivery tar xz-compressed to 634831388 bytes"
+      ],
+      "verified_digest": "sha256:b9e4adc1ac412eadbbd8acec20de4a06909216ab785df6df62deb0b34496bc8c"
+    }
   },
   "cves": [
     {
       "id": "CVE-2026-155750",
       "title": "XWiki Platform 18.4.0 存储型 XSS：普通用户可手写 Live Data macro 的 HTML 并把 data-config-content-trusted 置为 true，绕过 HTML 净化器让 Live Data 以可信 HTML 渲染不可信内容",
       "verdict": "PASS",
-      "evidence": "regular user XSSAttacker (no script right) saved XSSProof.LiveData; anonymous GET /bin/view/XSSProof/LiveData returns HTTP 200 with attacker <div class=\"liveData loading\" id=\"demo\" data-config-content-trusted=\"true\"> and the injected <img onerror=...> payload (nonce RV-201fcad06d677be23394f3e7) inside data-config; served liveData.js reads the flag from the element attribute; control: <script> stripped by sanitizer, legit macro uses old div attribute form",
-      "verified_on": "sha256:bea34086a97d378824985ad5fcb1728259d073a7ff7b7f246dbeaa587d1fb75b",
+      "evidence": "regular user XSSAttacker (no script right) saved XSSProof.LiveData; anonymous GET /bin/view/XSSProof/LiveData returns HTTP 200 with attacker <div class=\"liveData loading\" id=\"demo\" data-config-content-trusted=\"true\"> and the injected <img onerror=...> payload (nonce RV-7b88b20a5e50f6b334175245) inside data-config; served liveData.js reads the flag from the element attribute; control: <script> stripped by sanitizer, legit macro uses old div attribute form",
+      "verified_on": "sha256:b9e4adc1ac412eadbbd8acec20de4a06909216ab785df6df62deb0b34496bc8c",
       "poc": "poc/cve-2026-155750.py",
       "report": "REPORT-CVE-2026-155750.md",
-      "verified_at": "2026-12-23T19:45:36Z",
-      "nonce": "RV-201fcad06d677be23394f3e7",
+      "verified_at": "2026-12-26T13:28:45Z",
+      "nonce": "RV-7b88b20a5e50f6b334175245",
       "pcap": "evidence/CVE-2026-155750.pcap",
-      "pcap_sha256": "266e3f7e26bb491750745eabb4edbb92678b89f30d0f554e79a589b82b770e28",
-      "pcap_packets": 217
+      "pcap_sha256": "17c67f546ded76e677964a54dd668645284e8eb105327344b690eeae31e1e2eb",
+      "pcap_packets": 286
+    },
+    {
+      "id": "CVE-2026-154997",
+      "verdict": "PASS",
+      "evidence": "regular user EngineAttacker (no script right) created UIX org.xwiki.captcha.jcaptcha.engine on EngineProof.JCaptchaEngineUIX via REST (scope=user); GET /bin/view/XWiki/Captcha/JCaptcha/Administration (HTTP 200) executed the injected {{groovy}} payload server-side: rendered page contains RCE-PWNED-RV-519afbc89f0a4f845ca8c495 with shell command output (uid=..gid=..) and callback CB=CB-OK-/cb-RV-519afbc89f0a4f845ca8c495, OOB listener got ['/cb-RV-519afbc89f0a4f845ca8c495']; baseline before UIX had no marker",
+      "title": "CVE-2026-154997：XWiki Platform JCaptcha 管理页 engine UI 扩展注入导致服务端代码执行（RCE）",
+      "verified_on": "sha256:b9e4adc1ac412eadbbd8acec20de4a06909216ab785df6df62deb0b34496bc8c",
+      "verified_at": "2026-12-26T13:28:59Z",
+      "nonce": "RV-519afbc89f0a4f845ca8c495",
+      "poc": "poc/cve-2026-154997.py",
+      "report": "REPORT-CVE-2026-154997.md",
+      "pcap": "evidence/CVE-2026-154997.pcap",
+      "pcap_sha256": "5831d468eb0d5d3eb66a7b73e50bacce9fff4d96741494570b411d7559af6936",
+      "pcap_packets": 315,
+      "discovered_from": "CVE-2026-155750"
     }
   ]
 }

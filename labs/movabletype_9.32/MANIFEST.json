@@ -6,23 +6,48 @@
     "tag": "movabletype:9.3.2",
     "digest": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
     "role": "repro",
-    "tar_sha256": "96d7d7c5a48e1ca55ea79db28adb1b4b088b8aee910d2b26873cf744a5b0ff52",
-    "tar_bytes": 471626752
+    "tar_sha256": "4afe236af64e87442430658f43ee9ce43550340cacc6ee73fbc4a022a828d379",
+    "tar_bytes": 71118524,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 451977208,
+      "after_bytes": 451977208,
+      "methods": [
+        "image-reused-untouched-from-original-tar"
+      ],
+      "verified_digest": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
+      "no_shrink_reason": "本轮仅做同产品同版本 rN 交付合并与重新验证：镜像直接来自既有外部 tar（movabletype_9.32.tar），digest sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f 与原交付一致；未重建/未拍平/未删除任何层，前后 docker image inspect .Size 均为 451977208 字节"
+    }
   },
   "cves": [
     {
       "id": "CVE-2026-139968",
-      "title": "Movable Type <= 9.3.2 unauthenticated remote Perl code execution in the listing framework (__legacy list filter registry poisoning)",
+      "title": "CVE-2026-139968 —— Movable Type 9.3.2 列表框架未认证远程 Perl 代码执行（复现报告）",
       "verdict": "PASS",
       "evidence": "MT 9.3.2 匿名 GET /mt-data-api.cgi/v2/sites/1/assets?items=__legacy 触发注册表投毒+handler_to_coderef eval，注入 Perl 执行 id 并写出 /rce-RV-8a8a8ee689746a80869aec03.txt（HTTP 200，body 含 uid= 与 nonce RV-8a8a8ee689746a80869aec03）",
       "poc": "poc/cve-2026-139968.py",
       "report": "REPORT-CVE-2026-139968.md",
       "verified_on": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
-      "verified_at": "2026-12-23T19:25:46Z",
+      "verified_at": "2026-12-26T13:29:40Z",
       "nonce": "RV-8a8a8ee689746a80869aec03",
       "pcap": "evidence/CVE-2026-139968.pcap",
-      "pcap_sha256": "da22f2d8b1a74125f2561c79af3337f9026df2b49ee6306bb2532f718db974ce",
+      "pcap_sha256": "f1e395c9d035fc9f1803560a71d32e6066f5f9bee4c57a604b0b6825dc170aa1",
       "pcap_packets": 44
+    },
+    {
+      "id": "CVE-2026-144980",
+      "discovered_from": "CVE-2026-139968",
+      "title": "CVE-2026-144980 —— Movable Type ≤ 9.3.2 未认证 Data API 用户列表隐藏字段 oracle（CWE-203）",
+      "verdict": "PASS",
+      "evidence": "匿名 GET /mt-data-api.cgi/v2/users?items=[{type:content,option:contains,string:...}] 成为隐藏字段 oracle：邮箱全串 totalResults=1、前缀 'admin@example' totalResults=1、不存在串 totalResults=0，而响应体始终不含 email 字段（totalResults=1）→ 未认证即可逐字符还原管理员隐藏邮箱（CWE-203 可观测差异）",
+      "poc": "poc/cve-2026-144980.py",
+      "report": "REPORT-CVE-2026-144980.md",
+      "verified_on": "sha256:cb1dccbc913c157fda43ea81f0b16fdb1493bc9fbc17bd59ae0f726d0ca4205f",
+      "verified_at": "2026-12-26T13:29:55Z",
+      "nonce": "RV-a8a6703808fb7dcb4b3a10c0",
+      "pcap": "evidence/CVE-2026-144980.pcap",
+      "pcap_sha256": "e33280b7ee800fe78b3152446d5c008e88eeca7c19a7537c2429213bd3146c46",
+      "pcap_packets": 48
     }
   ]
 }
