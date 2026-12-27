@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "software": "Ryot",
+  "version": "10.7.0",
+  "image": {
+    "tag": "ryot:10.7.0-night020",
+    "digest": "sha256:578a01cbed56f8f10eb05080a5e29676926a2d9b380527192d963bcfc9944ffa",
+    "role": "repro",
+    "tar_sha256": "c3454b67e98e3f3415fd7a6bd7558e0266e6765375a2d687f561c391d0823b84",
+    "tar_bytes": 649548288,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 685009933,
+      "after_bytes": 602580702,
+      "methods": [
+        "multi-stage-rebuild-on-debian-bookworm-slim",
+        "drop-build-only-node-modules",
+        "drop-npm-yarn-corepack",
+        "drop-libllvm-libz3-jit",
+        "drop-perl-interpreter",
+        "rm-docs-man-locale-i18n",
+        "apt-no-install-recommends",
+        "same-run-cleanup",
+        "explicit-symlink-instead-of-chown-copy"
+      ],
+      "verified_digest": "sha256:578a01cbed56f8f10eb05080a5e29676926a2d9b380527192d963bcfc9944ffa"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160231",
+      "verdict": "PASS",
+      "evidence": "public-profile shared session (processAccessLink username -> userDetails.accessLinkId=acl_Z4QPbjFJ7ZY5) read owner radarrApiKey via userIntegrations (RADARR-SECRET-RV82804c156d) and notification descriptions via userNotificationPlatforms (2 platforms) and all link ids via userAccessLinks (2 links); generateAuthToken minted a direct owner session (accessLinkId=null) that revoked the public link; controls: anon/bogus token -> NO_USER_ID, read-only link cannot mint",
+      "title": "CVE-2026-160231 —— Ryot 10.7.0 公共 profile/共享链接会话被当作 owner 会话（复现报告）",
+      "verified_on": "sha256:578a01cbed56f8f10eb05080a5e29676926a2d9b380527192d963bcfc9944ffa",
+      "verified_at": "2026-12-26T23:12:36Z",
+      "nonce": "RV-82804c156db06053df5df190",
+      "poc": "poc/cve-2026-160231.py",
+      "report": "REPORT-CVE-2026-160231.md",
+      "pcap": "evidence/CVE-2026-160231.pcap",
+      "pcap_sha256": "b2c186c8cd988c40a158d8f0b43a4a1e7b67c005aa8ce68d0ebdd764743028f1",
+      "pcap_packets": 259
+    }
+  ]
+}

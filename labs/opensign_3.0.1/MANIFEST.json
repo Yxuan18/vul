@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "software": "OpenSign",
+  "version": "3.0.1",
+  "image": {
+    "tag": "opensign:3.0.1-night006",
+    "digest": "sha256:37153d33893cd77e167bb9e76ac838a459bb419d16afe5020db0890295707c13",
+    "role": "repro",
+    "tar_sha256": "7f0380dda8c161422494ec21bde0d9c2d391df00243b2b592358dd99dda97af2",
+    "tar_bytes": 921692672,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1464558198,
+      "after_bytes": 878892542,
+      "methods": [
+        "carrier-base-ubuntu22.04-with-only-mongod-and-ldd-libs",
+        "drop-mongos-mongosh-db-tools",
+        "multi-stage-build",
+        "node-globals-only-npm"
+      ],
+      "verified_digest": "sha256:37153d33893cd77e167bb9e76ac838a459bb419d16afe5020db0890295707c13"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160093",
+      "verdict": "PASS",
+      "evidence": "unauthenticated REST POST /classes/defaultdata_Otp created OTP 4286 for victim.admin@opensign-lab.local (objectId=bkKjVDAaDZ); AuthLoginAsMail returned sessionToken (prefix r:4e640eb790) that authenticated /users/me as victim (contracts_Admin profile via getUserDetails) and read ACL-protected doc 'Admin Confidential: Q4 M&A contract' that anonymous requests cannot see",
+      "title": "CVE-2026-160093 —— OpenSign 3.0.1 defaultdata_Otp 缺授权：未认证写登录 OTP 换取任意账号会话（复现报告）",
+      "verified_on": "sha256:37153d33893cd77e167bb9e76ac838a459bb419d16afe5020db0890295707c13",
+      "verified_at": "2026-12-26T18:37:44Z",
+      "nonce": "RV-d3033e49d5a4c68444ffdd4a",
+      "poc": "poc/cve-2026-160093.py",
+      "report": "REPORT-CVE-2026-160093.md",
+      "pcap": "evidence/CVE-2026-160093.pcap",
+      "pcap_sha256": "90f8bc2ef1092252d846ce51ad4ca41e31e3dcf6c8f59eec162e04015896cbaa",
+      "pcap_packets": 112
+    },
+    {
+      "id": "CVE-2026-157033",
+      "verdict": "PASS",
+      "evidence": "unauthenticated addadmin created contracts_Admin attacker=SvdQZNE67A (sessionToken works on /users/me) and returned target2's loginAs sessionToken; token read ACL doc 'Target Two Confidential: board memo' that anon could not see",
+      "title": "CVE-2026-157033 —— OpenSign 3.0.1 addadmin 云函数缺失认证：未认证创建 contracts_Admin 并以 master-key loginAs 返回已有用户会话（复现报告）",
+      "verified_on": "sha256:37153d33893cd77e167bb9e76ac838a459bb419d16afe5020db0890295707c13",
+      "verified_at": "2026-12-26T18:41:46Z",
+      "nonce": "RV-229f25cd365ac17511706147",
+      "poc": "poc/cve-2026-157033.py",
+      "report": "REPORT-CVE-2026-157033.md",
+      "pcap": "evidence/CVE-2026-157033.pcap",
+      "pcap_sha256": "7ff0636aeddc4b97bcd287d8950aba907d0ebe383126ab3e3399b507d3d471c6",
+      "pcap_packets": 110,
+      "discovered_from": "CVE-2026-160093"
+    },
+    {
+      "id": "CVE-2026-157032",
+      "verdict": "PASS",
+      "evidence": "OTP 7918 brute-forced via AuthLoginAsMail in 6953 attempts (9.26s, 8 keep-alive conns); sessionToken authenticated as victim.admin@opensign-lab.local (contracts_Admin) and read ACL-protected doc 'Admin Confidential: Q4 M&A contract' anonymous cannot see",
+      "title": "CVE-2026-157032 —— OpenSign 3.0.1 AuthLoginAsMail 4 位 OTP 无尝试限制可暴力枚举（账号接管，含管理员）（复现报告）",
+      "verified_on": "sha256:37153d33893cd77e167bb9e76ac838a459bb419d16afe5020db0890295707c13",
+      "verified_at": "2026-12-26T18:43:31Z",
+      "nonce": "RV-0eb0a840b6fd7353fcc4adc0",
+      "poc": "poc/cve-2026-157032.py",
+      "report": "REPORT-CVE-2026-157032.md",
+      "pcap": "evidence/CVE-2026-157032.pcap",
+      "pcap_sha256": "9d77590fa9e724e4c749c28bd451393d971d3161e98c3688f783ad0682f6f0d0",
+      "pcap_packets": 27977,
+      "discovered_from": "CVE-2026-160093"
+    },
+    {
+      "id": "CVE-2026-82534",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /app/functions/declinedoc declined pending document Eh0LCwn2Vh (IsDeclined=true, DeclineReason='unauthorized decline (CVE-2026-82534)', DeclineBy=lgQJRKa87A); anonymous REST PUT was denied and the document was not declined before",
+      "title": "CVE-2026-82534 —— OpenSign 3.0.1 declinedoc 云函数缺失授权：未认证取消待签文档并任意归属拒绝人（复现报告）",
+      "verified_on": "sha256:37153d33893cd77e167bb9e76ac838a459bb419d16afe5020db0890295707c13",
+      "verified_at": "2026-12-26T18:45:46Z",
+      "nonce": "RV-4c1c7ad54a21ab5913aed74e",
+      "poc": "poc/cve-2026-82534.py",
+      "report": "REPORT-CVE-2026-82534.md",
+      "pcap": "evidence/CVE-2026-82534.pcap",
+      "pcap_sha256": "311a509ea0b33999a15595f68cca8fd3fbc70363b2f3b0a27ec733d7352562fa",
+      "pcap_packets": 66,
+      "discovered_from": "CVE-2026-160093"
+    }
+  ]
+}

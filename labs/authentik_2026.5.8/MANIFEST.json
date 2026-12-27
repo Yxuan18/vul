@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "authentik",
+  "version": "2026.5.8",
+  "image": {
+    "tag": "authentik:2026.5.8",
+    "digest": "sha256:d76b74e1cd40c5bec2e389229de97f40928cbe3fb86dd5204e0c59f521c94e8d",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1598844651,
+      "after_bytes": 1012095635,
+      "methods": [
+        "flatten-single-layer",
+        "drop-geoip-databases",
+        "drop-web-frontend-dist",
+        "drop-rust-worker-binary",
+        "drop-msgraph-sdk",
+        "drop-tests-docs-apt-caches"
+      ],
+      "verified_digest": "sha256:d76b74e1cd40c5bec2e389229de97f40928cbe3fb86dd5204e0c59f521c94e8d"
+    },
+    "tar_sha256": "1d9268f7be161574bc72f76a288b80fb3e8c392b0250e58f7bf002e62710b6e8",
+    "tar_bytes": 1038830080
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160086",
+      "verdict": "PASS",
+      "evidence": "anonymous GET /outpost.goauthentik.io/..%2fprivate.txt -> 200 with protected content 'AK-REPRO-SECRET-DOC-2026-5-8'; anonymous PUT via traversal -> 201 and readback matches 'written by anonymous attacker (nonce=RV-'; control GET/PUT on the normal path -> 302 signin (nonce=RV-f89c6c95b231e48e57349e47)",
+      "title": "CVE-2026-160086 —— authentik 2026.5.8 proxy outpost nginx forward-auth 路径穿越认证绕过（复现报告）",
+      "verified_on": "sha256:d76b74e1cd40c5bec2e389229de97f40928cbe3fb86dd5204e0c59f521c94e8d",
+      "poc": "poc/cve-2026-160086.py",
+      "report": "REPORT-CVE-2026-160086.md",
+      "verified_at": "2026-12-26T16:49:25Z",
+      "nonce": "RV-f89c6c95b231e48e57349e47",
+      "pcap": "evidence/CVE-2026-160086.pcap",
+      "pcap_sha256": "447b63656802e6a0e9a6846cba2db6fd2c80f66fa21dc9183f34ef726e395cc0",
+      "pcap_packets": 94
+    },
+    {
+      "id": "CVE-2026-160087",
+      "verdict": "PASS",
+      "evidence": "client_credentials JWT from federated source key for preferred_username=victim-rv-7a10b4b41cd899218f7fbf0c -> HTTP 200 access_token; userinfo preferred_username=victim-rv-7a10b4b41cd899218f7fbf0c sub==victim_uid; victim account flipped internal->service_account (path goauthentik.io/sources/repro-fed-idp, generated=True, name/email overwritten by attacker claims); controls: corrupted-signature JWT -> 400 invalid_grant, new username -> normal generated service account, victim stays internal (nonce=RV-7a10b4b41cd899218f7fbf0c)",
+      "verified_on": "sha256:d76b74e1cd40c5bec2e389229de97f40928cbe3fb86dd5204e0c59f521c94e8d",
+      "verified_at": "2026-12-26T16:51:38Z",
+      "nonce": "RV-7a10b4b41cd899218f7fbf0c",
+      "poc": "poc/cve-2026-160087.py",
+      "pcap": "evidence/CVE-2026-160087.pcap",
+      "pcap_sha256": "ee1312a6e245c1f4a1e7bc731af5a57822c17bbb0c5e065a78e9989f1ba98198",
+      "pcap_packets": 108,
+      "title": "CVE-2026-160087 —— authentik 2026.5.8 OAuth2 联邦 JWT 仅按用户名匹配导致认证绕过",
+      "discovered_from": "CVE-2026-160086",
+      "report": "REPORT-CVE-2026-160087.md"
+    }
+  ]
+}

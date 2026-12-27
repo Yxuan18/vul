@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "software": "ThinkCMF",
+  "version": "8.0.1",
+  "image": {
+    "tag": "thinkcmf:8.0.1-night008",
+    "digest": "sha256:0c853211a6fdd2d7dd7877a789bead775b3a3a2282fc27208d76fb5c6a40d3c2",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 917616211,
+      "after_bytes": 324872610,
+      "methods": [
+        "multi-stage-build",
+        "debian-trixie-slim-runtime-base",
+        "php-runtime-only-copy-with-ldd-libs",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-docs-man-locale",
+        "copy-chown-no-extra-layer",
+        "trim-mariadb-data-dir"
+      ],
+      "verified_digest": "sha256:0c853211a6fdd2d7dd7877a789bead775b3a3a2282fc27208d76fb5c6a40d3c2"
+    },
+    "tar_sha256": "e6b3b89b2aa5a4952b89ca7105262452e60895da284eb729cf0665e4d12c8045",
+    "tar_bytes": 332684800
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160076",
+      "verdict": "PASS",
+      "evidence": "ThinkCMF 8.0.1 安装流程 step4→setDbConfig 将 dbprefix 注入 data/config/database.php，GET / 触发 shell_exec('id') 并经 /rce_probe_RV-bb94d0a2f06271796933ff77_5b1205.txt 回读 uid=33(www-data) gid=33(www-data); 对照（dbprefix=cmf_）探针保持 404、注入前 404",
+      "title": "CVE-2026-160076 —— ThinkCMF 8.0.1（cmf-install 8.0.2）安装向导 dbprefix 代码注入致 RCE（复现报告）",
+      "verified_on": "sha256:0c853211a6fdd2d7dd7877a789bead775b3a3a2282fc27208d76fb5c6a40d3c2",
+      "poc": "poc/cve-2026-160076.py",
+      "report": "REPORT-CVE-2026-160076.md",
+      "verified_at": "2026-12-26T19:13:19Z",
+      "nonce": "RV-bb94d0a2f06271796933ff77",
+      "pcap": "evidence/CVE-2026-160076.pcap",
+      "pcap_sha256": "fb27ea86498bc17ee41137f5f36b4c3147ff21338dd2731593bfea98c7f7a8d2",
+      "pcap_packets": 296
+    },
+    {
+      "id": "CVE-2026-111352",
+      "verdict": "PASS",
+      "evidence": "ThinkCMF 8.0.1 cmf-api 受限管理员(uid=3, user_type=1, 角色2权限=0)通过 Auth::check fail-open 调用 GET /api/admin/users 成功并读到 admin@example.com，再 PUT /api/admin/roles/2/authorize 把角色2授权 0->156 条；对照：无 token/普通用户均 10001 登录已失效、触发前角色2权限=0",
+      "verified_on": "sha256:0c853211a6fdd2d7dd7877a789bead775b3a3a2282fc27208d76fb5c6a40d3c2",
+      "poc": "poc/cve-2026-111352.py",
+      "pcap": "evidence/CVE-2026-111352.pcap",
+      "pcap_sha256": "49b84ed05297a2ab1865082f0e27bd81314af867b25f864b38f08b7ba230025b",
+      "pcap_packets": 1394,
+      "verified_at": "2026-12-26T19:21:00Z",
+      "nonce": "RV-dd348aee422c610a0928ca87",
+      "title": "CVE-2026-111352 —— ThinkCMF 8.0.1 cmf-api 后台 REST API 权限校验 fail-open（受限管理员提权/信息泄露）",
+      "report": "REPORT-CVE-2026-111352.md",
+      "discovered_from": "CVE-2026-160076"
+    },
+    {
+      "id": "CVE-2026-160075",
+      "verdict": "PASS",
+      "evidence": "ThinkCMF 8.0.1 普通用户(uid=7, user_type=2) 经 POST /api/user/profile/userInfo 提交 {\"__TABLE__.user_type\":\"1\"} 绕过 field() 白名单把自身 user_type 2->1，随后同一 token GET /api/admin/users 由 10001 登录已失效变为 success；对照：裸 user_type 字段被拒(user_type 仍 2)、白名单字段 user_nickname 可改",
+      "verified_on": "sha256:0c853211a6fdd2d7dd7877a789bead775b3a3a2282fc27208d76fb5c6a40d3c2",
+      "poc": "poc/cve-2026-160075.py",
+      "verified_at": "2026-12-26T19:22:05Z",
+      "nonce": "RV-c819f72e245d87408e92ecc5",
+      "pcap": "evidence/CVE-2026-160075.pcap",
+      "pcap_sha256": "35150123ec91a9915a7750aad9d058d135a669aa8734db1a7098b84b3840b769",
+      "pcap_packets": 264,
+      "title": "CVE-2026-160075 —— ThinkCMF 8.0.1 cmf-api userInfo `__TABLE__.user_type` 越权（普通用户改自身 user_type 提权）",
+      "report": "REPORT-CVE-2026-160075.md",
+      "discovered_from": "CVE-2026-160076"
+    },
+    {
+      "id": "CVE-2026-102771",
+      "verdict": "PASS",
+      "evidence": "ThinkCMF 8.0.1 管理员 token 经 PUT /api/admin/mail/template 写入 {:file_put_contents(...shell_exec('id'))} 模板，POST /api/user/verification_code/send 触发 View::display 渲染并执行，/rce_probe_RV-08ba72e40e37e3b1dafb3631_49fa5e.txt 回读 uid=33(www-data) gid=33(www-data); 对照良性模板探针仍 404、无 token 被拒 10001",
+      "verified_on": "sha256:0c853211a6fdd2d7dd7877a789bead775b3a3a2282fc27208d76fb5c6a40d3c2",
+      "poc": "poc/cve-2026-102771.py",
+      "verified_at": "2026-12-26T19:22:49Z",
+      "nonce": "RV-08ba72e40e37e3b1dafb3631",
+      "pcap": "evidence/CVE-2026-102771.pcap",
+      "pcap_sha256": "4806b71680ce9fb07e8e1b6f15e357fbecbf5e18088f9b4e4d086fd078c93cce",
+      "pcap_packets": 30,
+      "title": "CVE-2026-102771 —— ThinkCMF 8.0.1 cmf-api 邮件模板注入（MailController::templatePut → View::display SSTI → RCE）",
+      "report": "REPORT-CVE-2026-102771.md",
+      "discovered_from": "CVE-2026-160076"
+    }
+  ]
+}

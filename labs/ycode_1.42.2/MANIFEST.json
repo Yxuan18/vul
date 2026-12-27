@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Ycode",
+  "version": "1.42.2",
+  "image": {
+    "tag": "ycode:1.42.2-night021",
+    "digest": "sha256:0720793236ac5fb5a71503f2c641fc208a23b814a3213478f69d2f05d13f0b00",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1486296248,
+      "after_bytes": 898913928,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "node-runtime-binary-only-copy",
+        "npm-prune-omit-dev",
+        "drop-npm-cache-and-next-cache",
+        "apt-no-install-recommends"
+      ],
+      "verified_digest": "sha256:0720793236ac5fb5a71503f2c641fc208a23b814a3213478f69d2f05d13f0b00"
+    },
+    "tar_sha256": "526839585f8ed2284d40480550c4a14fe3c091f18a4457cb8d224ce08a0290fe",
+    "tar_bytes": 936503808
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160235",
+      "verdict": "PASS",
+      "evidence": "Ycode 1.42.2 direct-connection config: verifyApiAuth fail-open; unauthenticated GET /ycode/api/collections/fields leaked CVE-2026-160235-SEEDED-PROTECTED-FIELD, POST /ycode/api/project/export returned full gzip project dump, POST /ycode/api/project/import overwrote site DB with marker CVE-2026-160235-PWNED-BY-UNAUTH-RV-408039e790f00; control instance (SUPABASE_URL set, same image+DB) returned 401 for all three",
+      "verified_on": "sha256:0720793236ac5fb5a71503f2c641fc208a23b814a3213478f69d2f05d13f0b00",
+      "verified_at": "2026-12-26T23:13:11Z",
+      "nonce": "RV-408039e790f00a7d28f32c30",
+      "poc": "poc/cve-2026-160235.py",
+      "pcap": "evidence/CVE-2026-160235.pcap",
+      "pcap_sha256": "d9b41d4a05ac9143053baa539f750ecbd4b2880c233b8f68605cf640ffd49c7e",
+      "title": "CVE-2026-160235 —— Ycode 1.42.2 verifyApiAuth 直连配置 fail-open：未认证调用受保护 API 并覆盖站点（复现报告）",
+      "report": "REPORT-CVE-2026-160235.md",
+      "pcap_packets": 90
+    }
+  ]
+}

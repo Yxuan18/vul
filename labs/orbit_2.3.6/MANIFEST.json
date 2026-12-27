@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Schmitech ORBIT",
+  "version": "2.3.6",
+  "image": {
+    "tag": "orbit:2.3.6-night026",
+    "digest": "sha256:dfd168f0834c1b7fd3e83f5521ec41abe9672003c28d554c22822e8eb4fa3e82",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1171545181,
+      "after_bytes": 911452728,
+      "methods": [
+        "multi-stage-build",
+        "builder-installs-deps",
+        "runtime-copies-site-packages",
+        "drop-pip-wheel-ensurepip",
+        "drop-pycache-pyc",
+        "drop-setuptools-vendor"
+      ],
+      "verified_digest": "sha256:dfd168f0834c1b7fd3e83f5521ec41abe9672003c28d554c22822e8eb4fa3e82"
+    },
+    "tar_sha256": "11380683fc7ea3cc0feeb781da14e1f7ea24a338fc9974d41a4efe52aaef0e99",
+    "tar_bytes": 941701632
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160230",
+      "verdict": "PASS",
+      "evidence": "operator imported adapter (database=/orbit/data/orbit.db, config.table subquery) -> chat -> log leaked admin session token 5b7e476f... -> /auth/me admin, /auth/users 200, operator roles set to admin; controls: GET /auth/users 403, PUT own roles 403, import with ${HOME} 403",
+      "title": "CVE-2026-160230 —— Schmitech ORBIT 2.3.6 未校验 adapter database/config.table 致 QASSQLRetriever SQL 注入与管理员会话窃取（复现报告）",
+      "verified_on": "sha256:dfd168f0834c1b7fd3e83f5521ec41abe9672003c28d554c22822e8eb4fa3e82",
+      "verified_at": "2026-12-27T00:05:16Z",
+      "nonce": "RV-6c7a9089dc6c39105acd08fd",
+      "poc": "poc/cve-2026-160230.py",
+      "report": "REPORT-CVE-2026-160230.md",
+      "pcap": "evidence/CVE-2026-160230.pcap",
+      "pcap_sha256": "c533dce9f9f5fe4c283808c5e0d66abfc48a11e97ef7c8820d1c68d7abbaa932",
+      "pcap_packets": 128
+    }
+  ]
+}

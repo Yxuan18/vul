@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "pgx",
+  "version": "5.13.0",
+  "image": {
+    "tag": "pgx:5.13.0-night025",
+    "digest": "sha256:e4853c16174bb8562c9f5012ff2a24f11655e4ca3fbf8cef3af1e51e921f65bc",
+    "role": "repro",
+    "tar_sha256": "c102bbdc9581bc0884dc4dd39ed2a20164f1f2546ea3495bde71977286d2597a",
+    "tar_bytes": 28825600,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 33263674,
+      "after_bytes": 28804278,
+      "methods": [
+        "scratch-base",
+        "multi-stage-host-compile",
+        "drop-go-source-and-module-metadata",
+        "busybox-to-scratch"
+      ],
+      "verified_digest": "sha256:e4853c16174bb8562c9f5012ff2a24f11655e4ca3fbf8cef3af1e51e921f65bc"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160082",
+      "verdict": "PASS",
+      "evidence": "pgx v5.13.0 sslmode=verify-ca 无 rootcert: 接受 SAN=attacker.example.com 的公信CA证书并连接成功，MITM 假服务器窃取到明文口令 'S3cr3tPgPassw0rd!'；对照 verify-full 与修复版 v5.14.0 均在主机名校验处拦截(未泄露口令)",
+      "verified_on": "sha256:e4853c16174bb8562c9f5012ff2a24f11655e4ca3fbf8cef3af1e51e921f65bc",
+      "verified_at": "2026-12-26T23:42:59Z",
+      "nonce": "RV-3b5b08db9956e0f6e2c567b9",
+      "poc": "poc/cve-2026-160082.py",
+      "pcap": "evidence/CVE-2026-160082.pcap",
+      "pcap_sha256": "2aaa67f1ac16033d7bfc589ed224afdcd7747aaadbc4c10e0ab429d72b669387",
+      "pcap_packets": 30,
+      "title": "jackc pgx 5.13.0 sslmode=verify-ca 无根证书时 configTLS 主机名校验缺失 (CWE-297)",
+      "report": "REPORT-CVE-2026-160082.md"
+    }
+  ]
+}

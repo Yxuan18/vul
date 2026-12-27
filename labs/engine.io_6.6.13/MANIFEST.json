@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "engine.io",
+  "version": "6.6.13",
+  "image": {
+    "tag": "engine.io:6.6.13-night024",
+    "digest": "sha256:a3847672a6170303519eba96dcd32c700b267ae29420ba60c0db38548a16a5da",
+    "role": "repro",
+    "tar_sha256": "27fd23208f4e88dfa4fc4ee8e133a052585fe0dc0e0a3d97bde73a0c7178acba",
+    "tar_bytes": 130841088,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 246190497,
+      "after_bytes": 130701829,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "node-runtime-binary-only-copy",
+        "prune-node-modules-types-maps-docs",
+        "drop-npm-cli-and-cache",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:a3847672a6170303519eba96dcd32c700b267ae29420ba60c0db38548a16a5da"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160211",
+      "title": "Engine.IO 6.6.13 Server.handleUpgrade 异步校验缺 error listener，upgrade 后连接 RST 触发未捕获 ECONNRESET 致 Node 崩溃",
+      "verdict": "PASS",
+      "evidence": "Engine.IO 6.6.13 handleUpgrade() async allowRequest window: WebSocket upgrade RST -> uncaught 'error' event (ECONNRESET) crashes Node process; /healthz down + no HTTP answer on fresh TCP; controls: 101+RST alive, non-eio RST alive, FIN alive, pid 1 alive through all controls then died; nonce=RV-e86e5245d5bba261991faef1",
+      "verified_on": "sha256:a3847672a6170303519eba96dcd32c700b267ae29420ba60c0db38548a16a5da",
+      "verified_at": "2026-12-26T23:33:45Z",
+      "nonce": "RV-e86e5245d5bba261991faef1",
+      "poc": "poc/cve-2026-160211.py",
+      "pcap": "evidence/CVE-2026-160211.pcap",
+      "pcap_sha256": "62944a1e7913977ee6a66ef81a933e696a8e87afd0edc90ba6920909bf3d7efd",
+      "pcap_packets": 140,
+      "report": "REPORT-CVE-2026-160211.md"
+    }
+  ]
+}

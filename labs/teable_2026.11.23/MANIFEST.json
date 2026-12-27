@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Teable",
+  "version": "release.2026-11-23T07-19-00Z.1727",
+  "image": {
+    "tag": "teable:2026.11.23-night003",
+    "digest": "sha256:35968b188351ef6d807fe86b826940eab6adc147a2a3057a58f675f8609bec02",
+    "role": "repro",
+    "tar_sha256": "ca1fa4489f550bbd5fccea0456ad4cdb003df0d4e9668dc05253e7f2914c5d52",
+    "tar_bytes": 2414554624,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2319559716,
+      "after_bytes": 2278939952,
+      "methods": [
+        "apt-no-install-recommends",
+        "rm-docs-man-locale",
+        "rm-apt-lists",
+        "rm-default-pg-cluster",
+        "drop-build-caches"
+      ],
+      "verified_digest": "sha256:35968b188351ef6d807fe86b826940eab6adc147a2a3057a58f675f8609bec02"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160088",
+      "title": "Teable AppleStrategy.readProfile trusts unsigned user.email -> unauthenticated account takeover (admin included)",
+      "verdict": "PASS",
+      "evidence": "unauthenticated Apple callback with an email-less id_token and unsigned user.email=admin@teable.local returned a session for the victim admin (/api/auth/user/me email=admin@teable.local isAdmin=true, admin API 200); controls: unauth 401, bogus state 403, id_token email wins",
+      "poc": "poc/cve-2026-160088.py",
+      "report": "REPORT-CVE-2026-160088.md",
+      "verified_on": "sha256:35968b188351ef6d807fe86b826940eab6adc147a2a3057a58f675f8609bec02",
+      "verified_at": "2026-12-26T17:46:03Z",
+      "nonce": "RV-52f9086400f284f9ab7f6345",
+      "pcap": "evidence/CVE-2026-160088.pcap",
+      "pcap_sha256": "bce6f7fedcdb1b38ae1c824858f0408ba3c018824d8fa9e2b6afa501b8ff9a78",
+      "pcap_packets": 106
+    }
+  ]
+}

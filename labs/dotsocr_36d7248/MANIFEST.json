@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "software": "dots.ocr",
+  "version": "36d7248",
+  "image": {
+    "tag": "dotsocr:36d7248_night004",
+    "digest": "sha256:c7027eedc26d8fa6a442f3b1be987b2978b346b854db017db25c51f820bf3ae1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1112052216,
+      "after_bytes": 555887839,
+      "methods": [
+        "slim-base",
+        "dockerignore",
+        "no-cache-pip-install",
+        "drop-pip-and-ensurepip",
+        "drop-__pycache__",
+        "drop-unused-heavy-deps(pymupdf-layout/onnxruntime/networkx/hf_xet)",
+        "drop-pandas-tests",
+        "drop-repo-assets",
+        "non-root-runtime"
+      ],
+      "verified_digest": "sha256:c7027eedc26d8fa6a442f3b1be987b2978b346b854db017db25c51f820bf3ae1"
+    },
+    "tar_sha256": "4ce23017350a426add7d450a66b6a7ac83b7e6b47809a9d6e72b37b62b66cd29",
+    "tar_bytes": 569743872
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160205",
+      "title": "dots.ocr <= commit 36d7248 unauthenticated code injection in the Gradio advanced-script panel of demo/demo_gradio_batch.py (exec() sandbox escape -> RCE)",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST http://127.0.0.1:32823/gradio_api/call/run_user_script_stream -> exec() sandbox escape: import os blocked (ImportError: __import__ not found) but __subclasses__ -> os._wrap_close.__init__.__globals__['sys'].modules['os'].popen() returned 'uid=1000(demo) gid=1000(demo)' and container hostname 5bc940c309b9 (nonce RV-40570b97c80cb904d4d269cd echoed by the shell)",
+      "poc": "poc/cve-2026-160205.py",
+      "report": "REPORT-CVE-2026-160205.md",
+      "verified_on": "sha256:c7027eedc26d8fa6a442f3b1be987b2978b346b854db017db25c51f820bf3ae1",
+      "verified_at": "2026-12-26T17:31:21Z",
+      "nonce": "RV-40570b97c80cb904d4d269cd",
+      "pcap": "evidence/CVE-2026-160205.pcap",
+      "pcap_sha256": "4398675b3efdf14da615f9a9c3829b1141d2b38589a49da2e98369e28499c9c2",
+      "pcap_packets": 116
+    }
+  ]
+}

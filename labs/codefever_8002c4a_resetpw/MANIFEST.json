@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "software": "PGYER CodeFever",
+  "version": "8002c4a",
+  "image": {
+    "tag": "codefever:2c86ec4-night005",
+    "digest": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+    "role": "repro",
+    "tar_sha256": "154862e6a95a9844a65bc1078b06bebd54f20439b6d5b7e92fef75f6f187825a",
+    "tar_bytes": 809103872,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 978973888,
+      "after_bytes": 798476628,
+      "methods": [
+        "slim-base(bookworm-slim)",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-locale",
+        "multi-stage-trim-avatar-fonts-and-doc-tests",
+        "drop-composer-cache-and-ibtmp1",
+        "shrink-mariadb-innodb-log-to-8m"
+      ],
+      "verified_digest": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160227",
+      "title": "CVE-2026-160227 —— PGYER CodeFever (commit 8002c4a) resetPassword() 弱 TOTP 重置码可暴力猜解导致账号接管（复现报告）",
+      "verdict": "PASS",
+      "evidence": "未认证攻击者仅凭邮箱 victim-50302ddaf6fcd80f@example.invalid 在 7257 次（12.7s）尝试 4 的倍数 6 位 TOTP 码后命中弱码 028992，取得 reset key 并重置密码，新密码登录后 /api/user/info 返回该受害者邮箱；对照 000001 被拒 code=8、旧密码登录失败、无会话访问被拒 403",
+      "poc": "poc/cve-2026-160227.py",
+      "report": "REPORT-CVE-2026-160227.md",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "verified_at": "2026-12-26T17:57:01Z",
+      "nonce": "RV-06c16bf749573850302ddaf6",
+      "pcap": "evidence/CVE-2026-160227.pcap",
+      "pcap_sha256": "65140e5203cc368baad0ebb09f41ed00d2dcadceb03c6dd267f29b2f69f5ab6c",
+      "pcap_packets": 29226
+    },
+    {
+      "id": "CVE-2026-159636",
+      "title": "CVE-2026-159636 —— PGYER CodeFever (commit 8002c4a) 仓库成员角色越权提升（候选扩展复现报告）",
+      "verdict": "PASS",
+      "evidence": "Maintainer(role 4) 账号 escdf7415c08923156f@example.invalid 通过 changeMemberRole(roleID=5) 自升为 Owner，随后 deleteRepository 成功删除仓库 5274fe87b061e04d8e6aefd145d9f1d1；对照为未提权前同一调用被拒 403/0x0106",
+      "poc": "poc/cve-2026-159636.py",
+      "report": "REPORT-CVE-2026-159636.md",
+      "discovered_from": "CVE-2026-160227",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "verified_at": "2026-12-26T17:59:45Z",
+      "nonce": "RV-d5f5995571cebddf7415c089",
+      "pcap": "evidence/CVE-2026-159636.pcap",
+      "pcap_sha256": "2ea3bbefa7b7c279237f361737aa52e8351515a0d99b502f0a0d4145f1e6f92e",
+      "pcap_packets": 152
+    },
+    {
+      "id": "CVE-2026-159634",
+      "title": "CVE-2026-159634 —— PGYER CodeFever (commit 8002c4a) 仓库 Webhook 跨仓库越权访问（候选扩展复现报告）",
+      "verdict": "PASS",
+      "evidence": "攻击者对仓库A无任何权限（列举 A 的 webhooks 被拒 403/0x0106），但用 repository=B + A 的 rwKey=2f7c478ff7fa932d806e33c77b67a5ce 调 getWebhook 读到 A 的 url/secret，并用 editWebhook 把 A 的 webhook 改写为 http://127.0.0.1:9/hijacked-webhook",
+      "poc": "poc/cve-2026-159634.py",
+      "report": "REPORT-CVE-2026-159634.md",
+      "discovered_from": "CVE-2026-160227",
+      "verified_on": "sha256:e7a2b90851749b2649be13e94ac2ef6dce07ae44622deaefc0d8852687638c34",
+      "verified_at": "2026-12-26T17:59:52Z",
+      "nonce": "RV-b61c8e7a915e8c7e0f3b5bfa",
+      "pcap": "evidence/CVE-2026-159634.pcap",
+      "pcap_sha256": "bbcf64676fcaae2716760ca6b0dccba9e7b693e3705a0bd2a5aea697c8b542c5",
+      "pcap_packets": 182
+    }
+  ]
+}

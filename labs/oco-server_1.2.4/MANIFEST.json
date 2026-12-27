@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "OCO-Server",
+  "version": "1.2.4",
+  "image": {
+    "tag": "oco-server:1.2.4-night015",
+    "digest": "sha256:9d1870eba65e8612a7b05f885b060854062c1ae0346ce6eb4109e04034a9dc57",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 593678553,
+      "after_bytes": 291204182,
+      "methods": [
+        "multi-stage-build",
+        "debian-trixie-slim-runtime-base",
+        "php-runtime-only-copy-with-ldd-libs",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-docs-man-locale",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:9d1870eba65e8612a7b05f885b060854062c1ae0346ce6eb4109e04034a9dc57"
+    },
+    "tar_sha256": "3a7c031ebd99647a36f3d30e2ac8e276642e642ccfa9cdc962aea942968f602d",
+    "tar_bytes": 297215488
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160090",
+      "verdict": "PASS",
+      "evidence": "ops_lead (group write only; direct job-container deploy of Production Servers/Packages rejected HTTP 400 'did not produced any jobs'; anonymous rule creation HTTP 401; staging positive control rule OK) POSTed /ajax-handler/deployment-rules.php edit_deployment_rule_id=-1 computer_group_id=1 package_group_id=1 -> HTTP 200 rule_id=1; victim agent prod-web-01 oco.agent.hello then returned software job with procedure containing 'OCO-CVE-2026-160090 ROOT-EXECUTION MARKER 7f3a9c2e'",
+      "verified_on": "sha256:9d1870eba65e8612a7b05f885b060854062c1ae0346ce6eb4109e04034a9dc57",
+      "poc": "poc/cve-2026-160090.py",
+      "title": "CVE-2026-160090 —— OCO-Server 1.2.4 部署规则授权缺失：仅校验组写权限，可向未授权主机下发以 root/SYSTEM 执行的软件包（复现报告）",
+      "report": "REPORT-CVE-2026-160090.md",
+      "verified_at": "2026-12-26T21:32:37Z",
+      "nonce": "RV-afbdd392ef77f57ffaaf1abe",
+      "pcap": "evidence/CVE-2026-160090.pcap",
+      "pcap_sha256": "23c87d7e36cb5b0901ab67e5b85a25f82bcd4ea905f651c8a6586154579b4930",
+      "pcap_packets": 106
+    }
+  ]
+}

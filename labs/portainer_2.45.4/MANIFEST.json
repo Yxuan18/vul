@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "software": "Portainer CE",
+  "version": "2.45.4",
+  "image": {
+    "tag": "portainer:2.45.4-night014",
+    "digest": "sha256:86f84c466aa4c1c82ce181a677cabab1f17fbc7483784e0d810f6fa0d4981621",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 381436908,
+      "after_bytes": 315688606,
+      "methods": [
+        "rebuild-on-alpine-base",
+        "drop-pip-setuptools-wheels",
+        "drop-python-stdlib-tests-idlelib-tkinter-lib2to3-pydoc",
+        "drop-pycache",
+        "apk-cache-cleanup"
+      ],
+      "verified_digest": "sha256:86f84c466aa4c1c82ce181a677cabab1f17fbc7483784e0d810f6fa0d4981621"
+    },
+    "tar_sha256": "4b34bfe1bec556cf3a8b56c72585639c09fab360ac305a9ef28b83ef762cf2dc",
+    "tar_bytes": 318260736
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160085",
+      "title": "Portainer CE 2.45.4 container recreate handler skips container resource control authorization, letting a non-admin environment user recreate a restricted container, read its Config.Env secrets, and drop the owner's resource control",
+      "verdict": "PASS",
+      "evidence": "Portainer 2.45.4 non-admin alice (env-access only, no RC for vault-db; proxy inspect=403) POSTed /api/docker/1/containers/a1b2c3d4a1b2/recreate -> HTTP 200 and received vault-db Config.Env secrets (POSTGRES_PASSWORD=MockProd-Db-Pass-7f3a9c2e) in the recreate response; container recreated as 6db22e042e29f9ab, owner bob's RC dropped (bob proxy inspect=403), original container replaced; anon recreate=401, alice proxy public inspect=200",
+      "poc": "poc/cve-2026-160085.py",
+      "report": "REPORT-CVE-2026-160085.md",
+      "verified_on": "sha256:86f84c466aa4c1c82ce181a677cabab1f17fbc7483784e0d810f6fa0d4981621",
+      "verified_at": "2026-12-26T21:09:40Z",
+      "nonce": "RV-0ec27b8e908671a665df835b",
+      "pcap": "evidence/CVE-2026-160085.pcap",
+      "pcap_sha256": "ca372632594670282d25c2288cf6e94e53cd85a89be7d4cb836ff9bb866ef22f",
+      "pcap_packets": 245
+    },
+    {
+      "id": "CVE-2026-154862",
+      "verdict": "PASS",
+      "evidence": "Portainer 2.45.4: standard user bob (denied vault-db via Docker proxy: inspect=403, list hides it; anon commit=401, owner alice inspect=200, alice/bob have env access via public web-frontend=200) called POST /api/endpoints/1/docker/commit?container=vault-db&repo=exfil-night014&tag=cve154862 -> HTTP 201 image sha256:088c6d810, then GET /api/endpoints/1/docker/images/exfil-night014:cve154862/json -> HTTP 200 with Config.Env secret POSTGRES_PASSWORD=MockProd-Db-Pass-7f3a9c2e, and /images/exfil-night014:cve154862/get -> HTTP 200 tar; GET /system/df as bob also listed vault-db unfiltered",
+      "verified_on": "sha256:86f84c466aa4c1c82ce181a677cabab1f17fbc7483784e0d810f6fa0d4981621",
+      "verified_at": "2026-12-26T21:11:24Z",
+      "nonce": "RV-3cda185befa02bb5876da030",
+      "poc": "poc/cve-2026-154862.py",
+      "pcap": "evidence/CVE-2026-154862.pcap",
+      "pcap_sha256": "6fac90bcea66604596936d4f124421bac4a6e4f9b752ca76b2842b87c703604a",
+      "pcap_packets": 240,
+      "title": "Portainer CE 2.45.4 Docker API proxy forwards /commit (and /system/df) without resource control checks, letting a standard user commit a restricted container into an image and read its Config.Env secrets",
+      "report": "REPORT-CVE-2026-154862.md",
+      "discovered_from": "CVE-2026-160085"
+    },
+    {
+      "id": "CVE-2026-142250",
+      "verdict": "PASS",
+      "evidence": "Portainer 2.45.4: standard user bob (denied restricted-svc: service inspect=403, service logs=403, /tasks list filtered to public task only, anon task inspect=401, owner alice task inspect=200) read restricted Swarm task night014restrictedtask0001 via GET /api/endpoints/1/docker/tasks/night014restrictedtask0001 -> HTTP 200 with ContainerSpec.Env SERVICE_DB_PASSWORD=MockSvc-Db-Pass-4c7f2e1a, and /tasks/night014restrictedtask0001/logs -> HTTP 200 leaking MockSvc-Db-Pass-4c7f2e1a",
+      "verified_on": "sha256:86f84c466aa4c1c82ce181a677cabab1f17fbc7483784e0d810f6fa0d4981621",
+      "verified_at": "2026-12-26T21:11:36Z",
+      "nonce": "RV-22d5754b5dbfdcaa61f61413",
+      "poc": "poc/cve-2026-142250.py",
+      "pcap": "evidence/CVE-2026-142250.pcap",
+      "pcap_sha256": "7ee251ef11a4ae96ba742e781c8f0a2d88ac4bdde8b97ac11b9ee869f95d1784",
+      "pcap_packets": 230,
+      "title": "Portainer CE 2.45.4 proxyTaskRequest forwards /tasks/{id} and /tasks/{id}/logs without service resource control checks, letting a standard user read a restricted Swarm task spec (env secrets) and logs",
+      "report": "REPORT-CVE-2026-142250.md",
+      "discovered_from": "CVE-2026-160085"
+    },
+    {
+      "id": "CVE-2026-142249",
+      "verdict": "PASS",
+      "evidence": "Portainer 2.45.4: standard user bob (vault-db hidden from list & inspect=403; anon events=401; owner alice inspect=200; public web-frontend=200) called GET /api/endpoints/1/docker/events -> HTTP 200 with 5 unfiltered daemon events including restricted container vault-db (a1b2c3d4a1b2c3d4..., image postgres:15, labels tier=restricted) and execID exec-night014-7f3a9c2e plus restricted-svc service event",
+      "verified_on": "sha256:86f84c466aa4c1c82ce181a677cabab1f17fbc7483784e0d810f6fa0d4981621",
+      "verified_at": "2026-12-26T21:11:45Z",
+      "nonce": "RV-f14b8d289725a21a7fae8bf4",
+      "poc": "poc/cve-2026-142249.py",
+      "pcap": "evidence/CVE-2026-142249.pcap",
+      "pcap_sha256": "74df689c5eaef841e86caa2d6b7dcf7c08f8f1edbec5e8f9487af0bba755cc80",
+      "pcap_packets": 210,
+      "title": "Portainer CE 2.45.4 Docker proxy forwards /events unfiltered, letting a standard user read the full daemon event stream including restricted containers belonging to other users",
+      "report": "REPORT-CVE-2026-142249.md",
+      "discovered_from": "CVE-2026-160085"
+    }
+  ]
+}

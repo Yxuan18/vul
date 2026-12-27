@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Cloud Commander",
+  "version": "19.23.1",
+  "image": {
+    "tag": "cloudcmd:19.23.1-night016",
+    "digest": "sha256:8734de88cfe9367932b4b704af1184f16b2113b0cf22db09e6f3ce222762aa93",
+    "role": "repro",
+    "tar_sha256": "72644d67384ba79ac5ba0d756f45032017caabff754ee272c557c94fdefa77c0",
+    "tar_bytes": 666779648,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 880648273,
+      "after_bytes": 617407649,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-npm-cache",
+        "apt-no-install-recommends",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:8734de88cfe9367932b4b704af1184f16b2113b0cf22db09e6f3ce222762aa93"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160117",
+      "title": "CVE-2026-160117 —— Cloud Commander 19.23.1 onPUT names 未过滤 ../：认证用户跨 root 目录移动文件（复现报告）",
+      "verdict": "PASS",
+      "evidence": "Cloud Commander 19.23.1 onPUT names ../ 穿越 (move 分支): 认证 PUT /api/v1/move from=/ to=/sub names=['../secret.txt'] 把 root 外 /srv/secret.txt 移入 root，GET /api/v1/fs/secret.txt 返回 OUTSIDE-ROOT-SECRET-CVE-2026-160117-9f2c1a; move from=/sub to=/ names=['../outside.txt'] 把 root 内文件移出并覆盖 /srv/outside.txt，读回内容 INSIDE-ROOT-OUTSIDE-TXT-INITIAL; 对照: 未认证 401、root 外文件正常 API 读不到、安全名 copy/move 正常",
+      "poc": "poc/cve-2026-160117.py",
+      "report": "REPORT-CVE-2026-160117.md",
+      "verified_on": "sha256:8734de88cfe9367932b4b704af1184f16b2113b0cf22db09e6f3ce222762aa93",
+      "verified_at": "2026-12-26T22:03:25Z",
+      "nonce": "RV-bc9fb3bbc2eca7df8eaab1bf",
+      "pcap": "evidence/CVE-2026-160117.pcap",
+      "pcap_sha256": "f966cb4fc0c2ed2219ef6136d386464b4002b35a6d6d8a0c04b023de7b93da53",
+      "pcap_packets": 173
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "kener",
+  "version": "4.3.1",
+  "image": {
+    "tag": "kener:4.3.1-night011",
+    "digest": "sha256:275ad2cd104e1c6993df7dd7d820de67b297b0b1b5467d4756a37eb071e253ed",
+    "role": "repro",
+    "tar_sha256": "d8a2d04f2d6f4a6ff387394ae84c0bb65c49fc75b6fc85d416329e8589e84f12",
+    "tar_bytes": 576047104,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1044692897,
+      "after_bytes": 545026776,
+      "methods": [
+        "multi-stage-build",
+        "slim-runtime-base",
+        "prune-dev-dependencies",
+        "minimal-runtime-assets",
+        "embedded-redis-binary",
+        "copy-chown-no-extra-layer"
+      ],
+      "verified_digest": "sha256:275ad2cd104e1c6993df7dd7d820de67b297b0b1b5467d4756a37eb071e253ed"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160206",
+      "verdict": "PASS",
+      "evidence": "Kener 4.3.1 CVE-2026-160206: editor role (users.write, non-owner) manualUpdate changed owner@kener.local password -> HTTP 200; login as owner with attacker password -> 302 kener-user session (is_owner=YES, admin) and owner-deactivation guard fired; editor self role [editor]->[admin] -> HTTP 200 and admin-only deleteApiKey went 403 -> 200 success; controls: unauth 401, member 403, owner role guard 500, old owner password 401 after takeover",
+      "title": "CVE-2026-160206 —— Kener 4.3.1 manualUpdate 授权缺陷：users.write 用户可改任意用户密码 / 角色（复现报告）",
+      "verified_on": "sha256:275ad2cd104e1c6993df7dd7d820de67b297b0b1b5467d4756a37eb071e253ed",
+      "verified_at": "2026-12-26T20:26:31Z",
+      "nonce": "RV-79dbd466f1302ed815f6252d",
+      "poc": "poc/cve-2026-160206.py",
+      "report": "REPORT-CVE-2026-160206.md",
+      "pcap": "evidence/CVE-2026-160206.pcap",
+      "pcap_sha256": "037afa087011d71aa729de75fc5cc8984466f6ec76a22822d5b7ba4a7523cc50",
+      "pcap_packets": 377
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Kotori",
+  "version": "0.29.1",
+  "image": {
+    "tag": "kotori:0.29.1_night002",
+    "digest": "sha256:775a8e3c3435969ba79526a7b061a1ef7b5553e489e2bbd1468425499e0829f0",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 247466349,
+      "after_bytes": 141994299,
+      "methods": [
+        "isolated-venv-install",
+        "pip-no-cache-dir",
+        "drop-pip-and-pycache",
+        "flat-rootfs-export-drop-base-extras",
+        "non-root-runtime"
+      ],
+      "verified_digest": "sha256:775a8e3c3435969ba79526a7b061a1ef7b5553e489e2bbd1468425499e0829f0"
+    },
+    "tar_sha256": "b5f5e310f612528d95f11761c3aa44e8da3a191de5b833047b9ef530572a5128",
+    "tar_bytes": 148870144
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160222",
+      "title": "Kotori 0.29.1 eval injection in get_timedelta() allows unauthenticated arbitrary Python execution via HTTP export data endpoint from/to query parameters",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /api/mqttkit-1/net1/gw1/node1/data.csv?from=<python> 触发 get_timedelta() eval：os.popen 读取 nonce 首字节(82) 后计算 time_begin=1982-01-02 03:04:05.000 并出现在 Target-Expression/404 响应体；对照 from=now-1h 正常解析、from=notadate 返回 400 未被执行",
+      "poc": "poc/cve-2026-160222.py",
+      "report": "REPORT-CVE-2026-160222.md",
+      "verified_on": "sha256:775a8e3c3435969ba79526a7b061a1ef7b5553e489e2bbd1468425499e0829f0",
+      "verified_at": "2026-12-26T16:11:01Z",
+      "nonce": "RV-f8ff4da9b4eadeadcda76dd2",
+      "pcap": "evidence/CVE-2026-160222.pcap",
+      "pcap_sha256": "d30fdbc413899f61e34f4a3a93f3a89494fde26d05eed4f4bdfb33f9347bcab9",
+      "pcap_packets": 30
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "software": "strongSwan",
+  "version": "6.1.0",
+  "image": {
+    "tag": "strongswan:6.1.0-night013",
+    "digest": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 495843753,
+      "after_bytes": 114105139,
+      "methods": [
+        "multi-stage-build",
+        "slim-bookworm-base",
+        "drop-build-toolchain-and-sources",
+        "no-install-recommends",
+        "apt-lists-cleanup"
+      ],
+      "verified_digest": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b"
+    },
+    "tar_sha256": "e4633d8037277790af773be9cdc871e544b8e9955864c1f1b686617b5ea3ca68",
+    "tar_bytes": 117487616
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-132820",
+      "verdict": "PASS",
+      "evidence": "strongSwan 6.1.0 libstrongswan maps extension OID 2.5.29.19.1 (DER 551d1301) to OID_BASIC_CONSTRAINTS (50), marks a cert with value SEQUENCE{BOOLEAN TRUE} as X509_CA and accepts the chain leaf->crafted-intermediate->trusted-root (charon_pubkey_auth_accept=true); cA=FALSE and leaf-only controls are rejected; strongSwan 6.2.0 control rejects the same chain (result 0)",
+      "title": "CVE-2026-132820 —— strongSwan 6.1.0 libstrongswan X.509 扩展 OID 前缀匹配致证书被误判为 CA（复现报告）",
+      "verified_on": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+      "poc": "poc/cve-2026-132820.py",
+      "report": "REPORT-CVE-2026-132820.md",
+      "verified_at": "2026-12-26T21:17:29Z",
+      "nonce": "RV-11bd7c37cbc51eeaf1c76eb5",
+      "pcap": "evidence/CVE-2026-132820.pcap",
+      "pcap_sha256": "062160f0f93aaf689cb7280fc5e7477b75fd6ab64b423eb16c6d75d798d5d633",
+      "pcap_packets": 98
+    },
+    {
+      "id": "CVE-2026-132818",
+      "verdict": "PASS",
+      "evidence": "strongSwan 6.1.0 gmp plugin parsed a certificate with a 16384-bit RSA modulus and 32768-bit exponent and blocked 4.58s in the self-signed verification m^e mod n of one unauthenticated request (normal 2048-bit cert: fast); strongSwan 6.2.0 gmp rejects the key immediately (HTTP 422)",
+      "title": "CVE-2026-132818 —— strongSwan 6.1.0 gmp 插件未限制超大 RSA 公钥参数，未认证证书解析触发 CPU 消耗（复现报告）",
+      "verified_on": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+      "verified_at": "2026-12-26T21:17:36Z",
+      "nonce": "RV-10684aec19b559ca074f13ee",
+      "poc": "poc/cve-2026-132818.py",
+      "report": "REPORT-CVE-2026-132818.md",
+      "pcap": "evidence/CVE-2026-132818.pcap",
+      "pcap_sha256": "949f91f17c32d00ce670f477b58f644a1fdb97c8b40a2ac3f1b81d35033638fc",
+      "pcap_packets": 70,
+      "discovered_from": "CVE-2026-132820"
+    },
+    {
+      "id": "CVE-2026-132821",
+      "verdict": "PASS",
+      "evidence": "unauthenticated IKEv1 INFORMATIONAL with UNITY_LOAD_BALANCE sent to a half-open 6.1.0 Main Mode SA crashed charon (vici unreachable, no further IKE responses); fixed 6.2.0 ignored the unprotected notify and stayed alive",
+      "verified_on": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+      "verified_at": "2026-12-26T21:18:41Z",
+      "nonce": "RV-0474748694921094868d67ec",
+      "poc": "poc/cve-2026-132821.py",
+      "pcap": "evidence/CVE-2026-132821.pcap",
+      "pcap_sha256": "2bc044c4bdfdd809a0a520ada73993168faf120ef84e2ed8cc994b5e0f27f151",
+      "pcap_packets": 10,
+      "title": "CVE-2026-132821 —— strongSwan 6.1.0 libcharon 未加密 IKEv1 INFORMATIONAL UNITY_LOAD_BALANCE 通知空指针崩溃（复现报告）",
+      "discovered_from": "CVE-2026-132820",
+      "report": "REPORT-CVE-2026-132821.md"
+    },
+    {
+      "id": "CVE-2026-132817",
+      "verdict": "PASS",
+      "evidence": "unauthenticated IKEv2 INFORMATIONAL with AUTH_LIFETIME notify on an unestablished 6.1.0 IKE_SA (after IKE_SA_INIT, no peer_cfg) crashed charon (vici unreachable, no further IKE responses); control benign notify did not crash 6.1.0; fixed 6.2.0 rejected the request and stayed alive",
+      "verified_on": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+      "verified_at": "2026-12-26T21:23:38Z",
+      "nonce": "RV-7d82b7c5996569617c12cf55",
+      "poc": "poc/cve-2026-132817.py",
+      "pcap": "evidence/CVE-2026-132817.pcap",
+      "pcap_sha256": "7429791e165ce1af58c0c9cbb6a2f5826109cf25141ca8f03ae8cdb4628926ad",
+      "pcap_packets": 18,
+      "title": "CVE-2026-132817 —— strongSwan 6.1.0 libcharon 未建立 IKEv2 IKE_SA 上处理 INFORMATIONAL 的 AUTH_LIFETIME 通知致空指针崩溃（未认证 DoS）",
+      "discovered_from": "CVE-2026-132820",
+      "report": "REPORT-CVE-2026-132817.md"
+    },
+    {
+      "id": "CVE-2026-132816",
+      "verdict": "PASS",
+      "evidence": "unauthenticated IKEv1 non-final fragments (fresh SPIs) made 6.1.0 create 8 leaked IKE_SAs that are not half-open and survive past half_open_timeout (unbounded accumulation from one IP); fixed 6.2.0 registered them as half-open and deleted them after 6s",
+      "verified_on": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+      "verified_at": "2026-12-26T21:26:01Z",
+      "nonce": "RV-14344de340e4bf52e0ac8665",
+      "poc": "poc/cve-2026-132816.py",
+      "pcap": "evidence/CVE-2026-132816.pcap",
+      "pcap_sha256": "2edb56cd685a1bacb3adeb83094af62b9d1ac04732b347af6f6f7cced196ba0b",
+      "pcap_packets": 12,
+      "title": "CVE-2026-132816 —— strongSwan 6.1.0 libcharon 未完整 IKEv1 分片初始报文创建永不超时的 IKE_SA（未认证内存耗尽 DoS）",
+      "discovered_from": "CVE-2026-132820",
+      "report": "REPORT-CVE-2026-132816.md"
+    },
+    {
+      "id": "CVE-2026-132819",
+      "verdict": "PASS",
+      "evidence": "crafted HA_IKE_UPDATE (v5) with a 260-byte HA_LOCAL_ID (8-bit len truncated to 4) injected a second HA_IKE_ID for the already checked-out 6.1.0 IKE_SA: HA dispatcher deadlocked in ike_sa_manager checkout, blocking vici list-sas and the half-open delete job (SA never deleted, worker thread stuck); benign HA message control did not deadlock",
+      "verified_on": "sha256:a1fa23ced6fa65c823fd9a588a9661827697a0cd4771f898c59da585e6a4777b",
+      "verified_at": "2026-12-26T21:33:21Z",
+      "nonce": "RV-9ba0fbf5846bd3f86b1d1268",
+      "poc": "poc/cve-2026-132819.py",
+      "pcap": "evidence/CVE-2026-132819.pcap",
+      "pcap_sha256": "343d3fd8b43517603a7cdf2191757aed0da8b42ae80aadef606414ffb2ef1119",
+      "pcap_packets": 10,
+      "title": "CVE-2026-132819 —— strongSwan 6.1.0 libcharon ha 插件 HA 同步消息身份长度 8 位截断导致属性注入与 IKE SA checkout 死锁",
+      "discovered_from": "CVE-2026-132820",
+      "report": "REPORT-CVE-2026-132819.md"
+    }
+  ]
+}
