@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "eventsource",
+  "version": "2.0.2",
+  "image": {
+    "tag": "eventsource:2.0.2-day051",
+    "digest": "sha256:e99cdb62bc49f96941835526cf38157b1d7e9c142f614b58ea7766199ab2d6a8",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 229523499,
+      "after_bytes": 131034107,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-cache",
+        "drop-docs-source-maps",
+        "drop-eventsource-tests"
+      ],
+      "verified_digest": "sha256:e99cdb62bc49f96941835526cf38157b1d7e9c142f614b58ea7766199ab2d6a8"
+    },
+    "tar_sha256": "b453ac50f670376968cf5a4a6295a90dc9a1e80809b552dd9df84b7c5744d5c4",
+    "tar_bytes": 131126784
+  },
+  "cves": [
+    {
+      "id": "CVE-2023-54430",
+      "title": "eventsource 1.0.0–2.0.2 在 eventSourceInitDict 省略 rejectUnauthorized 时禁用 TLS 证书校验，MITM 可窃取请求头凭据并注入伪造事件",
+      "verdict": "PASS",
+      "evidence": "eventsource 1.1.2/2.0.2 with init dict omitting rejectUnauthorized accepted attacker self-signed TLS cert, sent Authorization=Bearer ES-CRED-RV-e4ab668a400f3beda8607d87 and X-Repro-Nonce and emitted forged SSE event FORGED-SSE-RV-e4ab668a400f3beda8607d87-EVENT; 2.0.3 fixed + explicit rejectUnauthorized + no-dict + untrusted-CA controls all rejected with 0 attacker requests; trusted CA control OK; nonce=RV-e4ab668a400f3beda8607d87",
+      "verified_on": "sha256:e99cdb62bc49f96941835526cf38157b1d7e9c142f614b58ea7766199ab2d6a8",
+      "verified_at": "2026-12-27T04:59:15Z",
+      "nonce": "RV-e4ab668a400f3beda8607d87",
+      "poc": "poc/cve-2023-54430.py",
+      "pcap": "evidence/CVE-2023-54430.pcap",
+      "pcap_sha256": "eb1a81fb0b4d80e74534f00f65048cfcc170f5e163e8a707a06dcc2d2c54fcbc",
+      "pcap_packets": 131,
+      "report": "REPORT-CVE-2023-54430.md"
+    }
+  ]
+}

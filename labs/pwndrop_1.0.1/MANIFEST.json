@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "PwnDrop",
+  "version": "1.0.1",
+  "image": {
+    "tag": "pwndrop:1.0.1-day050",
+    "digest": "sha256:2f5e09332a5d0f50155a509229916f4b45e9b34962f4137a2c3c4ca1ebd5e7fe",
+    "role": "repro",
+    "tar_sha256": "43f6438244ddc6b703676bb8b1b6bff8df8c85f29e29569b9371376335963467",
+    "tar_bytes": 41403904,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 607154085,
+      "after_bytes": 40997696,
+      "methods": [
+        "multi-stage-build",
+        "drop-go-toolchain-and-source-tree",
+        "static-binary-only-copy",
+        "drop-apk-cache",
+        "non-root-alpine-runtime"
+      ],
+      "verified_digest": "sha256:2f5e09332a5d0f50155a509229916f4b45e9b34962f4137a2c3c4ca1ebd5e7fe"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160237",
+      "title": "CVE-2026-160237 —— PwnDrop 1.0.1 Translate: f / WebDAV UA 绕过 cookie 认证：未认证 PUT O_TRUNC 截断已托管文件（复现报告）",
+      "verdict": "PASS",
+      "evidence": "CVE-2026-160237 PwnDrop 1.0.1 unauth WebDAV PUT truncation: anon PUT /LlqioGSD/pwndrop-poc-A-RV-a9650088db74cf9f62bf1b6e-67051c.txt with Translate: f -> HTTP 405 (no cookies), follow-up anon GET 200 with 0 bytes (was 65); anon PUT /RBpUSZft/pwndrop-poc-B-RV-a9650088db74cf9f62bf1b6e-121870.txt with WebDAV UA -> HTTP 201, follow-up GET 200 with 0 bytes (was 65); controls: PUT without markers -> HTTP 404 and file kept 65 bytes, unrelated file C intact (66 bytes), unknown-URL WebDAV PUT -> HTTP 404",
+      "verified_on": "sha256:2f5e09332a5d0f50155a509229916f4b45e9b34962f4137a2c3c4ca1ebd5e7fe",
+      "poc": "poc/cve-2026-160237.py",
+      "verified_at": "2026-12-27T05:00:53Z",
+      "nonce": "RV-a9650088db74cf9f62bf1b6e",
+      "pcap": "evidence/CVE-2026-160237.pcap",
+      "pcap_sha256": "026300e9df29adab7c9badc8d902ab49a3c41bc94cb802b86161d5772cfe56c9",
+      "pcap_packets": 174,
+      "report": "REPORT-CVE-2026-160237.md"
+    }
+  ]
+}

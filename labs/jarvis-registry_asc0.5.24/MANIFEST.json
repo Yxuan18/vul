@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "Jarvis Registry",
+  "version": "asc0.5.24",
+  "image": {
+    "tag": "jarvis-registry:asc0.5.24-day034",
+    "digest": "sha256:a74969df6cde55f25884258da2f6dc26ca748b6c7b39f6c6eace2a21b2465c32",
+    "role": "repro",
+    "tar_sha256": "836510b9df47e1bd66210a8286333888b10dec0d4cc9d852655b98985d0b90f6",
+    "tar_bytes": 703759872,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1323023641,
+      "after_bytes": 680827534,
+      "methods": [
+        "multi-stage-build",
+        "uv-export-frozen-no-dev",
+        "apt-no-install-recommends",
+        "apt-lists-cleanup-same-layer",
+        "drop-unused-heavy-python-deps-awscli-matplotlib-fonttools-kiwisolver-pil-sqlalchemy-langchain-community-hf-xet-beartype-anthropic-zstandard-uvloop",
+        "drop-pycache-and-pip-cache",
+        "reuse-mongod-binary-from-mongo-image",
+        "no-build-tools-in-runtime"
+      ],
+      "verified_digest": "sha256:a74969df6cde55f25884258da2f6dc26ca748b6c7b39f6c6eace2a21b2465c32"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160207",
+      "verdict": "PASS",
+      "evidence": "Jarvis Registry asc0.5.24 http_json_proxy: a2a-proxy-ops caller with percent-encoded ../ reached AgentCore victim-runtime (AGENTCORE-OTHER-RUNTIME-SECRET-CVE-2026-160207-7d1c9a4e) via registry-minted federation JWT (aud=lab-agentcore-aud) and Foundry project-beta (FOUNDRY-OTHER-PROJECT-SECRET-CVE-2026-160207-7d1c9a4e); controls: no token 401, mcp-only scope 403, direct victim agents 403 ACL, normal/safe paths stay in alpha",
+      "title": "CVE-2026-160207 —— Jarvis Registry asc0.5.24 http_json_proxy() 未归一化 http_json_path 路径穿越（复现报告）",
+      "verified_on": "sha256:a74969df6cde55f25884258da2f6dc26ca748b6c7b39f6c6eace2a21b2465c32",
+      "verified_at": "2026-12-27T03:19:44Z",
+      "nonce": "RV-2315fa86487b52dc652d0c48",
+      "poc": "poc/cve-2026-160207.py",
+      "report": "REPORT-CVE-2026-160207.md",
+      "pcap": "evidence/CVE-2026-160207.pcap",
+      "pcap_sha256": "8024601c36e950eedf1246a96e70e377b48aec17a2c6b331cc91a27318b4aebc",
+      "pcap_packets": 112
+    }
+  ]
+}

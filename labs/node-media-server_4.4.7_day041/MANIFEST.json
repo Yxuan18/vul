@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "Node-Media-Server",
+  "version": "4.4.7",
+  "image": {
+    "tag": "node-media-server:4.4.7-day041",
+    "digest": "sha256:b2b2930d5cc6785558ea7b10bee45f7c5b416ae05bbb39b3ea12e57ed765ba01",
+    "role": "repro",
+    "tar_sha256": "e1eaf1d2c277290dedd395a89d0af4bbc85849fd2926e8355328244b5dc97a37",
+    "tar_bytes": 212000768,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 258557513,
+      "after_bytes": 207929905,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-npm-cache",
+        "apt-no-install-recommends",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:b2b2930d5cc6785558ea7b10bee45f7c5b416ae05bbb39b3ea12e57ed765ba01"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160094",
+      "verdict": "PASS",
+      "evidence": "Node-Media-Server 4.4.7 crash via single unauthenticated WS-FLV upgrade on invalid path '/': pre HTTP /admin/=200 'NMS Console', valid-path WS /live/test.flv upgrade=101 server alive (control), invalid-path WS '/?nonce=RV-ea3a65bd5cc31061f2ff5e18' (X-Repro-Nonce) -> process died, TCP connection refused after 0.20s and HTTP /admin/ request failed; nonce=RV-ea3a65bd5cc31061f2ff5e18",
+      "verified_on": "sha256:b2b2930d5cc6785558ea7b10bee45f7c5b416ae05bbb39b3ea12e57ed765ba01",
+      "verified_at": "2026-12-27T03:46:25Z",
+      "nonce": "RV-ea3a65bd5cc31061f2ff5e18",
+      "poc": "poc/cve-2026-160094.py",
+      "pcap": "evidence/CVE-2026-160094.pcap",
+      "pcap_sha256": "46e2d1fc9f2aab4612bbdd8fe82960ef8d22fdd4811382a99673dc60e6208f04",
+      "pcap_packets": 69,
+      "title": "CVE-2026-160094 —— Node-Media-Server 4.4.7 WebSocket-FLV 非法 stream path 空指针未捕获异常崩溃（复现报告）",
+      "report": "REPORT-CVE-2026-160094.md"
+    },
+    {
+      "id": "CVE-2026-160095",
+      "verdict": "PASS",
+      "evidence": "Node-Media-Server 4.4.7 RTMP crash via malformed AMF0 invoke (unauthenticated): handshake S0S1S2=3073 bytes; control well-formed AMF0 'ping' + second handshake alive; trigger AMF0 'connect'+string(nonce)+trailing 0x02 -> amf0decString RangeError, process died, RTMP TCP refused after 0.00s and HTTP /admin/ failed; nonce=RV-da419789ef58ac353caddf80",
+      "verified_on": "sha256:b2b2930d5cc6785558ea7b10bee45f7c5b416ae05bbb39b3ea12e57ed765ba01",
+      "verified_at": "2026-12-27T03:46:25Z",
+      "nonce": "RV-da419789ef58ac353caddf80",
+      "poc": "poc/cve-2026-160095.py",
+      "pcap": "evidence/CVE-2026-160095.pcap",
+      "pcap_sha256": "d676322a77e0c5c7858c8ba5f756966f576b9fa8b48302a5e7b1e49dfb3b11a1",
+      "pcap_packets": 39,
+      "title": "CVE-2026-160095 —— Node-Media-Server 4.4.7 RTMP 命令 AMF0 尾随字符串类型字节触发 RangeError 未捕获崩溃（复现报告）",
+      "discovered_from": "CVE-2026-160094",
+      "report": "REPORT-CVE-2026-160095.md"
+    }
+  ]
+}

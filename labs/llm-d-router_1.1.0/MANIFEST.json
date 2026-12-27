@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "software": "llm-d-router",
+  "version": "1.1.0",
+  "image": {
+    "tag": "llm-d-router:1.1.0-day055",
+    "digest": "sha256:ebcbd9be3487555d505dfc5e4416b1b13efa7487592fa15e10a45545b1ae6398",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1054009762,
+      "after_bytes": 177289303,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "removed-golang-toolchain-and-sources",
+        "stripped-static-go-binaries",
+        "no-apt-runtime-packages"
+      ],
+      "verified_digest": "sha256:ebcbd9be3487555d505dfc5e4416b1b13efa7487592fa15e10a45545b1ae6398"
+    },
+    "tar_sha256": "2e6338fe855e80a61a9f7aa25d62dfaf3d4ba28fe2c3575d3b5c4bb058d0c6c6",
+    "tar_bytes": 180391936
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160128",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /v1/completions with 1500000-token prompt + prompt_logprobs=1 -> mock vLLM prefill response 91500466 bytes with one logprob entry per prompt token; pd-sidecar v1.1.0 buffers + json.Unmarshal -> cgroup oom_kill 0->1, memory.peak 536875008/536870912 bytes (100% of limit), vulnerable sidecar process dead and /health unreachable while fixed control 4045091a (#5295) still HTTP 200; controls: same 1500000-token prompt without prompt_logprobs HTTP 200 (prefill 446 B), fixed control with prompt_logprobs=1 HTTP 200 (stripped, prefill 446 B), 20k-token prompt_logprobs HTTP 200 (prefill 1220462 B); nonce echoed on controls",
+      "verified_on": "sha256:ebcbd9be3487555d505dfc5e4416b1b13efa7487592fa15e10a45545b1ae6398",
+      "verified_at": "2026-12-27T05:30:34Z",
+      "nonce": "RV-d45d398358c1e2a23faafa90",
+      "poc": "poc/cve-2026-160128.py",
+      "pcap": "evidence/CVE-2026-160128.pcap",
+      "pcap_sha256": "86fe02a4d994a3ffa6d13375f52194b338a476661c5896790de7a6547ccc5ee6",
+      "pcap_packets": 326,
+      "title": "CVE-2026-160128 —— llm-d-router 1.1.0 pd-sidecar 未认证 prompt_logprobs 请求触发 prefill 响应无界缓冲导致 OOM（复现报告）",
+      "report": "REPORT-CVE-2026-160128.md"
+    },
+    {
+      "id": "CVE-2026-147571",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /v1/completions to pd-sidecar v1.1.0 (default --enable-ssrf-protection=false): header x-llm-d-prefiller-host-port:127.0.0.1:8200 (container-internal decode listener; host 127.0.0.1:8200 refused) -> HTTP 200 and observer saw prefill 1->1 (delta 0) / decode 1->3 (delta +2, two records with nonce) so the sidecar issued a prefill request to the attacker-chosen internal port; header 127.0.0.1:9002 -> sidecar relayed observer admin HTTP 404 {\"error\":\"not found\"} to client; header 127.0.0.1:1 (closed) -> 502; control header 127.0.0.1:9001 -> HTTP 200 (prefill +1/decode +1) with nonce echoed",
+      "title": "CVE-2026-147571 —— llm-d-router 1.1.0 pd-sidecar 默认关闭 SSRF 防护：x-llm-d-prefiller-host-port 头导致未认证任意内网请求与错误响应回读（扩展复现报告）",
+      "verified_on": "sha256:ebcbd9be3487555d505dfc5e4416b1b13efa7487592fa15e10a45545b1ae6398",
+      "verified_at": "2026-12-27T05:38:40Z",
+      "nonce": "RV-06645022fd2651992d62bfed",
+      "poc": "poc/cve-2026-147571.py",
+      "report": "REPORT-CVE-2026-147571.md",
+      "pcap": "evidence/CVE-2026-147571.pcap",
+      "pcap_sha256": "651ea91d4d4e6f05ca01a26d74d16de4e1bdf8d46e1248a6dd7eddc8313e14f4",
+      "pcap_packets": 68,
+      "discovered_from": "CVE-2026-160128"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "software": "Taskosaur",
+  "version": "0.1.3",
+  "image": {
+    "tag": "taskosaur:0.1.3-day045",
+    "digest": "sha256:c0fef0a9df2928b211c87a90efe85f5b5587d23ac49e2767a1660c6e94604f9a",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1487941887,
+      "after_bytes": 761348843,
+      "methods": [
+        "multi-stage-build",
+        "slim-node-modules-build-dep-prune",
+        "drop-build-only-nest-cli-tree",
+        "strip-sourcemaps-and-dts",
+        "dedupe-prisma-query-engine",
+        "no-install-recommends-apt",
+        "lockfile-exact-npm-ci"
+      ],
+      "verified_digest": "sha256:c0fef0a9df2928b211c87a90efe85f5b5587d23ac49e2767a1660c6e94604f9a"
+    },
+    "tar_sha256": "9862232565238e37e5bbff426da4428289464a394a877d6258d1ddf249fa140d",
+    "tar_bytes": 783025664
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160022",
+      "verdict": "PASS",
+      "evidence": "RolesGuard cross-tenant scope bypass: attacker org caae168f-e4f4-42f5-83f0-51633e7b31cb with ?organizationId=<own org> read victim ws d2169b6a-4ec5-4821-9f07-f17b0f30b18e Jira site https://jira.lab.test:8443 (createdBy=f95ce65c-8c71-4f1d-9d73-e1aa2df405b0), read victim project b75af0f6-86b0-43d4-8e7b-47f257da1298 Jira key VICTIM, read victim Trello ws victimtrellows045, used victim stored Trello creds (boards -> 'Victim Secret Board day045') and Jira creds (projects -> VICTIM 'Victim Secret Jira Project day045'), patched victim Jira syncInterval=999, imported VICTIM project into victim ws, replaced victim Trello creds (victim now sees 'Attacker Board day045'), deleted victim project Jira integration (victim GET 404); controls without orgId or with victim/unknown orgId -> 403, anonymous -> 401",
+      "verified_on": "sha256:c0fef0a9df2928b211c87a90efe85f5b5587d23ac49e2767a1660c6e94604f9a",
+      "verified_at": "2026-12-27T04:54:38Z",
+      "nonce": "RV-f8346d1939d5e5199f8d6ba0",
+      "poc": "poc/cve-2026-160022.py",
+      "pcap": "evidence/CVE-2026-160022.pcap",
+      "pcap_sha256": "dc594746e410c5edcb610b3ea8486c1a533b79d7bb98b481b37b1039ea46187e",
+      "pcap_packets": 313,
+      "title": "CVE-2026-160022 —— Taskosaur 0.1.3 RolesGuard 作用域判定可被 organizationId 查询参数劫持导致跨租户 Jira/Trello 集成越权（复现报告）",
+      "report": "REPORT-CVE-2026-160022.md"
+    },
+    {
+      "id": "CVE-2026-160021",
+      "verdict": "PASS",
+      "evidence": "JiraSyncService global jiraIssueId match: attacker org 5ed5be98-dc83-4faa-8745-3415a0b43246 connected own Jira project ATTACK (issue 9001 'Attacker Hijacked Title day045') and POST /api/jira-sync/d7cd32d0-f002-48f4-8cfa-4e8380656fc2/sync; victim task 9dc80193-6dbc-4945-b049-9c8a6f9668cf (jiraIssueId 9001, was 'Victim Secret Task day045' in victim project 44313223-5530-4118-84a9-8c34001d1cd1) was moved into attacker project d7cd32d0-f002-48f4-8cfa-4e8380656fc2, title/description/priority overwritten, attacker GET task -> 200 and reads victim comment 'CONFIDENTIAL victim comment (lab marker:...' via /api/task-comments; victim GET task -> 403; control task 9002 stayed in victim project, attacker-only 9003 exists in attacker project",
+      "title": "CVE-2026-160021 —— Taskosaur 0.1.3 JiraSyncService 按 jiraIssueId 全局匹配任务导致跨租户任务劫持（复现报告）",
+      "verified_on": "sha256:c0fef0a9df2928b211c87a90efe85f5b5587d23ac49e2767a1660c6e94604f9a",
+      "verified_at": "2026-12-27T04:57:32Z",
+      "nonce": "RV-2d3f75d2da693869b781aedc",
+      "poc": "poc/cve-2026-160021.py",
+      "report": "REPORT-CVE-2026-160021.md",
+      "pcap": "evidence/CVE-2026-160021.pcap",
+      "pcap_sha256": "7b7b460225c5d5a06328c9cde851e357eb0c4ac2a861c5c18cd83c2a3d791e25",
+      "pcap_packets": 255,
+      "discovered_from": "CVE-2026-160022"
+    }
+  ]
+}

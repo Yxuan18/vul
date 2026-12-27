@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "software": "FastSchema",
+  "version": "0.15.1",
+  "image": {
+    "tag": "fastschema:0.15.1-day044",
+    "digest": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 64125542,
+      "after_bytes": 55422181,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "official-static-release-binary",
+        "ca-certificates-only",
+        "baked-setup-sqlite-data",
+        "single-layer-chown-copy"
+      ],
+      "verified_digest": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585"
+    },
+    "tar_sha256": "94c11da41c8f3e78f3ee891674e8f601d76da3741beab7c6db53b9bf33fa42ad",
+    "tar_bytes": 55464960
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160098",
+      "verdict": "PASS",
+      "evidence": "allow-first role DB order ['api.content.*=allow', 'api.content.user.*=deny']: user allowuserc0a8e624392623f8920 GET /api/content/user HTTP 200 (user list incl admin@example.com exposed; admin detail HTTP 200 email=admin@example.com); identical deny-first role order ['api.content.user.*=deny', 'api.content.*=allow']: user denyuserc0a8e624392623f8920 GET /api/content/user HTTP 403; controls: anonymous HTTP 401, /api/role HTTP 403, /api/content/role HTTP 200",
+      "verified_on": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585",
+      "verified_at": "2026-12-27T04:01:16Z",
+      "nonce": "RV-df6dd768fb9ac22ea2c0a8e6",
+      "poc": "poc/cve-2026-160098.py",
+      "pcap": "evidence/CVE-2026-160098.pcap",
+      "pcap_sha256": "acda0eb8711bd5255c6381471d1e29d40fd491074dd413b19c5f93f7a948c3ab",
+      "pcap_packets": 178,
+      "title": "CVE-2026-160098 —— FastSchema 0.15.1 GetPermission 取数据库顺序首个匹配权限导致宽通配 allow 绕过显式 deny（复现报告）",
+      "report": "REPORT-CVE-2026-160098.md"
+    },
+    {
+      "id": "CVE-2026-160097",
+      "verdict": "PASS",
+      "evidence": "role permission [api.content.examf991ee245916274207e.*=allow]; user examuserf991ee245916274207e GET /api/content/examf991ee245916274207e_answer HTTP 200 leaked title=SECRET-ANSWER-f991ee245916274207e; detail HTTP 200 title=SECRET-ANSWER-f991ee245916274207e; controls: own exam HTTP 200, other schema HTTP 403, anonymous HTTP 401, /api/role HTTP 403",
+      "title": "CVE-2026-160097 —— FastSchema 0.15.1 GetPermission 通配权限按纯字符串前缀匹配导致跨 schema 越权（复现报告）",
+      "verified_on": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585",
+      "verified_at": "2026-12-27T04:12:09Z",
+      "nonce": "RV-ce3162d8345c4ce4abf991ee",
+      "poc": "poc/cve-2026-160097.py",
+      "report": "REPORT-CVE-2026-160097.md",
+      "pcap": "evidence/CVE-2026-160097.pcap",
+      "pcap_sha256": "fdee8cec27e657f5a16811cdc7a33dd2df62981ad23d0e403aed154811669b9c",
+      "pcap_packets": 166,
+      "discovered_from": "CVE-2026-160098"
+    },
+    {
+      "id": "CVE-2026-72583",
+      "verdict": "PASS",
+      "evidence": "low-priv uploader uploader31383e2461303673cf1 (only api.file.upload allow) uploaded xss31383e2461303673cf1.svg (sniffed type=text/xml; charset=utf-8) HTTP 200; anonymous GET /files/2026/12/1798344766601906_xss31383e2461303673cf1.svg HTTP 200 Content-Type=image/svg+xml with raw <script>alert(\"XSS-31383e2461303673cf1\")</script>, no attachment/CSP/nosniff; controls: anonymous upload HTTP 401, no-perm user HTTP 403, PNG control HTTP 200",
+      "title": "CVE-2026-72583 —— FastSchema 0.15.1 文件上传 MIME 允许列表绕过导致 SVG 存储型 XSS（复现报告）",
+      "verified_on": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585",
+      "verified_at": "2026-12-27T04:12:46Z",
+      "nonce": "RV-b87412a847134f09ce31383e",
+      "poc": "poc/cve-2026-72583.py",
+      "report": "REPORT-CVE-2026-72583.md",
+      "pcap": "evidence/CVE-2026-72583.pcap",
+      "pcap_sha256": "f2ec916132421a1951c43f190c522c6fc1c4f05a6eafbb4aeb22f74fe40be6c6",
+      "pcap_packets": 160,
+      "discovered_from": "CVE-2026-160098"
+    },
+    {
+      "id": "CVE-2026-72584",
+      "verdict": "PASS",
+      "evidence": "sequential control: 3 wrong OTPs -> [422, 422, 422], next -> HTTP 429 max attempts; trigger: 24 concurrent wrong OTP checks -> {422: 24} (no 429/lockout), plus 2 sequential 422 before stop HTTP 429; session 01a2b5b4-5e7c-7a5c-9e51-37029c1aaede accepted 26 wrong guesses (limit 3)",
+      "title": "CVE-2026-72584 —— FastSchema 0.15.1 账号找回 OTP 尝试次数限制 TOCTOU 竞态绕过（复现报告）",
+      "verified_on": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585",
+      "verified_at": "2026-12-27T04:13:53Z",
+      "nonce": "RV-2b4c7a6e0e31266920094dfe",
+      "poc": "poc/cve-2026-72584.py",
+      "report": "REPORT-CVE-2026-72584.md",
+      "pcap": "evidence/CVE-2026-72584.pcap",
+      "pcap_sha256": "6b9ea49faaed1ce874135adbf2e351fdeb4f9ec7282b69c1e0eda4c76b8a7dd7",
+      "pcap_packets": 397,
+      "discovered_from": "CVE-2026-160098"
+    },
+    {
+      "id": "CVE-2026-72582",
+      "verdict": "PASS",
+      "evidence": "control invalid email HTTP 422 + health HTTP 200; single unauthenticated POST /api/auth/local/recover valid email HTTP 200 (session_id=01a2b5b7-2cd2-7091-baec-ab8e80858799); service died after 105ms (health HTTP 0, then [0, 0, 0]) due to sendOTPEmail goroutine nil-context panic",
+      "title": "CVE-2026-72582 —— FastSchema 0.15.1 账号找回路径未认证空指针解引用导致服务崩溃（复现报告）",
+      "verified_on": "sha256:889b7a0941069d69c37a5f4a40b468bdde75280a36de57838d5b1ecffc7d1585",
+      "verified_at": "2026-12-27T04:16:51Z",
+      "nonce": "RV-9240b3838ae16ab335357dbc",
+      "poc": "poc/cve-2026-72582.py",
+      "report": "REPORT-CVE-2026-72582.md",
+      "pcap": "evidence/CVE-2026-72582.pcap",
+      "pcap_sha256": "47006dcbd41815bc752dbf2e1e9d2b918c569eabacc085c5cfe7bd13b8134f7d",
+      "pcap_packets": 62,
+      "discovered_from": "CVE-2026-160098"
+    }
+  ]
+}

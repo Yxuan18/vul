@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "rustguac",
+  "version": "1.15.4",
+  "image": {
+    "tag": "rustguac:1.15.4-day027",
+    "digest": "sha256:dde00af4214f4eef0c5f40b5f2c13aba3761b13fe317bffbd05058675369d37a",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1654710169,
+      "after_bytes": 150005089,
+      "methods": [
+        "multi-stage-build",
+        "slim-runtime-base",
+        "rust-toolchain-stage-discarded",
+        "minimal-runtime-no-guacd-chromium",
+        "copy-chown-no-extra-layer",
+        "seeded-sqlite-db-at-build"
+      ],
+      "verified_digest": "sha256:dde00af4214f4eef0c5f40b5f2c13aba3761b13fe317bffbd05058675369d37a"
+    },
+    "tar_sha256": "594ea65a77a84fb57ab63088d4f85bdc8202c1e5635bec9ed15a6f5522870e35",
+    "tar_bytes": 153218048
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160239",
+      "verdict": "PASS",
+      "evidence": "rustguac 1.15.4 CVE-2026-160239: capped poweruser token POST /api/me/tokens (no max_role/expires_at) -> 200 rgu_ token with max_role=null, expires_at=null; new token /api/me role=admin, GET /api/users 200 (lists admin@rustguac.lab), GET /api/admin/user-tokens 200; controls: unauth /api/users 401, capped /api/users 403, capped /api/me role=poweruser, viewer-capped POST /api/me/tokens 403; nonce=RV-10d1d37177d2ab1b84873e0c",
+      "title": "CVE-2026-160239 —— rustguac 1.15.4 create_my_token 省略 max_role/expires_at 使受限令牌提权为 owner 全权令牌（复现报告）",
+      "verified_on": "sha256:dde00af4214f4eef0c5f40b5f2c13aba3761b13fe317bffbd05058675369d37a",
+      "verified_at": "2026-12-27T02:24:26Z",
+      "nonce": "RV-10d1d37177d2ab1b84873e0c",
+      "poc": "poc/cve-2026-160239.py",
+      "report": "REPORT-CVE-2026-160239.md",
+      "pcap": "evidence/CVE-2026-160239.pcap",
+      "pcap_sha256": "a46673aa174a2ac9a284db8ae0ec1e3a2a6fd600cb2378d26c34321efdcc7682",
+      "pcap_packets": 94
+    },
+    {
+      "id": "CVE-2026-160240",
+      "verdict": "PASS",
+      "evidence": "rustguac 1.15.4 CVE-2026-160240: admin API key with only admin.users called POST /api/admin/user-tokens for admin@rustguac.lab -> 200 uncapped rgu_ token (max_role=null, expires_at=null); new token /api/me role=admin, GET /api/admin/admin-audit and /api/system/status 200, POST /api/users role=admin 201 with audit actor=admin@rustguac.lab; controls: unauth 401, restricted key /api/me perms=[admin.users], admin-audit 403, system/status 403, POST /api/users role=admin 403; nonce=RV-ad48efb10df0bf24ede8c7ee",
+      "title": "CVE-2026-160240 —— rustguac 1.15.4 admin_create_user_token 授权错误：仅持 admin.users 的调用者可签发管理员全权令牌（复现报告）",
+      "verified_on": "sha256:dde00af4214f4eef0c5f40b5f2c13aba3761b13fe317bffbd05058675369d37a",
+      "verified_at": "2026-12-27T02:26:23Z",
+      "nonce": "RV-ad48efb10df0bf24ede8c7ee",
+      "poc": "poc/cve-2026-160240.py",
+      "report": "REPORT-CVE-2026-160240.md",
+      "pcap": "evidence/CVE-2026-160240.pcap",
+      "pcap_sha256": "46502198d0f51f69f5af2b6435a96cfb86add81274ebf7001148f0d4e024d693",
+      "pcap_packets": 126,
+      "discovered_from": "CVE-2026-160239"
+    }
+  ]
+}

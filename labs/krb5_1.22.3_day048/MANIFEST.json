@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "software": "MIT krb5",
+  "version": "1.22.3",
+  "image": {
+    "tag": "krb5:1.22.3-day048",
+    "digest": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+    "role": "repro",
+    "tar_sha256": "dd9f503f05d11aa608726120866c97a366dade8e2d9dbc1f592f9c1927df52ec",
+    "tar_bytes": 94092800,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 491484793,
+      "after_bytes": 90819916,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime",
+        "drop-build-toolchain-and-source",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-headers-docs-static-libs"
+      ],
+      "verified_digest": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-144715",
+      "verdict": "PASS",
+      "evidence": "krb5 1.22.3 kadmind: control setkey 32B rc=0; oversized 65536B AES256 setkey -> 16-bit key_data_length wrap (alloc 30, write clen=65564) -> kadmind died, RPC backend closed, KDC alive; victim=victim-RV-e424df200051125b53ddb47e@EXAMPLE.TEST; trigger_rc=43787528; log=malloc(): memory corruption (fast)",
+      "title": "CVE-2026-144715 —— MIT krb5 1.22.3 KDB 超长长期密钥条目致 kadmind 堆缓冲区溢出（复现报告）",
+      "verified_on": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+      "verified_at": "2026-12-27T05:48:15Z",
+      "nonce": "RV-e424df200051125b53ddb47e",
+      "poc": "poc/cve-2026-144715.py",
+      "report": "REPORT-CVE-2026-144715.md",
+      "pcap": "evidence/CVE-2026-144715.pcap",
+      "pcap_sha256": "859f9526652cbd8d9261a94e6df531cbe500dc73dfa16e554f8b7264d7210d6f",
+      "pcap_packets": 91
+    },
+    {
+      "id": "CVE-2026-137717",
+      "verdict": "PASS",
+      "evidence": "krb5 1.22.3 KDC: control AS-REQ (1 padata) -> KRB-ERROR, KDC alive; trigger AS-REQ with 60000 empty PA-ENC-TIMESTAMP padata (nonce=RV-e8a2df13045c6c203dbf5914 in pa-value) -> recursive check_padata/finish_verify_padata stack exhaustion -> krb5kdc died (docker top absent, TCP backend closed), kadmind alive",
+      "title": "CVE-2026-137717 —— MIT krb5 1.22.3 KDC 大量 padata 值触发栈耗尽拒绝服务（复现报告）",
+      "verified_on": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+      "verified_at": "2026-12-27T05:48:32Z",
+      "nonce": "RV-e8a2df13045c6c203dbf5914",
+      "poc": "poc/cve-2026-137717.py",
+      "report": "REPORT-CVE-2026-137717.md",
+      "pcap": "evidence/CVE-2026-137717.pcap",
+      "pcap_sha256": "a63d8f62956bec6c8a6c8b8a1ffdba1eb7261c6e1c082c5d9310a09e936d3078",
+      "pcap_packets": 67,
+      "discovered_from": "CVE-2026-144715"
+    },
+    {
+      "id": "CVE-2026-144714",
+      "verdict": "PASS",
+      "evidence": "krb5 1.22.3 KDC: control TGS request (victim@REALM) rc=0, KDC alive; trigger TGS-REQ sname=krbtgt/<nonce>.a.a...a@EXAMPLE.TEST (len=16383, 8179 dot components, nonce=RV-940c89c47838e5c0c869c859) -> krb5_walk_realm_tree quadratic memory (find_alternate_tgs) -> krb5kdc OOM-killed (docker top absent, TCP backend closed, limit=134217728 bytes, cgroup oom_kill delta=1, memory.peak=134217728/134217728), kadmind alive",
+      "title": "CVE-2026-144714 —— MIT krb5 1.22.3 KDC 跨 realm TGS 主体查找二次内存耗尽（复现报告）",
+      "verified_on": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+      "verified_at": "2026-12-27T05:41:49Z",
+      "nonce": "RV-940c89c47838e5c0c869c859",
+      "poc": "poc/cve-2026-144714.py",
+      "report": "REPORT-CVE-2026-144714.md",
+      "pcap": "evidence/CVE-2026-144714.pcap",
+      "pcap_sha256": "9c0512fa78aff744df62bbc8d42389e36cfa88bfd7c270e8b74074c8d33fef4c",
+      "pcap_packets": 59,
+      "discovered_from": "CVE-2026-144715"
+    },
+    {
+      "id": "CVE-2026-144716",
+      "verdict": "PASS",
+      "evidence": "iprop service principal prefix check bypass: control svc 'svc-RV-a6118b4c0cc6b286877e9042@EXAMPLE.TEST' got RPC stat=7; attack svc 'k/kiprop-RV-a6118b4c0cc6b286877e9042@EXAMPLE.TEST' (first component 'k' is a prefix of 'kiprop') authenticated via RPCSEC_GSS, GET_UPDATES status=2 (UPDATE_FULL_RESYNC_NEEDED), FULL_RESYNC status=0 (UPDATE_OK); kadmind wrote 3674-byte KDB dump /var/lib/krb5kdc/replica_datatrans containing the nonce principal; nonce=RV-a6118b4c0cc6b286877e9042",
+      "title": "CVE-2026-144716 —— MIT krb5 1.22.3 iprop RPCSEC_GSS 服务主体名前缀比较绕过（复现报告）",
+      "verified_on": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+      "verified_at": "2026-12-27T05:44:46Z",
+      "nonce": "RV-a6118b4c0cc6b286877e9042",
+      "poc": "poc/cve-2026-144716.py",
+      "report": "REPORT-CVE-2026-144716.md",
+      "pcap": "evidence/CVE-2026-144716.pcap",
+      "pcap_sha256": "92cfcece5c29c9556f499a56fce7e91c66a77434c2c49bad06672ad220d0adf6",
+      "pcap_packets": 122,
+      "discovered_from": "CVE-2026-144715"
+    },
+    {
+      "id": "CVE-2026-131918",
+      "verdict": "PASS",
+      "evidence": "krb5 1.22.3 KDC: control TGS request rc=0 got=1; hooked TGS-REQ (non-minimal outer DER 0x6c 0x84 len, kdc-options |= KDC_OPT_DISABLE_TRANSITED_CHECK after checksum = invalid authenticator checksum, hook calls=1 in=1170 out=1172) -> KDC skipped checksum validation and issued a ticket (HOOKED_GETCREDS rc=0 got=1); victim=victim-RV-ee6d36c59296ff7fb3ee9a63@EXAMPLE.TEST; KDC+kadmind alive",
+      "title": "CVE-2026-131918 —— MIT krb5 1.22.3 KDC TGS 认证器校验和校验绕过（非最小 DER 长度编码）（复现报告）",
+      "verified_on": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+      "verified_at": "2026-12-27T05:46:42Z",
+      "nonce": "RV-ee6d36c59296ff7fb3ee9a63",
+      "poc": "poc/cve-2026-131918.py",
+      "report": "REPORT-CVE-2026-131918.md",
+      "pcap": "evidence/CVE-2026-131918.pcap",
+      "pcap_sha256": "d9a3824c640e55a3ea07d330dcd3075fab6cddb98c8065f82584f1597e33bda7",
+      "pcap_packets": 76,
+      "discovered_from": "CVE-2026-144715"
+    },
+    {
+      "id": "CVE-2026-144713",
+      "verdict": "PASS",
+      "evidence": "libkrb5 1.22.3 auth_to_local NUL truncation: aname_get_selstring() maps bob@TRUSTED.REALM\\0x@ATTACKER.REALM -> trustedbob while the NUL-free attacker principal is rejected (rc!=0); an2ln_default() maps root\\0x@EXAMPLE.TEST -> root; wire AS-REQ with cname bob@TRUSTED.REALM\\0<nonce> got KRB-ERROR tag=0x7e; nonce=RV-db792a1f27de48d4559ef3da; KDC alive",
+      "title": "CVE-2026-144713 —— MIT krb5 1.22.3 auth_to_local 规则选择串/默认映射在 NUL 字节处截断（复现报告）",
+      "verified_on": "sha256:a5c5b4db39b646869f4bbf2b7d8b704e09117cd724ba2aa9256878a5d61d7d2e",
+      "verified_at": "2026-12-27T05:47:36Z",
+      "nonce": "RV-db792a1f27de48d4559ef3da",
+      "poc": "poc/cve-2026-144713.py",
+      "report": "REPORT-CVE-2026-144713.md",
+      "pcap": "evidence/CVE-2026-144713.pcap",
+      "pcap_sha256": "c7aa2f4884d1bc0f1b16e78a8de8988e7fb61c5148966bffbb261da4ed339296",
+      "pcap_packets": 17,
+      "discovered_from": "CVE-2026-144715"
+    }
+  ]
+}

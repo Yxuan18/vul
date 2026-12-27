@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "@inverz/shield",
+  "version": "0.4.0",
+  "image": {
+    "tag": "inverz-shield:0.4.0-day058",
+    "digest": "sha256:8bd0c9f6a4da05daadbf19e2e95a85e42219435769486477a27632b8681df196",
+    "role": "repro",
+    "tar_sha256": "75d4dd99eada6901755607485e1a6abf147704eea8c1a56ceddfd0d160b665da",
+    "tar_bytes": 132416512,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 659995874,
+      "after_bytes": 132306518,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime",
+        "slim-base",
+        "npm-omit-dev",
+        "node-modules-prune",
+        "libxmljs2-source-prune"
+      ],
+      "verified_digest": "sha256:8bd0c9f6a4da05daadbf19e2e95a85e42219435769486477a27632b8681df196"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160126",
+      "verdict": "PASS",
+      "evidence": "benign /parse HTTP 200 in 1.7ms; trigger <!ENTITY+3500spaces HTTP 400 in 5184.8ms (server parse_ms=5181.928); concurrent /health delayed 4685.1ms vs baseline 3.8ms => Node event loop blocked",
+      "verified_on": "sha256:8bd0c9f6a4da05daadbf19e2e95a85e42219435769486477a27632b8681df196",
+      "verified_at": "2026-12-27T06:10:38Z",
+      "nonce": "RV-4c2fc4047f03ab4aa98eb408",
+      "poc": "poc/cve-2026-160126.py",
+      "pcap": "evidence/CVE-2026-160126.pcap",
+      "pcap_sha256": "636ae9c1d8b8baa2ece8f8ace73baf5519dcb6b4eaba8c8abe8a91959cf18f7b",
+      "pcap_packets": 66,
+      "title": "@inverz/shield 0.4.0 libxmljs hook ENTITY 正则三次回溯导致 Node 事件循环 DoS",
+      "report": "REPORT-CVE-2026-160126.md"
+    }
+  ]
+}

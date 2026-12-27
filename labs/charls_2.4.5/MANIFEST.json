@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "charls",
+  "version": "2.4.5",
+  "image": {
+    "tag": "charls:2.4.5-day056",
+    "digest": "sha256:c977bf4cf2e3975248a4c25b7175d81082080693e673918d5ec6b4ce368ba362",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 446593578,
+      "after_bytes": 101536244,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "strip-release-and-service-binaries",
+        "drop-source-tree-and-toolchain",
+        "cleanup-apt-lists"
+      ],
+      "verified_digest": "sha256:c977bf4cf2e3975248a4c25b7175d81082080693e673918d5ec6b4ce368ba362"
+    },
+    "tar_sha256": "fd4a4749ecb839af285c4a13d737f8d8bdbffac0633c44fbde39c7a9900102ab",
+    "tar_bytes": 104030208
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160089",
+      "title": "CVE-2026-160089 —— CharLS 2.4.5 jls_codec_factory 自定义 RESET 下单分量 codec 选择错误导致 JPEG-LS 解码堆越界读（复现报告）",
+      "verdict": "PASS",
+      "evidence": "CharLS 2.4.5 (image) POST /decode 55B JPEG-LS (SOF 64x1x3 8-bit, LSE RESET=63, ILV=sample) -> ASan heap-buffer-overflow READ of size 1 in transform_line/decode_transform/decode_lines on 136-byte line buffer (rc=1); controls: fixed 2.4.6 ASan same file rc=0 192 zero bytes, benign 40B default-RESET file on 2.4.5 ASan rc=0 192 zero bytes; 2.4.5 release decode returns rc=0 192 bytes with first 67 zero and 4 non-zero heap bytes in over-read tail (e.g. offset 67=0x21, control release all zero)",
+      "poc": "poc/cve-2026-160089.py",
+      "report": "REPORT-CVE-2026-160089.md",
+      "verified_on": "sha256:c977bf4cf2e3975248a4c25b7175d81082080693e673918d5ec6b4ce368ba362",
+      "verified_at": "2026-12-27T05:59:22Z",
+      "nonce": "RV-7668b9de8ede6507d7bbfe8f",
+      "pcap": "evidence/CVE-2026-160089.pcap",
+      "pcap_sha256": "c26a1309c27421ca6f77dc4a3732c07e26352b4769ce647d34f64000d0183a85",
+      "pcap_packets": 70
+    }
+  ]
+}

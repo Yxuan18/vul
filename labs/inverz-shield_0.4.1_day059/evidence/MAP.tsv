@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-160214.pcap	1101d91adec7ea52a4a87b7664225bfe77fa8a3e25adac643f2e0c19dd832290	185	any	tcp and (port 18590 or port 18591 or port 18592 or port 18593)	2026-12-27T06:09:38Z	2026-12-27T06:09:55Z	rv-CVE-2026-160214-1798351778-2684124	RV-9aa21e57ca5bfc855c43b2de

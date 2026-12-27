@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "SPIP",
+  "version": "4.4.25",
+  "image": {
+    "tag": "spip:4.4.25-day047",
+    "digest": "sha256:0be513c55ab8c8379d17e54a8e313b9386a54c86e9e6855c7a6cebb0612664ac",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 656684076,
+      "after_bytes": 558289842,
+      "methods": [
+        "multi-stage-build",
+        "copy-only-installed-webroots",
+        "drop-apt-lists-and-build-deps",
+        "drop-php-source-tarball",
+        "drop-source-archives",
+        "ship-runtime-libzip-only"
+      ],
+      "verified_digest": "sha256:0be513c55ab8c8379d17e54a8e313b9386a54c86e9e6855c7a6cebb0612664ac"
+    },
+    "tar_sha256": "7c5d0ae4cbf6557bb90d48f4ade10629071528294e2770e497e834ee4c91767c",
+    "tar_bytes": 575638016
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-111796",
+      "verdict": "PASS",
+      "evidence": "SPIP 4.4.25 anonymous public-forum post stored url_site=javascript:alert(document.cookie) (title 'XSS RV-039daff35f9981ee75309804'); public article page and admin moderation page both render <a href='javascript:alert(document.cookie)'>Click here RV-039daff35f9981ee75309804</a>; benign https link rendered normally; patched 4.4.26 rejected the same payload (preview=rejected direct=rejected stored=False js_anchors=[]); nonce=RV-039daff35f9981ee75309804",
+      "verified_on": "sha256:0be513c55ab8c8379d17e54a8e313b9386a54c86e9e6855c7a6cebb0612664ac",
+      "verified_at": "2026-12-27T04:38:59Z",
+      "nonce": "RV-039daff35f9981ee75309804",
+      "poc": "poc/cve-2026-111796.py",
+      "pcap": "evidence/CVE-2026-111796.pcap",
+      "pcap_sha256": "ae2898c35a0a17fee159ef63e2f4b0055780cfaee0198cea6ab5277b2e0e1d28",
+      "pcap_packets": 196,
+      "title": "CVE-2026-111796 —— SPIP 4.4.25 论坛 url_site 字段未认证存储型 XSS（复现报告）",
+      "report": "REPORT-CVE-2026-111796.md"
+    },
+    {
+      "id": "CVE-2026-122032",
+      "verdict": "PASS",
+      "evidence": "SPIP 4.4.25 back-office /ecrire/?exec=articles: authenticated POST with GET where=benign and POST where=0=1 (mismatch bypasses spip_sanitize_from_request/vide) makes the article list empty; POST where=1=1/id_article=1 lists it; GET-only where=0=1 stays sanitized; boolean-blind subqueries on spip_auteurs.pass (length, substr prefix) work as an oracle [len>10 true=>listed; len<10 false=>empty; prefix $2y$ true=>listed; prefix XXXX false=>empty; char1 $ true=>listed; char1 Z false=>empty]; unauthenticated request redirected to login; nonce=RV-6444636fe45109edc09a2c5a",
+      "verified_on": "sha256:0be513c55ab8c8379d17e54a8e313b9386a54c86e9e6855c7a6cebb0612664ac",
+      "verified_at": "2026-12-27T04:43:32Z",
+      "nonce": "RV-6444636fe45109edc09a2c5a",
+      "poc": "poc/cve-2026-122032.py",
+      "pcap": "evidence/CVE-2026-122032.pcap",
+      "pcap_sha256": "47e95924326c66e8927fab881d2b6918217983f87782c420c6b701f96f655fc2",
+      "pcap_packets": 211,
+      "title": "CVE-2026-122032 —— SPIP 后台 articles 列表 where 参数 POST/GET 不一致导致认证 SQL 注入（受影响版本 4.4.29 之前，扩展候选复现报告）",
+      "discovered_from": "CVE-2026-111796",
+      "report": "REPORT-CVE-2026-122032.md"
+    }
+  ]
+}

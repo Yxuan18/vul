@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "@inverz/shield",
+  "version": "0.4.0",
+  "image": {
+    "tag": "inverz-shield:0.4.0-day057",
+    "digest": "sha256:723cff6b154f5557712383ab3e1e6bf735d244d6b932c1b2aa49391b87ffb87e",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 611773473,
+      "after_bytes": 145714915,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "node-runtime-binary-only-copy",
+        "shared-libxmljs2-single-copy",
+        "drop-build-toolchain",
+        "drop-npm-cache-and-node-gyp-cache",
+        "drop-docs-tests-source-maps"
+      ],
+      "verified_digest": "sha256:723cff6b154f5557712383ab3e1e6bf735d244d6b932c1b2aa49391b87ffb87e"
+    },
+    "tar_sha256": "29236ffcce466b22b4650602b284a474dc84ba9b8a0f01399611b6dd6d0543d1",
+    "tar_bytes": 146968576
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160125",
+      "verdict": "PASS",
+      "evidence": "0.4.0 CRLF 131072B POST HTTP 200 in 10.31s, concurrent /healthz delayed 9.68s (event loop blocked); 0.4.1 same CRLF body HTTP 200 in 0.03s (ping 0.006s); 0.4.0 benign 131072B in 0.03s; nonce=RV-d8dabbdd8db218eb34435dc5",
+      "title": "CVE-2026-160125 —— @inverz/shield 0.4.0 CRLF header injection 正则二次回溯导致事件循环阻塞（ReDoS）",
+      "verified_on": "sha256:723cff6b154f5557712383ab3e1e6bf735d244d6b932c1b2aa49391b87ffb87e",
+      "verified_at": "2026-12-27T05:55:35Z",
+      "nonce": "RV-d8dabbdd8db218eb34435dc5",
+      "poc": "poc/cve-2026-160125.py",
+      "report": "REPORT-CVE-2026-160125.md",
+      "pcap": "evidence/CVE-2026-160125.pcap",
+      "pcap_sha256": "272bbbf397ada72cd7174ab3218fef6c689ca07b498d5360713746ddb36778e1",
+      "pcap_packets": 167
+    }
+  ]
+}

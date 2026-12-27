@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Xiu",
+  "version": "0.14.0",
+  "image": {
+    "tag": "xiu:0.14.0-day030",
+    "digest": "sha256:295ebd26440266d0a7d0f2c93f98e719f67066f10f0fef595223ebb4447b23e6",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 71648786,
+      "after_bytes": 22226906,
+      "methods": [
+        "replace-python3-alpine-python-sink-with-busybox-nc-httpd",
+        "drop-python-runtime-and-pip",
+        "COPY-chmod-single-layer-release-binaries",
+        "no-package-manager-layers"
+      ],
+      "verified_digest": "sha256:295ebd26440266d0a7d0f2c93f98e719f67066f10f0fef595223ebb4447b23e6"
+    },
+    "tar_sha256": "a2f95a62074d33381c887d46dae135cb8e509f794a0d881075d1fca080ecca95",
+    "tar_bytes": 22511104
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160120",
+      "verdict": "PASS",
+      "evidence": "xiu 0.14.0 default mgmt API (0.0.0.0:8000) unauth GET / 200 and GET /api/query_whole_streams 200 (error_code 0, live client uuid 17983381101900); unauth POST /api/kick_off_client returned 'ok' and closed the playing RTMP client TCP connection (subscriber removed); unauth POST /api/start_relay_stream on rtsp-relay-enabled :8002 made xiu send outbound OPTIONS rtsp://127.0.0.1:18554/sink_RV-420ec1bbbdbc6db829c99707; controls: 0.15.0 fixed 401 without token / 200 with bearer, default-loopback API unreachable via published port, relay-disabled instance made no outbound connection",
+      "verified_on": "sha256:295ebd26440266d0a7d0f2c93f98e719f67066f10f0fef595223ebb4447b23e6",
+      "verified_at": "2026-12-27T02:21:53Z",
+      "nonce": "RV-420ec1bbbdbc6db829c99707",
+      "poc": "poc/cve-2026-160120.py",
+      "pcap": "evidence/CVE-2026-160120.pcap",
+      "pcap_sha256": "d0c16a5dc1f8a75041e54a730a1d9b618f5d7158387bf5e39b0bbb14a060829e",
+      "pcap_packets": 207,
+      "title": "Xiu < 0.15.0 default management HTTP API binds 0.0.0.0:8000 without authentication, letting unauthenticated attackers read stream statistics, kick clients via /api/kick_off_client, and force outbound RTSP relay connections via /api/start_relay_stream",
+      "report": "REPORT-CVE-2026-160120.md"
+    }
+  ]
+}

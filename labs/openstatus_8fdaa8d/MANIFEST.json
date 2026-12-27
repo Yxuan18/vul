@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "OpenStatus",
+  "version": "8fdaa8d",
+  "image": {
+    "tag": "openstatus:8fdaa8d-day053",
+    "digest": "sha256:e7595be96ce2a8f0d744bda120ccf74f4052361f789bba0364b9edd4136cf396",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1648763895,
+      "after_bytes": 428262774,
+      "methods": [
+        "multi-stage-build",
+        "dist-only-runtime",
+        "drop-source-tree-and-node_modules",
+        "static-go-binaries",
+        "sqld-single-binary-copy",
+        "migrations-sql-only",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:e7595be96ce2a8f0d744bda120ccf74f4052361f789bba0364b9edd4136cf396"
+    },
+    "tar_sha256": "260422ab35fc5aa3907989baa6eeb0cd454e1a6755f5a0e287121f921d7edfa9",
+    "tar_bytes": 433180672
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160106",
+      "title": "CVE-2026-160106 —— OpenStatus < commit d847ea6 HTTP monitor checker assertSafeUrl 不解析 DNS/重定向：已认证工作区用户 SSRF 读取内网 HTTP 响应（复现报告）",
+      "verdict": "PASS",
+      "evidence": "OpenStatus HTTP monitor SSRF: hostname internal.day053.test->内网 与 302->127.0.0.1 metadata 两条路径均经 /v1/monitor/{id}/run 回传出 INTERNAL-SERVICE-SECRET/METADATA-SECRET; 对照: 无 key 401、字面量 127.0.0.1 URL 400 被拒、followRedirects=false 仅 302 无密文、公开端口 404",
+      "poc": "poc/cve-2026-160106.py",
+      "report": "REPORT-CVE-2026-160106.md",
+      "verified_on": "sha256:e7595be96ce2a8f0d744bda120ccf74f4052361f789bba0364b9edd4136cf396",
+      "verified_at": "2026-12-27T05:23:33Z",
+      "nonce": "RV-d32c432b296b6022b9e1467c",
+      "pcap": "evidence/CVE-2026-160106.pcap",
+      "pcap_sha256": "62f379ae3382ff93c0a37d5fc7fd140db975f9f09aca06cc39e7f5b404026d78",
+      "pcap_packets": 150
+    }
+  ]
+}

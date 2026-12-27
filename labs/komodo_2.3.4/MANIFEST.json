@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "software": "Komodo",
+  "version": "2.3.4",
+  "image": {
+    "tag": "komodo:2.3.4-day028",
+    "digest": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 937089448,
+      "after_bytes": 443463689,
+      "methods": [
+        "multi-stage-build",
+        "debian-trixie-slim-rebuild",
+        "official-core-periphery-binaries-and-ui-only",
+        "bundled-mongod-from-mongo-image-copy",
+        "bundled-openssl-from-periphery-image-copy",
+        "drop-deno-km-starship",
+        "drop-official-image-dpkg-bulk",
+        "no-apt-install"
+      ],
+      "verified_digest": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731"
+    },
+    "tar_sha256": "11152b17a7b55ba4b16287e07bb4bbea6215279851603a65b01665f8a54b795b",
+    "tar_bytes": 446160896
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160101",
+      "verdict": "PASS",
+      "evidence": "Komodo 2.3.4 files-on-host ResourceSync lab-sync：非管理员 writer（仅被授予 lab-sync Write）用 WriteSyncFileContents 绝对路径 file_path=/app/ui/<probe> 与相对穿越 resource_path=../../app/ui 写出 Web 文件并由 GET 读回 nonce 标记 RV-62f440de4624536881eb0d88；覆盖 /app/ui/index.html 后 GET / 返回标记并已恢复；对照：未认证 401、无权限 locked-sync 返回权限错误且内容未变、正常相对写入仅落 /syncs/lab-sync/control.toml",
+      "verified_on": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731",
+      "verified_at": "2026-12-27T02:46:33Z",
+      "nonce": "RV-62f440de4624536881eb0d88",
+      "poc": "poc/cve-2026-160101.py",
+      "pcap": "evidence/CVE-2026-160101.pcap",
+      "pcap_sha256": "db948bc820581fa1f4862754e3fe5a3d4b8f3ab93a74af3b2f615fc7a5f6002b",
+      "pcap_packets": 308,
+      "title": "CVE-2026-160101 —— Komodo Core 2.3.4 `write_sync_file_contents_on_host` 路径穿越任意文件写（复现报告）",
+      "report": "REPORT-CVE-2026-160101.md"
+    },
+    {
+      "id": "CVE-2026-158827",
+      "verdict": "PASS",
+      "evidence": "Komodo 2.3.4 /auth/manage：admin 创建的 API key 配合任意错误 X-API-SECRET（含 nonce 标记 RV-bcd9dfa56edde7e98b3f25b6）可成功调用 GetUserId / UpdatePassword / CreateApiKey；据此把 admin 密码改为新密码并登录成功（原密码随即 401）、再签发新 key；对照：无凭据 401、正确 secret 可用、同 key 错 secret 调普通 API ListUsers 返回 401、不存在 key 返回 404 且不改密码；已恢复原密码并删除测试 key",
+      "verified_on": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731",
+      "verified_at": "2026-12-27T02:51:15Z",
+      "nonce": "RV-bcd9dfa56edde7e98b3f25b6",
+      "poc": "poc/cve-2026-158827.py",
+      "pcap": "evidence/CVE-2026-158827.pcap",
+      "pcap_sha256": "2ca430848a9f39444d7150ceedad68f0a02881da30a8b16a4f62f06176d84733",
+      "pcap_packets": 250,
+      "title": "CVE-2026-158827 —— Komodo 2.3.4 /auth/manage API key 鉴权忽略 X-API-SECRET 导致账号接管（复现报告）",
+      "report": "REPORT-CVE-2026-158827.md",
+      "discovered_from": "CVE-2026-160101"
+    },
+    {
+      "id": "CVE-2026-150509",
+      "verdict": "PASS",
+      "evidence": "Komodo 2.3.4：仅 Read 权限的 reader 经 /read/GetResourceSync 读到 hook-sync 的 webhook_secret（含 nonce RV-c4d7f25f51ff9dc218ce613a），据此计算 HMAC-SHA256 伪造 /listener/github/sync/hook-sync/sync -> 200，在 ListUpdates 产生 operator=000000000000000000000003（Git Webhook 管理员）的 RunSync 更新 id=6b307d2663b1fdbd507350c8；refresh 选项同签名 200；对照：错误签名 401 且无新 RunSync、reader 无 Write 权限 UpdateResourceSync 被拒",
+      "verified_on": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731",
+      "verified_at": "2026-12-27T02:51:19Z",
+      "nonce": "RV-c4d7f25f51ff9dc218ce613a",
+      "poc": "poc/cve-2026-150509.py",
+      "pcap": "evidence/CVE-2026-150509.pcap",
+      "pcap_sha256": "5cf05e0d796348b75d5ffd5aef30cdc0483137ab56cdcd4df9979be539b16b18",
+      "pcap_packets": 190,
+      "title": "CVE-2026-150509 —— Komodo 2.3.4 Read 级用户读取 webhook_secret 并伪造 /listener webhook 以 Git Webhook 管理员执行（复现报告）",
+      "report": "REPORT-CVE-2026-150509.md",
+      "discovered_from": "CVE-2026-160101"
+    },
+    {
+      "id": "CVE-2026-142252",
+      "verdict": "PASS",
+      "evidence": "Komodo 2.3.4：对 Builder 无任何权限的非管理员 nobody 调 /read/ListSecrets、/read/ListGitProvidersFromConfig、/read/ListImageRegistriesFromConfig（target=Builder leak-builder）分别拿到 secret 名 DAY028_SECRET_RV-ade55280058993be2e33e8a5/DAY028_DB_PASSWORD、github.com 账号 day028-git-RV-ade55280058993be2e33e8a5、docker.io 账号 day028-reg-RV-ade55280058993be2e33e8a5 与组织 day028-org（含 nonce RV-ade55280058993be2e33e8a5）；对照：同一用户 GetBuilder 被拒、不存在 Builder 返回错误；测试 Builder 已删除",
+      "verified_on": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731",
+      "verified_at": "2026-12-27T02:51:24Z",
+      "nonce": "RV-ade55280058993be2e33e8a5",
+      "poc": "poc/cve-2026-142252.py",
+      "pcap": "evidence/CVE-2026-142252.pcap",
+      "pcap_sha256": "0c159134d943e743dc2812f56d68a2a9ec35c71916da17f91e39786d5920f217",
+      "pcap_packets": 142,
+      "title": "CVE-2026-142252 —— Komodo 2.3.4 ListSecrets/ListGitProvidersFromConfig/ListImageRegistriesFromConfig 缺失授权（复现报告）",
+      "report": "REPORT-CVE-2026-142252.md",
+      "discovered_from": "CVE-2026-160101"
+    },
+    {
+      "id": "CVE-2026-110631",
+      "verdict": "PASS",
+      "evidence": "Komodo Periphery 2.3.4（默认配置，无 core_public_keys/passkeys）接受任意随机 X25519 密钥的 Noise_XX 握手（Login Success）：未认证调用 GetVersion/GetSystemProcesses，经 CreateServerTerminal+ExecuteTerminal 以 uid=0(root) 执行命令，输出 nonce 标记 RV-1ecae1fc61d7f2ce03f90867 并在 /app/ui/day028-periphery-exec.txt 写出标记（经 Core GET 读回）；对照：普通 HTTPS GET / 非 101、WS 直发 Request 被 Login Err 拒绝、篡改 m3 的握手被拒（无 Success）",
+      "verified_on": "sha256:7fc11419dba9172a2ce5a81b52e0aad1ce9e84b890d5f1b3d879557439657731",
+      "verified_at": "2026-12-27T02:51:28Z",
+      "nonce": "RV-1ecae1fc61d7f2ce03f90867",
+      "poc": "poc/cve-2026-110631.py",
+      "pcap": "evidence/CVE-2026-110631.pcap",
+      "pcap_sha256": "0113a651f13ba7a0c5aadc603e7aea6f797edb68d88a394357a7b86867e85126",
+      "pcap_packets": 122,
+      "title": "CVE-2026-110631 —— Komodo Periphery 2.3.4 默认配置 Noise_XX 鉴权 fail-open 导致未认证 root 命令执行（复现报告）",
+      "report": "REPORT-CVE-2026-110631.md",
+      "discovered_from": "CVE-2026-160101"
+    }
+  ]
+}

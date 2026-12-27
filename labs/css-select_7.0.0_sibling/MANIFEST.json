@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "css-select",
+  "version": "7.0.0",
+  "image": {
+    "tag": "css-select:7.0.0-sibling-day046",
+    "digest": "sha256:2fffe61eedf205ea968825f25cc7fc2481522249a06801a102dbc3250a1b2122",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 232571375,
+      "after_bytes": 203643792,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-npm-cache",
+        "apt-no-install-recommends",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:2fffe61eedf205ea968825f25cc7fc2481522249a06801a102dbc3250a1b2122"
+    },
+    "tar_sha256": "b580d0341ba1ad7c81ae901f95f51730db0832c5b7204a2e3ffb6c9e499f3a18",
+    "tar_bytes": 207319552
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160132",
+      "verdict": "PASS",
+      "evidence": "css-select 7.0.0 selectAll('article ~ div ~ div') on 1600 flat <div> (17600 B, matches=0) took 3736.1 ms vs PR#1995 fixed control 19.58 ms (190.9x) and article-present control fast; /healthz during trigger delayed 3585 ms vs 1.7 ms idle (event loop blocked); selectOne 800 445.3 ms vs 4.80 ms (92.7x); scaling 400/800/1600 = 58.6/484.3/3736.1 ms (exponent 3.00); nonce echoed",
+      "verified_on": "sha256:2fffe61eedf205ea968825f25cc7fc2481522249a06801a102dbc3250a1b2122",
+      "verified_at": "2026-12-27T04:18:15Z",
+      "nonce": "RV-e8f4f9e23e4f295f18552e22",
+      "poc": "poc/cve-2026-160132.py",
+      "pcap": "evidence/CVE-2026-160132.pcap",
+      "pcap_sha256": "2f37761fd6b0829505213bb60638e10765e16506201ca948a82435e130923225",
+      "pcap_packets": 170,
+      "title": "CVE-2026-160132 —— css-select 7.0.0 链式通用兄弟组合器重复扫描导致三次方 CPU 耗尽 DoS（复现报告）",
+      "report": "REPORT-CVE-2026-160132.md"
+    },
+    {
+      "id": "CVE-2026-156578",
+      "verdict": "PASS",
+      "evidence": "css-select 7.0.0 selectAll('article div div') on 1536-deep nested <div> (16896 B, matches=0) took 8458.0 ms vs flat-HTML control fast, <article>-wrapped control fast (matches 1535), 'div div' control fast; /healthz during trigger delayed 8680 ms vs 3.3 ms idle (event loop blocked); scaling depth 512->1536: 309.1->8458.0 ms (27.4x, exponent 3.01); selectOne depth 512 314.2 ms; nonce echoed",
+      "verified_on": "sha256:2fffe61eedf205ea968825f25cc7fc2481522249a06801a102dbc3250a1b2122",
+      "verified_at": "2026-12-27T04:28:26Z",
+      "nonce": "RV-986380da0705b0721b825ce5",
+      "poc": "poc/cve-2026-156578.py",
+      "pcap": "evidence/CVE-2026-156578.pcap",
+      "pcap_sha256": "63410f8e6cda31b83d9af29ccd58372b16b7c3a0f3a9a8abad04e3eb2690505f",
+      "pcap_packets": 114,
+      "title": "CVE-2026-156578 —— css-select 7.0.0 后代组合器未缓存祖先遍历导致 ~O(n³) CPU 耗尽 DoS（扩展复现报告）",
+      "discovered_from": "CVE-2026-160132",
+      "report": "REPORT-CVE-2026-156578.md"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "go-parsesyslog",
+  "version": "0.3.1",
+  "image": {
+    "tag": "go-parsesyslog:0.3.1-day054",
+    "digest": "sha256:177f5eeb3eacb536a3c68a7289321aee2f999a8c48b8bbbb5bcd7d6630f123ca",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 26830584,
+      "after_bytes": 22262400,
+      "methods": [
+        "multi-stage-build",
+        "scratch-base",
+        "strip-symbols",
+        "drop-source-tree-and-vendor"
+      ],
+      "verified_digest": "sha256:177f5eeb3eacb536a3c68a7289321aee2f999a8c48b8bbbb5bcd7d6630f123ca"
+    },
+    "tar_sha256": "d00a4d6eaebc2be48f1581097f0469cbf666953594252c73597312e629fc7371",
+    "tar_bytes": 22289408
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156663",
+      "verdict": "PASS",
+      "evidence": "go-parsesyslog 0.3.1: RFC5425 帧 '4 <34>...' 声明 4 字节却带 40 字节 -> ParseReader/ParseString panic 'runtime error: makeslice: len out of range' (0.3.0 相同; 未 recover 子进程 exit=2); 对照合法 40 字节帧正常解析, 修复版 0.3.2 不 panic 返回 'log message is shorter than the expected length'",
+      "verified_on": "sha256:177f5eeb3eacb536a3c68a7289321aee2f999a8c48b8bbbb5bcd7d6630f123ca",
+      "verified_at": "2026-12-27T05:15:24Z",
+      "nonce": "RV-f2fe2550fbb996249d6e7574",
+      "poc": "poc/cve-2026-156663.py",
+      "pcap": "evidence/CVE-2026-156663.pcap",
+      "pcap_sha256": "9ddcde52e54a0cd8682f5dbd83ec945a9a74a9fcac4586f4db0f04d697a3c64f",
+      "pcap_packets": 70,
+      "title": "CVE-2026-156663 —— go-parsesyslog 0.3.0–0.3.1 RFC5425 帧长度小于头部导致 makeslice panic（复现报告）",
+      "report": "REPORT-CVE-2026-156663.md"
+    }
+  ]
+}

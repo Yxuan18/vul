@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "@inverz/shield",
+  "version": "0.4.1",
+  "image": {
+    "tag": "inverz-shield:0.4.1-day059",
+    "digest": "sha256:18b75731e625977ad3c6c2c476f72093d731c05a37d2ceaadc23d2bc5330140d",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 229756465,
+      "after_bytes": 130959724,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cache-and-lockfiles",
+        "drop-package-docs-and-attack-dir",
+        "drop-base-os-toolchain"
+      ],
+      "verified_digest": "sha256:18b75731e625977ad3c6c2c476f72093d731c05a37d2ceaadc23d2bc5330140d"
+    },
+    "tar_sha256": "6b2fd1e51e0d0771250785386e12f22a2c26c34837af1b1c485514f7e44d2e63",
+    "tar_bytes": 131177984
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160214",
+      "verdict": "PASS",
+      "evidence": "0.4.1 200KB a[]= (33k pairs) POST HTTP 413 input_overflow in 12.21s, concurrent /healthz delayed 12.01s (event loop blocked); 0.4.2 same body HTTP 413 in 0.20s (ratio 60x); 0.4.1 benign 200KB a=x body in 0.20s; 120KB a[]=: 0.4.2 0.017s vs 0.3.0 2.12s / 0.4.0 2.32s; nonce=RV-e89e436f9515a070605d6887",
+      "title": "CVE-2026-160214 —— @inverz/shield 0.4.1 urlencoded 表单解析 setNested() 二次复杂度导致事件循环阻塞（CWE-407）",
+      "verified_on": "sha256:18b75731e625977ad3c6c2c476f72093d731c05a37d2ceaadc23d2bc5330140d",
+      "verified_at": "2026-12-27T06:09:55Z",
+      "nonce": "RV-e89e436f9515a070605d6887",
+      "poc": "poc/cve-2026-160214.py",
+      "report": "REPORT-CVE-2026-160214.md",
+      "pcap": "evidence/CVE-2026-160214.pcap",
+      "pcap_sha256": "1101d91adec7ea52a4a87b7664225bfe77fa8a3e25adac643f2e0c19dd832290",
+      "pcap_packets": 185
+    }
+  ]
+}

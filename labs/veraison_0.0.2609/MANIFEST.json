@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "veraison-services",
+  "version": "0.0.2609",
+  "image": {
+    "tag": "veraison:0.0.2609-day060",
+    "digest": "sha256:19ef740cf626d067c7080f2cf1b45aa5227c8cb315e82b5c9e9475e01a3f9087",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3390965112,
+      "after_bytes": 426296084,
+      "methods": [
+        "multi-stage-build",
+        "debian-slim-runtime",
+        "strip-go-binaries",
+        "drop-go-toolchain-and-module-cache",
+        "drop-source-tree",
+        "drop-build-cache"
+      ],
+      "verified_digest": "sha256:19ef740cf626d067c7080f2cf1b45aa5227c8cb315e82b5c9e9475e01a3f9087"
+    },
+    "tar_sha256": "d2e08400539ad87a00a3b19fbb4cdd502236e179e9d3940d53a9abc8f7b251e1",
+    "tar_bytes": 429435392
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-151949",
+      "verdict": "PASS",
+      "evidence": "valid EnactTrust quote -> HTTP 200 ear.status=affirming; RSA-alg TPMT_SIGNATURE token -> HTTP 500 and tpm-enacttrust plugin died; post-trigger valid evidence codes=[415, 415] (scheme unavailable); discovery.enacttrust_present=False, PSA still processing=True; nonce=RV-bbfd05c5b68c6c92d7269647",
+      "title": "CVE-2026-151949 —— Veraison Services 0.0.2609 tpm-enacttrust scheme 恶意 TPMT_SIGNATURE 触发插件进程崩溃 DoS（复现报告）",
+      "verified_on": "sha256:19ef740cf626d067c7080f2cf1b45aa5227c8cb315e82b5c9e9475e01a3f9087",
+      "verified_at": "2026-12-27T06:27:02Z",
+      "nonce": "RV-bbfd05c5b68c6c92d7269647",
+      "poc": "poc/cve-2026-151949.py",
+      "report": "REPORT-CVE-2026-151949.md",
+      "pcap": "evidence/CVE-2026-151949.pcap",
+      "pcap_sha256": "d19576314043587b6d32354456be44226a8c4d9ef2d03d611f31dd1c897c563e",
+      "pcap_packets": 130
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "fused-render",
+  "version": "0.9.61",
+  "image": {
+    "tag": "fused-render:0.9.61-day043",
+    "digest": "sha256:20fa984354495ecbb52060f3bd24bae0e14fd4d495a730f1c71b122db3e56b25",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 767850555,
+      "after_bytes": 355699693,
+      "methods": [
+        "multi-stage-build",
+        "shared-deps-single-venv",
+        "patched-version-no-deps-target-dir",
+        "drop-pip-setuptools-from-venv",
+        "no-bytecode-compile",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:20fa984354495ecbb52060f3bd24bae0e14fd4d495a730f1c71b122db3e56b25"
+    },
+    "tar_sha256": "0fbdf2638f8f6f3957b24f05eaf7b15c948703101f21a3e6841286033514b9a7",
+    "tar_bytes": 363761152
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160238",
+      "title": "CVE-2026-160238 —— fused-render 0.9.61 本地服务缺少 Host 校验：DNS rebinding + X-Fused 经 /api/terminal 创建 pty 会话执行命令（复现报告）",
+      "verdict": "PASS",
+      "evidence": "fused-render 0.9.61 accepted Host: rebind.attacker.example:32920 with X-Fused and created a pty session; POST /api/terminal/{sid}/input executed the shell command and GET /api/terminal/{sid}/text returned PWNED-RV-66cdd2d010f12176efb340c0-uid1001 (uid of the container user running the server); controls: loopback Host worked, rebound Host without X-Fused -> 403, patched 0.9.62 same rebound Host -> 421 'this server answers only to localhost and 127.0.0.1'",
+      "poc": "poc/cve-2026-160238.py",
+      "report": "REPORT-CVE-2026-160238.md",
+      "verified_on": "sha256:20fa984354495ecbb52060f3bd24bae0e14fd4d495a730f1c71b122db3e56b25",
+      "verified_at": "2026-12-27T04:03:55Z",
+      "nonce": "RV-66cdd2d010f12176efb340c0",
+      "pcap": "evidence/CVE-2026-160238.pcap",
+      "pcap_sha256": "29b1a5bea5367321d7cd5d008d74f187b7ea03cee74696bf4e92b61dfd522252",
+      "pcap_packets": 172
+    }
+  ]
+}

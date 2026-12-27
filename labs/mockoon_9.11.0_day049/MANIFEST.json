@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Mockoon commons-server",
+  "version": "9.11.0",
+  "image": {
+    "tag": "mockoon:9.11.0-day049",
+    "digest": "sha256:7a22fa3033f31c55b50c919a921b5b875627104299748af81c12a48b937bf377",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 287257264,
+      "after_bytes": 233706718,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-npm-cache",
+        "prune-sourcemaps-and-docs",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:7a22fa3033f31c55b50c919a921b5b875627104299748af81c12a48b937bf377"
+    },
+    "tar_sha256": "4757f76d1bc247d0ade8f634272c7fb4d1ea16c7761902d80425d5c28d764737",
+    "tar_bytes": 242805248
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160121",
+      "verdict": "PASS",
+      "evidence": "Mockoon commons-server 9.11.0 GET /file Range bytes=0-15 leak: control 30x normal GET=200 + server alive; Range 206 x501 then transport failure; post-loop /health failed (process exited after EMFILE); nonce=RV-cd677311e9f52d4dbc9681f2",
+      "title": "CVE-2026-160121 —— Mockoon @mockoon/commons-server 9.11.0 文件路由 Range 请求 fd 泄漏导致 EMFILE 崩溃（复现报告）",
+      "verified_on": "sha256:7a22fa3033f31c55b50c919a921b5b875627104299748af81c12a48b937bf377",
+      "poc": "poc/cve-2026-160121.py",
+      "report": "REPORT-CVE-2026-160121.md",
+      "verified_at": "2026-12-27T04:45:04Z",
+      "nonce": "RV-cd677311e9f52d4dbc9681f2",
+      "pcap": "evidence/CVE-2026-160121.pcap",
+      "pcap_sha256": "450f077df6338c023fc2cccdd2742fad9dc4dd07494e24fff6b1ebc5cf82812d",
+      "pcap_packets": 5365
+    }
+  ]
+}

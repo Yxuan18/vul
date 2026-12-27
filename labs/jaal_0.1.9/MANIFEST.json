@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Jaal",
+  "version": "0.1.9",
+  "image": {
+    "tag": "jaal:0.1.9-day039",
+    "digest": "sha256:34237630e38cd9b76b2dfd9ae7ef7f6f2271faf043c48f9a877f8200e70d68ed",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1472098268,
+      "after_bytes": 327510044,
+      "methods": [
+        "slim-base-python312-slim",
+        "no-cache-dir-pip-install",
+        "single-layer-install",
+        "drop-pycache-and-caches"
+      ],
+      "verified_digest": "sha256:34237630e38cd9b76b2dfd9ae7ef7f6f2271faf043c48f9a877f8200e70d68ed"
+    },
+    "tar_sha256": "1f40c38f334c9e60add8733b5aa3113d02225d17bcfa88fae77824f5da2c3078",
+    "tar_bytes": 337047552
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160220",
+      "verdict": "PASS",
+      "evidence": "jaal 0.1.9 unauthenticated /_dash-update-component from attacker Host/Origin rebind.attacker.test:8050: filter_nodes=@pd.io.common.os.system(...) -> HTTP 200, command ran in server process and wrote host-mounted work/out/CVE-2026-160220-RV-7c7193667f2021ca7d218b3b.txt ('uid=0(root) gid=0(root) groups=0(root)', 'NONCE=RV-7c7193667f2021ca7d218b3b', hostname 'a60bb8adf7b7', 'CVE-2026-160220-EXEC-OK-RV-7c7193667f2021ca7d218b3b'); filter_edges=@pd.io.common.os.system(...) -> HTTP 200 and wrote work/out/CVE-2026-160220-edge-RV-7c7193667f2021ca7d218b3b.txt ('uid=0(root) gid=0(root) groups=0(root)', 'CVE-2026-160220-EDGE-EXEC-OK-RV-7c7193667f2021ca7d218b3b'); controls: benign filter_nodes 'index >= 0' -> 79 nodes, 'index < 3' -> 3 nodes, filter_edges 'weight > 100' -> 4 edges (HTTP 200); same attacker Host/Origin benign filter -> HTTP 200 3 nodes with no marker; markers absent before trigger; OPTIONS preflight has no Access-Control-Allow-Origin (nonce=RV-7c7193667f2021ca7d218b3b)",
+      "verified_on": "sha256:34237630e38cd9b76b2dfd9ae7ef7f6f2271faf043c48f9a877f8200e70d68ed",
+      "verified_at": "2026-12-27T03:43:18Z",
+      "nonce": "RV-7c7193667f2021ca7d218b3b",
+      "poc": "poc/cve-2026-160220.py",
+      "pcap": "evidence/CVE-2026-160220.pcap",
+      "pcap_sha256": "d3fd751616b00bced46bec1f8973ce3706aba27eec6ff308b6f4ce85326c9882",
+      "pcap_packets": 100,
+      "title": "CVE-2026-160220 —— Jaal 0.1.9 dashboard filter pandas DataFrame.query() 代码注入（DNS rebinding 可达）（复现报告）",
+      "report": "REPORT-CVE-2026-160220.md"
+    }
+  ]
+}

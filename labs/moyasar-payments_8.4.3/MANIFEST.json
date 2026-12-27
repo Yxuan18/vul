@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Moyasar Payments",
+  "version": "8.4.3",
+  "image": {
+    "tag": "moyasar-payments:8.4.3-day036",
+    "digest": "sha256:d15786bbf25df76d6a8363911d1aeb960c4e345244dce2b591b05a9631c399bf",
+    "role": "repro",
+    "tar_sha256": "8fb268015b0d5100b6709c5492b5edc13d0e3739c69529c51f5086905e8a72e2",
+    "tar_bytes": 532640256,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1132832231,
+      "after_bytes": 517707662,
+      "methods": [
+        "multi-stage-fetch",
+        "debian-bookworm-slim-runtime",
+        "mariadb-server-core-instead-of-mariadb-server",
+        "apt-no-install-recommends",
+        "drop-apt-caches-docs-man-locale",
+        "drop-extra-wp-themes-and-akismet",
+        "COPY-chown-single-layer"
+      ],
+      "verified_digest": "sha256:d15786bbf25df76d6a8363911d1aeb960c4e345244dce2b591b05a9631c399bf"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160083",
+      "verdict": "PASS",
+      "evidence": "8.4.3: unauth GET /?wc-api=moyasar_callback&order_id=13&key=<own_key>&id=pay_lab_11f5c00217ab1737 -> HTTP 302 order-received; 1000.00 SAR order marked processing/paid with the cheap order's 10 SAR payment id (same id reused on order #14); controls: wrong key 403, no-id not paid; fixed 8.4.4 rejects the same request (pending + 'Moyasar payment rejected')",
+      "title": "Moyasar Payments 8.4.3 (WooCommerce): handle_callback marks unpaid orders paid by reusing a cheaper paid order payment id (no amount/currency/ownership/replay check)",
+      "verified_on": "sha256:d15786bbf25df76d6a8363911d1aeb960c4e345244dce2b591b05a9631c399bf",
+      "verified_at": "2026-12-27T03:19:22Z",
+      "nonce": "RV-a8976b15931bc87ee7559f07",
+      "poc": "poc/cve-2026-160083.py",
+      "report": "REPORT-CVE-2026-160083.md",
+      "pcap": "evidence/CVE-2026-160083.pcap",
+      "pcap_sha256": "920cb1c4c1d27aac4d930f23c616e9e82bc73b9e88cf9286e88748845a1bc1b2",
+      "pcap_packets": 110
+    }
+  ]
+}

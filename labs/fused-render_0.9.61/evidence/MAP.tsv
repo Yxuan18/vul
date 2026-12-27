@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-160238.pcap	29b1a5bea5367321d7cd5d008d74f187b7ea03cee74696bf4e92b61dfd522252	172	any	tcp port 32920 or tcp port 32921	2026-12-27T04:03:53Z	2026-12-27T04:03:54Z	rv-CVE-2026-160238-1798344233-2442810	RV-1f549f16b7e90eed6e78bd96
