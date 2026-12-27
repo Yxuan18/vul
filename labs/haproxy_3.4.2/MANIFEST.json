@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "HAProxy",
+  "version": "3.4.2",
+  "image": {
+    "tag": "haproxy:3.4.2-night019",
+    "digest": "sha256:e18f343eb11d9b2e78038f39a2300702ab2bb887359a9122bed791c030db5912",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 542703518,
+      "after_bytes": 91035854,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "drop-build-toolchain-and-source",
+        "apt-no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-doc-man-info",
+        "drop-dpkg-md5sums",
+        "strip-binary"
+      ],
+      "verified_digest": "sha256:e18f343eb11d9b2e78038f39a2300702ab2bb887359a9122bed791c030db5912"
+    },
+    "tar_sha256": "e9601f5d9a4b373b540d5a834009316db776676dddb86036a241bf1549e12b19",
+    "tar_bytes": 94218752
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-78120",
+      "title": "HAProxy <= 3.4.2 sample converter 指针前移未递减 size → binary stick-table key 堆越界写（DoS 崩溃）",
+      "verdict": "PASS",
+      "evidence": "HAProxy 3.4.2 OOB write: req.hdrs_bin=131072B -> hex=262144B(trash chunk 262144) -> bytes(262143) 使 area 前移但 size 仍为 262144 -> smp_to_stkey(binary key len 262144) memset 262143 字节零越界；worker pid 10 崩溃重启为 pid 13（uptime=0s）；对照小请求 pid 不变；nonce=RV-41f18ba915c881037282e7c8",
+      "pcap": "evidence/CVE-2026-78120.pcap",
+      "pcap_sha256": "b51abf48c04cbf9f255d523c27e41fd34c82527bde9c6dcc164c7497a75605b6",
+      "pcap_packets": 27,
+      "poc": "poc/cve-2026-78120.py",
+      "verified_on": "sha256:e18f343eb11d9b2e78038f39a2300702ab2bb887359a9122bed791c030db5912",
+      "verified_at": "2026-12-26T22:35:13Z",
+      "nonce": "RV-41f18ba915c881037282e7c8",
+      "report": "REPORT-CVE-2026-78120.md"
+    }
+  ]
+}

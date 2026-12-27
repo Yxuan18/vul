@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "software": "OpenStack Glance",
+  "version": "32.0.0",
+  "image": {
+    "tag": "glance:32.0.0-night010",
+    "digest": "sha256:a7e0d09aeaeec1adedcdd9c8197f00d268b8b18e615c5ad8c32b8d272212ca36",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 560719518,
+      "after_bytes": 359079396,
+      "methods": [
+        "drop-pycache",
+        "drop-pip-setuptools",
+        "drop-thirdparty-tests",
+        "drop-stdlib-test-idlelib-ensurepip-lib2to3",
+        "pip-no-cache",
+        "apt-lists-same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:a7e0d09aeaeec1adedcdd9c8197f00d268b8b18e615c5ad8c32b8d272212ca36"
+    },
+    "tar_sha256": "8dba9ee5d5b353a610bf0e6d140afbbb30bc04136fb7ad16e0b407a143b3355a",
+    "tar_bytes": 375357440
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-71196",
+      "title": "OpenStack Glance 32.0.0 web-download import ships with empty allowed_hosts/disallowed_hosts, letting an authenticated user make Glance fetch internal URLs (cloud metadata) and read the fetched bytes back as image data (full-read SSRF)",
+      "verdict": "PASS",
+      "evidence": "Glance 32.0.0 web-download accepted internal metadata URI http://127.0.0.1/latest/meta-data/iam/security-credentials/glance-imds-role as authenticated user attacker@demo: import 202 -> image active -> GET /file returned mock IMDS creds (AccessKeyId ASIA71196MOCKACCESS + secret); identical request rejected 400 by control disallowed_hosts=[127.0.0.1] and patched Glance 33.0.0; anonymous request 401",
+      "poc": "poc/cve-2026-71196.py",
+      "report": "REPORT-CVE-2026-71196.md",
+      "verified_on": "sha256:a7e0d09aeaeec1adedcdd9c8197f00d268b8b18e615c5ad8c32b8d272212ca36",
+      "verified_at": "2026-12-26T20:07:09Z",
+      "nonce": "RV-5e8524f89c0e7047cd605b95",
+      "pcap": "evidence/CVE-2026-71196.pcap",
+      "pcap_sha256": "24e5aff34d7e54a8d7882a23e658cc732c63b51af839f0c4e3a8d534c9aa1b25",
+      "pcap_packets": 318
+    },
+    {
+      "id": "CVE-2026-71197",
+      "title": "OpenStack Glance 32.0.0 web-download host filtering compares unresolved hostnames against disallowed_hosts/allowed_hosts and resolves again in the async worker, allowing deny-list bypass and DNS-rebinding TOCTOU SSRF to internal metadata",
+      "verdict": "PASS",
+      "evidence": "Glance 32.0.0 web-download host filter is bypassed by hostnames: imds.attacker.test (->127.0.0.1) accepted by a disallowed_hosts=[127.0.0.1] instance where the literal IP is rejected 400, and image /file returned the mock IMDS secret; DNS-rebinding name rebind-<nonce>-vuln.attacker.test (1st A answer 127.0.0.2, later 127.0.0.1) also reached the metadata service on the vulnerable instance and on the deny-list instance; the same hostnames are rejected 400 by patched Glance 33.0.0",
+      "poc": "poc/cve-2026-71197.py",
+      "report": "REPORT-CVE-2026-71197.md",
+      "discovered_from": "CVE-2026-71196",
+      "verified_on": "sha256:a7e0d09aeaeec1adedcdd9c8197f00d268b8b18e615c5ad8c32b8d272212ca36",
+      "verified_at": "2026-12-26T20:07:17Z",
+      "nonce": "RV-efe8e3ff914a61f88b63af40",
+      "pcap": "evidence/CVE-2026-71197.pcap",
+      "pcap_sha256": "2824c430b70e56fef5461229b0cd4dbb28882689b1002b3acda75b04ec3a3859",
+      "pcap_packets": 243
+    },
+    {
+      "id": "CVE-2026-71198",
+      "title": "OpenStack Glance 32.0.0 location API (POST /v2/images/{id}/locations and legacy PATCH locations) does not apply import_filtering_opts host restrictions when adding HTTP locations, giving full-read SSRF through the HTTP store",
+      "verdict": "PASS",
+      "evidence": "Glance 32.0.0 location API accepts internal metadata URL with no host filtering: POST /v2/images/<id>/locations (http://127.0.0.1/latest/meta-data/iam/security-credentials/glance-imds-role) -> 202 -> image active -> GET /file returned mock IMDS creds; same on the disallowed_hosts=[127.0.0.1] instance (filter ignored); old PATCH /locations/- API leaks the same; patched Glance 33.0.0 rejects both with 400",
+      "poc": "poc/cve-2026-71198.py",
+      "report": "REPORT-CVE-2026-71198.md",
+      "discovered_from": "CVE-2026-71196",
+      "verified_on": "sha256:a7e0d09aeaeec1adedcdd9c8197f00d268b8b18e615c5ad8c32b8d272212ca36",
+      "verified_at": "2026-12-26T20:07:32Z",
+      "nonce": "RV-ee3bf497a995d89bd75491c0",
+      "pcap": "evidence/CVE-2026-71198.pcap",
+      "pcap_sha256": "214e4fac6a3a57232cea820361f53d72f52937dc243c2ac4ecd57dad483029fb",
+      "pcap_packets": 246
+    },
+    {
+      "id": "CVE-2026-77648",
+      "title": "OpenStack Glance 32.0.0 legacy /v2/tasks type=import API (admin-only) bypasses import_filtering_opts, letting an admin fetch internal URLs with full read through the imported image data",
+      "verdict": "PASS",
+      "evidence": "Glance 32.0.0 legacy /v2/tasks type=import (admin-only) bypasses import_filtering_opts: import_from=http://127.0.0.1/latest/meta-data/iam/security-credentials/glance-imds-role -> task success -> image active -> GET /file returned mock IMDS creds; same on the disallowed_hosts=[127.0.0.1] instance; patched Glance 33.0.0 rejects the task with 400 'URI for legacy import task does not pass filtering'; anonymous 401 and non-admin member 403",
+      "poc": "poc/cve-2026-77648.py",
+      "report": "REPORT-CVE-2026-77648.md",
+      "discovered_from": "CVE-2026-71196",
+      "verified_on": "sha256:a7e0d09aeaeec1adedcdd9c8197f00d268b8b18e615c5ad8c32b8d272212ca36",
+      "verified_at": "2026-12-26T20:07:38Z",
+      "nonce": "RV-2f04465d1a714fd5494ebf9f",
+      "pcap": "evidence/CVE-2026-77648.pcap",
+      "pcap_sha256": "6f140ace41967efd68a249db949339e2b5ac93f16314d1ab90a506e819690ae2",
+      "pcap_packets": 143
+    }
+  ]
+}

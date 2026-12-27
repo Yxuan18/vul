@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "wvp-gb28181-pro",
+  "version": "v2.7.4-20260107",
+  "image": {
+    "tag": "wvp-gb28181-pro:2.7.4-20260107-night012",
+    "digest": "sha256:f19b5828977cab2ede27392b5b264375b88935beceae305b4fb175c7ccd0697c",
+    "role": "repro",
+    "tar_sha256": "299b050b55ddd2916e61ebf4104fe31ea4813691dfb77e7c264dca9f9ca0aa83",
+    "tar_bytes": 922808832,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1077535888,
+      "after_bytes": 917314591,
+      "methods": [
+        "jre-runtime-instead-of-jdk",
+        "multi-stage-copy",
+        "drop-frontend-static-assets",
+        "single-layer-chown"
+      ],
+      "verified_digest": "sha256:f19b5828977cab2ede27392b5b264375b88935beceae305b4fb175c7ccd0697c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160127",
+      "verdict": "PASS",
+      "evidence": "viewer(role_id=2) listed API keys and minted enabled non-expiring key id=1 for userId=1(admin) via /api/userApiKey/add; leaked key replayed in api-key header read 2 users incl admin(role_id=1) and created user adm_RV-e3228f7facc4a2056d161; controls: unauth 401, viewer /api/user/add -> code 400 无权限, viewer /api/userApiKey/enable -> code 403",
+      "verified_on": "sha256:f19b5828977cab2ede27392b5b264375b88935beceae305b4fb175c7ccd0697c",
+      "verified_at": "2026-12-26T20:37:49Z",
+      "nonce": "RV-e3228f7facc4a2056d1611bb",
+      "poc": "poc/cve-2026-160127.py",
+      "pcap": "evidence/CVE-2026-160127.pcap",
+      "pcap_sha256": "4a2d0d79db8a072a84cb17aa82092e864486dccfe8d36bb03b6c1feb9d752850",
+      "pcap_packets": 111,
+      "title": "CVE-2026-160127 —— wvp-GB28181-pro v2.7.4-20260107 UserApiKeyController 缺授权：普通用户可签发/读取任意 API Key 获取管理员权限（复现报告）",
+      "report": "REPORT-CVE-2026-160127.md"
+    },
+    {
+      "id": "CVE-2026-3966",
+      "verdict": "PASS",
+      "evidence": "admin-configured ABL media server ip=172.19.0.3:9000 made wvp fetch /RV-c165ce2a378117cdd85fa1ff/s1__ReplayFMP4RecordFile__f.mp4?download_speed=16 (client=172.19.0.2) when viewer triggered /api/cloud/record/download/zip?ids=8; benign ip=127.0.0.1 yielded 0 echo hits, unauthenticated trigger -> 401",
+      "verified_on": "sha256:f19b5828977cab2ede27392b5b264375b88935beceae305b4fb175c7ccd0697c",
+      "verified_at": "2026-12-26T20:45:07Z",
+      "nonce": "RV-c165ce2a378117cdd85fa1ff",
+      "poc": "poc/cve-2026-3966.py",
+      "pcap": "evidence/CVE-2026-3966.pcap",
+      "pcap_sha256": "0dc9af15f8e79e730e520b99e90a126a5dc2806a7d6d75e70929cf65f223f06d",
+      "pcap_packets": 280,
+      "title": "CVE-2026-3966 —— wvp-GB28181-pro v2.7.4-20260107 ABLMediaNodeServerService.getDownloadFilePath 云端录像下载 SSRF（复现报告）",
+      "discovered_from": "CVE-2026-160127",
+      "report": "REPORT-CVE-2026-3966.md"
+    }
+  ]
+}
