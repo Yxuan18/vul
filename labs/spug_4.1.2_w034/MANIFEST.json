@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "Spug",
+  "version": "4.1.2",
+  "image": {
+    "tag": "spug:4.1.2-w034",
+    "digest": "sha256:00c94a91b106adaa77abea2136fc8f182d79fa549084200ced218852bf612404",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 433376250,
+      "after_bytes": 282591215,
+      "methods": [
+        "multi-stage rebuild onto python:3.11-slim-bookworm base",
+        "prune site-packages in intermediate stage (pip/setuptools/wheel + twisted/autobahn/daphne websocket stack)",
+        "--no-install-recommends apt install with same-layer apt lists/perl/git-man/doc cleanup",
+        "drop spug-ws service and daphne app (HTTP API path only)"
+      ],
+      "verified_digest": "sha256:00c94a91b106adaa77abea2136fc8f182d79fa549084200ced218852bf612404"
+    },
+    "tar_sha256": "f2e2ccc4cc24671cf385213bef47c791e29e1b56f5fb50a6626a7ff0111f671e",
+    "tar_bytes": 295556096
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160413",
+      "title": "CVE-2026-160413: Spug 4.1.2 handle_data_upload() path traversal lets a pipeline.pipeline.do user write files outside TRANSFER_DIR as root",
+      "verdict": "PASS",
+      "evidence": "low-priv user (only pipeline.pipeline.do) wrote outside TRANSFER_DIR via ../ in token and id: HTTP GET /w034t/56b5d9f40e23/tok_56b5d9f40e23.txt and /w034i/56b5d9f40e23/id_56b5d9f40e23.txt returned markers W034-TOKEN-TRAVERSAL/ID-TRAVERSAL with nonce RV-d2db002d3...; files landed in nginx webroot under root-owned dir; controls: anon 401, admin API 权限拒绝, pre-upload path had no marker, benign upload stayed out of webroot",
+      "poc": "poc/cve-2026-160413.py",
+      "report": "REPORT-CVE-2026-160413.md",
+      "verified_on": "sha256:00c94a91b106adaa77abea2136fc8f182d79fa549084200ced218852bf612404",
+      "verified_at": "2026-12-27T22:34:41Z",
+      "nonce": "RV-d2db002d30970c7c4eb95c86",
+      "pcap": "evidence/CVE-2026-160413.pcap",
+      "pcap_sha256": "89b8a4987e5ab555eb5abfdc9d1488d182ea7cf3e28663e3aa69c72925df1620",
+      "pcap_packets": 219
+    },
+    {
+      "id": "CVE-2023-54431",
+      "title": "CVE-2023-54431: Spug 4.1.2 do_upload() OS command injection and path traversal in deploy request upload (deploy.request.add)",
+      "verdict": "PASS",
+      "evidence": "user with only deploy.request.add (non-admin) triggered do_upload(): deploy_id shell injection returned 'W034-CMDINJ-RV-8aa3c27d182a7565a7c3dc96 root' in JSON error; deploy_id ../ traversal wrote webroot file w034dw/20261228064058 returned over HTTP with marker W034-DEPLOY-TRAVERSAL + nonce; controls: anon 401, no-perm user 权限拒绝, benign deploy_id returned timestamp filename only",
+      "poc": "poc/cve-2023-54431.py",
+      "report": "REPORT-CVE-2023-54431.md",
+      "discovered_from": "CVE-2026-160413",
+      "verified_on": "sha256:00c94a91b106adaa77abea2136fc8f182d79fa549084200ced218852bf612404",
+      "verified_at": "2026-12-27T22:41:00Z",
+      "nonce": "RV-8aa3c27d182a7565a7c3dc96",
+      "pcap": "evidence/CVE-2023-54431.pcap",
+      "pcap_sha256": "1ecea501b64b9eab275ce0cb6cbdd18a6a50d63761a2fa47781b52c115f96088",
+      "pcap_packets": 186
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "OpenCOOP opencode-plugin",
+  "version": "1.14.2",
+  "image": {
+    "tag": "opencode-plugin:1.14.2-w039",
+    "digest": "sha256:83f62db2171435919b5c602799c3c02621f9399d39a9b76e8b72ea24cd535e18",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 572926060,
+      "after_bytes": 326541291,
+      "methods": [
+        "multi-stage-build",
+        "slim-base(node22-bookworm-slim)",
+        "production-deps-only(npm-prune-omit-dev)",
+        "shared-single-node-modules(identical-package-lock-v1.14.2-v1.15.0)",
+        "drop-type-only-@opencode-ai-plugin-and-effect",
+        "drop-source-maps-and-source-tree",
+        "npm-cache-and-build-tools-dropped"
+      ],
+      "verified_digest": "sha256:83f62db2171435919b5c602799c3c02621f9399d39a9b76e8b72ea24cd535e18"
+    },
+    "tar_sha256": "aaaf675fc744beaeb4294c2448466303e706f55f25d1be06c14c01cbc447b3c6",
+    "tar_bytes": 339225088
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160567",
+      "verdict": "PASS",
+      "evidence": "unauth /mcp read_file got host-secret 'HOST-ONLY-NOTES w039-marker-...'; unauth write_file overwrote workspace file (nonce read-back); unauth /ui/api/invite issued invite; unauth /sse+/messages read_file OK; fixed v1.15.0 control rejected same unauth calls 401 AUTH_REQUIRED and allowed admin token",
+      "title": "CVE-2026-160567 —— OpenCOOP opencode-plugin 1.14.2 host 模式缺失认证：未授权 MCP 工具分发与 /ui/api 滥用（复现报告）",
+      "verified_on": "sha256:83f62db2171435919b5c602799c3c02621f9399d39a9b76e8b72ea24cd535e18",
+      "verified_at": "2026-12-27T23:19:00Z",
+      "nonce": "RV-44d2c020ca8c8fa74d60ba9b",
+      "poc": "poc/cve-2026-160567.py",
+      "report": "REPORT-CVE-2026-160567.md",
+      "pcap": "evidence/CVE-2026-160567.pcap",
+      "pcap_sha256": "cb75b322eac3d61cceaa6dfe4b449f52a51fdbd7066fce2f6fbaf9b284ddfb4a",
+      "pcap_packets": 185
+    }
+  ]
+}

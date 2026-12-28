@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "xmlseclibs",
+  "version": "3.2.0",
+  "image": {
+    "tag": "xmlseclibs:3.2.0-w005",
+    "digest": "sha256:f9c321051d3a45b61060ae5918f043b39b5f5ae94d7d2aaeaca7355280704108",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 500129291,
+      "after_bytes": 107453497,
+      "methods": [
+        "alpine-cli-base",
+        "replace-apache-with-php-builtin-server",
+        "drop-debian-and-apache-userspace",
+        "drop-package-manager-cache",
+        "non-root-runtime-user"
+      ],
+      "verified_digest": "sha256:f9c321051d3a45b61060ae5918f043b39b5f5ae94d7d2aaeaca7355280704108"
+    },
+    "tar_sha256": "f5264d79e2389738a575f618e23d456fe63b4a0f5814619eda5b724b7029edc1",
+    "tar_bytes": 108679680
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160417",
+      "title": "CVE-2026-160417 —— xmlseclibs 3.2.0 verifySignature() 接受空/未设置 HMAC-SHA1 密钥，未认证攻击者用空密钥伪造已签名 SAML 断言通过验签",
+      "verdict": "PASS",
+      "evidence": "empty-key HMAC-SHA1 forged SAML assertion (NameID admin@example.test) accepted: POST /saml/acs HTTP 200 authenticated=true + session cookie, GET /admin HTTP 200 'Admin Console' as admin@example.test; controls: /admin no cookie 401, unsigned 401, wrong non-empty key 401; xmlseclibs 3.2.0",
+      "poc": "poc/cve-2026-160417.py",
+      "report": "REPORT-CVE-2026-160417.md",
+      "verified_on": "sha256:f9c321051d3a45b61060ae5918f043b39b5f5ae94d7d2aaeaca7355280704108",
+      "verified_at": "2026-12-27T16:09:02Z",
+      "nonce": "RV-6047c88977e08a4691ee6ccf",
+      "pcap": "evidence/CVE-2026-160417.pcap",
+      "pcap_sha256": "8a33b974acd53e155002f0592a27919a9c9051316f2d71844f63bbff5e4f1176",
+      "pcap_packets": 80
+    }
+  ]
+}

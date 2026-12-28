@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "software": "WebTerminal",
+  "version": "0.9.6.1",
+  "image": {
+    "tag": "webterminal:0.9.6.1-w023",
+    "digest": "sha256:e6bbf6e2c11888efc73bcaebebf5c73b9675107e7fd01cbaacbc2320b83d1283",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1504257689,
+      "after_bytes": 275578013,
+      "methods": [
+        "python-3.8-slim-base",
+        "apt-no-install-recommends",
+        "apt-lists-doc-man-cleanup",
+        "pip-no-cache-dir",
+        "PYTHONDONTWRITEBYTECODE",
+        "drop-helper-installers",
+        "drop-docs-images",
+        "drop-frontend-source",
+        "drop-guacdclient",
+        "drop-plugins-binaries",
+        "drop-static-plugins",
+        "drop-git-dir"
+      ],
+      "verified_digest": "sha256:e6bbf6e2c11888efc73bcaebebf5c73b9675107e7fd01cbaacbc2320b83d1283"
+    },
+    "tar_sha256": "b042c10f2f5a053d2b4ace0c0be3bc4faff02afe15fbdea6cb1c2881bb7c18e2",
+    "tar_bytes": 290864640
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160151",
+      "title": "CVE-2026-160151 —— jimmy201602 WebTerminal（Python/Django 版）settings.py 硬编码 SECRET_KEY 用作 SIMPLE_JWT 签名密钥，可离线伪造管理员 access token 绕过认证（复现报告）",
+      "verdict": "PASS",
+      "evidence": "硬编码 SECRET_KEY（settings.py:25 = SIMPLE_JWT.SIGNING_KEY）离线伪造 HS256 admin token：GET /common/api/users/ 200 返回 admin/admin@admin.com；POST /common/api/users/ 创建 w023-27755e8b86 并回读；对照：无凭据 401、错误密钥 token 401、正确密钥但不存在 user_id 401；/api/token/ 服务端签发 token 用硬编码密钥验签一致",
+      "verified_on": "sha256:e6bbf6e2c11888efc73bcaebebf5c73b9675107e7fd01cbaacbc2320b83d1283",
+      "verified_at": "2026-12-27T20:30:10Z",
+      "nonce": "RV-bd5f69cb27badc27755e8b86",
+      "poc": "poc/cve-2026-160151.py",
+      "pcap": "evidence/CVE-2026-160151.pcap",
+      "pcap_sha256": "5c8857e5e8360b0df78a41c40954f62472a0fef353907d8609dd37559bdc3781",
+      "pcap_packets": 105,
+      "report": "REPORT-CVE-2026-160151.md"
+    }
+  ]
+}

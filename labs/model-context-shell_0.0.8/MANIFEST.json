@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "model-context-shell",
+  "version": "0.0.8",
+  "image": {
+    "tag": "model-context-shell:0.0.8-w012",
+    "digest": "sha256:37340edeb94b576e39c1c1f91f64a15f6b0579fa7f44f9ecc31acb1952871c86",
+    "role": "repro",
+    "tar_sha256": "0b414ed7021fa8ce157fec8fe46e135677568c89bec89eedc454b7260f4cdfce",
+    "tar_bytes": 229519360,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1240347781,
+      "after_bytes": 220297459,
+      "methods": [
+        "multi-stage-build",
+        "slim-python313-base",
+        "uv-locked-venv-only-copy",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-docs-man-cache",
+        "drop-uv-pip-cache",
+        "non-root-user"
+      ],
+      "verified_digest": "sha256:37340edeb94b576e39c1c1f91f64a15f6b0579fa7f44f9ecc31acb1952871c86"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160183",
+      "verdict": "PASS",
+      "evidence": "execute_pipeline(awk, BEGIN{system(...)}) 在服务端执行 OS 命令：响应首行 'uid=1000(app) gid=1000(app) groups=1000(app)'，含 nonce NONCE-RV-54c33671fddef9d9cb62371d 与 /etc/passwd 首两行，并在 /tmp/mcs-cve-2026-160183-RV-54c33671fddef9d9cb62371d.txt 写入 marker 后由 head 回读成功（对照：command=id 被 allowlist 拒绝）",
+      "verified_on": "sha256:37340edeb94b576e39c1c1f91f64a15f6b0579fa7f44f9ecc31acb1952871c86",
+      "verified_at": "2026-12-27T18:21:48Z",
+      "nonce": "RV-54c33671fddef9d9cb62371d",
+      "poc": "poc/cve-2026-160183.py",
+      "pcap": "evidence/CVE-2026-160183.pcap",
+      "pcap_sha256": "5c60169fad6b7978dab5607613fa0d39984a42f58c5f42bab80dff80f7ddd193",
+      "pcap_packets": 53,
+      "title": "CVE-2026-160183 —— StacklokLabs model-context-shell 0.0.8 shell_engine.py validate_command 命令白名单绕过导致 OS 命令注入复现报告",
+      "report": "REPORT-CVE-2026-160183.md"
+    }
+  ]
+}

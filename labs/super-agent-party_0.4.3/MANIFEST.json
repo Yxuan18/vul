@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "software": "super-agent-party",
+  "version": "0.4.3",
+  "image": {
+    "tag": "super-agent-party:0.4.3-w030",
+    "digest": "sha256:62f1a3f3f13ae46b70b5c71ceb1ec6366a9e41c1e9ce6ecf3d02741ec742db76",
+    "role": "repro",
+    "tar_sha256": "343e111179bc1bd9c98ddddd81d6ce82db9538718b55960669a5e7901f87b343",
+    "tar_bytes": 588839424,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1995729704,
+      "after_bytes": 567843379,
+      "methods": [
+        "multi-stage-node20-copy",
+        "slim-python312-base",
+        "minimal-pinned-runtime-deps-from-upstream-uv-lock",
+        "pip-no-cache-dir-single-layer",
+        "drop-pip-and-uv-caches",
+        "drop-pycache",
+        "drop-googleapiclient-discovery-docs",
+        "drop-docs-vrm-vendored-frontend-assets",
+        "copy-chown-non-root"
+      ],
+      "verified_digest": "sha256:62f1a3f3f13ae46b70b5c71ceb1ec6366a9e41c1e9ce6ecf3d02741ec742db76"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160136",
+      "title": "super-agent-party v0.4.3 Extension Management API (py/extensions.py) missing authentication — unauthenticated extension upload + Node start leads to JS code execution",
+      "verdict": "PASS",
+      "evidence": "unauthenticated upload-zip+start-node executed index.js: uid=1000 node=v20.20.2 nonce=RV-54cd0ad2e7a4f1377f5b3799 marker='node-extension-executed uid=1000 nonce=RV-54cd0ad2e7a4f1377f5b3799 pid=81'",
+      "poc": "poc/cve-2026-160136.py",
+      "verified_on": "sha256:62f1a3f3f13ae46b70b5c71ceb1ec6366a9e41c1e9ce6ecf3d02741ec742db76",
+      "verified_at": "2026-12-27T22:02:29Z",
+      "nonce": "RV-54cd0ad2e7a4f1377f5b3799",
+      "pcap": "evidence/CVE-2026-160136.pcap",
+      "pcap_sha256": "46394926573ee671eb51880192cb35631881faf7c7380ad9405a9f6e0d80167e",
+      "pcap_packets": 158,
+      "report": "REPORT-CVE-2026-160136.md"
+    }
+  ]
+}

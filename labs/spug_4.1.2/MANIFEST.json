@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "software": "spug",
+  "version": "4.1.2",
+  "image": {
+    "tag": "spug:4.1.2-w032",
+    "digest": "sha256:6aef378d3a647e6c6f20cf92f3b74660a97d7da1b18a446bea77538f4ab69109",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 433376250,
+      "after_bytes": 270849499,
+      "methods": [
+        "multi-stage-python-deps",
+        "dropped-build-toolchain-from-runtime",
+        "minimal-runtime-apt-no-install-recommends",
+        "dropped-git-perl-locales-openssh-sshfs",
+        "pip-no-cache-dir",
+        "stripped-pycache-and-package-tests",
+        "reused-upstream-built-web-assets",
+        "gitpython-refresh-quiet"
+      ],
+      "verified_digest": "sha256:6aef378d3a647e6c6f20cf92f3b74660a97d7da1b18a446bea77538f4ab69109"
+    },
+    "tar_sha256": "82c61d27284a48a62735f7b951f7ca3f0abf8e1867d354e6097f4be698cc3da8",
+    "tar_bytes": 284643328
+  },
+  "cves": [
+    {
+      "id": "CVE-2023-54431",
+      "verdict": "PASS",
+      "evidence": "lowpriv(deploy.request.add) 提交 deploy_id='w032x; id; echo <nonce>; false #' 后接口 error 回显 'uid=0(root) gid=0(root) groups=0(root)'+nonce；对照组未登录401/无权限'权限拒绝'/正常deploy_id正常上传；绝对路径 deploy_id 越界写文件并可经 nginx 读回 nonce",
+      "verified_on": "sha256:6aef378d3a647e6c6f20cf92f3b74660a97d7da1b18a446bea77538f4ab69109",
+      "verified_at": "2026-12-27T22:28:40Z",
+      "nonce": "RV-6cae241b940020eb11e7f74b",
+      "poc": "poc/cve-2023-54431.py",
+      "pcap": "evidence/CVE-2023-54431.pcap",
+      "pcap_sha256": "72143d40c772eec420c5f11df5f15a92a204a2cf156df8fef45da29f9948f1c5",
+      "pcap_packets": 94,
+      "title": "Spug v4.1.2 deploy request upload do_upload() deploy_id OS command injection (deploy.request.add user -> service account RCE / arbitrary directory file write)",
+      "report": "REPORT-CVE-2023-54431.md"
+    },
+    {
+      "id": "CVE-2026-160413",
+      "verdict": "PASS",
+      "evidence": "pipeuser(仅 pipeline.pipeline.do) 以 token='../../../../../data/spug/spug_web/build/pocpipe-RV-39667c3879d1b96b981d6bd2' 上传 /api/pipeline/upload/ 返回 ok，文件写出到 TRANSFER_DIR 之外并被 nginx 以 GET /pocpipe-RV-39667c3879d1b96b981d6bd2/n1/proof.txt 读回 nonce，二次上传可覆盖；对照未登录401/无权限'权限拒绝'/正常token留在TRANSFER_DIR",
+      "verified_on": "sha256:6aef378d3a647e6c6f20cf92f3b74660a97d7da1b18a446bea77538f4ab69109",
+      "verified_at": "2026-12-27T22:29:49Z",
+      "nonce": "RV-39667c3879d1b96b981d6bd2",
+      "poc": "poc/cve-2026-160413.py",
+      "pcap": "evidence/CVE-2026-160413.pcap",
+      "pcap_sha256": "d471b20a555228ff5803a2a918402402fa2ce57e2d74535690c0bdfc722c52e0",
+      "pcap_packets": 104,
+      "discovered_from": "CVE-2023-54431",
+      "title": "Spug v4.1.2 pipeline data upload handle_data_upload() path traversal in token/id (pipeline.pipeline.do user -> arbitrary file create/overwrite as root)",
+      "report": "REPORT-CVE-2026-160413.md"
+    }
+  ]
+}

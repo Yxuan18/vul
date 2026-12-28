@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "BrodyGaudel bank",
+  "version": "7998b9b18c4be74fb1058eb545cbbec4893158a1",
+  "image": {
+    "tag": "bank:7998b9b-w045",
+    "digest": "sha256:1974efc77bbbb030beb49bc95bb1ebeabf2275d7660878d283d93fe505f4bf30",
+    "role": "repro",
+    "tar_sha256": "49ae99af1d7e9cc97903faabc53ae1d20e00bfc24b8e23e53e60e043d0b9c6c2",
+    "tar_bytes": 293345280,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 441256388,
+      "after_bytes": 288049090,
+      "methods": [
+        "single-stage-jdk-jammy-baseline-rebuilt-with-jre-jammy-runtime",
+        "drop-jdk-and-maven-build-toolchain-from-runtime",
+        "drop-source-tree-and-maven-cache-from-runtime",
+        "fat-jar-only-runtime-image"
+      ],
+      "verified_digest": "sha256:1974efc77bbbb030beb49bc95bb1ebeabf2275d7660878d283d93fe505f4bf30"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160159",
+      "title": "BrodyGaudel/bank customer-service 等三个微服务使用硬编码 JWT HS256 签名密钥，可伪造任意身份 token 访问受保护客户数据接口（CWE-320/321）",
+      "verdict": "PASS",
+      "evidence": "硬编码 HS256 密钥 AaZzBbCcYyDdXxEeWwFf 伪造 token 被 JWTAuthorizationFilter 接受: 无 token=403、错误密钥=401，伪造 token 访问 /bank/customers/list 得 200 与 2 条客户数据",
+      "poc": "poc/cve-2026-160159.py",
+      "report": "REPORT-CVE-2026-160159.md",
+      "verified_on": "sha256:1974efc77bbbb030beb49bc95bb1ebeabf2275d7660878d283d93fe505f4bf30",
+      "verified_at": "2026-12-28T00:06:47Z",
+      "nonce": "RV-b4da7b0381cb7f6c3dfe9ec7",
+      "pcap": "evidence/CVE-2026-160159.pcap",
+      "pcap_sha256": "7766584fe27462e15bafe9cf558d15ab5bfeb4c9b77e3050c3c5c01443d425f5",
+      "pcap_packets": 66
+    }
+  ]
+}

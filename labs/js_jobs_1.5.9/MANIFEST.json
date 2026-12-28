@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "JS Jobs (Joomla extension, joomsky.com)",
+  "version": "1.5.9",
+  "image": {
+    "tag": "js_jobs:1.5.9-w011",
+    "digest": "sha256:2b0d2e938a378f9c51b54fe0c1a1eb4dcd05c1388bbcfe04fc6ff4b81c999de5",
+    "role": "repro",
+    "tar_sha256": "9718191affbc198b331077c32f7f604332fbbda21ba17d7e5add227a0acf5cd8",
+    "tar_bytes": 502867968,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 928388036,
+      "after_bytes": 484785126,
+      "methods": [
+        "multi-stage-fetch",
+        "debian-bullseye-snapshot-runtime",
+        "apt-no-install-recommends",
+        "mariadb-server-core-instead-of-server",
+        "drop-apt-caches-docs-man-locale",
+        "innodb-log-size-16m",
+        "run-installer-as-www-data-no-chown-copy-layer"
+      ],
+      "verified_digest": "sha256:2b0d2e938a378f9c51b54fe0c1a1eb4dcd05c1388bbcfe04fc6ff4b81c999de5"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-156691",
+      "title": "JS Jobs 1.5.9 (Joomla): unauthenticated SQL injection in custom job field (checkbox) filter on PHP < 8.1",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GET com_jsjobs jobs list with jobperks[] payload: IF(1=1,SLEEP(2))=4.06s, VERSION()='10',SLEEP(2)=4.05s; false conditions <1s; subquery (SELECT COUNT(*) FROM jos_users)=1 vs =999 flipped the job listing; lone quote -> HTTP 500 Error 1064",
+      "poc": "poc/cve-2026-156691.py",
+      "report": "REPORT-CVE-2026-156691.md",
+      "verified_on": "sha256:2b0d2e938a378f9c51b54fe0c1a1eb4dcd05c1388bbcfe04fc6ff4b81c999de5",
+      "verified_at": "2026-12-27T17:57:38Z",
+      "nonce": "RV-8381e9eadd43e7396321a8ea",
+      "pcap": "evidence/CVE-2026-156691.pcap",
+      "pcap_sha256": "5c517d5983e3f7b55808bb03619007d88e704226f5b2a2653efea38dde1db5a6",
+      "pcap_packets": 158
+    }
+  ]
+}

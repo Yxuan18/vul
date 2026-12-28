@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "software": "fastapi-boilerplate",
+  "version": "0.17.0",
+  "image": {
+    "tag": "fastapi-boilerplate:0.17.0-w022",
+    "digest": "sha256:ca5df23d532930877f78427befa61821fc8dfc54009cd757b3cc9b48d6307f0b",
+    "role": "repro",
+    "tar_sha256": "faee9c6602314c55a3564d36f1f4dbdf1977653d320bf8eaa4b216eff53a123a",
+    "tar_bytes": 362153472,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1697002206,
+      "after_bytes": 351195133,
+      "methods": [
+        "multi-stage-build",
+        "python-slim-bookworm-base",
+        "uv-sync-locked-no-dev",
+        "prune-dev-tools-ruff-mypy",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-llvm-z3-jit-libs",
+        "drop-perl-docs-man-locale",
+        "drop-pg-preinit-cluster",
+        "pip-no-cache-dir"
+      ],
+      "verified_digest": "sha256:ca5df23d532930877f78427befa61821fc8dfc54009cd757b3cc9b48d6307f0b"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160150",
+      "verdict": "PASS",
+      "evidence": "硬编码 SECRET_KEY='secret-key'（src/app/core/config.py:18 默认值）离线伪造 HS256 JWT sub=admin 通过校验：GET /api/v1/user/me/ 200 返回 admin@admin.com；超级用户端点 /api/v1/user/admin/rate_limits 200；POST /api/v1/tier 201 创建 w022-24f06fa38f-forged 并 GET 200 回读；对照：无凭据 401、错误密钥伪造 token 401、普通用户合法 token 访问超级用户端点 403、服务端登录签发 token 可用 'secret-key' 本地验签一致",
+      "verified_on": "sha256:ca5df23d532930877f78427befa61821fc8dfc54009cd757b3cc9b48d6307f0b",
+      "verified_at": "2026-12-27T20:10:17Z",
+      "nonce": "RV-33ea6593b2f47924f06fa38f",
+      "poc": "poc/cve-2026-160150.py",
+      "pcap": "evidence/CVE-2026-160150.pcap",
+      "pcap_sha256": "3a128d5562e13214584870f3b02ba2c643ac8545fd71fd00f6a58dc1bfc15f25",
+      "pcap_packets": 219,
+      "title": "CVE-2026-160150 —— benavlabs FastAPI-boilerplate 0.17.0 硬编码默认 SECRET_KEY（secret-key）可伪造管理员 JWT（复现报告）",
+      "report": "REPORT-CVE-2026-160150.md"
+    }
+  ]
+}

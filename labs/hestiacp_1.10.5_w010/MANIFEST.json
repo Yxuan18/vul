@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "HestiaCP",
+  "version": "1.10.5",
+  "image": {
+    "tag": "hestiacp:1.10.5-w010",
+    "digest": "sha256:c8ad287214af4da29db4d2e9dc7d6537b2b8fc54c7a493055ae2d700a171b110",
+    "role": "repro",
+    "tar_sha256": "87159d4e8c19926d2a9d987378d523c0649224971cee93a003bc73c1d48ab379",
+    "tar_bytes": 219703808,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 489209057,
+      "after_bytes": 211755404,
+      "methods": [
+        "multi-stage-composer-vendor",
+        "slim-source-copy(no-docs/src/test)",
+        "apt-no-install-recommends",
+        "same-layer-purge(ppa-helper-curl-gnupg)",
+        "same-layer-apt-lists-cleanup"
+      ],
+      "verified_digest": "sha256:c8ad287214af4da29db4d2e9dc7d6537b2b8fc54c7a493055ae2d700a171b110"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160185",
+      "verdict": "PASS",
+      "evidence": "认证后 API v-change-web-domain-ftp-path 的 ftp_path 触发 GNU sed e 命令注入，注入命令以 root 执行并写入 /usr/local/hestia/web/w010-pwn-RV-1e6a0afcabc7bf3726bf407f.txt 且经 HTTP 取回：'RV-1e6a0afcabc7bf3726bf407f uid=0(root) gid=0(root) groups=0(root)'；对照：错误口令 401 拒绝、合法路径返回 OK 且均未生成 marker",
+      "verified_on": "sha256:c8ad287214af4da29db4d2e9dc7d6537b2b8fc54c7a493055ae2d700a171b110",
+      "verified_at": "2026-12-27T19:27:26Z",
+      "nonce": "RV-1e6a0afcabc7bf3726bf407f",
+      "poc": "poc/cve-2026-160185.py",
+      "pcap": "evidence/CVE-2026-160185.pcap",
+      "pcap_sha256": "60910c11e74f295e68fc983d6a4bfa53b93c7cbaf3b8644737b61e345722b8f1",
+      "pcap_packets": 80,
+      "title": "CVE-2026-160185 —— HestiaCP 1.10.5 v-change-web-domain-ftp-path ftp_path 参数 OS 命令注入（复现报告）",
+      "report": "REPORT-CVE-2026-160185.md"
+    }
+  ]
+}

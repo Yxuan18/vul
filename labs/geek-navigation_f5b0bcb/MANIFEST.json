@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "geek-navigation",
+  "version": "f5b0bcbe1d8f3ff12e454f7e5858554999a203c7",
+  "image": {
+    "tag": "geek-navigation:f5b0bcb-w027",
+    "digest": "sha256:a4f2d7e0f53429c188827c3f4ec4202db55505003d6947f79766b2ba8bb6aa08",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 972609917,
+      "after_bytes": 421764610,
+      "methods": [
+        "multi-stage-build",
+        "node-bookworm-slim-runtime-base",
+        "drop-devdependencies-npm-prune",
+        "tslib-runtime-keep",
+        "drop-npm-cli-and-npm-cache",
+        "apt-no-install-recommends",
+        "same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:a4f2d7e0f53429c188827c3f4ec4202db55505003d6947f79766b2ba8bb6aa08"
+    },
+    "tar_sha256": "51ea8ca1a8b3e53c50686326ea9ceedc4e8047c3dd306b7ceaf80fddce883355",
+    "tar_bytes": 433612288
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160160",
+      "verdict": "PASS",
+      "evidence": "hard-coded JWT secret accepted: forged HS256 token (payload username=attacker-w027, never logged in) created tag CVE-2026-160160-forged-RV-05638bbd931e77dee18ff429 (id=6b318e96fa9d8700498311c6) via protected POST /api/tag and category CVE-2026-160160-cat-RV-05638bbd931e77dee18ff429 via POST /api/category; controls: no-token 401, wrong-secret 401, tampered 401, wrong-password login rejected",
+      "title": "CVE-2026-160160 —— geekape geek-navigation hard-coded JWT secret：伪造 JWT 访问受保护管理接口（复现报告）",
+      "verified_on": "sha256:a4f2d7e0f53429c188827c3f4ec4202db55505003d6947f79766b2ba8bb6aa08",
+      "verified_at": "2026-12-27T22:17:59Z",
+      "nonce": "RV-05638bbd931e77dee18ff429",
+      "poc": "poc/cve-2026-160160.py",
+      "report": "REPORT-CVE-2026-160160.md",
+      "pcap": "evidence/CVE-2026-160160.pcap",
+      "pcap_sha256": "cbc06fac278b9db0fb41a3af50221c30e6e9d4ecb8e0f5fee18a5986fab36398",
+      "pcap_packets": 117
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Conquest DICOM Server",
+  "version": "1.5.0g5",
+  "image": {
+    "tag": "conquest:1.5.0g-w019",
+    "digest": "sha256:b628b9153df928c828ae466228d2c24a728e5c1577174ee18f837ee99732c116",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 610238935,
+      "after_bytes": 147955681,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "no-install-recommends",
+        "drop-toolchain-and-source-tree",
+        "drop-windows-binaries-and-docs"
+      ],
+      "verified_digest": "sha256:b628b9153df928c828ae466228d2c24a728e5c1577174ee18f837ee99732c116"
+    },
+    "tar_sha256": "dc8cb5c5ae1765f7d428de325892c9df89bd9772c471a454e8d1521feb7309c4",
+    "tar_bytes": 151365120
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160550",
+      "title": "Conquest DICOM Server < 1.5.0h Ladle webserver path traversal via /app/luiz/*rest and /app/ohiftop/third_party/*rest allows unauthenticated file read outside webroot (dicom.ini)",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /app/luiz/../../../../dicom.ini 与 /app/ohiftop/third_party/../../../../../dicom.ini 均 HTTP 200 并返回 webroot 外 dicom.ini 配置（[sscscp]/MicroPACS/LadlePort/SQLServer），/app/luiz/../../../../../../etc/passwd 返回 root 账行；对照 /app/luiz/index.html 200、直接 /dicom.ini 不泄露、不存在文件 404",
+      "poc": "poc/cve-2026-160550.py",
+      "verified_on": "sha256:b628b9153df928c828ae466228d2c24a728e5c1577174ee18f837ee99732c116",
+      "verified_at": "2026-12-27T19:39:57Z",
+      "nonce": "RV-b2f6b06aa371f63b11c479bd",
+      "pcap": "evidence/CVE-2026-160550.pcap",
+      "pcap_sha256": "194191c34fe047bd258f81954a5726e80013a0a28b464161c367c1843226977b",
+      "pcap_packets": 62,
+      "report": "REPORT-CVE-2026-160550.md"
+    }
+  ]
+}

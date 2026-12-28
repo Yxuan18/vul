@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "spring-boot-online-exam",
+  "version": "0.9",
+  "image": {
+    "tag": "spring-boot-online-exam:0.9-w041",
+    "digest": "sha256:d707484f141c3fdbbb414a2c676b098191eee3f268004e839fe8066009a2b41b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 449698914,
+      "after_bytes": 194942727,
+      "methods": [
+        "multi-stage-jlink-build",
+        "jlink-minimal-jre-runtime",
+        "ubuntu-22.04-slim-base",
+        "drop-jdk-and-maven-cache",
+        "drop-source-tree",
+        "no-dev-tools-in-runtime"
+      ],
+      "verified_digest": "sha256:d707484f141c3fdbbb414a2c676b098191eee3f268004e839fe8066009a2b41b"
+    },
+    "tar_sha256": "17869cae697e1ee8bb5635e013d9aa488aa70e748c3b1c0933e5bf0d2cdd5c62",
+    "tar_bytes": 197643264
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160152",
+      "verdict": "PASS",
+      "evidence": "硬编码 APP_SECRET('liangshanguang' -> Base64 解码 9 字节 HMAC key) 离线伪造 HS256 管理员 JWT(id=a1b661031adf4a8f969f1869d479fe74,username=admin) 被接受：/api/user/info code=0 username=admin email=liangshanguang2@gmail.com roleName=管理员 权限树6项；/api/user/user-info 返回 admin 邮箱/手机号；/api/exam/question/all 返回业务列表；对照 无token/错密钥均 code=-1 被拒，正常登录 token 签名密钥确认为同一硬编码密钥",
+      "verified_on": "sha256:d707484f141c3fdbbb414a2c676b098191eee3f268004e839fe8066009a2b41b",
+      "verified_at": "2026-12-27T23:56:54Z",
+      "nonce": "RV-d318aa10c58dabec216a3a1e",
+      "poc": "poc/cve-2026-160152.py",
+      "pcap": "evidence/CVE-2026-160152.pcap",
+      "pcap_sha256": "35669acab9c2d8d88a099749aaf2d48e51f828633cdffc35081c570fe209885c",
+      "pcap_packets": 73,
+      "title": "lsgwr spring-boot-online-exam v0.9 JwtUtils 硬编码 JWT 密钥可伪造管理员令牌",
+      "report": "REPORT-CVE-2026-160152.md"
+    },
+    {
+      "id": "CVE-2024-29466",
+      "verdict": "PASS",
+      "evidence": "低权限学生登录后：GET /api/file/download/get?filePath=/etc/passwd 返回 root:x:0:0 行（任意文件读）；POST /api/file/upload/single/model 用 filename='../../tmp/w041-trav-1798415846.txt' 穿越写入 /tmp 成功并可读回含 nonce 标记；对照 无 token 被拒 code=-1",
+      "verified_on": "sha256:d707484f141c3fdbbb414a2c676b098191eee3f268004e839fe8066009a2b41b",
+      "verified_at": "2026-12-27T23:57:38Z",
+      "nonce": "RV-28b457122c438bef86b53926",
+      "poc": "poc/cve-2024-29466.py",
+      "pcap": "evidence/CVE-2024-29466.pcap",
+      "pcap_sha256": "dc6094a9b4d6d62cefce82f0c3a309dd5cb48a68a89cd710a356ca0cc587bede",
+      "pcap_packets": 19,
+      "title": "lsgwr spring-boot-online-exam v0.9 FileTransUtil 路径穿越（任意文件读写）",
+      "discovered_from": "CVE-2026-160152",
+      "report": "REPORT-CVE-2024-29466.md"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "software": "openuba",
+  "version": "0.0.2-r1",
+  "image": {
+    "tag": "openuba:0.0.2-r1-w026",
+    "digest": "sha256:ae4b02cf5368536f812046330c483571dafc5dc93f843b7663869f7257da147e",
+    "role": "repro",
+    "tar_sha256": "ed6576f344f4ee5fb0dc0b55ce2e7935507c4cffc16bc0c0301c1ed1e00f0e88",
+    "tar_bytes": 493148160,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2845074543,
+      "after_bytes": 479403359,
+      "methods": [
+        "single-container-postgres-merge",
+        "python-3.11-slim-bookworm-base",
+        "drop-frontend-and-nodejs",
+        "drop-jre-and-gcc",
+        "drop-dev-and-optional-deps-pyspark-playwright-elasticsearch-kubernetes-docker-mypy",
+        "apt-no-install-recommends",
+        "drop-llvmjit-and-preinit-pg-cluster",
+        "pip-no-cache-dir",
+        "drop-apt-doc-man-locale-cache"
+      ],
+      "verified_digest": "sha256:ae4b02cf5368536f812046330c483571dafc5dc93f843b7663869f7257da147e"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160155",
+      "title": "GACWR OpenUBA 0.0.2-r1 core/auth.py 硬编码 JWT 密钥可伪造管理员令牌",
+      "verdict": "PASS",
+      "evidence": "core/auth.py:23 硬编码 JWT fallback 密钥 'your-secret-key-change-in-production' 离线伪造 HS256 admin token （sub=w026-037a6aec5d-ghost, role=admin, 无 user_id）通过验签：GET /api/v1/auth/users 200 返回 admin@openuba.org；GET /api/v1/auth/me（伪造 sub=openuba）200 返回管理员资料；POST /api/v1/auth/register 201 创建持久 admin 账号 w026-037a6aec5d-admin，该账号正常登录后 GET /api/v1/auth/users 200；服务端签发 token 用该硬编码密钥本地验签一致；对照：无凭据 401、错误密钥 401、篡改签名 401、过期 token 401、analyst 合法 token 403、伪造 analyst 角色 token 403",
+      "poc": "poc/cve-2026-160155.py",
+      "pcap": "evidence/CVE-2026-160155.pcap",
+      "pcap_sha256": "86b6bc0b7aeeb5a6ffb6094766bf1fb59f49353a548bcaa80bd3d08f058de05f",
+      "pcap_packets": 201,
+      "report": "REPORT-CVE-2026-160155.md",
+      "verified_at": "2026-12-27T21:08:20Z",
+      "verified_on": "sha256:ae4b02cf5368536f812046330c483571dafc5dc93f843b7663869f7257da147e",
+      "nonce": "RV-36614d85f7c03f037a6aec5d"
+    }
+  ]
+}

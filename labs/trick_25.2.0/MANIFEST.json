@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "NASA Trick",
+  "version": "25.2.0",
+  "image": {
+    "tag": "trick:25.2.0_w020",
+    "digest": "sha256:339e97d1514ee39bc15809e2c162564e472397ad037d6b1731cbff80635da1bb",
+    "role": "repro",
+    "tar_sha256": "78a4630ac07a2e45862a996c59a8536d175b006d5f4fa1e80ea63e3173157cfb",
+    "tar_bytes": 153942528,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2056308477,
+      "after_bytes": 150154917,
+      "methods": [
+        "multi-stage-build",
+        "no-install-recommends",
+        "apt-lists-cleanup-same-layer",
+        "only-copy-runtime-sim-artifacts",
+        "drop-build-toolchain-and-source-tree",
+        "dockerignore-source-tarball-and-logs"
+      ],
+      "verified_digest": "sha256:339e97d1514ee39bc15809e2c162564e472397ad037d6b1731cbff80635da1bb"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160177",
+      "title": "NASA Trick 25.2.0 Monte Carlo slave execute_as_slave 缺失认证（非 master 对端可下发 Python 并执行命令）",
+      "verdict": "PASS",
+      "evidence": "Trick 25.2.0 Monte Carlo slave execute_as_slave accepted dispatch from non-master peer; ip_parse/PyRun_SimpleString executed Python+OS command (marker /home/wsl/chat/trick_25.2.0/markers/RV-fc613d27464dfbcfe3098c9d='RV-fc613d27464dfbcfe3098c9d', os marker='RV-fc613d27464dfbcfe3098c9d-os'); control patched slave (67b1f06) rejected same dispatch (no marker at /home/wsl/chat/trick_25.2.0/markers/RV-fc613d27464dfbcfe3098c9d.ctrl)",
+      "verified_on": "sha256:339e97d1514ee39bc15809e2c162564e472397ad037d6b1731cbff80635da1bb",
+      "verified_at": "2026-12-27T21:07:06Z",
+      "nonce": "RV-fc613d27464dfbcfe3098c9d",
+      "poc": "poc/cve-2026-160177.py",
+      "pcap": "evidence/CVE-2026-160177.pcap",
+      "pcap_sha256": "7558f0a9c64194d84ff3d4e6baa15ce6d8858705175cf4210fdc11baa325a656",
+      "pcap_packets": 16,
+      "report": "REPORT-CVE-2026-160177.md"
+    },
+    {
+      "id": "CVE-2026-160179",
+      "title": "NASA Trick 25.2.0 Variable Server stageValue 字符串变量堆缓冲区溢出（var_add 后 var_set 超长值）",
+      "discovered_from": "CVE-2026-160177",
+      "verdict": "PASS",
+      "evidence": "Trick 25.2.0 Variable Server stageValue heap overflow: short-string control registered+echoed and oversized unregistered value left the server alive, while trick.var_add(trick_cmd_args.cmd_args.input_file) followed by trick.var_set(trick_cmd_args.cmd_args.input_file, 5028 bytes incl nonce RV-51a4c84ffe8c26b8108c0d1d) killed the server (connection_closed=True port_refused=True; docker: exited exit_code=6 heap_error=True)",
+      "verified_on": "sha256:339e97d1514ee39bc15809e2c162564e472397ad037d6b1731cbff80635da1bb",
+      "verified_at": "2026-12-27T21:23:07Z",
+      "nonce": "RV-51a4c84ffe8c26b8108c0d1d",
+      "poc": "poc/cve-2026-160179.py",
+      "pcap": "evidence/CVE-2026-160179.pcap",
+      "pcap_sha256": "50a9a8eb546256a27cba8a692a0ec4861536cce0bf3d5f74af83575d307d6079",
+      "pcap_packets": 68,
+      "report": "REPORT-CVE-2026-160179.md"
+    }
+  ]
+}

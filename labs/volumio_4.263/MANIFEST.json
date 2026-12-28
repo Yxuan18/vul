@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Volumio",
+  "version": "4.263",
+  "image": {
+    "tag": "volumio:4.263-w001",
+    "digest": "sha256:5556b4e36314794d3fa0fcceabb82a2830c23366b48e52624700a50cc356a652",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 254192026,
+      "after_bytes": 216407366,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-npm-cache",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "copy-chown-no-chown-layer"
+      ],
+      "verified_digest": "sha256:5556b4e36314794d3fa0fcceabb82a2830c23366b48e52624700a50cc356a652"
+    },
+    "tar_sha256": "e5de801538857efef7c48fe42a6ed310f979278c37de2d30c87b53ff9457a630",
+    "tar_bytes": 220752384
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160415",
+      "verdict": "PASS",
+      "evidence": "未认证 socket.io callMethod -> system_controller/system 命令注入: setTimezone 注入后 GET / 返回 nonce=RV-c426b6a630237b94ff9efdb3 与 uid=1000(volumio); setHostname 注入后 GET / 返回 lower(nonce); 对照: 触发前及合法 setTimezone('UTC') 后 GET / 仍为原始 UI 页",
+      "verified_on": "sha256:5556b4e36314794d3fa0fcceabb82a2830c23366b48e52624700a50cc356a652",
+      "verified_at": "2026-12-27T15:57:49Z",
+      "nonce": "RV-c426b6a630237b94ff9efdb3",
+      "poc": "poc/cve-2026-160415.py",
+      "pcap": "evidence/CVE-2026-160415.pcap",
+      "pcap_sha256": "5e0aa4bca817b875b5746a3fa04d096c682005dca5aed672014929523fb57470",
+      "pcap_packets": 97,
+      "title": "CVE-2026-160415 —— Volumio (volumio3-backend) 未认证 Socket.IO callMethod 插件方法 OS 命令注入（复现报告）",
+      "report": "REPORT-CVE-2026-160415.md"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "loonflow",
+  "version": "3.2.3",
+  "image": {
+    "tag": "loonflow:3.2.3_w028",
+    "digest": "sha256:c4c39ae4fb79e39d92b28ee9d169d178e845bb176ab54139c115a9eb3ab6b992",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1388088034,
+      "after_bytes": 194830683,
+      "methods": [
+        "slim-python-3.12-slim-base",
+        "drop-full-requirements-common-txt-to-minimal-runtime-deps",
+        "pip-no-cache-dir",
+        "single-layer-install-and-cleanup",
+        "drop-frontend-docs-tests-from-context",
+        "no-bytecode-and-drop-pycache"
+      ],
+      "verified_digest": "sha256:c4c39ae4fb79e39d92b28ee9d169d178e845bb176ab54139c115a9eb3ab6b992"
+    },
+    "tar_sha256": "cc1debdee54561cca743ba9616eb63b2c85e2389c5ffb537722d9bffdeaad474",
+    "tar_bytes": 206336512
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160166",
+      "title": "loonflow 3.2.3 hard-coded JWT signing key (JWT_SALT fallback in settings/config.py.sample) allows forging tokens for any known account e-mail",
+      "verdict": "PASS",
+      "evidence": "forged HS256 JWT (key aUApFqfQjyYVAPo8 from settings/config.py.sample) for admin@loonflow.local read admin-only /api/v1.0/accounts/users and /my_profile (HTTP 200 code=0, users=['admin@loonflow.local', 'analyst@loonflow.local']); no-cred 401, wrong-key/expired rejected; normal-user forge analyst@loonflow.local impersonated",
+      "poc": "poc/cve-2026-160166.py",
+      "report": "REPORT-CVE-2026-160166.md",
+      "verified_on": "sha256:c4c39ae4fb79e39d92b28ee9d169d178e845bb176ab54139c115a9eb3ab6b992",
+      "verified_at": "2026-12-27T21:33:59Z",
+      "nonce": "RV-f9de15c26bb3888cf2e5fb20",
+      "pcap": "evidence/CVE-2026-160166.pcap",
+      "pcap_sha256": "67eaeaaf6416bd6542d0c0981a6b67dbda33f1f64874d3b62b16f616f57d098b",
+      "pcap_packets": 92
+    },
+    {
+      "id": "CVE-2026-121937",
+      "verdict": "PASS",
+      "evidence": "loonflow 3.2.2 normal user analyst@loonflow.local (no view permission: ticket_detail_form denied, 3.2.3 flow_history denied) reads ticket 66666666-6666-4666-8666-666666666666 flow_history via HTTP 200 code=0: 2 records leaking processor_email=admin@loonflow.local, phone=13800001606 and comments; anon=401; fixed in r3.2.3 (commit a6495b0c2ca9)",
+      "verified_on": "sha256:c4c39ae4fb79e39d92b28ee9d169d178e845bb176ab54139c115a9eb3ab6b992",
+      "verified_at": "2026-12-27T21:34:10Z",
+      "nonce": "RV-d9ec47b4ce06b9888dd1cb44",
+      "poc": "poc/cve-2026-121937.py",
+      "pcap": "evidence/CVE-2026-121937.pcap",
+      "pcap_sha256": "14f2b47e7e2685ba428914833e6ad915d6b149300123d433978ee30883cfc418",
+      "pcap_packets": 86,
+      "title": "loonflow before r3.2.3 missing authorization on TicketFlowHistoryView (ticket_flow_history) lets any authenticated user read other users' ticket flow history and processor PII",
+      "report": "REPORT-CVE-2026-121937.md",
+      "discovered_from": "CVE-2026-160166"
+    }
+  ]
+}

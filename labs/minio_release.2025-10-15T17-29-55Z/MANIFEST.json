@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "software": "minio",
+  "version": "RELEASE.2025-10-15T17-29-55Z",
+  "image": {
+    "tag": "minio:release.2025-10-15-w007",
+    "digest": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+    "role": "repro",
+    "tar_sha256": "9b31397527fb5a4f478d97cc26c540da46a19376cc81af06ed63ab6b247c5349",
+    "tar_bytes": 124852736,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 307012315,
+      "after_bytes": 124535794,
+      "methods": [
+        "slim-base-alpine",
+        "drop-copy-up-layer",
+        "clean-apk-cache-docs"
+      ],
+      "verified_digest": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-55802",
+      "verdict": "PASS",
+      "evidence": "MinIO issued consoleAdmin STS creds for provider B role (arn:minio:iam:::role/bAO..) from a provider-A-signed JWT (iss=http://127.0.0.1:8081/a, aud=minio-app-b): AssumeRoleWithWebIdentity HTTP 200 admin info 200; azp variant admin=True; ClientGrants admin=True; controls: garbage & aud=A/B-role rejected, A/roleA readwrite cannot call admin API, victim IdP B refuses aud=A (nonce=RV-e4c691a0e54608a0eee688cf)",
+      "verified_on": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+      "verified_at": "2026-12-27T16:44:08Z",
+      "nonce": "RV-e4c691a0e54608a0eee688cf",
+      "poc": "poc/cve-2026-55802.py",
+      "pcap": "evidence/CVE-2026-55802.pcap",
+      "pcap_sha256": "0c83feffc83db3948ce2dacb6635b9a96d34d43fd87f15e8f7d663eb7ba1ca3e",
+      "pcap_packets": 132,
+      "title": "CVE-2026-55802 —— MinIO RELEASE.2025-10-15T17-29-55Z STS AssumeRoleWithWebIdentity / AssumeRoleWithClientGrants 未校验 JWT iss，跨 OIDC provider 兑换管理策略 STS 凭据（复现报告）",
+      "report": "REPORT-CVE-2026-55802.md"
+    },
+    {
+      "id": "CVE-2026-55821",
+      "verdict": "PASS",
+      "evidence": "anonymous PUT /w007-55821/doc.txt?tagging with payload owner=trusted -> HTTP 200 while stored tag was owner=untrusted (bucket policy requires s3:ExistingObjectTag/owner=trusted); control payload owner=attacker -> 403 AccessDenied, anonymous GetObject -> 403; stored tags rewritten to owner=trusted (nonce=RV-74823fb1866e7ff0571aa546)",
+      "verified_on": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+      "verified_at": "2026-12-27T16:54:12Z",
+      "nonce": "RV-74823fb1866e7ff0571aa546",
+      "poc": "poc/cve-2026-55821.py",
+      "pcap": "evidence/CVE-2026-55821.pcap",
+      "pcap_sha256": "25409acd5229556680a8f2958b74d1fd3b4c96e3b33f5d109eae1141492cc2fc",
+      "pcap_packets": 90,
+      "title": "CVE-2026-55821 —— MinIO RELEASE.2025-10-15T17-29-55Z PutObjectTagging 的 s3:ExistingObjectTag 条件按请求 payload 评估（复现报告）",
+      "discovered_from": "CVE-2026-55802",
+      "report": "REPORT-CVE-2026-55821.md"
+    },
+    {
+      "id": "CVE-2026-55820",
+      "verdict": "PASS",
+      "evidence": "anonymous GET /w007-55820/secret.txt with bucket policy aws:SourceIp=203.0.113.7/32: no header -> 403, X-Forwarded-For 198.51.100.9 -> 403, but X-Forwarded-For/X-Real-IP/Forwarded=203.0.113.7 -> 200 with object body (nonce=RV-452b413a99354a88e0ee0e97)",
+      "verified_on": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+      "verified_at": "2026-12-27T16:54:12Z",
+      "nonce": "RV-452b413a99354a88e0ee0e97",
+      "poc": "poc/cve-2026-55820.py",
+      "pcap": "evidence/CVE-2026-55820.pcap",
+      "pcap_sha256": "3c308846ef997670cf53d5d1c7b25ef3f02f1242d0d0752753ba0b0dfd64255a",
+      "pcap_packets": 84,
+      "title": "CVE-2026-55820 —— MinIO RELEASE.2025-10-15T17-29-55Z aws:SourceIp 条件信任客户端伪造的代理头（复现报告）",
+      "discovered_from": "CVE-2026-55802",
+      "report": "REPORT-CVE-2026-55820.md"
+    },
+    {
+      "id": "CVE-2026-55816",
+      "verdict": "PASS",
+      "evidence": "bucket policy grants only s3:ListBucket; anonymous GET archive.zip -> 403 AccessDenied; anonymous ListObjectsV2 prefix=archive.zip/ with header x-minio-extract: true -> HTTP 200 listing member archive.zip/secret/plan.txt (uncompressed size present, contents not returned) (nonce=RV-3bf9a6c231edab00e4e7106f)",
+      "verified_on": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+      "verified_at": "2026-12-27T16:54:12Z",
+      "nonce": "RV-3bf9a6c231edab00e4e7106f",
+      "poc": "poc/cve-2026-55816.py",
+      "pcap": "evidence/CVE-2026-55816.pcap",
+      "pcap_sha256": "8feedd722aaf8327a4bb61e383aea22cabd4356320972edeb6594916db506d40",
+      "pcap_packets": 74,
+      "title": "CVE-2026-55816 —— MinIO RELEASE.2025-10-15T17-29-55Z ZIP 归档成员列举不校验 s3:GetObject（复现报告）",
+      "discovered_from": "CVE-2026-55802",
+      "report": "REPORT-CVE-2026-55816.md"
+    },
+    {
+      "id": "CVE-2026-55819",
+      "verdict": "PASS",
+      "evidence": "admin POST /minio/admin/v3/update?updateURL=http://127.0.0.1:8081/a/token?sub=RV-14a8287c2b849ec2b9430672 -> HTTP 500: MinIO fetched the container-internal mock IdP URL (host 127.0.0.1:8081 is closed to the caller) and returned the body in the error message (mock-access-a-RV-14a8287c2b849ec2b9430672, id_token); anonymous call -> 403 AccessDenied (nonce=RV-14a8287c2b849ec2b9430672)",
+      "verified_on": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+      "verified_at": "2026-12-27T16:54:13Z",
+      "nonce": "RV-14a8287c2b849ec2b9430672",
+      "poc": "poc/cve-2026-55819.py",
+      "pcap": "evidence/CVE-2026-55819.pcap",
+      "pcap_sha256": "52639944d55fc80641b1d896539fd70eb33462881c054d8fa72aa092b025152f",
+      "pcap_packets": 30,
+      "title": "CVE-2026-55819 —— MinIO RELEASE.2025-10-15T17-29-55Z 管理端 server-update SSRF（任意目的地抓取并回显响应体）（复现报告）",
+      "discovered_from": "CVE-2026-55802",
+      "report": "REPORT-CVE-2026-55819.md"
+    },
+    {
+      "id": "CVE-2026-55815",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST devnull with 512KiB body -> 204; unauthenticated POST netperf?duration=10s -> HTTP 500 InternalError (siteNetperf entered, panicked division by zero with 0 replication sites) while anonymous admin /info -> 403 AccessDenied; server stays healthy (nonce=RV-7e960920d33f32e3eb0ad207)",
+      "verified_on": "sha256:2ba73ad2d0537035bc8620f030b42b820d7f689cae036fe4164a7dfe4c8e7de9",
+      "verified_at": "2026-12-27T16:54:13Z",
+      "nonce": "RV-7e960920d33f32e3eb0ad207",
+      "poc": "poc/cve-2026-55815.py",
+      "pcap": "evidence/CVE-2026-55815.pcap",
+      "pcap_sha256": "21f22e487ff0fbeb5091b8a559c4bf679974a664c40c00fe94c7eb34d89fd756",
+      "pcap_packets": 74,
+      "title": "CVE-2026-55815 —— MinIO RELEASE.2025-10-15T17-29-55Z site-replication devnull / netperf 管理端点无认证（复现报告）",
+      "discovered_from": "CVE-2026-55802",
+      "report": "REPORT-CVE-2026-55815.md"
+    }
+  ]
+}

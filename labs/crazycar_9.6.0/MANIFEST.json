@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "TastSong CrazyCar",
+  "version": "9.6.0",
+  "image": {
+    "tag": "crazycar:9.6.0-w029",
+    "digest": "sha256:6ecfa52d82c713148dbaac73657b04dc5410f33bfe33e03c5e08fa5055d8b153",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1278407935,
+      "after_bytes": 495972211,
+      "methods": [
+        "multi-stage-build",
+        "slim-base(jre17-jammy-instead-of-maven-jdk17)",
+        "mariadb-server-core-instead-of-mariadb-server",
+        "apt-no-install-recommends-and-clean-lists",
+        "drop-source-tree-and-m2-cache",
+        "drop-jdk-maven-build-tools"
+      ],
+      "verified_digest": "sha256:6ecfa52d82c713148dbaac73657b04dc5410f33bfe33e03c5e08fa5055d8b153"
+    },
+    "tar_sha256": "7f6726e3d63c499f2e92ed38aad57664447a28246782c72329170ed38f2d5909",
+    "tar_bytes": 501651456
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160167",
+      "verdict": "PASS",
+      "evidence": "hardcoded HS256 key accepted by /v2/* TokenFilter: forged token(uid=5000001) -> GetUser 200 victim data + ModifyPassword 200 -> /v1/Login victim uid=5000001 with attacker-chosen password succeeds; controls: no-token 405/203, wrong-key 405/204, legit-token 200 own account, old password 423",
+      "title": "CVE-2026-160167 —— TastSong CrazyCar 9.6.0 硬编码 JWT 密钥导致伪造令牌与账户接管（复现报告）",
+      "verified_on": "sha256:6ecfa52d82c713148dbaac73657b04dc5410f33bfe33e03c5e08fa5055d8b153",
+      "verified_at": "2026-12-27T21:44:40Z",
+      "nonce": "RV-8482ed7c27b7955cf78bfc57",
+      "poc": "poc/cve-2026-160167.py",
+      "report": "REPORT-CVE-2026-160167.md",
+      "pcap": "evidence/CVE-2026-160167.pcap",
+      "pcap_sha256": "ed8c46bfd41ac89d25b53956b7fa5f25b96928d2c1dfd5dcfd184c95c477df56",
+      "pcap_packets": 87
+    }
+  ]
+}

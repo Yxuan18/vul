@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "kamiFaka",
+  "version": "1.8",
+  "image": {
+    "tag": "kamifaka:1.8-w021",
+    "digest": "sha256:df89d0699a7b1cae94f717af174ce82b55ef9fb4da057b35277936710fa0c508",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 249519933,
+      "after_bytes": 228143307,
+      "methods": [
+        "slim-python-3.8-base",
+        "pip-no-cache-dir-single-layer-cleanup",
+        "remove-pip-ensurepip-wheel",
+        "remove-pycache-bytecode",
+        "drop-site-packages-tests",
+        "drop-app-docs-ci-nonruntime",
+        "pin-era-dependency-constraints"
+      ],
+      "verified_digest": "sha256:df89d0699a7b1cae94f717af174ce82b55ef9fb4da057b35277936710fa0c508"
+    },
+    "tar_sha256": "8e6e1f19c7dceeec761addf83dce569b0b3c6d6b1372da4224cad0987094391f",
+    "tar_bytes": 236297728
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160149",
+      "title": "CVE-2026-160149 — kamiFaka 1.8 service/api/db.py 硬编码 JWT 签名密钥，可伪造管理员 token 访问受保护接口（复现报告）",
+      "verdict": "PASS",
+      "evidence": "v1.8 硬编码 JWT 密钥伪造管理员 token: /api/v4/dashboard 200 返回 cag_num/shop_num/card_num/order_num, /api/v4/get_admin_account 200 返回 admin@qq.com, /api/v4/get_card 200 泄露卡密 454545454454545454; 对照: 无 token 401, 错误密钥 token 422, 过期 token 401, 合法登录 token 用硬编码字面量验签通过",
+      "poc": "poc/cve-2026-160149.py",
+      "verified_on": "sha256:df89d0699a7b1cae94f717af174ce82b55ef9fb4da057b35277936710fa0c508",
+      "verified_at": "2026-12-27T20:01:12Z",
+      "nonce": "RV-09deaaf1f547001d63c9d5f8",
+      "pcap": "evidence/CVE-2026-160149.pcap",
+      "pcap_sha256": "e31188f47da3d0fd902ac92a1782f64a7d42ca5853c0b663dcca5ee0ef05d40e",
+      "pcap_packets": 92,
+      "report": "REPORT-CVE-2026-160149.md"
+    }
+  ]
+}

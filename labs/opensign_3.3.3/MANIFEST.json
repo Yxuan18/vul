@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "OpenSign",
+  "version": "3.3.3",
+  "image": {
+    "tag": "opensign:3.3.3-w004",
+    "digest": "sha256:4bf783d62fbad0b682b057750d06c6cf94593b01adb7a3d3ce01289022376008",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1468135683,
+      "after_bytes": 882470027,
+      "methods": [
+        "multi-stage-build",
+        "slim-base-ubuntu22.04",
+        "mongod-ldd-libs-only",
+        "drop-mongos-mongosh-dbtools",
+        "node-binary-only",
+        "npm-ci-omit-dev"
+      ],
+      "verified_digest": "sha256:4bf783d62fbad0b682b057750d06c6cf94593b01adb7a3d3ce01289022376008"
+    },
+    "tar_sha256": "0868ce114b7b1adb752583fc3fd6c66d17dcbe861093eea23b4f73a3d36f6730",
+    "tar_bytes": 925497344
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160414",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /app/login and /functions/loginuser both authenticated as contact signer.victim@opensign-lab.local (objectId=P55lN4I0au) with password==email; session read+modified ACL doc SCgysFnE0A (CONFIDENTIAL-MSA-2026) and changepassword set a new password that logs in and still reads the doc; controls (wrong password, anonymous doc read) failed",
+      "verified_on": "sha256:4bf783d62fbad0b682b057750d06c6cf94593b01adb7a3d3ce01289022376008",
+      "verified_at": "2026-12-27T15:51:23Z",
+      "nonce": "RV-b8bb1671ade8804489f2f29b",
+      "poc": "poc/cve-2026-160414.py",
+      "pcap": "evidence/CVE-2026-160414.pcap",
+      "pcap_sha256": "478e9ef873b4709d8476510c6daed61ad0495b834460bccf6029802f90837a09",
+      "pcap_packets": 134,
+      "report": "REPORT-CVE-2026-160414.md",
+      "title": "CVE-2026-160414 —— OpenSign 3.3.3 联系人邮箱同时作为用户名与口令登录：未认证接管联系人账户并读写签署文档（复现报告）"
+    }
+  ]
+}

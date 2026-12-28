@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "software": "D-Link DCS-6501LH (DCS6501LHCx REVC1)",
+  "version": "3.03.02",
+  "image": {
+    "tag": "dlink_dcs6501lh:3.03.02-w002",
+    "digest": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 182480177,
+      "after_bytes": 62870873,
+      "methods": [
+        "scratch-base-static-busybox-replaces-python312-slim-base",
+        "drop-general-os-userland",
+        "static-busybox-x86_64-host-userland",
+        "single-layer-rootfs-copy",
+        "no-package-manager-in-final-image"
+      ],
+      "verified_digest": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6"
+    },
+    "tar_sha256": "9f4581cdbb18d919743a1de1f9ec3cdedaa370e9dac508c6e9f780f051ee0db9",
+    "tar_bytes": 63179264
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160176",
+      "verdict": "PASS",
+      "evidence": "cmd145 stored '$(id>/tmp/x)' in /mnt/conf/dev_model; after power-cycle aoni_ipc started with Dev model : $(id>/tmp/x) and socket_system_server ran `hostname $(id>/tmp/x)-<MAC>` -> /tmp/x='uid=0(root) gid=0(root) groups=0(root)'; control: normal mode has no 8090 listener and write alone creates no marker",
+      "title": "CVE-2026-160176 —— D-Link DCS-6501LH V3.03.02 `mydlink_set_hostname` 存储型 OS 命令注入（生产测试 CustModel → 下次启动 hostname）复现报告",
+      "verified_on": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+      "verified_at": "2026-12-27T16:41:18Z",
+      "nonce": "RV-1dd94182471bc7f040c043da",
+      "poc": "poc/cve-2026-160176.py",
+      "report": "REPORT-CVE-2026-160176.md",
+      "pcap": "evidence/CVE-2026-160176.pcap",
+      "pcap_sha256": "907985985e0bb588f73e25b990640e13bd6c1a69a7ffd3c5451babe9d675c8bb",
+      "pcap_packets": 39
+    },
+    {
+      "id": "CVE-2026-151308",
+      "verdict": "PASS",
+      "evidence": "无凭据 TCP 8090 六条只读命令 6/6 应答且校验和正确；cmd19 泄露 'rtsp://admin:174250@/live/profile.0'，cmd24 返回 version=V3.03.02；对照：Enable=0 且无 SD 标志时 8090 不监听、无有效应答",
+      "verified_on": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+      "verified_at": "2026-12-27T16:43:24Z",
+      "nonce": "RV-dad8e827d22c8b4e88f62c04",
+      "poc": "poc/cve-2026-151308.py",
+      "pcap": "evidence/CVE-2026-151308.pcap",
+      "pcap_sha256": "fa9bbc28e5743b29f32670d639312932b2931ac99e600eb4dde2fcdd182ed8fc",
+      "pcap_packets": 72,
+      "report": "REPORT-CVE-2026-151308.md",
+      "title": "CVE-2026-151308 —— D-Link DCS-6501LH V3.03.02 生产测试服务缺失认证（TCP 8090）复现报告",
+      "discovered_from": "CVE-2026-160176"
+    },
+    {
+      "id": "CVE-2026-151306",
+      "verdict": "PASS",
+      "evidence": "oob_switch=1（RTSP server ip filter : 0）后，无凭据 + User-Agent 'Rtp Rtsp Client' 的 PLAY/PAUSE/TEARDOWN -> [200, 200, 200]（200 OK）；同请求普通 User-Agent -> [401, 401]（401）；对照 oob_switch=0 时 magic UA -> 454",
+      "verified_on": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+      "verified_at": "2026-12-27T16:44:19Z",
+      "nonce": "RV-d470ca433f21481f1d34ba30",
+      "poc": "poc/cve-2026-151306.py",
+      "pcap": "evidence/CVE-2026-151306.pcap",
+      "pcap_sha256": "24ff7072b5df21213608e752d4e3b6efdfe87b22c3a99e65570b0c17a30c115e",
+      "pcap_packets": 44,
+      "report": "REPORT-CVE-2026-151306.md",
+      "title": "CVE-2026-151306 —— D-Link DCS-6501LH V3.03.02 RTSP `User-Agent` 头认证绕过复现报告",
+      "discovered_from": "CVE-2026-160176"
+    },
+    {
+      "id": "CVE-2026-145893",
+      "verdict": "PASS",
+      "evidence": "control(Content-Length 64, 16B body) 后服务存活、TCP 7000 仍在监听；overflow(Content-Length 4000, 1500B 'A') 后连接 closed 且 TCP 7000 监听消失（3.2s 内），aoni_ipc 被溢出请求打崩退出（saved $ra 被 0x41414141 覆盖）",
+      "verified_on": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+      "verified_at": "2026-12-27T16:44:58Z",
+      "nonce": "RV-36180a339c722c3277af5835",
+      "poc": "poc/cve-2026-145893.py",
+      "pcap": "evidence/CVE-2026-145893.pcap",
+      "pcap_sha256": "3f7ed62b3b9cdef8f0c03f8d7abb6b77de5b35168bb0fc1142c31ff9c2945d8a",
+      "pcap_packets": 16,
+      "report": "REPORT-CVE-2026-145893.md",
+      "title": "CVE-2026-145893 —— D-Link DCS-6501LH V3.03.02 mydlink StreamProxy Content-Length body 栈溢出复现报告",
+      "discovered_from": "CVE-2026-160176"
+    },
+    {
+      "id": "CVE-2026-145894",
+      "verdict": "PASS",
+      "evidence": "control(Content-Length 8 字符) 后服务存活、TCP 7000 仍在监听；overflow(Content-Length 行 200 个 'A') 后连接 closed 且 TCP 7000 监听消失（0.6s 内），aoni_ipc 被 GetContentlen 栈溢出打崩退出（saved $ra 被 0x41414141 覆盖）",
+      "verified_on": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+      "verified_at": "2026-12-27T16:45:40Z",
+      "nonce": "RV-c853ef2f6222cf61eae727a2",
+      "poc": "poc/cve-2026-145894.py",
+      "pcap": "evidence/CVE-2026-145894.pcap",
+      "pcap_sha256": "b99515e7e53e20e09842f6f808e4ac41e658ec84675d42dd866b6a8833bd4dae",
+      "pcap_packets": 16,
+      "report": "REPORT-CVE-2026-145894.md",
+      "title": "CVE-2026-145894 —— D-Link DCS-6501LH V3.03.02 mydlink StreamProxy `Content-Length` 头栈溢出复现报告",
+      "discovered_from": "CVE-2026-160176"
+    },
+    {
+      "id": "CVE-2026-160175",
+      "verdict": "PASS",
+      "evidence": "register_st=1 启动 rec 后，无凭据请求得 401 Digest 挑战；空口令 Digest 得 HTTP 200 并返回 /tmp/init.mp4 内容 b'LAB-INIT-MP4-RV-a5e90e21cb1f5249a3587ba0'；对照：无凭据 401、错误口令 401，未下发 nonce 也 200；register_st=0 时 8088 不监听且无 HTTP 应答",
+      "verified_on": "sha256:e041ce49c29327db43c5d6ba16446fdcbc67332f510cc8204fe041f99f77dab6",
+      "verified_at": "2026-12-27T16:46:40Z",
+      "nonce": "RV-a5e90e21cb1f5249a3587ba0",
+      "poc": "poc/cve-2026-160175.py",
+      "pcap": "evidence/CVE-2026-160175.pcap",
+      "pcap_sha256": "ec2d58e5dcf5b4881993141396267277bf42a2d22482b5d3d072d7c58d5427e2",
+      "pcap_packets": 56,
+      "report": "REPORT-CVE-2026-160175.md",
+      "title": "CVE-2026-160175 —— D-Link DCS-6501LH V3.03.02 mydlink Local-View Server（rec，TCP 8088）空口令 HTTP Digest 认证绕过复现报告",
+      "discovered_from": "CVE-2026-160176"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "software": "OSHMI",
+  "version": "6.32",
+  "image": {
+    "tag": "oshmi:6.32-w038",
+    "digest": "sha256:4d8aff0f5df68f19c7341b2f7abf270cbea826cc4648e09f6e97bffab3082c62",
+    "role": "repro",
+    "tar_sha256": "284413faf713aea6b4bca2e756d07734bfb4f3b3e46d0b03f3bb531e4b9fea83",
+    "tar_bytes": 84759040,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 452623850,
+      "after_bytes": 83524493,
+      "methods": [
+        "php74-apache-to-php74-cli-alpine-base",
+        "php-builtin-server-instead-of-apache-mod-php",
+        "ship-original-proxy.php-and-tagfind.php-only-no-frontend-assets",
+        "no-extra-package-install",
+        "single-purpose-nonroot-user",
+        "numeric-chown-copy"
+      ],
+      "verified_digest": "sha256:4d8aff0f5df68f19c7341b2f7abf270cbea826cc4648e09f6e97bffab3082c62"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160558",
+      "verdict": "PASS",
+      "evidence": "triple-encoded file: URL bypasses proxy.php:47 stripos(file:) gate after proxy.php:46 urldecode() and reaches curl after proxy.php:8 urldecode(): /etc/passwd returned 200 len=1290 starting 'root:x:0:0:'; canary /opt/oshmi-private/canary.txt (outside webroot, direct GET 404) returned 200 len=133 containing OSHMI_W038_PRIVATE_CANARY_9c4e21; controls: single/double-encoded file: and nonexistent file all returned 0-byte 200, http:// baseline via proxy returned 28-byte OSHMI_PROXY_HTTP_BASELINE_OK body",
+      "title": "CVE-2026-160558 —— OSHMI 6.32 htdocs/proxy.php 双重/三重编码 file: URL 绕过 scheme 检查读取本地文件（复现报告）",
+      "verified_on": "sha256:4d8aff0f5df68f19c7341b2f7abf270cbea826cc4648e09f6e97bffab3082c62",
+      "verified_at": "2026-12-27T23:08:37Z",
+      "nonce": "RV-bcecbcfebc3b7dbc8fd2a787",
+      "poc": "poc/cve-2026-160558.py",
+      "report": "REPORT-CVE-2026-160558.md",
+      "pcap": "evidence/CVE-2026-160558.pcap",
+      "pcap_sha256": "bf14df8a76db4de679faf21afe3b44ee45b4b57261ce8c02ef7b8fd7c8b37c8a",
+      "pcap_packets": 72
+    },
+    {
+      "id": "CVE-2026-160559",
+      "verdict": "PASS",
+      "evidence": "unauthenticated tagfind.php?q= SQLi (TAB whitespace bypasses str_replace(' ','%')): payload \"' OR (1=1) OR '\" returns ESTALM=3 row HIDDEN-01 that normal q=PUMP never lists; control (1=2) excludes it; boolean-based blind oracle (substr/unicode predicates) read dumpdb.ANOTACAO of NPONTO=4 = OSHMI_DB_2f91c4 (15 chars, 106 requests total); column is not selected by tagfind.php",
+      "title": "CVE-2026-160559 —— OSHMI 6.32 htdocs/tagfind.php q 参数未认证 SQL 注入（制表符绕过空格过滤 + 布尔盲注读取 dumpdb.sl3）（复现报告）",
+      "verified_on": "sha256:4d8aff0f5df68f19c7341b2f7abf270cbea826cc4648e09f6e97bffab3082c62",
+      "verified_at": "2026-12-27T23:08:37Z",
+      "nonce": "RV-a8529f933c351b64f0efcbdf",
+      "poc": "poc/cve-2026-160559.py",
+      "report": "REPORT-CVE-2026-160559.md",
+      "pcap": "evidence/CVE-2026-160559.pcap",
+      "pcap_sha256": "7be60ec5586867055054118543420c30862510b7a6c45392df8e92c9c046133a",
+      "pcap_packets": 1396,
+      "discovered_from": "CVE-2026-160558"
+    }
+  ]
+}

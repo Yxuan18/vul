@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "brook-web",
+  "version": "1.1",
+  "image": {
+    "tag": "brook-web:1.1-w013",
+    "digest": "sha256:26b21dc4bd1270d4a7653ded37ebd8d571f0d0db38810fecea314ea4e6345379",
+    "role": "repro",
+    "tar_sha256": "fec64e97019c6a4e155dc047ee359317b761dbd2accee4d5c38a30f2d8069c51",
+    "tar_bytes": 220930560,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1230683553,
+      "after_bytes": 213157531,
+      "methods": [
+        "slim-python312-base",
+        "drop-git-and-readme-screenshots",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-apt-lists-docs-man-locale",
+        "pip-no-cache-dir",
+        "run-as-www-data"
+      ],
+      "verified_digest": "sha256:26b21dc4bd1270d4a7653ded37ebd8d571f0d0db38810fecea314ea4e6345379"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160555",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /api/addport (no creds/cookie; wrong creds on /api/startservice rejected with 'Loin Failed'): brook-password uid=uid=33(www-data) gid=33(www-data) groups=33(www-data); socks5-username uid=uid=33(www-data) gid=33(www-data) groups=33(www-data); proof fetched from /static/ contains this run's nonce path RV-e54f4b9e19e3d1d59b5dc71e and uid output",
+      "title": "CVE-2026-160555 —— brook-web 1.1 /api/addport 未认证 OS 命令注入（复现报告）",
+      "verified_on": "sha256:26b21dc4bd1270d4a7653ded37ebd8d571f0d0db38810fecea314ea4e6345379",
+      "verified_at": "2026-12-27T18:32:58Z",
+      "nonce": "RV-e54f4b9e19e3d1d59b5dc71e",
+      "poc": "poc/cve-2026-160555.py",
+      "report": "REPORT-CVE-2026-160555.md",
+      "pcap": "evidence/CVE-2026-160555.pcap",
+      "pcap_sha256": "b7cc78c3257a4d92d07316fbf7f25f1b5d5b3b924c69967b5c9047699971d49a",
+      "pcap_packets": 156
+    }
+  ]
+}

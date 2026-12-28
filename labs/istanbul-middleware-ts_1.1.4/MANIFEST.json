@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "istanbul-middleware-ts",
+  "version": "1.1.4",
+  "image": {
+    "tag": "istanbul-middleware-ts:1.1.4-w036",
+    "digest": "sha256:f89f1c77584f3a88f94cac1afeae72d71b9e2097e23ef11e8e3821a5a9ad2d7e",
+    "role": "repro",
+    "tar_sha256": "5382f918fa164db083aefa2fc19055133c6400f521d613948a467269d7a018f9",
+    "tar_bytes": 138960384,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 249278467,
+      "after_bytes": 137200844,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "node-runtime-binary-and-shared-libs-only",
+        "drop-npm-cli-and-cache",
+        "drop-lockfiles",
+        "drop-source-maps",
+        "drop-docs-and-type-decls",
+        "drop-tests"
+      ],
+      "verified_digest": "sha256:f89f1c77584f3a88f94cac1afeae72d71b9e2097e23ef11e8e3821a5a9ad2d7e"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160575",
+      "title": "istanbul-middleware-ts 1.1.4 POST /merge 未校验 coverage 文件路径：未认证可读任意服务器文件并越界写入 HTML 报告（CWE-22）",
+      "verdict": "PASS",
+      "evidence": "istanbul-middleware-ts 1.1.4 POST /merge with coverage key /srv/imts-secret/w036-secret.js rendered server file contents (IMTS-W036-ARBITRARY-FILE-READ-MARKER-9f2c41) into /coverage/w036-secret.js.html and into the /download ZIP (entry html/w036-secret.js.html); key ../public/w036-escaped-RV-073319f467091b6045a3a37d.js wrote HTML report outside outputDir to /public/w036-escaped-RV-073319f467091b6045a3a37d.js.html (404 under /coverage); fixed 1.1.5 control rendered normal app source but did not expose the secret and returned 400 'Invalid coverage path' for the traversal key; nonce=RV-073319f467091b6045a3a37d",
+      "verified_on": "sha256:f89f1c77584f3a88f94cac1afeae72d71b9e2097e23ef11e8e3821a5a9ad2d7e",
+      "verified_at": "2026-12-27T22:54:29Z",
+      "nonce": "RV-073319f467091b6045a3a37d",
+      "poc": "poc/cve-2026-160575.py",
+      "pcap": "evidence/CVE-2026-160575.pcap",
+      "pcap_sha256": "37df06ccb7a224340b209a2b5c90c29f6e015704993ee4bd56445864c7c8b4ec",
+      "pcap_packets": 290,
+      "report": "REPORT-CVE-2026-160575.md"
+    }
+  ]
+}

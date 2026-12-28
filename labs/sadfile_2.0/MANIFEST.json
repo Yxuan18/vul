@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "SadFile",
+  "version": "2.0",
+  "image": {
+    "tag": "sadfile:2.0-w014",
+    "digest": "sha256:5ffeecc99bd95814cee366e9d9dbd3a0886943257bc2a4cbd544d6dc14d10450",
+    "role": "repro",
+    "tar_sha256": "31a099bbb937e46ae4245a58a5c53e32887f9f9e9bdb641309c1a52cca8f35ef",
+    "tar_bytes": 500321280,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 854162007,
+      "after_bytes": 493523391,
+      "methods": [
+        "docker-export-import-flatten (collapses layers; drops files purged in later layers)",
+        "build-time same-RUN purge of build-essential + PHPIZE_DEPS (autoconf dpkg-dev file g++ gcc libc6-dev make pkg-config re2c)",
+        "apt --no-install-recommends + rm /var/lib/apt/lists",
+        "rm /usr/include /usr/local/include /usr/src/php* and /usr/share doc+man+locale+info"
+      ],
+      "verified_digest": "sha256:5ffeecc99bd95814cee366e9d9dbd3a0886943257bc2a4cbd544d6dc14d10450"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160551",
+      "verdict": "PASS",
+      "evidence": "unauth GET /function/api.php?getPolicyInfo=1 -> HTTP 302 Location=.../login.html yet body JSON leaked policy ak=QINIU_LAB_AK_w014_9f3c7a2e sk=QINIU_LAB_SK_w014_4b8d61f0c2a97e53 (execution after redirect); unauth rename files.id=1 -> 'w014_renamed_d22e431cb7_9a1a02.txt' seen in get_list; unauth create+del policy -> status=0; unauth user_pwd change -> login with new password succeeded (restored); unauth postshare -> share key=5368251712a5347d served file on fx.php; controls: wrong login status=500, no-action api.php 302 empty body, login page has no secrets",
+      "verified_on": "sha256:5ffeecc99bd95814cee366e9d9dbd3a0886943257bc2a4cbd544d6dc14d10450",
+      "verified_at": "2026-12-27T18:39:18Z",
+      "nonce": "RV-60a665bf60620d8ee2bc6ef3",
+      "poc": "poc/cve-2026-160551.py",
+      "pcap": "evidence/CVE-2026-160551.pcap",
+      "pcap_sha256": "675928b099bd8fe12d87de1ca7c3231c211e5393a609459d03261289a182b3aa",
+      "pcap_packets": 218,
+      "title": "CVE-2026-160551 —— SadFile 2.0 islogin() 重定向后继续执行导致未认证认证绕过",
+      "report": "REPORT-CVE-2026-160551.md"
+    }
+  ]
+}

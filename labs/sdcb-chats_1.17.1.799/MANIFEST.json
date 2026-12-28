@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Sdcb Chats",
+  "version": "1.17.1.799",
+  "image": {
+    "tag": "sdcb-chats:1.17.1.799-w037",
+    "digest": "sha256:b21df302477093f258c6c4b4b7cd4dfbc056efdf07f4d4b75f22a437f972f39e",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 318689288,
+      "after_bytes": 208546193,
+      "methods": [
+        "chiseled-runtime-deps-base",
+        "multi-stage-build",
+        "drop-pdb-symbols",
+        "drop-satellite-resources",
+        "non-root-runtime-user",
+        "drop-shell-package-manager"
+      ],
+      "verified_digest": "sha256:b21df302477093f258c6c4b4b7cd4dfbc056efdf07f4d4b75f22a437f972f39e"
+    },
+    "tar_sha256": "468689deafc94e5f503d3e2a84ab3921eb8ebcedb1b59e8d78c584e0309a6bd1",
+    "tar_bytes": 209411072
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160392",
+      "title": "CVE-2026-160392 —— Sdcb Chats 1.17.1.799 使用 appsettings.json 默认 ENCRYPTION_PASSWORD 占位符，未认证攻击者可伪造加密 file id 经 DownloadPublic 下载全部文件",
+      "verdict": "PASS",
+      "evidence": "anonymous GET /api/file/<forged-id> (validBefore+hash signed with appsettings placeholder ENCRYPTION_PASSWORD) HTTP 200 and returned uploaded marker content (nonce-bound); forged id for file 1 matched server-issued id; controls: wrong-key 400, tampered-hash 400, nonexistent-id 404, private-noauth 401; enumerated 1..3 hits=[1]",
+      "poc": "poc/cve-2026-160392.py",
+      "report": "REPORT-CVE-2026-160392.md",
+      "verified_on": "sha256:b21df302477093f258c6c4b4b7cd4dfbc056efdf07f4d4b75f22a437f972f39e",
+      "verified_at": "2026-12-27T22:59:08Z",
+      "nonce": "RV-94ba0ba7b27a331838396d4f",
+      "pcap": "evidence/CVE-2026-160392.pcap",
+      "pcap_sha256": "9a76c908bb2976a2916d3aeefc04abde98f88480d85d83b2e26049851b120f90",
+      "pcap_packets": 96
+    }
+  ]
+}

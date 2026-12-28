@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-160167.pcap	ed8c46bfd41ac89d25b53956b7fa5f25b96928d2c1dfd5dcfd184c95c477df56	87	any	tcp port 32980	2026-12-27T21:44:37Z	2026-12-27T21:44:40Z	rv-CVE-2026-160167-1798407877-34706	RV-c43afaf01a38e5bcbcc99c8c

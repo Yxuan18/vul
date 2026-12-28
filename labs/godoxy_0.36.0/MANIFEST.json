@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "GoDoxy",
+  "version": "0.36.0",
+  "image": {
+    "tag": "godoxy:0.36.0-w017",
+    "digest": "sha256:9d3bfc34e0e3aad254e7e81ca3fa44fe1cb4d15e85678f09df10f8de9bafb425",
+    "role": "repro",
+    "tar_sha256": "dcc017099ead6a393a8c24a01be7acd2f28fd648e36858059ffa1477d9d6c349",
+    "tar_bytes": 115294208,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 182435651,
+      "after_bytes": 112641775,
+      "methods": [
+        "multi-stage-extract-official-godoxy-binary",
+        "slim-base(python:3-alpine-vs-python:3.12-slim)",
+        "pip-no-cache-dir",
+        "remove-pip-and-ensurepip",
+        "strip-pycache-and-site-packages-tests",
+        "drop-build-cache"
+      ],
+      "verified_digest": "sha256:9d3bfc34e0e3aad254e7e81ca3fa44fe1cb4d15e85678f09df10f8de9bafb425"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160570",
+      "verdict": "PASS",
+      "evidence": "GoDoxy v0.36.0 无 Cookie 非规范路径 /x/../public/y,/public//y,/public/%2fy 全部 200 且回显受保护数据 (CONFIDENTIAL-ADMIN-DATA, nonce 回显) 跳过 forwardauth；对照组 /admin/secret 401、/public/../admin/secret 401、带会话 /admin/secret 200、/public/y 200 公开",
+      "verified_on": "sha256:9d3bfc34e0e3aad254e7e81ca3fa44fe1cb4d15e85678f09df10f8de9bafb425",
+      "poc": "poc/cve-2026-160570.py",
+      "verified_at": "2026-12-27T19:25:35Z",
+      "nonce": "RV-649cbe6e0bd786e85e862598",
+      "pcap": "evidence/CVE-2026-160570.pcap",
+      "pcap_sha256": "d1f8171ad22c17194b96a01d1435a3011bfd0c772b6555755284e50a53abe130",
+      "pcap_packets": 70,
+      "title": "CVE-2026-160570 —— GoDoxy 0.36.0 路径豁免规则被非规范路径触发导致认证中间件绕过（复现报告）",
+      "report": "REPORT-CVE-2026-160570.md"
+    }
+  ]
+}

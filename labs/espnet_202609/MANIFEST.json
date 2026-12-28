@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "ESPnet",
+  "version": "202609.post1",
+  "image": {
+    "tag": "espnet:202609.post1-w018",
+    "digest": "sha256:8ca65b994702afc7597a5d87f0a880ba9cbee6457286ee964f85f9249a817f10",
+    "role": "repro",
+    "tar_sha256": "48bc4baa13448f20569301a09b2ee60128f7860376b610d9dd9e08b2946b5a19",
+    "tar_bytes": 978323456,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1421101637,
+      "after_bytes": 958980416,
+      "methods": [
+        "pip install --no-cache-dir (drop wheel download cache layer)",
+        "CPU-only torch wheel from PyTorch CPU index (no CUDA/nvidia payload)",
+        "remove pip/ensurepip and __pycache__",
+        "strip numpy/scipy/h5py/torch/setuptools test suites and idlelib/lib2to3/pydoc_data",
+        "run as non-root user vocoder (uid 10001); fixed espnet 202609.post2 tree shipped next to vulnerable 202609.post1 tree for the control instance"
+      ],
+      "verified_digest": "sha256:8ca65b994702afc7597a5d87f0a880ba9cbee6457286ee964f85f9249a817f10"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160569",
+      "title": "Unsafe YAML deserialization (yaml.load with full Loader) in ESPnet ParallelWaveGANPretrainedVocoder parsing a ParallelWaveGAN vocoder config.yml",
+      "verdict": "PASS",
+      "evidence": "espnet 202609.post1 /api/load accepted a config.yml starting with !!python/object/apply:builtins.eval; yaml.load(f, Loader=yaml.Loader) executed the payload command and returned fs='PWNED-RV-807a735d2b061a7adec98e63|e74535dc-9eff-4831-9c3c-83f02cbac30f' (run nonce + runtime UUID) while benign config gave fs=24000; fixed 202609.post2 rejected the same bundle HTTP 422 ConstructorError 'could not determine a constructor for the tag tag:yaml.org,2002:python/object/apply:builtins.eval' with no execution",
+      "verified_on": "sha256:8ca65b994702afc7597a5d87f0a880ba9cbee6457286ee964f85f9249a817f10",
+      "verified_at": "2026-12-27T19:18:53Z",
+      "nonce": "RV-807a735d2b061a7adec98e63",
+      "poc": "poc/cve-2026-160569.py",
+      "report": "REPORT-CVE-2026-160569.md",
+      "pcap": "evidence/CVE-2026-160569.pcap",
+      "pcap_sha256": "a5aa75382d2c986caa0746299c4e6b208e2dc9850e0e7d0013310a3f2819339a",
+      "pcap_packets": 51
+    }
+  ]
+}

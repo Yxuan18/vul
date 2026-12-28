@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "LeoBlog",
+  "version": "ba880b6",
+  "image": {
+    "tag": "leoblog:ba880b6-w043",
+    "digest": "sha256:a0b1fd7682eff4d91fc1eb5f62efce68fe8763e5f349ff93e5ecdc72bf96029b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1150046097,
+      "after_bytes": 731752421,
+      "methods": [
+        "multi-stage-jlink-build",
+        "jlink-minimal-jre-runtime",
+        "ubuntu-22.04-slim-base",
+        "drop-jdk-and-build-cache",
+        "drop-source-tree",
+        "no-dev-tools-in-runtime"
+      ],
+      "verified_digest": "sha256:a0b1fd7682eff4d91fc1eb5f62efce68fe8763e5f349ff93e5ecdc72bf96029b"
+    },
+    "tar_sha256": "0f4bd7290ac7f3800089226812c3afcf156386b185ddc4e760bc787749e9e58e",
+    "tar_bytes": 737359872
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160157",
+      "title": "CVE-2026-160157 —— LeoBlog（commit ba880b63）JWTUtil 硬编码 HMAC 密钥可伪造任意用户 JWT（复现报告）",
+      "verdict": "PASS",
+      "evidence": "hard-coded JWTUtil key forges HS256 JWT sub=1002 (exp=+30d) accepted by protected GET /user/security/1002 (code=200 userId=1002 userName=admin roleId=None) and PUT /user/update writes admin nickname=w043-forged-RV-d46b1; controls no-token/garbage/wrong-key/tampered all code=401; note: forged token also requires an active Redis login session for that userId",
+      "pcap": "evidence/CVE-2026-160157.pcap",
+      "pcap_sha256": "c6039f76cfe0400e9f1b846277467356978518c09216b18b4e448d400fd4dfae",
+      "pcap_packets": 121,
+      "poc": "poc/cve-2026-160157.py",
+      "verified_on": "sha256:a0b1fd7682eff4d91fc1eb5f62efce68fe8763e5f349ff93e5ecdc72bf96029b",
+      "verified_at": "2026-12-27T23:47:34Z",
+      "nonce": "RV-d46b1f494a134ba16fb8def7",
+      "report": "REPORT-CVE-2026-160157.md"
+    }
+  ]
+}

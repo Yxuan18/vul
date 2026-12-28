@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "scblogs",
+  "version": "0.4.0-beta-last-jdk8",
+  "image": {
+    "tag": "scblogs:0.4.0-beta-last-jdk8-w025",
+    "digest": "sha256:80f7198c2b0ac39343a1bb163308049b0d668ed1fff5a4d1a1b1cf96e00b223c",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1272171983,
+      "after_bytes": 787912000,
+      "methods": [
+        "multi-stage-copy-nacos",
+        "jre-base-instead-of-jdk",
+        "mariadb-server-core-instead-of-full-server",
+        "apt-no-install-recommends",
+        "drop-apt-lists-and-caches",
+        "drop-upstream-source-tree",
+        "drop-maven-local-repo(prebuilt-jars)",
+        "pre-seeded-mysql-datadir"
+      ],
+      "verified_digest": "sha256:80f7198c2b0ac39343a1bb163308049b0d668ed1fff5a4d1a1b1cf96e00b223c"
+    },
+    "tar_sha256": "0c7b150e3b5ec2ca15121d60fdb50497a8575edc68c7b648aa41f2cebd8fbea0",
+    "tar_bytes": 793708544
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160154",
+      "verdict": "PASS",
+      "evidence": "硬编码 key 'xxxx' 离线伪造 HS512 id=2 token 通过网关：PUT /user/nickname 返回 code=200，受害者用户2 昵称由 '校园博客' 变为 'F-443633fb'；对照 无token/错误密钥/篡改签名/伪造user-id头 均被拒；合法登录 token 的签名密钥经核验同为硬编码 key",
+      "verified_on": "sha256:80f7198c2b0ac39343a1bb163308049b0d668ed1fff5a4d1a1b1cf96e00b223c",
+      "verified_at": "2026-12-27T21:11:25Z",
+      "nonce": "RV-f3752ddb0fdebcbe7c424c8e",
+      "poc": "poc/cve-2026-160154.py",
+      "pcap": "evidence/CVE-2026-160154.pcap",
+      "pcap_sha256": "359c7e962e660a59b0d03982ca79f602d9d1ef276a220f91bbd84b0896996eea",
+      "pcap_packets": 168,
+      "title": "stick-i scblogs 0.4.0-beta-last-jdk8 public-security.yaml 硬编码 JWT 密钥可伪造令牌越权修改他人资料",
+      "report": "REPORT-CVE-2026-160154.md"
+    }
+  ]
+}

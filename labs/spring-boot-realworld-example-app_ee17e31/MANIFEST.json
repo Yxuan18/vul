@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "spring-boot-realworld-example-app",
+  "version": "ee17e31",
+  "image": {
+    "tag": "spring-boot-realworld-example-app:ee17e31-w024",
+    "digest": "sha256:824980512b870f1eeb01bc9617219f5358df4e8ff23eda10bed98122c6d512b1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 472993397,
+      "after_bytes": 217938704,
+      "methods": [
+        "multi-stage-jlink-build",
+        "jlink-minimal-jre-runtime",
+        "ubuntu-22.04-slim-base",
+        "drop-jdk-and-gradle-cache",
+        "drop-source-tree",
+        "no-dev-tools-in-runtime"
+      ],
+      "verified_digest": "sha256:824980512b870f1eeb01bc9617219f5358df4e8ff23eda10bed98122c6d512b1"
+    },
+    "tar_sha256": "4d5dcfbccc8a7d0e6d87b6003b69bfb666c141e05b6304597541f6b64be735a9",
+    "tar_bytes": 220633600
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160153",
+      "title": "gothinkster spring-boot-realworld-example-app application.properties 硬编码 JWT 密钥可伪造令牌",
+      "verdict": "PASS",
+      "evidence": "硬编码 jwt.secret 即服务端 HS512 签名密钥（合法 token 验签通过）；离线伪造 sub=34c70be3-1416-4e5e-ab69-28d063ceffba、exp=+365d 的 JWT 被接受：GET /user HTTP 200 email=w024-cve160153@example.local；POST /articles HTTP 200 slug=w024-forged-article-1798403735-rv-2eace28fb1218d4fcf52ad9d author=w024cve160153；对照 无凭据 401/POST 401、错密钥 401、篡改签名 401 均 401",
+      "poc": "poc/cve-2026-160153.py",
+      "report": "REPORT-CVE-2026-160153.md",
+      "verified_on": "sha256:824980512b870f1eeb01bc9617219f5358df4e8ff23eda10bed98122c6d512b1",
+      "verified_at": "2026-12-27T20:35:37Z",
+      "nonce": "RV-2eace28fb1218d4fcf52ad9d",
+      "pcap": "evidence/CVE-2026-160153.pcap",
+      "pcap_sha256": "727bb5d9304026fd3af01f9e11fabb1d0c85ce1f47b8073daed714a901dee352",
+      "pcap_packets": 118
+    }
+  ]
+}

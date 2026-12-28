@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "software": "EasyDiscuss",
+  "version": "3.2.9676",
+  "image": {
+    "tag": "easydiscuss:3.2.9676-w016",
+    "digest": "sha256:b8a4281512969dae81f0c65b691299a3cdac644bdab1626c59211523fde24ddd",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1012350979,
+      "after_bytes": 850113860,
+      "methods": [
+        "docker-export-import-flatten (collapses image layers; drops deleted COPY leftovers /tmp/ed_pkg and /tmp/joomla.zip)",
+        "single-RUN apt install + purge build-essential + rm -rf /var/lib/apt/lists before commit"
+      ],
+      "verified_digest": "sha256:b8a4281512969dae81f0c65b691299a3cdac644bdab1626c59211523fde24ddd"
+    },
+    "tar_sha256": "963b12c6ffcae18ca415962f91f220b67a49fb1f69038996a93d55471e8cb99e",
+    "tar_bytes": 867363840
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155584",
+      "title": "Joomla EasyDiscuss 1.0.0-5.0.20 unauthenticated access to administrator controllers through the front-end AJAX endpoint",
+      "verdict": "PASS",
+      "evidence": "EasyDiscuss 3.2.9676 (affected range 1.0.0-5.0.20): anonymous visitor took the CSRF token printed on the public forum page and called the front-end AJAX endpoint with namespace=admin.views.user.insertBadge (userId=801,id=1) and admin.views.user.saveMessage; the administrator-side handlers ran without any Joomla login or permission check - badge 'Motivator' appeared on the public profile of user 801 and the attacker-written message 'unauth-admin-ajax-marker-155584' was output on that public page; controls: administrator backend requires login, no-token AJAX is rejected (Invalid token), admin.views.reports.ajaxSubmitEmail denies anonymous. 5.0.20-only settings/custom.css handlers are not present in 3.2.9676.",
+      "poc": "poc/cve-2026-155584.py",
+      "report": "REPORT-CVE-2026-155584.md",
+      "verified_on": "sha256:b8a4281512969dae81f0c65b691299a3cdac644bdab1626c59211523fde24ddd",
+      "verified_at": "2026-12-27T18:59:30Z",
+      "nonce": "RV-2c724591af9ade2bac994ef8",
+      "pcap": "evidence/CVE-2026-155584.pcap",
+      "pcap_sha256": "1cb6ebc9254857e1cd47469be927dbb281f4d197eb62cd89f72edd0ae8ccfd39",
+      "pcap_packets": 98
+    }
+  ]
+}

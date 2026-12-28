@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "WebEngine CMS",
+  "version": "1.2.7",
+  "image": {
+    "tag": "webenginecms:1.2.7-w040",
+    "digest": "sha256:4fea63c8f7143860c3b47777422cef23860df861bc34c5026ac76100fa63ef37",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1927941136,
+      "after_bytes": 1898016240,
+      "methods": [
+        "multi-stage-build",
+        "selective-runtime-file-copy",
+        "drop-docs-man-locale-info",
+        "drop-build-only-tooling"
+      ],
+      "verified_digest": "sha256:4fea63c8f7143860c3b47777422cef23860df861bc34c5026ac76100fa63ef37"
+    },
+    "tar_sha256": "64d3552710bc4408739e20937b1775d44ab46e350f3bbedde35c3e402e232ba9",
+    "tar_bytes": 1911854080
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160078",
+      "verdict": "PASS",
+      "evidence": "unauthenticated chain: derived email-change key accepted (HTTP 200), password-recovery key accepted, reset password mailed to installed attacker address, login victim01 -> /usercp/; controls rejected",
+      "verified_on": "sha256:4fea63c8f7143860c3b47777422cef23860df861bc34c5026ac76100fa63ef37",
+      "verified_at": "2026-12-27T23:39:44Z",
+      "nonce": "RV-124ca5f3eb50d2371399a2bc",
+      "poc": "poc/cve-2026-160078.py",
+      "pcap": "evidence/CVE-2026-160078.pcap",
+      "pcap_sha256": "96310d5d2bbf2bff788b24162e0b1e6aaee4c1e527f05b3535a1ef0fe4160439",
+      "pcap_packets": 132,
+      "title": "WebEngine CMS 1.2.7 邮箱变更/找回令牌可预测导致未授权账号接管",
+      "report": "REPORT-CVE-2026-160078.md"
+    }
+  ]
+}

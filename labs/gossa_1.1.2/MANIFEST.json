@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "gossa",
+  "version": "1.1.2",
+  "image": {
+    "tag": "gossa:1.1.2-w035",
+    "digest": "sha256:a416680fb031e2f3e405b7a705afebb7d3a3ef2569f086225eb423da728c1201",
+    "role": "repro",
+    "tar_sha256": "450ec567afc48664875018fbe10e8402c065a4ee16b9da0797a41c63b4b3bbf1",
+    "tar_bytes": 17723904,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1004584804,
+      "after_bytes": 17403946,
+      "methods": [
+        "multi-stage-build",
+        "alpine-slim-runtime-base",
+        "drop-golang-toolchain-and-source",
+        "ldflags-strip-symbols",
+        "non-root-user"
+      ],
+      "verified_digest": "sha256:a416680fb031e2f3e405b7a705afebb7d3a3ef2569f086225eb423da728c1201"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160553",
+      "title": "CVE-2026-160553 —— gossa 1.1.2 enforcePath() 路径等价解析缺陷：/rpc 省略前导斜杠绕过隐藏文件限制（重命名下载/删除）（复现报告）",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /rpc with leading slash blocked (.env: HTTP 500); without leading slash renamed hidden .env -> visible leak file (HTTP 200), downloaded DB_PASSWORD and .ssh/id_rsa private key marker; rpc rm deleted hidden .delete-me",
+      "poc": "poc/cve-2026-160553.py",
+      "report": "REPORT-CVE-2026-160553.md",
+      "verified_on": "sha256:a416680fb031e2f3e405b7a705afebb7d3a3ef2569f086225eb423da728c1201",
+      "verified_at": "2026-12-27T22:37:21Z",
+      "nonce": "RV-db0b311403c26db2164cda75",
+      "pcap": "evidence/CVE-2026-160553.pcap",
+      "pcap_sha256": "8680fc4a7438f86b96e8371ec7c3b8cc19c861c58558e3630135b3d6564fc462",
+      "pcap_packets": 155
+    }
+  ]
+}

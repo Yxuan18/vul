@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "software": "minio",
+  "version": "RELEASE.2025-10-15T17-29-55Z",
+  "image": {
+    "tag": "minio:release.2025-10-15-w033",
+    "digest": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+    "role": "repro",
+    "tar_sha256": "615f7d3d130543f52675b84430c5a710bf38bea17a827fb7e29344d695e715fc",
+    "tar_bytes": 118111232,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 293540005,
+      "after_bytes": 117799639,
+      "methods": [
+        "slim-base-alpine",
+        "drop-copy-up-layer",
+        "clean-apk-cache-docs"
+      ],
+      "verified_digest": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-55801",
+      "verdict": "PASS",
+      "evidence": "fan-out POST form key allowed/ returned HTTP 200 and wrote denied/ keys denied/w033-pwn-RV-0835cd1e95e61a24cc0783c1.txt (GET 200, payload matches) and overwrote denied/w033-victim-RV-0835cd1e95e61a24cc0783c1.txt (GET 200, original->payload) under a session policy allowing s3:PutObjectFanOut only on allowed/* and Deny s3:PutObject on denied/*; controls: direct PUT denied/ 403, plain POST denied/ 403, fan-out form key denied/ 403; nonce=RV-0835cd1e95e61a24cc0783c1",
+      "verified_on": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+      "verified_at": "2026-12-27T22:28:07Z",
+      "nonce": "RV-0835cd1e95e61a24cc0783c1",
+      "poc": "poc/cve-2026-55801.py",
+      "pcap": "evidence/CVE-2026-55801.pcap",
+      "pcap_sha256": "60b3e5dc6c719c2a1121716e8c029e87c65da0db2577265b63df3429dd76e8d8",
+      "pcap_packets": 146,
+      "title": "CVE-2026-55801 —— MinIO RELEASE.2025-10-15T17-29-55Z PutObjectFanOut 上传对 x-minio-fanout-list 目标 key 未授权（复现报告）",
+      "report": "REPORT-CVE-2026-55801.md"
+    },
+    {
+      "id": "CVE-2026-55821",
+      "verdict": "PASS",
+      "evidence": "anonymous PutObjectTagging on object with stored tag owner=untrusted and payload owner=trusted -> HTTP 200 (bucket policy allows only s3:ExistingObjectTag/owner=trusted); controls: payload owner=attacker 403, anonymous GET 403; stored tag flipped untrusted->trusted; nonce=RV-fd3e01ee583bd0d4a0b5e8cc",
+      "verified_on": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+      "verified_at": "2026-12-27T22:32:41Z",
+      "nonce": "RV-fd3e01ee583bd0d4a0b5e8cc",
+      "poc": "poc/cve-2026-55821.py",
+      "pcap": "evidence/CVE-2026-55821.pcap",
+      "pcap_sha256": "266592e41181eb091cfabe36b358a4d97acf53114e5e5803efa2c2132c72ff99",
+      "pcap_packets": 110,
+      "title": "CVE-2026-55821 —— MinIO RELEASE.2025-10-15T17-29-55Z PutObjectTagging 的 s3:ExistingObjectTag 条件按请求 payload 求值（复现报告）",
+      "discovered_from": "CVE-2026-55801",
+      "report": "REPORT-CVE-2026-55821.md"
+    },
+    {
+      "id": "CVE-2026-55820",
+      "verdict": "PASS",
+      "evidence": "anonymous GET allowed only for aws:SourceIp=203.0.113.7/32 returned HTTP 200 with forged X-Forwarded-For/X-Real-IP/Forwarded headers from 127.0.0.1; controls without header and with X-Forwarded-For 198.51.100.9 -> 403 AccessDenied; nonce=RV-7c57b59b50b0cda99ecf6489",
+      "verified_on": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+      "verified_at": "2026-12-27T22:32:41Z",
+      "nonce": "RV-7c57b59b50b0cda99ecf6489",
+      "poc": "poc/cve-2026-55820.py",
+      "pcap": "evidence/CVE-2026-55820.pcap",
+      "pcap_sha256": "8a14078aafb3e4d86c806a2a14b7861e1835bc971028d9e325876bdefd02fe7a",
+      "pcap_packets": 84,
+      "title": "CVE-2026-55820 —— MinIO RELEASE.2025-10-15T17-29-55Z aws:SourceIp 条件信任客户端伪造的代理头（复现报告）",
+      "discovered_from": "CVE-2026-55801",
+      "report": "REPORT-CVE-2026-55820.md"
+    },
+    {
+      "id": "CVE-2026-55819",
+      "verdict": "PASS",
+      "evidence": "root server-update with updateURL=http://127.0.0.1:9000/w033-55819/marker.txt returned HTTP 500 with server-fetched marker body echoed (ssrf-RV-70a74f7b7337faac4c3a4232); host cannot reach 127.0.0.1:9000 (refused: [Errno 111] Connection refused); anonymous admin update -> 403; nonce=RV-70a74f7b7337faac4c3a4232",
+      "verified_on": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+      "verified_at": "2026-12-27T22:32:41Z",
+      "nonce": "RV-70a74f7b7337faac4c3a4232",
+      "poc": "poc/cve-2026-55819.py",
+      "pcap": "evidence/CVE-2026-55819.pcap",
+      "pcap_sha256": "ebcad0ffeba55f7e5fc863550e81be3570fe3ad3188d4828de8dfeffd4bf927c",
+      "pcap_packets": 54,
+      "title": "CVE-2026-55819 —— MinIO RELEASE.2025-10-15T17-29-55Z 管理端 server-update SSRF（任意目的地抓取并回显响应体）（复现报告）",
+      "discovered_from": "CVE-2026-55801",
+      "report": "REPORT-CVE-2026-55819.md"
+    },
+    {
+      "id": "CVE-2026-55816",
+      "verdict": "PASS",
+      "evidence": "anonymous ListObjectsV2 ?list-type=2&prefix=archive.zip/ with x-minio-extract:true returned HTTP 200 listing archive.zip/secret/plan.txt (+<Size>) while s3:GetObject is not granted; controls: GET archive.zip 403, listing without header empty; nonce=RV-04c735a3685cb1d0d046a2dd",
+      "verified_on": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+      "verified_at": "2026-12-27T22:32:41Z",
+      "nonce": "RV-04c735a3685cb1d0d046a2dd",
+      "poc": "poc/cve-2026-55816.py",
+      "pcap": "evidence/CVE-2026-55816.pcap",
+      "pcap_sha256": "16db803c9e73276da2d35b6b95fe0547ded3f56ca03475e7d67b866ce65a0908",
+      "pcap_packets": 74,
+      "title": "CVE-2026-55816 —— MinIO RELEASE.2025-10-15T17-29-55Z ZIP 归档成员列举不校验 s3:GetObject（复现报告）",
+      "discovered_from": "CVE-2026-55801",
+      "report": "REPORT-CVE-2026-55816.md"
+    },
+    {
+      "id": "CVE-2026-55815",
+      "verdict": "PASS",
+      "evidence": "anonymous POST /minio/admin/v3/site-replication/devnull with 512 KiB body -> 204 No Content and anonymous POST .../netperf?duration=10s -> HTTP 500 InternalError (no auth check); control anonymous admin info -> 403 AccessDenied; server healthy afterwards; nonce=RV-1cfa335d9bd4a6e79e0b90a1",
+      "verified_on": "sha256:4057d48cb35cd06bba9d4ae3e11a9d1d70fb706e11e3fdfaba3229d87031a87d",
+      "poc": "poc/cve-2026-55815.py",
+      "verified_at": "2026-12-27T22:32:41Z",
+      "nonce": "RV-1cfa335d9bd4a6e79e0b90a1",
+      "pcap": "evidence/CVE-2026-55815.pcap",
+      "pcap_sha256": "5050c9471f4c7838266da6e34ecfd518fdd8f2d635cfd171e263c080c1ef5eef",
+      "pcap_packets": 72,
+      "title": "CVE-2026-55815 —— MinIO RELEASE.2025-10-15T17-29-55Z site-replication devnull / netperf 管理端点无认证（复现报告）",
+      "discovered_from": "CVE-2026-55801",
+      "report": "REPORT-CVE-2026-55815.md"
+    }
+  ]
+}
