@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "PCLink",
+  "version": "5.2.0",
+  "image": {
+    "tag": "pclink:5.2.0-w011",
+    "digest": "sha256:8f8799536db150f63b0716246f444fad265c816e41e9d0c9bff3dc76669330b3",
+    "role": "repro",
+    "tar_sha256": "bda76a50f4196c0b3acacfded3e20bb837d4749875548481a9e9d9a0ef670142",
+    "tar_bytes": 396540928,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 556800441,
+      "after_bytes": 389638659,
+      "methods": [
+        "multi-stage-wheel-build",
+        "slim-python312-base",
+        "pip-no-cache-dir",
+        "apt-no-install-recommends",
+        "apt-lists-doc-man-cleanup",
+        "PYTHONDONTWRITEBYTECODE",
+        "drop-source-tree-and-cache"
+      ],
+      "verified_digest": "sha256:8f8799536db150f63b0716246f444fad265c816e41e9d0c9bff3dc76669330b3"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160873",
+      "verdict": "PASS",
+      "evidence": "PCLink 5.2.0: unauth GET /ui/pairing/list(HTTP 200) leaked pairing_id -> unauth POST /ui/pairing/approve(HTTP 200) approved attacker request -> /pairing/request returned api_key -> X-API-Key POST /macro/execute command step(HTTP 200) executed shell in container and called back /rce?nonce=RV-9dc74896222d0ca4fae76127...",
+      "verified_on": "sha256:8f8799536db150f63b0716246f444fad265c816e41e9d0c9bff3dc76669330b3",
+      "verified_at": "2026-12-29T17:59:19Z",
+      "nonce": "RV-9dc74896222d0ca4fae76127",
+      "poc": "poc/cve-2026-160873.py",
+      "pcap": "evidence/CVE-2026-160873.pcap",
+      "pcap_sha256": "5170e67fe00d74accaeb7da3efae728c0e5dc9771c27ab9d7f99c8c78c8f8ef1",
+      "pcap_packets": 318,
+      "title": "CVE-2026-160873 —— PCLink 5.2.0 /ui/pairing 路由缺认证，未认证者自批配对请求取得 API key 并以 command 型宏步骤在宿主执行 shell 命令",
+      "report": "REPORT-CVE-2026-160873.md"
+    }
+  ]
+}

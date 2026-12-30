@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "Unmark",
+  "version": "2026.1",
+  "image": {
+    "tag": "unmark:2026.1",
+    "digest": "sha256:df1cf27d6186dc9859c8eeea6b154119fa69d26f0bdad49faa57f996acf4c180",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 734017333,
+      "after_bytes": 271925551,
+      "methods": [
+        "slim-base-debian-bullseye-slim+distro-php7.4",
+        "mariadb-server-core-only",
+        "no-install-recommends+drop-PHPIZE_DEPS-layer",
+        "same-layer-apt-cleanup+drop-docs-man-locale"
+      ],
+      "verified_digest": "sha256:df1cf27d6186dc9859c8eeea6b154119fa69d26f0bdad49faa57f996acf4c180"
+    },
+    "tar_sha256": "f04a605e80aaa8dce907a9ae3d16656449446c1780ea934db2e379240ec51b95",
+    "tar_bytes": 279653376
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161347",
+      "verdict": "PASS",
+      "evidence": "Unmark 2026.1 CVE-2026-161347: unauth GET /marks?user_token=' OR user_id=1 -- - returned the victim's 2 private bookmarks (notes 'confidential: vault code 0000-1234-5678'), invalid token -> 403; POST /tools/forgotPassword + extractvalue SQLi leaked users.password hash '$6$rounds=5000$...' and the fresh 64-hex tokens.token_value; POST /tools/resetPassword + /login (new password) succeeded and session GET /marks returned the victim's bookmarks -> account takeover.",
+      "title": "CVE-2026-161347 —— Unmark 2026.1 Plain_Controller::getUserInfo() user_token 参数未认证 SQL 注入（CWE-89）复现报告",
+      "verified_on": "sha256:df1cf27d6186dc9859c8eeea6b154119fa69d26f0bdad49faa57f996acf4c180",
+      "poc": "poc/cve-2026-161347.py",
+      "report": "REPORT-CVE-2026-161347.md",
+      "verified_at": "2026-12-29T20:16:33Z",
+      "nonce": "RV-ab43778600b34041a1928a78",
+      "pcap": "evidence/CVE-2026-161347.pcap",
+      "pcap_sha256": "ddd0a15309a3727e37cfd7196e1ea4a3255b4073bb55b656976ff70f0217388c",
+      "pcap_packets": 404
+    },
+    {
+      "id": "CVE-2026-161348",
+      "verdict": "PASS",
+      "evidence": "Unmark 2026.1 CVE-2026-161348: authenticated attacker@unmark.local (users_to_mark_id 3 only) POSTed /mark/edit/1 with just csrf_token -> JSON returned victim@unmark.local's private bookmark 'Private - Bank Vault Codes' / https://vault.internal.example/vault / notes 'confidential: vault code 0000-1234-5678'; adding tags= also attached a tag to the victim's mark; controls: no-csrf -> 600, /mark/edit/9999 -> errors 3, attacker's own /marks never lists the victim bookmark.",
+      "title": "CVE-2026-161348 —— Unmark 2026.1 Marks::edit() 越权读取/改标签其他用户书签（CWE-639）复现报告",
+      "verified_on": "sha256:df1cf27d6186dc9859c8eeea6b154119fa69d26f0bdad49faa57f996acf4c180",
+      "verified_at": "2026-12-29T20:21:03Z",
+      "nonce": "RV-553e1932063bfe86f18b7053",
+      "poc": "poc/cve-2026-161348.py",
+      "report": "REPORT-CVE-2026-161348.md",
+      "pcap": "evidence/CVE-2026-161348.pcap",
+      "pcap_sha256": "bcf2c9ac2263322d9d5c3972ea531b8b3f48c04ae09bfa5bdd4c69f832f94bbe",
+      "pcap_packets": 180,
+      "discovered_from": "CVE-2026-161347"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "software": "drytrix_timetracker",
+  "version": "5.22.0",
+  "image": {
+    "tag": "timetracker:5.22.0-w012",
+    "digest": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1070751624,
+      "after_bytes": 617175494,
+      "methods": [
+        "multi-stage-build",
+        "slim-runtime-without-build-toolchain",
+        "drop-tests-docs-git-and-unused-source-dirs",
+        "strip-__pycache__"
+      ],
+      "verified_digest": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508"
+    },
+    "tar_sha256": "7baad273f9ed3831faadbd38affd513f7ab9ce00868733ffd5820dbdb6b0db22",
+    "tar_bytes": 634490880
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161356",
+      "verdict": "PASS",
+      "evidence": "AUTH_METHOD=saml POST /login username=admin no-password -> 302 /dashboard + session; session GET /api/users 200 admin listed; controls: unauth 302 to /login, nonexistent user no session",
+      "verified_on": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+      "verified_at": "2026-12-29T18:08:50Z",
+      "nonce": "RV-40c1d0c667dbcb35da7a1abb",
+      "poc": "poc/cve-2026-161356.py",
+      "pcap": "evidence/CVE-2026-161356.pcap",
+      "pcap_sha256": "0eebc84bca41fc0d60fe897cbd8a051031a99a8bcaa2a781e22ba3e291bca607",
+      "pcap_packets": 260,
+      "title": "DRYTRIX TimeTracker 5.22.0 AUTH_METHOD=saml login() authentication bypass (no-password POST /login for existing user)",
+      "report": "REPORT-CVE-2026-161356.md"
+    },
+    {
+      "id": "CVE-2026-161574",
+      "verdict": "PASS",
+      "evidence": "subcontractor sub_u2 (assigned client-alpha only) POST /reports/builder/preview {data_source:projects} -> 200 JSON includes proj-beta-secret of client-beta; control /projects page lists only proj-alpha-visible; unauth preview 302 to /login",
+      "verified_on": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+      "verified_at": "2026-12-29T18:21:08Z",
+      "nonce": "RV-76f2ac3ce73568a704f1ebae",
+      "poc": "poc/cve-2026-161574.py",
+      "pcap": "evidence/CVE-2026-161574.pcap",
+      "pcap_sha256": "e50594b7390cc0f267ddf859e3a3c68ae7d917b6605a4ba0a9e80ba29254ed7d",
+      "pcap_packets": 206,
+      "title": "DRYTRIX TimeTracker 5.22.0 generate_report_data() projects data source unscoped: subcontractor reads all clients' projects",
+      "discovered_from": "CVE-2026-161356",
+      "report": "REPORT-CVE-2026-161574.md"
+    },
+    {
+      "id": "CVE-2026-161357",
+      "verdict": "PASS",
+      "evidence": "sub_u2 token (read:*,write:*) GET /api/v1/clients/2 -> 403 but PUT /api/v1/clients/2 -> 200 and changes name/email to client-beta-mutated-161357/poc-161357@example.test; controls: no-token 401, client list excludes 2",
+      "verified_on": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+      "verified_at": "2026-12-29T18:24:10Z",
+      "nonce": "RV-d13bc9efeb17bacff97880fa",
+      "poc": "poc/cve-2026-161357.py",
+      "pcap": "evidence/CVE-2026-161357.pcap",
+      "pcap_sha256": "a7c9cbd64218ee3d0c81ea594f8c8a42b6fc03c05f1609dd5be5fe0502d19470",
+      "pcap_packets": 108,
+      "title": "DRYTRIX TimeTracker 5.22.0 update_client_api() missing access check: scoped user modifies clients they cannot access",
+      "discovered_from": "CVE-2026-161356",
+      "report": "REPORT-CVE-2026-161357.md"
+    },
+    {
+      "id": "CVE-2026-161358",
+      "verdict": "PASS",
+      "evidence": "attacker token added point / stopped victim-owned GPS track 3 and created expense 3 owned by victim (user_id=3, amount=334.56, rate_per_km=123.0); controls: attacker track list (even ?user_id=victim) does not contain victim track",
+      "verified_on": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+      "verified_at": "2026-12-29T18:28:00Z",
+      "nonce": "RV-67a944fb864894d8ae3d8c30",
+      "poc": "poc/cve-2026-161358.py",
+      "pcap": "evidence/CVE-2026-161358.pcap",
+      "pcap_sha256": "59bff3bb05865a5be4ceb5f70f820c36ffc9d9f541acc256f36bf50cef144066",
+      "pcap_packets": 156,
+      "title": "DRYTRIX TimeTracker 5.22.0 GPSTrackingService missing ownership check: any token user can mutate another user's mileage track and create expense",
+      "discovered_from": "CVE-2026-161356",
+      "report": "REPORT-CVE-2026-161358.md"
+    },
+    {
+      "id": "CVE-2026-161575",
+      "verdict": "PASS",
+      "evidence": "non-owner attacker_u GET /invoices/1/pay -> 200 page with victim invoice W012-161575-001 amount EUR 4242.42; controls: anonymous 302 /login, /invoices list excludes it, view_invoice /invoices/1 -> 302 denied",
+      "verified_on": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+      "verified_at": "2026-12-29T18:30:36Z",
+      "nonce": "RV-6c8388e3da3af6db56251600",
+      "poc": "poc/cve-2026-161575.py",
+      "pcap": "evidence/CVE-2026-161575.pcap",
+      "pcap_sha256": "ae2aed300fa6b66f1951ac54e6d2c7a27b2f4a0e7641788f0cbebb0b787b84ee",
+      "pcap_packets": 228,
+      "title": "DRYTRIX TimeTracker 5.22.0 pay_invoice() missing access check: non-owner views another user's invoice payment page",
+      "discovered_from": "CVE-2026-161356",
+      "report": "REPORT-CVE-2026-161575.md"
+    },
+    {
+      "id": "CVE-2026-161573",
+      "verdict": "PASS",
+      "evidence": "attacker token POST /api/v1/invoices/2/send-sdi -> 200 success sdi_tx_id=3 filename=IT98765432109_00003.xml; victim draft invoice W012-161573-001 transitioned draft->sent; controls: no-token 401, attacker GET invoice 403, attacker list excludes it",
+      "verified_on": "sha256:9a53cd9e7c0d0282094e1d9a56811f642113a225b2bea6296a52301b7d284508",
+      "verified_at": "2026-12-29T18:34:56Z",
+      "nonce": "RV-79a1b89c762ec5381e476757",
+      "poc": "poc/cve-2026-161573.py",
+      "pcap": "evidence/CVE-2026-161573.pcap",
+      "pcap_sha256": "d5cfa0f31b5faa592e186a5f61bfc7c61844ef2e56dcc58c89db3876a04be39c",
+      "pcap_packets": 128,
+      "title": "DRYTRIX TimeTracker 5.22.0 send_invoice_sdi_api() missing ownership check: write:invoices token sends another user's draft invoice to SDI",
+      "discovered_from": "CVE-2026-161356",
+      "report": "REPORT-CVE-2026-161573.md"
+    }
+  ]
+}

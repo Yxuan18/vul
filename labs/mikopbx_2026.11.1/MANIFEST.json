@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "MikoPBX",
+  "version": "2026.11.1",
+  "image": {
+    "tag": "mikopbx:2026.11.1",
+    "digest": "sha256:91bc3e2d66be62a5eb5dbc7726527c9908c29d29ec03cf59dc51fff84997aacf",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 417312387,
+      "after_bytes": 391597980,
+      "methods": [
+        "multi-stage-flatten-official-rootfs",
+        "scratch-single-layer-copy",
+        "drop-docs-locales-console-tools",
+        "drop-debug-extension-sanitizer-libs"
+      ],
+      "verified_digest": "sha256:91bc3e2d66be62a5eb5dbc7726527c9908c29d29ec03cf59dc51fff84997aacf"
+    },
+    "tar_sha256": "42edde936debb963382c795194fe3dcac9f14d9be92ce8b501d077b015dedb69",
+    "tar_bytes": 398849536
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160790",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /pbxcore/api/cdr/v2/playback?view=<gsub 重组> 读得 /etc/passwd(86B) 与 /cf/conf/mikopbx.db(667648B, SQLite magic SQLite format 3)；对照：朴素..穿越/直连.db/前缀外均被444拒绝",
+      "verified_on": "sha256:91bc3e2d66be62a5eb5dbc7726527c9908c29d29ec03cf59dc51fff84997aacf",
+      "verified_at": "2026-12-29T23:25:11Z",
+      "nonce": "RV-110e9ed69de0a82ab4af8d59",
+      "poc": "poc/cve-2026-160790.py",
+      "pcap": "evidence/CVE-2026-160790.pcap",
+      "pcap_sha256": "c787879f9e4c4150efce1255964a5886eeda3436754b9e73c6d250788b779d7a",
+      "pcap_packets": 276,
+      "title": "CVE-2026-160790 —— MikoPBX 2026.11.1 /pbxcore/api/cdr/v2/playback 未认证路径穿越（gsub 重组）读取 /etc/passwd 与 mikopbx.db 复现报告",
+      "report": "REPORT-CVE-2026-160790.md"
+    }
+  ]
+}

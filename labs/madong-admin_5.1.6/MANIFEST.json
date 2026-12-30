@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "madong-admin",
+  "version": "5.1.6",
+  "image": {
+    "tag": "madong-admin:5.1.6",
+    "digest": "sha256:9c709e0262ed5048b0f6ec375a1a56e489934431a0d50dc4d5e3b32f1eb4f9a8",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1282124269,
+      "after_bytes": 591155695,
+      "methods": [
+        "multi-stage-build(reuse-app-stage)",
+        "debian-bookworm-slim-base",
+        "drop-apache-and-php-src-build-deps",
+        "apt-no-install-recommends",
+        "drop-preinit-mysql-datadir",
+        "drop-docs-man-locale-apt-cache"
+      ],
+      "verified_digest": "sha256:9c709e0262ed5048b0f6ec375a1a56e489934431a0d50dc4d5e3b32f1eb4f9a8"
+    },
+    "tar_sha256": "83343aea0261c8e248f66fca227d4c00686c99b9a67d214a8cf2afda664b79d2",
+    "tar_bytes": 610852864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160839",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /adminapi/system/config/group/{default,oss_storage,payment} 均 HTTP 200 并披露 9 项实验预置假凭据（OAuth app_secret/OSS/COS/七牛/S3/自定义组/支付）；对照 all-grouped 401、POST store 401、不存在分组为空",
+      "title": "CVE-2026-160839 —— madong-admin 5.1.6 ConfigController::getByGroup() 缺授权，未认证读取任意 sys_config 分组（含密钥）",
+      "verified_on": "sha256:9c709e0262ed5048b0f6ec375a1a56e489934431a0d50dc4d5e3b32f1eb4f9a8",
+      "poc": "poc/cve-2026-160839.py",
+      "report": "REPORT-CVE-2026-160839.md",
+      "verified_at": "2026-12-29T22:47:53Z",
+      "nonce": "RV-1bb6bdd787ec0fdf68ac759a",
+      "pcap": "evidence/CVE-2026-160839.pcap",
+      "pcap_sha256": "af83ac518cfa3e26603ecc7597515f6cb730531b7b58becf9c255ceb298dfe6c",
+      "pcap_packets": 144
+    }
+  ]
+}

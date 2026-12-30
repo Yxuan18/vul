@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Baihu Panel",
+  "version": "1.1.17",
+  "image": {
+    "tag": "baihu-panel:1.1.17",
+    "digest": "sha256:661f5295d51e3290578759eb178255ddf3626a99c05b9488d081940c6f721ea6",
+    "role": "repro",
+    "tar_sha256": "84dfc51e05772b8dcbdf2bb0b2e6373744ec3c0b15bfc843119e9ca63aba1acd",
+    "tar_bytes": 85787648,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 318421829,
+      "after_bytes": 85441696,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "drop-build-toolchain",
+        "non-root-user"
+      ],
+      "verified_digest": "sha256:661f5295d51e3290578759eb178255ddf3626a99c05b9488d081940c6f721ea6"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160861",
+      "verdict": "PASS",
+      "evidence": "unauthenticated requests to http://127.0.0.1:32398 with cookie active_interconnect_node_id=dcq4khagp7guhu9lu6fg were proxied to the child node with its stored admin token: read child admin scripts (seed=child-seed-script) and created script w030-proof-RV-dd6ea3bbbeef1204262e4bc1 (id=dcq4lkb5ao3c7177eh1g); control requests without cookie or with an unknown node id got body code=401",
+      "verified_on": "sha256:661f5295d51e3290578759eb178255ddf3626a99c05b9488d081940c6f721ea6",
+      "verified_at": "2026-12-30T00:07:44Z",
+      "nonce": "RV-dd6ea3bbbeef1204262e4bc1",
+      "poc": "poc/cve-2026-160861.py",
+      "pcap": "evidence/CVE-2026-160861.pcap",
+      "pcap_sha256": "cd1a8d6e008179ec094e002b8b966d0339cf5e969b4c4d6a5ca1c682594a914b",
+      "pcap_packets": 124,
+      "title": "CVE-2026-160861 —— Baihu Panel 1.1.17 TravelProxyMiddleware 认证缺失导致未认证代理到子节点并冒充管理员（复现报告）",
+      "report": "REPORT-CVE-2026-160861.md"
+    }
+  ]
+}

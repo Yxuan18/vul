@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Papercut SMTP",
+  "version": "8.1.1",
+  "image": {
+    "tag": "papercut-smtp:8.1.1",
+    "digest": "sha256:f6c763378351e6db2c5f640f7d5310b58aad788dc860424fa8898831346df558",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 283863989,
+      "after_bytes": 143853192,
+      "methods": [
+        "multi-stage-copy-from-upstream",
+        "slim-base(aspnet:10.0-noble-chiseled)",
+        "drop-non-linux-x64-runtimes",
+        "drop-pdb-debug-symbols"
+      ],
+      "verified_digest": "sha256:f6c763378351e6db2c5f640f7d5310b58aad788dc860424fa8898831346df558"
+    },
+    "tar_sha256": "0abbb5c6cafc958c04db77a04ecfa72adcac06e2c407fb643e32083d9fd622d3",
+    "tar_bytes": 144245248
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161359",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GET /api/logs returned Error entry seq=24 after SMTP-triggered ForwardRule send failure, logging SmtpPassword in clear text; control before trigger had 0 matches",
+      "title": "CVE-2026-161359 —— Papercut SMTP 8.1.1 未认证 /api/logs 泄露 Forward/Relay 规则明文 SMTP 密码（复现报告）",
+      "verified_on": "sha256:f6c763378351e6db2c5f640f7d5310b58aad788dc860424fa8898831346df558",
+      "verified_at": "2026-12-29T21:03:30Z",
+      "nonce": "RV-f8db45fa174ebc3a21acd82d",
+      "poc": "poc/cve-2026-161359.py",
+      "report": "REPORT-CVE-2026-161359.md",
+      "pcap": "evidence/CVE-2026-161359.pcap",
+      "pcap_sha256": "cba5c2b40d11f7595db608bb48a713fc4e1c85357deb7f3e26181f597ee7b903",
+      "pcap_packets": 172,
+      "aliases": [
+        "GHSA-rq83-x3vm-cx9g"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Arkeep",
+  "version": "0.5.2",
+  "image": {
+    "tag": "arkeep:0.5.2",
+    "digest": "sha256:6676974c77510983613951e62de94f1e44b39f45c074e7f4f26105eaea406101",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 342786697,
+      "after_bytes": 342786697,
+      "methods": [
+        "upstream-release-binary-on-alpine3-minimal-base",
+        "no-apk-upgrade-layer",
+        "no-gui-node-build-stage"
+      ],
+      "verified_digest": "sha256:6676974c77510983613951e62de94f1e44b39f45c074e7f4f26105eaea406101",
+      "no_shrink_reason": "image built directly from official v0.5.2 release binaries (server 35MB + agent 132MB with embedded restic/rclone) on bare alpine:3 (8.5MB) with only ca-certificates+tzdata; no build-stage or package bloat left to strip losslessly"
+    },
+    "tar_sha256": "57ccf947b5e0e08fad78e12554bc971bcb10b33e8ac309494b60c6332648f2c2",
+    "tar_bytes": 343762432
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161178",
+      "verdict": "PASS",
+      "evidence": "non-admin role=user created policy whose sources[1] is '--password-command=/bin/sh -c ...'; scheduler ran it on agent within 44s; agent host wrote /proof/arkeep-rce-<nonce>.txt with uid=0(root) + nonce + hostname; control: non-admin hook_pre_backup -> HTTP 403",
+      "verified_on": "sha256:6676974c77510983613951e62de94f1e44b39f45c074e7f4f26105eaea406101",
+      "verified_at": "2026-12-30T00:23:32Z",
+      "nonce": "RV-fcbb6508416309e97f6e6ad6",
+      "poc": "poc/cve-2026-161178.py",
+      "pcap": "evidence/CVE-2026-161178.pcap",
+      "pcap_sha256": "49ab35b4c14a1d678ac764bfc84f78747a59e7de381cedff3ca698e285068acb",
+      "pcap_packets": 288,
+      "title": "CVE-2026-161178 - Arkeep 0.5.2 backup policy sources argument injection leads to command execution on agent host (repro)",
+      "report": "REPORT-CVE-2026-161178.md",
+      "aliases": [
+        "GHSA-75rg-4ppf-pq7g"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "software": "SOGo",
+  "version": "5.12.12",
+  "image": {
+    "tag": "sogo:5.12.12-w005",
+    "digest": "sha256:6d836a95224b1c42d2d606e65b80d619823c38a5a35d9c57c3c49ec12cba0569",
+    "role": "repro",
+    "tar_sha256": "e978d3a4a627e2982ba4ad8c0c0dc112689208fa2d0afff9bb745b9d64df3e00",
+    "tar_bytes": 739381248,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1245447746,
+      "after_bytes": 725151852,
+      "methods": [
+        "multi-stage-build",
+        "build-toolchain-and-sources-dropped-from-runtime",
+        "no-install-recommends",
+        "clean-apt-lists",
+        "--enable-strip",
+        "--disable-debug"
+      ],
+      "verified_digest": "sha256:6d836a95224b1c42d2d606e65b80d619823c38a5a35d9c57c3c49ec12cba0569"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160954",
+      "verdict": "PASS",
+      "evidence": "未认证 cookie sessionKey 注入：UNION SELECT 伪造会话行 -> /SOGo/ 302 /SOGo/victim@example.com 并以 victim 访问 Calendar/view 200(SchedulerUI)；布尔盲注 'V'->302 / 'Z'->200 读 users.c_password；alice 同样 302；无 cookie/良性 cookie 均 200 登录页；二次注入 UPDATE 请求已发出",
+      "title": "CVE-2026-160954 —— SOGo 5.12.12 GCSSessionsFolder recordForEntryWithID 未转义 session key SQL 注入（未认证读/改数据库并冒充已有用户）（复现报告）",
+      "verified_on": "sha256:6d836a95224b1c42d2d606e65b80d619823c38a5a35d9c57c3c49ec12cba0569",
+      "verified_at": "2026-12-29T16:30:51Z",
+      "nonce": "RV-4033122eb64ef5813cf8505b",
+      "poc": "poc/cve-2026-160954.py",
+      "report": "REPORT-CVE-2026-160954.md",
+      "pcap": "evidence/CVE-2026-160954.pcap",
+      "pcap_sha256": "cf8f4b1a5f07e8e227ff25b0df6f05466af75389f4b31daf91a9add261662941",
+      "pcap_packets": 174
+    },
+    {
+      "id": "CVE-2026-160955",
+      "verdict": "PASS",
+      "evidence": "SOGo 5.12.12 draftFolderPath 路径遍历（已认证 alice）：草稿名 newDraft..%2F..%2F..%2F..%2F..%2F..%2Fetc%2Fsogo 使 GET(Translate: t) 返回 MIME 附件 sogo.conf（解码 1000+ 字节含 SOGoProfileURL/SOGoEncryptionKey/SOGoUserSources）；同法写/读/删 /var/tmp 下 sogo_w037_written.txt（multipart save 写、GET 回显、deleteAttachment 204）与 sogo_w037_del2.txt（delete 动作 204）；对照：未认证 200 登录页、普通草稿名 200 无附件",
+      "title": "CVE-2026-160955 —— SOGo 5.12.12 SOGoDraftObject draftFolderPath 路径遍历（认证用户读/写/删服务账号可访问文件，含主配置）（复现报告）",
+      "verified_on": "sha256:6d836a95224b1c42d2d606e65b80d619823c38a5a35d9c57c3c49ec12cba0569",
+      "verified_at": "2026-12-29T23:57:53Z",
+      "nonce": "RV-7a6403ee0d67aa35cbb8b5e3",
+      "poc": "poc/cve-2026-160955.py",
+      "report": "REPORT-CVE-2026-160955.md",
+      "pcap": "evidence/CVE-2026-160955.pcap",
+      "pcap_sha256": "49cd5faa4fd815ff24b409cd32d11b74df7acec59bb5722d69e00798a0bbea47",
+      "pcap_packets": 300
+    },
+    {
+      "id": "CVE-2026-127145",
+      "verdict": "PASS",
+      "evidence": "SOGo 5.12.12 Calendar SSRF（已认证 alice）：POST /SOGo/so/alice@example.com/Calendar/addWebCalendar 传 url=http://172.17.0.1:18089/RV-39f22a25eed1bbccd6e4583f/cve-2026-127145.ics 返回日历 id，GET .../Calendar/<id>/reload 让 sogod 服务端 libcurl 发起请求，宿主回调监听收到来自容器 172.17.0.2 的 GET（路径含 nonce）；对照：未认证 200 登录页、关闭端口 reload 返回 error=bad-url 且无回调",
+      "title": "CVE-2026-127145 —— SOGo 5.12.12 Calendar addWebCalendar/reload 服务端请求伪造（SSRF）（复现报告）",
+      "verified_on": "sha256:6d836a95224b1c42d2d606e65b80d619823c38a5a35d9c57c3c49ec12cba0569",
+      "verified_at": "2026-12-30T00:03:59Z",
+      "nonce": "RV-39f22a25eed1bbccd6e4583f",
+      "poc": "poc/cve-2026-127145.py",
+      "report": "REPORT-CVE-2026-127145.md",
+      "pcap": "evidence/CVE-2026-127145.pcap",
+      "pcap_sha256": "55ae033e9333b2b51aba7a66870160d6f45dccbfbde4918cce1be5d66ea5c300",
+      "pcap_packets": 168,
+      "discovered_from": "CVE-2026-160955"
+    }
+  ]
+}

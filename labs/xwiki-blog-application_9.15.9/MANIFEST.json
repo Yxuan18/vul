@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "software": "XWiki Blog Application",
+  "version": "9.15.9",
+  "image": {
+    "tag": "xwiki-blog-application:9.15.9",
+    "digest": "sha256:8d4e5925a5ac9a4fab72d6e2cae54eb348a301a65f21e169f83aa03983cfa310",
+    "role": "repro",
+    "tar_sha256": "362bb25403a37f905848ed90e2bf66fb5bc0ef8fc761bdb4ac3f6f5dcb2750e9",
+    "tar_bytes": 1969828352,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2216587372,
+      "after_bytes": 1949958237,
+      "methods": [
+        "docker-export-flatten+OCI-single-layer-rebuild (raw commit image 2216587372 B -> 1949958237 B)",
+        "remove-test-artifacts-before-commit"
+      ],
+      "verified_digest": "sha256:8d4e5925a5ac9a4fab72d6e2cae54eb348a301a65f21e169f83aa03983cfa310"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161496",
+      "title": "CVE-2026-161496：XWiki Blog Application 9.15.9 Blog.BlogPostsMigration 页面未转义文档引用导致存储型代码注入/RCE（BLOG-258）",
+      "verdict": "PASS",
+      "evidence": "attacker BlogAttacker planted blog post Sandbox.<X]]{{async}}{{groovy}}...{{/async}}[[Y name> with Blog.BlogPostClass object; admin GET /bin/view/Blog/BlogPostsMigration rendered the injected async groovy macro (marker BLG_WROTE_7387 in asyncrenderer output) and wrote /resources/blogpoc.txt (HTTP 200, body 'BLG_RCE_7387BLG_RCE_7387') into the web root; baseline before planting had no macro and HTTP 404; benign control post listed without macro; anonymous view denied",
+      "poc": "poc/cve-2026-161496.py",
+      "report": "REPORT-CVE-2026-161496.md",
+      "verified_on": "sha256:8d4e5925a5ac9a4fab72d6e2cae54eb348a301a65f21e169f83aa03983cfa310",
+      "verified_at": "2026-12-29T21:45:11Z",
+      "nonce": "RV-8860ab41e0acb8a56452cacc",
+      "pcap": "evidence/CVE-2026-161496.pcap",
+      "pcap_sha256": "663d5baab141be6f1f079e5363546bb9a80e87205347ec6406206b4fcc6ce825",
+      "pcap_packets": 1589
+    },
+    {
+      "id": "CVE-2026-161909",
+      "verdict": "PASS",
+      "evidence": "regular edit-only user BlogAttacker added a Blog.BlogClass object to Sandbox.BlogTitleProof whose title calls $xwiki.parseGroovyFromString; viewing the page made admin-authored Blog.BlogSheet evaluate it (Velocity programming-right context) and run ProcessBuilder sh -c 'id; hostname': page title returned BLOG-TITLE-RCE-B64-<base64> = 'uid=0(root) gid=0(root) groups=0(root)\\n6661f7059383'; direct {{groovy}} on the attacker page was refused; benign title rendered plain without marker; page absent before (404)",
+      "title": "CVE-2026-161909：XWiki Blog Application 9.15.9 博客标题被当作 Velocity 求值导致低权限 RCE（BLOG-265）",
+      "discovered_from": "CVE-2026-161496",
+      "verified_on": "sha256:8d4e5925a5ac9a4fab72d6e2cae54eb348a301a65f21e169f83aa03983cfa310",
+      "verified_at": "2026-12-29T21:52:47Z",
+      "nonce": "RV-79c5fcc8369b1540bdd99d41",
+      "poc": "poc/cve-2026-161909.py",
+      "report": "REPORT-CVE-2026-161909.md",
+      "pcap": "evidence/CVE-2026-161909.pcap",
+      "pcap_sha256": "758b323c3378364e47daf6fe6ca455f8b2a4b6c360300fa0f1ea80e02f9ffcbb",
+      "pcap_packets": 1302
+    },
+    {
+      "id": "CVE-2026-155698",
+      "verdict": "PASS",
+      "evidence": "anonymous guest POSTed text to sheet=CKEditor.HTMLConverter with blogPostLayoutCards reference close + {{async}}{{groovy}} payload; response (HTTP 200) contained the executed macro output 'BLOG_RCE_7387 uid=0(root) gid=0(root)' (runtime marker + real id/gid/hostname output); benign reference and direct {{groovy}} controls had no marker; Blog.BlogPostLayoutCards is the unescaped 9.15.9 page",
+      "title": "CVE-2026-155698：XWiki Blog Application 9.15.9 博客布局宏 reference 参数未转义导致访客 RCE（BLOG-255）",
+      "discovered_from": "CVE-2026-161496",
+      "verified_on": "sha256:8d4e5925a5ac9a4fab72d6e2cae54eb348a301a65f21e169f83aa03983cfa310",
+      "verified_at": "2026-12-29T21:53:58Z",
+      "nonce": "RV-843027e3c2a4c44112518424",
+      "poc": "poc/cve-2026-155698.py",
+      "report": "REPORT-CVE-2026-155698.md",
+      "pcap": "evidence/CVE-2026-155698.pcap",
+      "pcap_sha256": "d22faa7ad230c8f21a548e7182e89bbab70614b9b07659004a869b0c39e94bf0",
+      "pcap_packets": 416
+    }
+  ]
+}

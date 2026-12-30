@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "vutuv",
+  "version": "7.76.0",
+  "image": {
+    "tag": "vutuv:7.76.0",
+    "digest": "sha256:f2857537554e6377c2995c56cbf891b903d30c1e4d6ddf62cd61df6c1a40f2fe",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2430901472,
+      "after_bytes": 742407828,
+      "methods": [
+        "multi-stage-build",
+        "elixir-builder-toolchain-dropped-from-runtime",
+        "debian-trixie-slim-runtime-base",
+        "apt-no-install-recommends-same-layer-cleanup",
+        "runtime-only-self-contained-release-plus-postgres-nginx"
+      ],
+      "verified_digest": "sha256:f2857537554e6377c2995c56cbf891b903d30c1e4d6ddf62cd61df6c1a40f2fe"
+    },
+    "tar_sha256": "37bb7486ce7eacd7592dba77ea1b2ae1fc75608dd5f1ed13c50b5ad60e10b53e",
+    "tar_bytes": 754064896
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161884",
+      "verdict": "PASS",
+      "evidence": "50 wrong 6-digit TOTP codes were evaluated for victim@example.test with no per-account attempt limit (per-PIN 3-strikes lockout trips at #3 but the authenticator code is still checked on every later attempt); request #51 with the correct code from the real client address was refused by the per-IP budget (50/3h, 'Too many attempts.'); the same correct code with a client-supplied X-Real-IP (203.0.113.77) bypassed it and logged in as @testmember (302 /testmember; GET /settings/emails 200 showing victim@example.test)",
+      "title": "vutuv 7.76.0 verify_totp() has no per-account attempt limit; spoofed RemoteIp headers bypass per-IP throttling to brute-force 6-digit TOTP codes and log in as a member",
+      "verified_on": "sha256:f2857537554e6377c2995c56cbf891b903d30c1e4d6ddf62cd61df6c1a40f2fe",
+      "verified_at": "2026-12-29T23:10:15Z",
+      "nonce": "RV-66065381591900d430acc119",
+      "poc": "poc/cve-2026-161884.py",
+      "report": "REPORT-CVE-2026-161884.md",
+      "pcap": "evidence/CVE-2026-161884.pcap",
+      "pcap_sha256": "e1fcc809ee16ba369ef51301ada5d0b6e7d52652a53b1214dc2baed1130efee0",
+      "pcap_packets": 3070
+    }
+  ]
+}

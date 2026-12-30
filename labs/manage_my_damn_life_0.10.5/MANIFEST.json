@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Manage My Damn Life",
+  "version": "0.10.5",
+  "image": {
+    "tag": "manage-my-damn-life:0.10.5-w019",
+    "digest": "sha256:a99b938dfc846a7cccc71e0ea7240bf4652d1cb0396341438d275ddae0bbc740",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2063051923,
+      "after_bytes": 346445070,
+      "methods": [
+        "multi-stage-rebuild-on-slim-base",
+        "drop-build-toolchain-and-full-source-tree",
+        "drop-dev-dependencies-and-npm-cache",
+        "single-runtime-copy-standalone-only"
+      ],
+      "verified_digest": "sha256:a99b938dfc846a7cccc71e0ea7240bf4652d1cb0396341438d275ddae0bbc740"
+    },
+    "tar_sha256": "1b3d1346936065011381fd039ac4b0cf98cd7f891b201ccff1bcdb4200d4fe3e",
+    "tar_bytes": 356645376
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161571",
+      "verdict": "PASS",
+      "evidence": "未认证两步请求（先提交 sha256_base64(1337) 再提交 1337，reqid 自选，userhash=sha512(admin)）使 /api/users/modifypassword 返回 200 PASSWORD_RESET_OK；随后用新密码登录 admin 得 ssid，以 admin 身份 GET /api/admin/getusers 200 返回全部用户；对照单次错码 401 且攻击者密码登录 401，原密码现已 401",
+      "title": "CVE-2026-161571 —— Manage My Damn Life 0.10.5 otpIsValid() 用提交尝试记录校验验证码导致未认证重置任意账号（含管理员）密码（复现报告）",
+      "verified_on": "sha256:a99b938dfc846a7cccc71e0ea7240bf4652d1cb0396341438d275ddae0bbc740",
+      "verified_at": "2026-12-29T19:42:15Z",
+      "nonce": "RV-bc1eda69b350712d1015ba33",
+      "poc": "poc/cve-2026-161571.py",
+      "report": "REPORT-CVE-2026-161571.md",
+      "pcap": "evidence/CVE-2026-161571.pcap",
+      "pcap_sha256": "c9ac20f323ae444460d99eda7c9d190508fcbca416839c65b33efdbf1c5bf1ad",
+      "pcap_packets": 208
+    }
+  ]
+}

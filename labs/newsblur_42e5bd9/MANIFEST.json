@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "NewsBlur",
+  "version": "42e5bd9",
+  "image": {
+    "tag": "newsblur:42e5bd9",
+    "digest": "sha256:48327dee2faf116660a176de487f1e3e8866a2feaf2b582f5f64be1f1343d397",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1511924113,
+      "after_bytes": 1206369656,
+      "methods": [
+        "multi-stage-python-sitepackages",
+        "slim-base",
+        "runtime-libs-only",
+        "no-build-toolchain",
+        "drop-big-source-dirs",
+        "apt-no-install-recommends",
+        "drop-apt-lists-docs"
+      ],
+      "verified_digest": "sha256:48327dee2faf116660a176de487f1e3e8866a2feaf2b582f5f64be1f1343d397"
+    },
+    "tar_sha256": "84b0ed45e485fba0df8a47bfa1481676abf78c9e1b00012b71ab69f0f9c578f2",
+    "tar_bytes": 1242870784
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161354",
+      "verdict": "PASS",
+      "evidence": "any secret_token opens /reader/starred_rss/1/ and /reader/folder_rss/1/ (HTTP 200, owner=victim_owner); cached folder feed served to token secondtoken99 leaks the owner's real secret_token, which autologins (302+sessionid)",
+      "verified_on": "sha256:48327dee2faf116660a176de487f1e3e8866a2feaf2b582f5f64be1f1343d397",
+      "verified_at": "2026-12-29T23:43:12Z",
+      "nonce": "RV-8cc3981186e6dc7977750f36",
+      "poc": "poc/cve-2026-161354.py",
+      "pcap": "evidence/CVE-2026-161354.pcap",
+      "pcap_sha256": "6c99d292993ce62560169ee9190b78a333c031efeec90049c347e78840cbfda0",
+      "pcap_packets": 108,
+      "title": "NewsBlur commit 42e5bd9 starred_stories_rss_feed_tag()/folder_rss_feed() 不校验 secret_token：任意 token 可读私有收藏与目录 RSS feed，缓存响应泄露 owner secret_token",
+      "report": "REPORT-CVE-2026-161354.md"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "software": "xwiki-platform",
+  "version": "16.10.17",
+  "image": {
+    "tag": "xwiki:16.10.17-oidc",
+    "digest": "sha256:fe0d063ab2ce54d0f73e757b8fa297af85f9f5f69c4bd832db3118a6468573d5",
+    "role": "repro",
+    "tar_sha256": "ea841b5e699b84c164fa8b9b84290798293801e8dd3b6d218239d855ed5246d4",
+    "tar_bytes": 899757568,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 889814345,
+      "after_bytes": 888913824,
+      "methods": [
+        "docker-export|docker-import rootfs flatten to single layer (raw commit 889814345 B -> final 888913824 B)",
+        "Hibernate-HSQLDB embedded (no external DB daemon)",
+        "JRE-only base (no JDK)"
+      ],
+      "verified_digest": "sha256:fe0d063ab2ce54d0f73e757b8fa297af85f9f5f69c4bd832db3118a6468573d5"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160938",
+      "verdict": "PASS",
+      "evidence": "unsigned alg=none ID token (iss=http://idp.oidc.test/realms/xwiki sub=admin-oidc-subject) accepted via implicit response params; session became XWiki.Admin admin=True; anon control user=XWiki.XWikiGuest admin=False; proof PUT=201 author=XWiki.Admin",
+      "verified_on": "sha256:fe0d063ab2ce54d0f73e757b8fa297af85f9f5f69c4bd832db3118a6468573d5",
+      "verified_at": "2026-12-29T16:24:10Z",
+      "nonce": "RV-2c340e950a637767d9178e7d",
+      "poc": "poc/cve-2026-160938.py",
+      "pcap": "evidence/CVE-2026-160938.pcap",
+      "pcap_sha256": "9a6c39d8af3096a49536c2db6d852d23f768784aace7ed600d81933ed6a8ea08",
+      "pcap_packets": 224,
+      "title": "XWiki OpenID Connect Authenticator 2.25.2 接受未验签 ID token 的认证绕过（可登录任意 OIDC 绑定用户含管理员）",
+      "report": "REPORT-CVE-2026-160938.md"
+    },
+    {
+      "id": "CVE-2026-161494",
+      "verdict": "PASS",
+      "evidence": "token xwiki:XWiki.pocatk4fdaf6e83c^XWiki.OIDC.ConsentClass[0] copied with user page to PocSpace4fdaf6e83c.superadmin (copy UI) authenticates as user=PocSpace4fdaf6e83c.superadmin admin=True (attacker token control user=XWiki.pocatk4fdaf6e83c admin=False; anon user=XWiki.XWikiGuest admin=False; wrong-random control user=XWiki.XWikiGuest admin=False); superadmin groovy macro executed sh: uid=0(root) gid=0(root) groups=0(root) | RCE_RV_6cfe6d49beb795a54dbc0859 |&nbsp;",
+      "title": "CVE-2026-161494：XWiki OpenID Connect 2.25.2 access token 未绑定用户，普通账号提权为 superadmin 并 RCE（复现报告）",
+      "verified_on": "sha256:fe0d063ab2ce54d0f73e757b8fa297af85f9f5f69c4bd832db3118a6468573d5",
+      "verified_at": "2026-12-29T18:42:23Z",
+      "nonce": "RV-6cfe6d49beb795a54dbc0859",
+      "poc": "poc/cve-2026-161494.py",
+      "report": "REPORT-CVE-2026-161494.md",
+      "pcap": "evidence/CVE-2026-161494.pcap",
+      "pcap_sha256": "cbc9db70840e0e028a15d37b9cab5c4cc943db73da4ec3e7e2333584d2560d9d",
+      "pcap_packets": 640
+    },
+    {
+      "id": "CVE-2026-160920",
+      "verdict": "PASS",
+      "evidence": "registered ordinary user (self-registered pocatk*) POSTed oidc_consent_delete on own profile page (CSRF form_token from /bin/edit) with consent_id=ConfSpace<rand>.Confidential^XWiki.XWikiRights[0], deleting the access-rights object of an admin-only confidential page; controls before-delete/wrong-CSRF/nonexistent-object views=403 with marker absent; after delete same user GET=200 and confidential marker CONFIDENTIAL_W036_<rand> present, REST objects shows 0 XWikiRights objects; pcap 638 frames bound to nonce",
+      "verified_on": "sha256:fe0d063ab2ce54d0f73e757b8fa297af85f9f5f69c4bd832db3118a6468573d5",
+      "verified_at": "2026-12-29T23:40:48Z",
+      "nonce": "RV-59d4856fda71b15723e3d6f0",
+      "poc": "poc/cve-2026-160920.py",
+      "title": "XWiki OpenID Connect 2.25.2 Consent 删除未校验 identifier：任意注册用户可删任意页面对象（含权限对象）并读取机密页面",
+      "report": "REPORT-CVE-2026-160920.md",
+      "pcap": "evidence/CVE-2026-160920.pcap",
+      "pcap_sha256": "c271ce60b93473931b392fc8bda21241356a48027cf25a83877e637377bcd670",
+      "pcap_packets": 638
+    }
+  ]
+}

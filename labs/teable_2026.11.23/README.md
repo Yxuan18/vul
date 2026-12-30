@@ -1,12 +1,18 @@
-# Teable 社区版 release.2026-11-23T07-19-00Z.1727 —— CVE-2026-160088 漏洞复现环境
+# Teable 社区版 release.2026-11-23T07-19-00Z.1727 —— CVE-2026-160088 / CVE-2026-160898 漏洞复现环境
 
 单容器漏洞复现镜像：Teable（NestJS 后端 + Next.js 前端）+ PostgreSQL 15 + Redis + 一个
 本机 mock Apple token 端点。用于复现 **CVE-2026-160088**（AppleStrategy.readProfile()
 信任未签名 `user` 表单字段 email → 未认证接管任意账号，含管理员）。
 
+同一镜像同时复现 **CVE-2026-160898**（link 字段存储键 `fkHostTableName` / `selfKeyName` /
+`foreignKeyName` 无基础校验的授权绕过：已认证普通用户可把 link 字段存储指向任意表，触发
+加列/加约束并可在删字段时 DROP 该表）。
+
 - 漏洞结论与证据见 `REPORT-CVE-2026-160088.md`
 - 交付契约见 `MANIFEST.json`（镜像 digest、tar 校验和、nonce、PCAP 校验和）
 - PoC：`poc/cve-2026-160088.py`；抓包证据：`evidence/CVE-2026-160088.pcap`
+- CVE-2026-160898：报告 `REPORT-CVE-2026-160898.md`，PoC `poc/cve-2026-160898.py`，
+  抓包证据 `evidence/CVE-2026-160898.pcap`（无需额外环境变量，新建项目默认 v2 引擎）
 
 ## 1. 导入镜像（tar 在交付目录之外）
 
@@ -145,6 +151,7 @@ id_token 带 email 时以 token email 为准。
 | CVE | 结论 | 帧数 | PCAP | POC | 报告 | 证据 |
 |---|---|---|---|---|---|---|
 | CVE-2026-160088 | PASS | 106 | evidence/CVE-2026-160088.pcap | poc/cve-2026-160088.py | REPORT-CVE-2026-160088.md | unauthenticated Apple callback with an email-less id_token and unsigned user.email=admin@teable.local returned a session for the victim admin (/api/auth/user/me email=admin@teable.local isAdmin=true, admin API 200); controls: unauth 401, bogus state 403, id_token email wins |
+| CVE-2026-160898 | PASS | 468 | evidence/CVE-2026-160898.pcap | poc/cve-2026-160898.py | REPORT-CVE-2026-160898.md | non-admin attacker (403 on victim base) created link field with fkHostTableName=victim baseId.tableId, selfKeyName=note, foreignKeyName=__id (201, echoed back); victim table then rejected inserts (400 linked record does not exist) and was DROPPED on attacker DELETE of the field (victim GET records -> 500 relation does not exist); controls: victim ctrl table insert 201/read 200 |
 
-总计 1 条：PASS=1 FAIL=0 UNVERIFIED=0
+总计 2 条：PASS=2 FAIL=0 UNVERIFIED=0
 <!-- STATUS:END -->

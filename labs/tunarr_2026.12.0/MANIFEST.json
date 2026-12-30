@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Tunarr",
+  "version": "2026.12.0",
+  "image": {
+    "tag": "tunarr:2026.12.0",
+    "digest": "sha256:3ef8f75751c17f9c75c69b2a40e57612e52bb788dff2667ef1587d3604dc54bd",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3002957614,
+      "after_bytes": 555914413,
+      "methods": [
+        "multi-stage-copy-from-upstream-release",
+        "slim-base-debian-bookworm-slim",
+        "drop-ffmpeg-streamlink-ytdlp-nvidia-stack",
+        "same-layer-apt-cleanup+drop-docs-man-locale"
+      ],
+      "verified_digest": "sha256:3ef8f75751c17f9c75c69b2a40e57612e52bb788dff2667ef1587d3604dc54bd"
+    },
+    "tar_sha256": "30fae6e4fd42b6bb6e3076fafaffd845ec8ced30b715c719b037b407d3e3ffb6",
+    "tar_bytes": 559356416
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161355",
+      "verdict": "PASS",
+      "evidence": "未认证 PUT /api/media-sources/43325e1f-fd5d-4eb4-bf15-1321ee1572ca 改 uri 为 http://172.17.0.1:19631 且不带 accessToken 返回 HTTP 200，存储 token 保留；随后 POST .../libraries/refresh 使 Tunarr 向攻击者服务器发送 X-Plex-Token=victim-stored-plex-token-RV-45ddc-a1b2c3（对照组 token 未泄露，GET API 不返回 token）",
+      "verified_on": "sha256:3ef8f75751c17f9c75c69b2a40e57612e52bb788dff2667ef1587d3604dc54bd",
+      "verified_at": "2026-12-29T20:44:08Z",
+      "nonce": "RV-45ddca1c94045909a2fad9ce",
+      "poc": "poc/cve-2026-161355.py",
+      "pcap": "evidence/CVE-2026-161355.pcap",
+      "pcap_sha256": "27c94303aa18a23066220278dd89e5628b23ebf5a2633c98e24f34c2881ba2db",
+      "pcap_packets": 240,
+      "title": "CVE-2026-161355 —— Tunarr 2026.12.0 未认证媒体源 URI 重绑导致存储 accessToken 泄露（CWE-522）复现报告",
+      "report": "REPORT-CVE-2026-161355.md"
+    }
+  ]
+}

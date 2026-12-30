@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "software": "ArangoDB",
+  "version": "3.12.8",
+  "image": {
+    "tag": "arangodb:3.12.8-w016",
+    "digest": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 575228148,
+      "after_bytes": 433694162,
+      "methods": [
+        "multi-stage-flatten-rootfs",
+        "drop-unused-client-binaries(rclone-arangodb arangobackup arangobench arangodump arangoexport arangoimport arangoimp arangorestore arangovpack)",
+        "drop-man-doc"
+      ],
+      "verified_digest": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41"
+    },
+    "tar_sha256": "19ae6f4f022122351471f0ced6029cf77944c0f34d51b51ef5be4407b1716fd6",
+    "tar_bytes": 437081088
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161273",
+      "verdict": "PASS",
+      "evidence": "低权限用户 cve161273u（仅 cve161273db rw；无授权用户 401，只读用户 403 read only）注册并调用 UDF，UDF 以 arangod 进程权限读到 /etc/hostname='2de5469d3213' 与 arangod.conf、读到进程环境变量（含 ARANGO_ROOT_PASSWORD 与配置一致）、读到 472 项启动选项（javascript.files-allowlist=[] 空默认不限制）、写入并读回 /var/lib/arangodb3/cve161273_udf_marker.txt（cve161273-5c5d03ec3bde008e-RV-fa8c5adf388438fdeb628139）、并对 172.17.0.1:18613 发起出网请求且宿主监听确认收到（CVE161273-CALLBACK-OK）",
+      "title": "ArangoDB 3.12.8（修复于 3.12.9）未配置 JavaScript 安全白名单时 UDF 可读写文件/读环境变量与启动选项/出网 SSRF（CWE-552/918/1188）",
+      "verified_on": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+      "verified_at": "2026-12-29T19:17:22Z",
+      "nonce": "RV-fa8c5adf388438fdeb628139",
+      "poc": "poc/cve-2026-161273.py",
+      "report": "REPORT-CVE-2026-161273.md",
+      "pcap": "evidence/CVE-2026-161273.pcap",
+      "pcap_sha256": "12aeca650e4640f34a9cff17b503212368702ef07d0d68b47742324cbde17365",
+      "pcap_packets": 672
+    },
+    {
+      "id": "CVE-2026-161276",
+      "verdict": "PASS",
+      "evidence": "普通已认证用户（仅 cve161276db ro/rw；无授权用户 401、未认证 401）在 POST /_db/cve161276db/_api/dump/start 提供空 shards 列表时绕过集合授权并拿到 dump id（ro=dump-1885939983679750144, rw=dump-1885939983681847296；非空 shards 不存在的集合 404 对照）；同一普通用户以未限幅 prefetchCount=1000000000 调用 dump/start 后 arangod 被 OOM 杀掉、/_api/version 在 0.0s 内变为不可用（post_status=0），构成 DoS",
+      "verified_on": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+      "verified_at": "2026-12-29T19:28:47Z",
+      "nonce": "RV-0e356fc68f58c3aa4072a37e",
+      "poc": "poc/cve-2026-161276.py",
+      "pcap": "evidence/CVE-2026-161276.pcap",
+      "pcap_sha256": "932bfe215a2aeb337c620d352892b4970dd8981550c16eddb5f77150f375d7d2",
+      "pcap_packets": 462,
+      "title": "CVE-2026-161276 —— ArangoDB 3.12.8（修复于 3.12.13）POST /_api/dump/start 空 shards 列表绕过集合授权与未限幅 prefetchCount 内存分配 DoS（复现报告）",
+      "report": "REPORT-CVE-2026-161276.md"
+    },
+    {
+      "id": "CVE-2026-161259",
+      "verdict": "PASS",
+      "evidence": "已认证普通用户（仅 cve161259db rw）向 POST /_db/cve161259db/_api/cursor 发送 Content-Encoding: x-arango-lz4 请求体（2352957 字节压缩输入，声明解压 600000000 字节），解压在请求分发前按声明长度分配/写入内存，arangod 被 OOM 杀掉、/_api/version 在 0.01s 内不可用（post_status=0）；对照：未认证 x-arango-lz4 被拒（Content-Encoding 处理关闭）、合法小请求 201 result [1]、声明长度 0 与 ≥LZ4_MAX_INPUT_SIZE 均 400 decoding error",
+      "verified_on": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+      "verified_at": "2026-12-29T19:39:25Z",
+      "nonce": "RV-48d16d915bb78040a85d87ec",
+      "poc": "poc/cve-2026-161259.py",
+      "pcap": "evidence/CVE-2026-161259.pcap",
+      "pcap_sha256": "296fdf0ccc5cee04de59c16cf71f2059be1a64c8e677a9382e9c71dfc3534b77",
+      "pcap_packets": 446,
+      "title": "CVE-2026-161259 —— ArangoDB 3.12.8（修复于 3.12.14）Content-Encoding: x-arango-lz4 请求体解压内存耗尽 DoS（复现报告）",
+      "report": "REPORT-CVE-2026-161259.md"
+    },
+    {
+      "id": "CVE-2026-161262",
+      "verdict": "PASS",
+      "evidence": "低权限用户 cve161262u（仅自有库 cve161262own rw，对 cve161262db 无任何授权）走普通 AQL 路由 /_db/cve161262db/_api/cursor 被拒 401，但经 /_db/cve161262db/_admin/aardvark/query/profile 以超级用户上下文执行任意 AQL：越权读取秘密值并回写（writesExec=1，root 读回 leaked='secret-cve161262-da1590580a127d14-RV-ba25e320178c6bb004f79a1c'）、越权 INSERT（计数 1→2，_key='1084'）、越权 REMOVE（计数 2→1，剩余 0）；未认证访问该路由被 Foxx 认证中间件拒 401；低权限用户自有库普通 AQL 201 正常；marker=cve161262-da1590580a127d14-RV-ba25e320178c6bb004f79a1c",
+      "verified_on": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+      "poc": "poc/cve-2026-161262.py",
+      "title": "CVE-2026-161262 —— ArangoDB 3.12.8（修复于 3.12.10）/_admin/aardvark/ 前缀请求在授权前获得内部超级用户上下文（越权读写删数据库集合，CWE-863）",
+      "verified_at": "2026-12-29T22:07:48Z",
+      "nonce": "RV-ba25e320178c6bb004f79a1c",
+      "report": "REPORT-CVE-2026-161262.md",
+      "pcap": "evidence/CVE-2026-161262.pcap",
+      "pcap_sha256": "1d6778dcfb8889bc29d06d07866debcf5dc8f449baf0e11d9bc185f0e9e2f76b",
+      "pcap_packets": 640
+    },
+    {
+      "id": "CVE-2026-161280",
+      "verdict": "PASS",
+      "evidence": "低权限用户 cve161280u（仅对 cve161280db rw）在 cve161280db 提交 Foxx 服务归档（zip）：未穿越对照只写自身目录且观察者无文件；含 ../ 穿越条目的归档把 pwn.txt 写入同库另一服务 /cve161280v 的 APP 目录（/check 读回 'cve161280-fe5c38cf24985c24-RV-20d5e0689a517c6d260592d0-traversal'，自身 APP 目录无 pwn.txt）；非法 manifest 归档安装失败（HTTP 400、服务未注册）仍把 pwn_failed.txt 写入观察者目录并把 /tmp/cve161280_fe5c38cf24985c24.txt 写入 /tmp（均经 HTTP 读回）；未认证 401、只读用户被拒；marker=cve161280-fe5c38cf24985c24-RV-20d5e0689a517c6d260592d0",
+      "verified_on": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+      "poc": "poc/cve-2026-161280.py",
+      "verified_at": "2026-12-29T22:26:19Z",
+      "nonce": "RV-20d5e0689a517c6d260592d0",
+      "pcap": "evidence/CVE-2026-161280.pcap",
+      "pcap_sha256": "b18640f42a0d6369094cb6e3d730451f00afefaf72bd6816c92d5b99ef4ad1ab",
+      "pcap_packets": 564,
+      "title": "CVE-2026-161280 —— ArangoDB 3.12.8（修复于 3.12.10）Foxx 服务归档解压路径穿越（Zip Slip）任意文件写入（CWE-22）",
+      "report": "REPORT-CVE-2026-161280.md"
+    },
+    {
+      "id": "CVE-2026-161270",
+      "verdict": "PASS",
+      "evidence": "低权限用户 cve161270u（仅对 cve161270db rw）在同一集合 c 上创建两个稀疏 MDI 索引 A['f1', 'f3'] 与 B['f3', 'f1'] 后：事务外查询 `FOR n IN c FILTER n.f3 >= 1 RETURN n._key` 返回唯一结果 ['z']、只读事务内返回 ['z']；写事务内 UPDATE 文档 z{f1:1} 后执行同一查询返回重复结果 ['z', 'z']（另一 MDI 索引条目落进本索引RocksDB key 范围被误解码），事务外复核仍为 ['z']；未认证请求被拒 401；marker=cve161270-11c3fc82b8712260-RV-4cb87b865f21a71a6a6d7b4a",
+      "title": "CVE-2026-161270 —— ArangoDB 3.12.8（修复于 3.12.13）写事务内 MDI 索引读取未强制 RocksDB key 范围（跨 MDI 索引条目误解码，重复/错误结果，CWE-400 / CWE-835）",
+      "verified_on": "sha256:5e6811034ca1c58bcfcb32176024ff3fd0d641d34be42b22569c3235a2222d41",
+      "verified_at": "2026-12-29T22:29:47Z",
+      "nonce": "RV-4cb87b865f21a71a6a6d7b4a",
+      "poc": "poc/cve-2026-161270.py",
+      "report": "REPORT-CVE-2026-161270.md",
+      "pcap": "evidence/CVE-2026-161270.pcap",
+      "pcap_sha256": "8694e0ba75ffc625d80867621a6a9c6d69dd13d62c4b7f0b29aa26edd924fa1b",
+      "pcap_packets": 388,
+      "discovered_from": "CVE-2026-161280"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "software": "ArangoDB",
+  "version": "3.12.10",
+  "image": {
+    "tag": "arangodb:3.12.10-w001",
+    "digest": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06",
+    "role": "repro",
+    "tar_sha256": "b25825921d04937b9bc8e2fd72772f1a7191f6a26b568234ebcfd6606f78a906",
+    "tar_bytes": 420802560,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 579764075,
+      "after_bytes": 417644461,
+      "methods": [
+        "multi-stage-flatten-rootfs",
+        "drop-unused-client-binaries(rclone-arangodb arangobackup arangobench arangodump arangoexport arangoimport arangorestore arangovpack)",
+        "drop-man-doc"
+      ],
+      "verified_digest": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161269",
+      "title": "ArangoDB 3.12.8–3.12.10 ES256 JWT folder 模式信任 alg 头，可用 EC 公钥 PEM 作 HS256 密钥伪造超级用户 token（CWE-327/347）",
+      "verdict": "PASS",
+      "evidence": "ES256 folder 模式下 alg=HS256 伪造 token（EC 公钥 PEM 作 HMAC 密钥）被接受：/_api/user HTTP 200 含 root；创建 pwned161269 HTTP 201；preferred_username=root 访问 /_api/database HTTP 200；无 token/错误密钥/错误 iss 均 401",
+      "poc": "poc/cve-2026-161269.py",
+      "report": "REPORT-CVE-2026-161269.md",
+      "verified_on": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06",
+      "verified_at": "2026-12-29T15:42:06Z",
+      "nonce": "RV-2de118f0aec0c6134995e57a",
+      "pcap": "evidence/CVE-2026-161269.pcap",
+      "pcap_sha256": "9c2db6c74dc0836ed960e5db714821f4e20cf35d4f7f22bf22307d4668f35d01",
+      "pcap_packets": 164
+    },
+    {
+      "id": "CVE-2026-126755",
+      "verdict": "PASS",
+      "evidence": "默认 authentication-system-only 下未认证 PUT /_db/_system/%5fapi/simple/first-example 返回 200，读出 _users/root 的密码哈希 e418424517464cd7… 与 salt e25505e9；未认证 update-by-example 修改 root 文档（updated=1，extra.cveprobe=cve126755-c03128863de9）并恢复；未编码路径 /_api/simple/* 无凭据均 401",
+      "title": "CVE-2026-126755 —— ArangoDB 3.12.10 URL 编码下划线（%5f）路径解析差异导致未认证超级用户访问（复现报告）",
+      "discovered_from": "CVE-2026-161269",
+      "verified_on": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06",
+      "poc": "poc/cve-2026-126755.py",
+      "report": "REPORT-CVE-2026-126755.md",
+      "verified_at": "2026-12-29T15:47:28Z",
+      "nonce": "RV-def895474d80c03128863de9",
+      "pcap": "evidence/CVE-2026-126755.pcap",
+      "pcap_sha256": "d1c404c320f041473244d696a9a99209fa12639bef80992af3e7b303f720adc7",
+      "pcap_packets": 168
+    },
+    {
+      "id": "CVE-2026-161281",
+      "verdict": "PASS",
+      "evidence": "低权限用户（仅对业务库 rw，访问 _system 与 /_api/user 均 401）在 POST /_db/cve161281db/_api/tasks 传 isSystem:true 后任务获非受限内部 JS 上下文：读 /etc/passwd 首行 'root:x:0:0:root:/root:/bin/sh' 与 /etc/hostname '98342e4a5728'；同命令对照任务（不传 isSystem）被拒 （ERR:ArangoError 11: not allowed to read files in this path: /etc/passwd）；任务已清理",
+      "title": "CVE-2026-161281 —— ArangoDB 3.12.10 POST /_api/tasks 客户端 isSystem 标志越权（低权限用户获非受限内部 JS 上下文读取主机文件；复现报告）",
+      "verified_on": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06",
+      "verified_at": "2026-12-29T16:59:23Z",
+      "nonce": "RV-e38645e78f84cc18144644f9",
+      "poc": "poc/cve-2026-161281.py",
+      "report": "REPORT-CVE-2026-161281.md",
+      "pcap": "evidence/CVE-2026-161281.pcap",
+      "pcap_sha256": "74ff0a6435e1c6cd70e8c526d775e2be4ac0261157ad43bb8517f23a6e4d79e1",
+      "pcap_packets": 154
+    },
+    {
+      "id": "CVE-2026-161267",
+      "verdict": "PASS",
+      "evidence": "只读用户 cve161267ro 在有文档的 search-alias 视图上以 failOnWarning:true 查询未建索引的字符串字段 b：对照(覆盖字段 a)返回 201；未开 failOnWarning 仅告警 \"Analyzer for field 'b' isn't set\"；触发请求 10s 无 HTTP 响应（挂起，status=0，10.01s），/_admin/log 存在 FATAL {crash} \"handler for std::terminate() invoked with an std::exception: Analyzer for field 'b' isn't set\" 记录（terminate_records=1, 本次触发新增=1, process_alive(version HTTP 401)）；如实说明：本镜像中 arangod 进程未退出，与公告'停止进程'不同",
+      "title": "CVE-2026-161267 —— ArangoDB 3.12.10 search-alias 视图 SEARCH failOnWarning 触发未捕获分析器异常（std::terminate）（复现报告）",
+      "verified_on": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06",
+      "verified_at": "2026-12-29T17:09:39Z",
+      "nonce": "RV-54d188281bc1f8a8e51f28bf",
+      "poc": "poc/cve-2026-161267.py",
+      "report": "REPORT-CVE-2026-161267.md",
+      "pcap": "evidence/CVE-2026-161267.pcap",
+      "pcap_sha256": "0409ce633c0341c5f618da8b8a13e76a378995c4b8c11352e77d81c8fc6a89c9",
+      "pcap_packets": 406
+    },
+    {
+      "id": "CVE-2026-161268",
+      "verdict": "PASS",
+      "evidence": "只读用户 bob（仅对 cve161268db 有 ro）经 POST /_db/cve161268db/_admin/foxx/script（{\"name\":\"pwn\",\"mount\":\"/poc\"}）与 /_admin/foxx/tests 在非受限上下文执行已安装 Foxx 服务代码（alice 以 rw 预装服务）：script 返回 HTTP 200，读到 /etc/hostname=edd7dc477150、/etc/passwd 首行='root:x:0:0:root:/root:/bin/sh'，并以 arangod(root) 权限写入 /tmp/cve161268_pwn_marker（内容='pwned-by-foxx-script:RV-971c7ada3f56b6601da0edde'，与本次 tag 一致）；tests 返回 200（passes=1, failures=0）且测试断言读 /etc/passwd 成功并写下 /tmp/cve161268_tests_marker；对照：未认证/无库授权/跨库请求均 401，bob 安装服务被拒（1004 read only: _apps [write]），普通 Foxx 路由 /poc/read 读同一文件被沙箱拒（errorNum 11 not allowed to read files in this path）",
+      "verified_on": "sha256:ef703b044fc6827f2964adad34bed5cc4b477101340030cd7d4d3d98c49ddc06",
+      "poc": "poc/cve-2026-161268.py",
+      "verified_at": "2026-12-29T19:16:39Z",
+      "nonce": "RV-971c7ada3f56b6601da0edde",
+      "pcap": "evidence/CVE-2026-161268.pcap",
+      "pcap_sha256": "e8ff480fe4bbcb1e52368a1b94270be1eb7917ae943b41c574b45f5d25726685",
+      "pcap_packets": 508,
+      "title": "CVE-2026-161268 —— ArangoDB 3.12.10 `/_admin/foxx/` 管理 action 缺授权（只读用户调用已安装 Foxx 服务代码在非受限上下文读写主机文件）（复现报告）",
+      "report": "REPORT-CVE-2026-161268.md"
+    }
+  ]
+}

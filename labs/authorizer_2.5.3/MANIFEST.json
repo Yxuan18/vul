@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "authorizer",
+  "version": "2.5.3",
+  "image": {
+    "tag": "authorizer:2.5.3",
+    "digest": "sha256:891d58f2c1d11b5cff58b80692c4c9c8742b8dc768338119f3e2139da3125990",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 223742858,
+      "after_bytes": 160564154,
+      "methods": [
+        "rebuild-from-upstream-official-2.5.3-binary",
+        "replace-upstream-base-with-python-alpine",
+        "drop-upstream-apk-upgrade-layer",
+        "chown-in-copy-layer"
+      ],
+      "verified_digest": "sha256:891d58f2c1d11b5cff58b80692c4c9c8742b8dc768338119f3e2139da3125990"
+    },
+    "tar_sha256": "a71172c0a369255fb77727ff6d589f181769f675d294df0342cb87954d36defe",
+    "tar_bytes": 163105792
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160897",
+      "title": "CVE-2026-160897 —— Authorizer 2.5.3 resend_otp/verify_otp MFA 绕过（复现报告）",
+      "verdict": "PASS",
+      "evidence": "attacker with victim mailbox+phone only: forgot_password(phone) seeded OTP row, resend_otp(email) gave challenge cookie + mailed OTP, verify_otp(email, otp) issued full access_token and profile readback shows victim-d9eadc50@lab.test/+1555047696 with enrolled_mfa_methods=['totp']; controls: password login withheld token (should_show_totp_screen=true), verify_otp without cookie=invalid session, wrong OTP=invalid otp, profile without token=rejected (nonce=RV-53ab378faffe1505eadbf310)",
+      "poc": "poc/cve-2026-160897.py",
+      "aliases": [
+        "GHSA-97j3-rmgg-rq56"
+      ],
+      "verified_on": "sha256:891d58f2c1d11b5cff58b80692c4c9c8742b8dc768338119f3e2139da3125990",
+      "verified_at": "2026-12-30T00:03:48Z",
+      "nonce": "RV-53ab378faffe1505eadbf310",
+      "pcap": "evidence/CVE-2026-160897.pcap",
+      "pcap_sha256": "7b5f7bff9d7781d81cc9b5bae1a87c2a5564512a5a54f565cf8f2c79c8bb6cbc",
+      "pcap_packets": 312,
+      "report": "REPORT-CVE-2026-160897.md"
+    }
+  ]
+}

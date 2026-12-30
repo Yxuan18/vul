@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "software": "xwiki-platform",
+  "version": "18.3.0",
+  "image": {
+    "tag": "xwiki:18.3.0",
+    "digest": "sha256:94f514b59447a37d09fa5768acc72e66395569e8df039c95fed50ca7e04aae3a",
+    "role": "repro",
+    "tar_sha256": "8e7878046c44f417d79ac245b627646503b5e1ec15e56b87f62bbd2339f2adff",
+    "tar_bytes": 1966265344,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1966004112,
+      "after_bytes": 1946598246,
+      "methods": [
+        "docker-export-flatten+OCI-single-layer-rebuild",
+        "permanent-dir-data-layer-via-Dockerfile-COPY"
+      ],
+      "verified_digest": "sha256:94f514b59447a37d09fa5768acc72e66395569e8df039c95fed50ca7e04aae3a"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161903",
+      "verdict": "PASS",
+      "evidence": "regular-user created page DashProof.DashPayload (title carries {{groovy}} payload) whose content is the dashboard macro source=Dashboard.SpaceDashboardTemplate; anonymous guest GET /bin/view/DashProof/DashPayload (HTTP 200) executed the groovy macro in the gadget title under the template author (admin) rights: rendered HTML contains RCE-PWNED-42 plus real shell output (uid=..gid=..) ; baseline before creation HTTP 404 had no marker; control page DashProof.DashControl (same macro, benign title, HTTP 200) has no marker",
+      "title": "CVE-2026-161903：XWiki Platform dashboard 模板 gadget 标题注入导致未认证触发 RCE（XWIKI-24262）",
+      "verified_on": "sha256:94f514b59447a37d09fa5768acc72e66395569e8df039c95fed50ca7e04aae3a",
+      "verified_at": "2026-12-29T16:35:25Z",
+      "nonce": "RV-84b2bd025703effdad78960c",
+      "poc": "poc/cve-2026-161903.py",
+      "report": "REPORT-CVE-2026-161903.md",
+      "pcap": "evidence/CVE-2026-161903.pcap",
+      "pcap_sha256": "78736e6ff88d418d34ce316624f9930cf249a7090975cd33c8a04a6225d782fc",
+      "pcap_packets": 718
+    }
+  ]
+}

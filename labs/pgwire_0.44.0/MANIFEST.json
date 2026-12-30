@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "pgwire",
+  "version": "0.44.0",
+  "image": {
+    "tag": "pgwire:0.44.0",
+    "digest": "sha256:9314c43db366be708efe6b4581cf4cad55e45f21840cd47cc044a55764c5dbdd",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2351188687,
+      "after_bytes": 105645469,
+      "methods": [
+        "multi-stage-build",
+        "drop-build-toolchain-and-cargo-cache",
+        "slim-runtime-debian-bookworm-slim",
+        "no-install-recommends-same-layer-apt-cleanup",
+        "non-root-user"
+      ],
+      "verified_digest": "sha256:9314c43db366be708efe6b4581cf4cad55e45f21840cd47cc044a55764c5dbdd"
+    },
+    "tar_sha256": "ef42dcf99e834c83c5f57597ffeda9c0b9d77af50275e6b07df9f4c04c693f9e",
+    "tar_bytes": 109089280
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160836",
+      "title": "CVE-2026-160836 —— pgwire 0.37.0-0.44.0 SimpleOidcValidator OIDC 可变 claims 认证绕过（复现报告）",
+      "verdict": "PASS",
+      "evidence": "attacker sub=alice-sub-0042 logged in as superuser postgres via preferred_username (rows=[['postgres', 'on']]) and as superuser postgres@db.test via email claim (rows=[['postgres@db.test', 'on']]); controls rejected (normal-claims error='OAuth bearer authentication failed for user: postgres', email-claim normal error='OAuth bearer authentication failed for user: postgres@db.test', self-login is_superuser=off); nonce=RV-618315970fa8fbc3bd206fbc",
+      "poc": "poc/cve-2026-160836.py",
+      "report": "REPORT-CVE-2026-160836.md",
+      "verified_on": "sha256:9314c43db366be708efe6b4581cf4cad55e45f21840cd47cc044a55764c5dbdd",
+      "verified_at": "2026-12-30T00:25:01Z",
+      "nonce": "RV-618315970fa8fbc3bd206fbc",
+      "pcap": "evidence/CVE-2026-160836.pcap",
+      "pcap_sha256": "682c66ba2e90fed4e1cab364620ec4416f45096f0afefbbc9750107860d49a31",
+      "pcap_packets": 210
+    }
+  ]
+}

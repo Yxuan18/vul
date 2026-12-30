@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "software": "Magic",
+  "version": "24.5.9",
+  "image": {
+    "tag": "magic:24.5.9",
+    "digest": "sha256:0c57b329fd63600451e7f79f086002b6cbca1ac6c237d04fc5f68c563a039632",
+    "role": "repro",
+    "tar_sha256": "6f3394c19e03cdc74bc65b6aead5d0ba52197e8ddeb811d1fc1472a96535cac0",
+    "tar_bytes": 615713792,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2726883810,
+      "after_bytes": 609774472,
+      "methods": [
+        "multi-stage-build",
+        "slim-runtime-base-aspnet10",
+        "chown-copy-no-extra-layer",
+        "apt-no-install-recommends-same-layer-clean",
+        "drop-sdk-build-toolchain-and-source"
+      ],
+      "verified_digest": "sha256:0c57b329fd63600451e7f79f086002b6cbca1ac6c237d04fc5f68c563a039632"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-161567",
+      "verdict": "PASS",
+      "evidence": "anonymous POST /magic/modules/demo/sandbox (public policy, un-pinned io.file.execute) executed /misc/workflows/actions/misc/config.hl with full trust; a second io.file.execute on the yielded value leaked the 121-char magic:auth:secret in the sandbox reason; a forged HS256 root JWT then got HTTP 200 on /magic/system/magic/users (roles [root]) and /magic/system/config/load; anonymous and wrong-key tokens got HTTP 401",
+      "verified_on": "sha256:0c57b329fd63600451e7f79f086002b6cbca1ac6c237d04fc5f68c563a039632",
+      "verified_at": "2026-12-29T19:47:43Z",
+      "nonce": "RV-88dac06b57373285ed21cb19",
+      "poc": "poc/cve-2026-161567.py",
+      "pcap": "evidence/CVE-2026-161567.pcap",
+      "pcap_sha256": "8896514f3a4362c4076065bf1d66158cc9da03d11928d9935bb2fe103a8ae76d",
+      "pcap_packets": 204,
+      "title": "Magic <24.5.10 Hyperlambda sandbox unpinned [io.file.execute] allows full-trust server Hyperlambda execution, JWT secret leak and forged root token",
+      "report": "REPORT-CVE-2026-161567.md"
+    },
+    {
+      "id": "CVE-2026-160666",
+      "verdict": "PASS",
+      "evidence": "bob (role root) JWT refreshed via GET /magic/system/auth/refresh-ticket after the root role was revoked: HTTP 200 new JWT still carrying role root, exp extended; refreshed token got HTTP 200 on root-only /magic/system/magic/users while a fresh login after revocation had no roles and got HTTP 403; after the user was deleted (login HTTP 401) refresh-ticket still returned HTTP 200 with role root and the token still reached the root-only endpoint",
+      "verified_on": "sha256:0c57b329fd63600451e7f79f086002b6cbca1ac6c237d04fc5f68c563a039632",
+      "verified_at": "2026-12-29T19:47:43Z",
+      "nonce": "RV-77aed40a13d7f01e9410da26",
+      "poc": "poc/cve-2026-160666.py",
+      "pcap": "evidence/CVE-2026-160666.pcap",
+      "pcap_sha256": "bee00178bcce6adf342e3d02a7823f98d987ce62a23f65e464d326922f728148",
+      "pcap_packets": 312,
+      "title": "Magic <24.5.19 refresh-ticket renews JWTs without database validation (revoked roles / deleted account keep root)",
+      "discovered_from": "CVE-2026-161567",
+      "report": "REPORT-CVE-2026-160666.md"
+    },
+    {
+      "id": "CVE-2026-160667",
+      "verdict": "PASS",
+      "evidence": "anonymous POST /magic/modules/demo/sandbox-mail with [mail.smtp.send] and a [server] override (attacker host, empty username/password nodes) made the backend authenticate to the attacker SMTP listener with the configured credentials: AUTH PLAIN captured demo-smtp-user/DemoSmtpPass-2026!; control override with explicit credentials sent those instead",
+      "verified_on": "sha256:0c57b329fd63600451e7f79f086002b6cbca1ac6c237d04fc5f68c563a039632",
+      "verified_at": "2026-12-29T19:47:43Z",
+      "nonce": "RV-03163a0f8e0a3611305cecc9",
+      "poc": "poc/cve-2026-160667.py",
+      "pcap": "evidence/CVE-2026-160667.pcap",
+      "pcap_sha256": "f282d87a65d2394223ce4f98279bacf49272b3574ba8804af32d8c5f56c5b541",
+      "pcap_packets": 188,
+      "title": "Magic <24.5.19 mail plugin leaks configured SMTP credentials via empty [server] override fields",
+      "discovered_from": "CVE-2026-161567",
+      "report": "REPORT-CVE-2026-160667.md"
+    },
+    {
+      "id": "CVE-2026-160665",
+      "verdict": "PASS",
+      "evidence": "anonymous POST /magic/modules/demo/sandbox-lambda with .foo / set-value:x:@.foo / reference:x:@.foo / yield:x:@.foo cloned a self-referential node in Node.Clone(); the connection dropped and /magic/system/healthz became unreachable (uncatchable stack overflow terminates the backend, container exits 139); the acyclic control program executed and the backend stayed up",
+      "verified_on": "sha256:0c57b329fd63600451e7f79f086002b6cbca1ac6c237d04fc5f68c563a039632",
+      "poc": "poc/cve-2026-160665.py",
+      "verified_at": "2026-12-29T19:47:43Z",
+      "nonce": "RV-59e4e2e42fead2127ddbb829",
+      "pcap": "evidence/CVE-2026-160665.pcap",
+      "pcap_sha256": "3a8f2f262fa7ae6c9ca179d7edd696ab5c0e9db61038aa8562ce234e0402c637",
+      "pcap_packets": 128,
+      "title": "Magic <24.5.19 Node.Clone() unbounded recursion on self-referential node crashes the backend (DoS)",
+      "discovered_from": "CVE-2026-161567",
+      "report": "REPORT-CVE-2026-160665.md"
+    }
+  ]
+}
