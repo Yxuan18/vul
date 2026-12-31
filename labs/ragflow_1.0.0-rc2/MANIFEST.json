@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "RAGFlow",
+  "version": "1.0.0-rc2",
+  "image": {
+    "tag": "ragflow:1.0.0-rc2",
+    "digest": "sha256:a346356d66a4eab6ceaea6ff4e2c3e63dc11ccaedd878a604ce67e12ad46d56d",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1900804534,
+      "after_bytes": 1729234986,
+      "methods": [
+        "multi-stage-sidecar-binary-copy",
+        "apt-no-install-recommends",
+        "same-layer-cleanup-apt-cache",
+        "drop-unused-mysql-client-tools"
+      ],
+      "verified_digest": "sha256:a346356d66a4eab6ceaea6ff4e2c3e63dc11ccaedd878a604ce67e12ad46d56d"
+    },
+    "tar_sha256": "88c64d8269946baf2c62c5f7d28849a1e7f0631c2e97b9c2dbb8b04ce810c9fa",
+    "tar_bytes": 1739849728
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162161",
+      "verdict": "PASS",
+      "evidence": "普通用户注册后读取 /api/v1/system/variables 得到 mail.password='SmtpDemoSecret!2026'，改 sandbox.provider_type=local + sandbox.local.python_bin=/bin/sh 后 CodeExec 返回 stdout='RAGFLOW_RCE_RV-W012SEED3\\nuid=0(root) gid=0(root) groups=0(root)\\n0c6f573e3be6'（uid=0(root)）",
+      "title": "RAGFlow /api/v1/system/variables 缺少授权：任意认证用户读写系统设置（读取 mail.password 等秘密）并可改 sandbox python_bin 致 CodeExec 容器 root 命令执行",
+      "verified_on": "sha256:a346356d66a4eab6ceaea6ff4e2c3e63dc11ccaedd878a604ce67e12ad46d56d",
+      "verified_at": "2026-12-30T15:58:12Z",
+      "nonce": "RV-W012SEED3",
+      "poc": "poc/cve-2026-162161.py",
+      "pcap": "evidence/CVE-2026-162161.pcap",
+      "pcap_sha256": "1c41003815c2e6e6cfe618657e67adda7d2451744eda3f6384759527d06ec9eb",
+      "pcap_packets": 204,
+      "report": "REPORT-CVE-2026-162161.md"
+    },
+    {
+      "id": "CVE-2026-121585",
+      "verdict": "PASS",
+      "evidence": "攻击者租户 B 普通用户经 /api/v1/chat/completions 的 Text-to-SQL 路径（dataset parser_config.field_map + 受控模型输出 SQL）读取租户 A 的表 ragflow_f4f38e6e96be47cca57a0674bd0d2afa_056090e623b840f8bb4e3313edd098aa，响应 answer 含租户 A 文档正文 'VICTIM_A_CONFIDENTIAL_RV-W012CAND3'（对照：无 field_map 的 chat 不返回该正文；同租户 SQL 只返回 B 自己数据）",
+      "title": "CVE-2026-121585 —— RAGFlow 1.0.0-rc2（DOC_ENGINE=infinity）Text-to-SQL 检索跨租户读取（RunSQL 不校验表/租户范围）（复现报告）",
+      "verified_on": "sha256:a346356d66a4eab6ceaea6ff4e2c3e63dc11ccaedd878a604ce67e12ad46d56d",
+      "verified_at": "2026-12-30T16:00:26Z",
+      "nonce": "RV-W012CAND3",
+      "poc": "poc/cve-2026-121585.py",
+      "report": "REPORT-CVE-2026-121585.md",
+      "pcap": "evidence/CVE-2026-121585.pcap",
+      "pcap_sha256": "ef9a9baf66c94b7e998f181b59f47df236e2bddc7c6d24aa33481c959550334b",
+      "pcap_packets": 600,
+      "discovered_from": "CVE-2026-162161"
+    }
+  ]
+}

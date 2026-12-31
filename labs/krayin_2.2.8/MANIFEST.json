@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Krayin CRM (krayin/laravel-crm)",
+  "version": "2.2.8",
+  "image": {
+    "tag": "krayin:2.2.8",
+    "digest": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1884213801,
+      "after_bytes": 1365773218,
+      "methods": [
+        "apt-no-install-recommends-with-dev-purge",
+        "same-layer-apt-doc-locale-cleanup",
+        "composer-no-dev-and-no-scripts",
+        "drop-tests-github-dev-files",
+        "keep-composer-cache-out",
+        "innodb-buffer-pool-64M-log-file-8M"
+      ],
+      "verified_digest": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0"
+    },
+    "tar_sha256": "8f60811f241550245954ee8cb01a2ec59699a652d77838701b599dab772b7f88",
+    "tar_bytes": 1414244864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162062",
+      "verdict": "PASS",
+      "evidence": "Host-header poisoning of admin reset link on Krayin CRM v2.2.8: POST /admin/forget-password with forged Host: attacker.invalid for admin@example.com produced reset link http://attacker.invalid/admin/reset-password/<64-char token> (control link host 127.0.0.1:18080); leaked token reset the admin password via /admin/reset-password and login with the new password reached /admin/dashboard HTTP 200",
+      "title": "CVE-2026-162062 —— Krayin CRM 2.2.8 忘记密码重置链接 Host 头投毒导致未认证管理员账号接管（复现报告）",
+      "verified_on": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0",
+      "verified_at": "2026-12-31T02:22:47Z",
+      "nonce": "RV-abe772fd210638addefd4f98",
+      "poc": "poc/cve-2026-162062.py",
+      "report": "REPORT-CVE-2026-162062.md",
+      "pcap": "evidence/CVE-2026-162062.pcap",
+      "pcap_sha256": "30f5d181f76ea177523c621f34f1b5adc5a3789015ef32a5786846e2b719a666",
+      "pcap_packets": 195
+    }
+  ]
+}

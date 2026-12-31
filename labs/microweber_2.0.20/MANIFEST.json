@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "Microweber CMS",
+  "version": "2.0.20",
+  "image": {
+    "tag": "microweber:2.0.20",
+    "digest": "sha256:4a65aee55a60de7a3048954bd32095b12d21d5264888485963ce0faf3ba7c57a",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1099909313,
+      "after_bytes": 690001176,
+      "methods": [
+        "multi-stage-build",
+        "debian-trixie-slim-runtime-base",
+        "php-runtime-only-copy-with-ldd-libs",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "drop-docs-man-locale",
+        "copy-chown-no-extra-layer",
+        "composer-no-dev"
+      ],
+      "verified_digest": "sha256:4a65aee55a60de7a3048954bd32095b12d21d5264888485963ce0faf3ba7c57a"
+    },
+    "tar_sha256": "f28a27c9cdd4fa5726f87d5952e29af246e3e8e4cdd139580512e0a6ce137db3",
+    "tar_bytes": 721100800
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-65691",
+      "verdict": "PASS",
+      "evidence": "unauth POST /api/MicroweberPackages/Database/DatabaseManager/get leaked admin bcrypt hash; OptionManager::save persisted poc_option_RV_e810e99a20b07e313406a7cc; DatabaseManager::save created admin pocadmin-RV-e810e99a20b07e313406a7cc (id=2); /api/user/login -> 'You are logged in' is_admin=1; GET /admin=200 (controls: unexposed fn 403, unknown method 403, no-session /admin 302)",
+      "title": "CVE-2026-65691 —— Microweber CMS 2.0.20 /api/{all} 反射调用任意已加载类方法（未认证数据库读写与管理员创建）",
+      "verified_on": "sha256:4a65aee55a60de7a3048954bd32095b12d21d5264888485963ce0faf3ba7c57a",
+      "verified_at": "2026-12-30T13:22:24Z",
+      "nonce": "RV-e810e99a20b07e313406a7cc",
+      "poc": "poc/cve-2026-65691.py",
+      "report": "REPORT-CVE-2026-65691.md",
+      "pcap": "evidence/CVE-2026-65691.pcap",
+      "pcap_sha256": "6ab1f2e9fef931bf0f6e7b8a0944136b879ed63095b2a2804142bdc9e9874916",
+      "pcap_packets": 278
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Cinc Server",
+  "version": "15.10.127",
+  "image": {
+    "tag": "cinc-server:15.10.127",
+    "digest": "sha256:0128c14f910a208e62939b63fc04749de092b380ec3b9380987f4bba6197a1d6",
+    "role": "repro",
+    "tar_sha256": "943887305b6a4d8588ffb092736e0c5418d04890dc61e03edd879598f9ba5cd3",
+    "tar_bytes": 1449694208,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2070325532,
+      "after_bytes": 1400492256,
+      "methods": [
+        "bind-mount-deb",
+        "single-layer-rebuild",
+        "drop-docs-and-caches",
+        "trim-embedded-ruby-tests"
+      ],
+      "verified_digest": "sha256:0128c14f910a208e62939b63fc04749de092b380ec3b9380987f4bba6197a1d6"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-160458",
+      "title": "Cinc Server 15.10.127 oc-id uses fixed default secret_key_base for password-reset link signatures, allowing unauthenticated forged password-reset links and arbitrary account password takeover",
+      "verdict": "PASS",
+      "evidence": "oc-id accepted a password-reset link for victim signed with the fixed default key 'CHANGE ME' (sha1=757d5b4660d9bba9ac5fb938089c375d873ca743); PUT /id/password-reset returned 302->/id/signin and unauthenticated sign-in as victim with the attacker-chosen password succeeded (/id/profile HTTP 200); wrong-key link and wrong password controls rejected",
+      "verified_on": "sha256:0128c14f910a208e62939b63fc04749de092b380ec3b9380987f4bba6197a1d6",
+      "verified_at": "2026-12-30T14:35:52Z",
+      "nonce": "RV-001d2229b5792b6ef85caa8b",
+      "poc": "poc/cve-2026-160458.py",
+      "report": "REPORT-CVE-2026-160458.md",
+      "pcap": "evidence/CVE-2026-160458.pcap",
+      "pcap_sha256": "d1bb6880de43bb4d5807eb5dde5b0c8f0ec773ba33adbf0a12ad300bf557ba87",
+      "pcap_packets": 220
+    }
+  ]
+}

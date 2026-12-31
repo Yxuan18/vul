@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "software": "TP-Link Omada Software Controller",
+  "version": "6.3.0.45",
+  "image": {
+    "tag": "omada-controller:6.3.0.45",
+    "digest": "sha256:5ddd4f1c89777f5d0a9ca122dea4d286e07ecdccc51acd52291e4f70987add53",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1665305565,
+      "after_bytes": 731252454,
+      "methods": [
+        "multi-stage-build",
+        "slim-base-ubuntu2204",
+        "drop-mongosh-mongos-mongo-tools",
+        "drop-duplicate-app-layer",
+        "apt-no-install-recommends-nodoc-noman-nolocale"
+      ],
+      "verified_digest": "sha256:5ddd4f1c89777f5d0a9ca122dea4d286e07ecdccc51acd52291e4f70987add53"
+    },
+    "tar_sha256": "657b56dfe9a97f2b6fbf641ed8bf27a01fc16265e3964cb7c96a7625f2af512f",
+    "tar_bytes": 736235520
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-126504",
+      "verdict": "PASS",
+      "evidence": "未认证 gRPC:29098 Hello 与 updateEncryptionKeyForOtherNode 均执行成功；后者明文返回 {\"errorCode\":0,\"msg\":\"Success.\"} 并设置集群 AES 密钥；随后 Hello 的 v2# 响应用攻击者密钥解密得 sysTime=1798643509645",
+      "verified_on": "sha256:5ddd4f1c89777f5d0a9ca122dea4d286e07ecdccc51acd52291e4f70987add53",
+      "verified_at": "2026-12-30T15:13:16Z",
+      "nonce": "RV-1f92ef83913961a3865fd883",
+      "poc": "poc/cve-2026-126504.py",
+      "pcap": "evidence/CVE-2026-126504.pcap",
+      "pcap_sha256": "42ba01dca806aeb1be89ea2b9c327831a9dc914488979dd68b8f91a38123f05b",
+      "pcap_packets": 160,
+      "title": "TP-Link Omada Software Controller 6.3.0.45 集群内部 gRPC 服务（tcp/9098）缺少认证：未认证调用 updateEncryptionKeyForOtherNode 可改写集群 AES 密钥并执行集群协调操作",
+      "report": "REPORT-CVE-2026-126504.md"
+    },
+    {
+      "id": "CVE-2026-126501",
+      "verdict": "PASS",
+      "evidence": "静态常量推导的 AES 密钥 18f54b22d2b624aae592394d354ef79f 伪造的 Hello 请求被接受（errorCode=0,sysTime=1798643854282），随机密钥对照被拒（errorCode=-1）",
+      "verified_on": "sha256:5ddd4f1c89777f5d0a9ca122dea4d286e07ecdccc51acd52291e4f70987add53",
+      "verified_at": "2026-12-30T15:17:34Z",
+      "nonce": "RV-abf7c32d4b7399f2b3647a02",
+      "poc": "poc/cve-2026-126501.py",
+      "pcap": "evidence/CVE-2026-126501.pcap",
+      "pcap_sha256": "ce5605913a926562cbf3919e006bf03e74fa2953c61c224a1d17f0a1c9da5153",
+      "pcap_packets": 96,
+      "title": "TP-Link Omada Software Controller 6.3.0.45 集群 gRPC 服务（tcp/9098）使用硬编码静态 AES 密钥：可离线推导并伪造集群内部请求",
+      "discovered_from": "CVE-2026-126504",
+      "report": "REPORT-CVE-2026-126501.md"
+    },
+    {
+      "id": "CVE-2026-126502",
+      "verdict": "PASS",
+      "evidence": "未认证 gRPC:29099 ResolveCallCrossInstanceForLocalService/ResolveStaticCall 反射执行 com.tplink.smb.omada.common.util.W.a → bash -c 'id; echo w014-RV-8071b0283655bec0ff88bd89' 返回根命令输出 uid=0(root) gid=0(root) groups=0(root) | w014-RV-8071b0283655bec0ff88bd89；control 不存在类 gRPC 错误 / 不存在方法 null；ResolveSpringBeanCall 亦可达",
+      "title": "TP-Link Omada Software Controller 6.3.0.45 集群协调服务（tcp/9098）反射调用类名/方法名校验不足：未认证 ResolveStaticCall 可反射调用任意类方法执行系统命令",
+      "verified_on": "sha256:5ddd4f1c89777f5d0a9ca122dea4d286e07ecdccc51acd52291e4f70987add53",
+      "verified_at": "2026-12-30T15:40:10Z",
+      "nonce": "RV-8071b0283655bec0ff88bd89",
+      "poc": "poc/cve-2026-126502.py",
+      "report": "REPORT-CVE-2026-126502.md",
+      "pcap": "evidence/CVE-2026-126502.pcap",
+      "pcap_sha256": "5f1356f498176d417b403dcdff2c7252ff196b08067e4193be22df644e965b26",
+      "pcap_packets": 256
+    }
+  ]
+}

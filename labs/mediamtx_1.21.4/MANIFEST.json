@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "software": "MediaMTX",
+  "version": "1.21.4",
+  "image": {
+    "tag": "mediamtx:1.21.4",
+    "digest": "sha256:15f5ab6ac3f6b0318e4110eb18ff934baa616a4f48efb27ccc56358113eabfee",
+    "role": "repro",
+    "tar_sha256": "1f4e7af851111f400efb8354e8394ce5fb32ba9ad105f05e1132f98f13738131",
+    "tar_bytes": 56880640,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 146195011,
+      "after_bytes": 56854476,
+      "methods": [
+        "scratch-base-runtime",
+        "release-static-binary-only",
+        "drop-apt-tooling-and-packages"
+      ],
+      "verified_digest": "sha256:15f5ab6ac3f6b0318e4110eb18ff934baa616a4f48efb27ccc56358113eabfee"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162436",
+      "verdict": "PASS",
+      "evidence": "MediaMTX 1.21.4 with deprecated readUser/readPass+publishUser/publishPass and paths.all_others: unauthenticated ANNOUNCE/SETUP/RECORD=200/200/200, anonymous DESCRIBE/PLAY 200 and RTP with nonce marker received (134 pkts), anonymous playback /list HTTP 200 entries=4, /get HTTP 200 ftyp mp4 6241B; control instance (no all_others) anonymous DESCRIBE/ANNOUNCE/playback all 401; nonce=RV-575d9ca28445f0b6761eefa7",
+      "verified_on": "sha256:15f5ab6ac3f6b0318e4110eb18ff934baa616a4f48efb27ccc56358113eabfee",
+      "verified_at": "2026-12-30T15:36:30Z",
+      "nonce": "RV-575d9ca28445f0b6761eefa7",
+      "poc": "poc/cve-2026-162436.py",
+      "pcap": "evidence/CVE-2026-162436.pcap",
+      "pcap_sha256": "413044bffda165690b77f50f9e64ad0c394b0c962b10d08a71a3a0e4826ec6c0",
+      "pcap_packets": 1160,
+      "title": "CVE-2026-162436 —— MediaMTX 1.21.4 deprecated per-path 凭据 + `all_others` 生成 `~^.*$` 匿名规则导致认证绕过（复现报告）",
+      "report": "REPORT-CVE-2026-162436.md"
+    },
+    {
+      "id": "CVE-2026-144967",
+      "verdict": "PASS",
+      "evidence": "MediaMTX 1.21.4 trailingSlashLocation open redirect via %09: HLS -> 302 Location=b'/\\t/evil.example/' browser_norm=b'//evil.example/'; WebRTC -> 302 Location=b'/\\t/evil.example/' browser_norm=b'//evil.example/'; MoQ -> 302 Location=b'/\\t/evil.example/' browser_norm=b'//evil.example/'; control /camera -> 302 /camera/ and /camera/ -> 200 on all three servers; nonce=RV-28a022360fb100a99b5e4764",
+      "verified_on": "sha256:15f5ab6ac3f6b0318e4110eb18ff934baa616a4f48efb27ccc56358113eabfee",
+      "verified_at": "2026-12-30T15:41:43Z",
+      "nonce": "RV-28a022360fb100a99b5e4764",
+      "poc": "poc/cve-2026-144967.py",
+      "pcap": "evidence/CVE-2026-144967.pcap",
+      "pcap_sha256": "cf1e5b0c5c02afe99c2eb0591fe71ba556ba34b8ed09821d40e116b9126203be",
+      "pcap_packets": 212,
+      "title": "CVE-2026-144967 —— MediaMTX 1.21.4 trailingSlashLocation 未过滤 ASCII 控制字符导致 HLS/WebRTC/MoQ 开放重定向（复现报告）",
+      "report": "REPORT-CVE-2026-144967.md",
+      "discovered_from": "CVE-2026-162436"
+    }
+  ]
+}

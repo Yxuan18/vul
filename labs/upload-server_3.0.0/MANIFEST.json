@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "upload-server-1",
+  "version": "3.0.0",
+  "image": {
+    "tag": "upload-server:3.0.0",
+    "digest": "sha256:39a663abd7b0e78a148e4dc579ef6ebe66223f98da926599f9baae52df48739b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 648252390,
+      "after_bytes": 296030310,
+      "methods": [
+        "multi-stage-build",
+        "drop-build-toolchain-from-final",
+        "delete-sourcemaps",
+        "omit-windows-tail-exe"
+      ],
+      "verified_digest": "sha256:39a663abd7b0e78a148e4dc579ef6ebe66223f98da926599f9baae52df48739b"
+    },
+    "tar_sha256": "72f49621ebb3eaca4cd8bc21d27359fcb0d33e33da5e02d19bd5c2c9e4e399c9",
+    "tar_bytes": 313762304
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162000",
+      "title": "upload-server-1 3.0.0 未认证 command-executor/log-watcher 端点：可注册执行任意 shell 命令并读取日志",
+      "verdict": "PASS",
+      "evidence": "unauthenticated /api/command-executor registered+executed arbitrary shell command (output contains uid= and PWNED-RV-4aa85627a98b5183509daf09), read upload-server.log and /etc/passwd, and opened unauthenticated WS; protected /api/uploader still returned 401",
+      "poc": "poc/cve-2026-162000.py",
+      "report": "REPORT-CVE-2026-162000.md",
+      "verified_on": "sha256:39a663abd7b0e78a148e4dc579ef6ebe66223f98da926599f9baae52df48739b",
+      "pcap": "evidence/CVE-2026-162000.pcap",
+      "pcap_sha256": "8606d4c6ee86ff3749c0c30a65e81f6065a75d36cb19a9fe7289b2aa6979091f",
+      "pcap_packets": 272,
+      "verified_at": "2026-12-30T14:47:36Z",
+      "nonce": "RV-4aa85627a98b5183509daf09"
+    }
+  ]
+}

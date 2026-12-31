@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "musl",
+  "version": "1.2.6",
+  "image": {
+    "tag": "musl:1.2.6",
+    "digest": "sha256:8dcffa3d36d91bd2b7f4004dd1bc576bc941567bd00ca8614cfdd79b8be9e94c",
+    "role": "repro",
+    "tar_sha256": "0552f30a60454b0f42ea1fa420224a3c725c044c808a0d8ce888252598192012",
+    "tar_bytes": 8585728,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 298397114,
+      "after_bytes": 8266168,
+      "methods": [
+        "multi-stage-build",
+        "drop-build-toolchain-and-musl-source",
+        "slim-alpine-final-base"
+      ],
+      "verified_digest": "sha256:8dcffa3d36d91bd2b7f4004dd1bc576bc941567bd00ca8614cfdd79b8be9e94c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162324",
+      "verdict": "PASS",
+      "evidence": "stock musl 1.2.6 regcomp on '['+'a'*2048+']'+'+'*1024 wrapped the int transition counter (2^32+2048 -> 2048) and allocated 2051 transition slots for ~2^32 transitions -> OOB heap write -> child killed by SIGSEGV(11); n=2048,k=512 case -> REG_ESPACE(12) after huge wrong allocation; benign 'a+b*' -> regcomp_rc=0; patched musl 1.2.6 (both upstream patches) -> REG_ESPACE(12) without crash",
+      "title": "CVE-2026-162324 —— musl libc 1.2.6 regcomp 整数溢出导致越界堆写与崩溃（复现报告）",
+      "verified_on": "sha256:8dcffa3d36d91bd2b7f4004dd1bc576bc941567bd00ca8614cfdd79b8be9e94c",
+      "verified_at": "2026-12-30T16:48:10Z",
+      "nonce": "RV-40dbc3c05172c39e05cb4f5f",
+      "poc": "poc/cve-2026-162324.py",
+      "report": "REPORT-CVE-2026-162324.md",
+      "pcap": "evidence/CVE-2026-162324.pcap",
+      "pcap_sha256": "e00adbbf2ecbf9018882461cc1440e9df0043b9eb55c818ec83841db66fe2ea6",
+      "pcap_packets": 120
+    }
+  ]
+}

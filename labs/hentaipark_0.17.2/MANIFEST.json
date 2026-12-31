@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "HentaiPark",
+  "version": "0.17.2",
+  "image": {
+    "tag": "hentai-park:0.17.2",
+    "digest": "sha256:682dd8bf836db538c697ec055ea4557e271dd4d7419279b45cd365810c7d6515",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1621174036,
+      "after_bytes": 712976600,
+      "methods": [
+        "strip-playwright-browsers",
+        "remove-docs-man-locale",
+        "flatten-export-import"
+      ],
+      "verified_digest": "sha256:682dd8bf836db538c697ec055ea4557e271dd4d7419279b45cd365810c7d6515"
+    },
+    "tar_sha256": "2145b98b463bff303358d61b06f820b035f6536f2e7968faab8a7b2811ca9615",
+    "tar_bytes": 729287168
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162003",
+      "verdict": "PASS",
+      "evidence": "编码路径 /%61pi/v1/settings 无会话 HTTP 200（对照 /api/v1/settings HTTP 401），未认证 PATCH 改设置 theme=light/badgeUnread=false 成功 version 2->3，未认证导出 parkbak（119970B，webBackup.manifest.format=hentai-park-web-backup）与 HPENC001 加密备份（含 accounts/cookies/tavernConnectionSecrets，43965B）；pcap 116 帧覆盖 10 个请求与响应且含 nonce",
+      "verified_on": "sha256:682dd8bf836db538c697ec055ea4557e271dd4d7419279b45cd365810c7d6515",
+      "verified_at": "2026-12-31T02:32:34Z",
+      "nonce": "RV-6e87f8267a4302020b9bed51",
+      "poc": "poc/cve-2026-162003.py",
+      "pcap": "evidence/CVE-2026-162003.pcap",
+      "pcap_sha256": "8430e883f32e8ca8bb23655f9a1f268700d1a9ea9b4bc44b038e9df9a75bbfe1",
+      "pcap_packets": 116,
+      "title": "HentaiPark 0.14.5-<0.17.3 Web API onRequest hook checks undecoded URL, allowing percent-encoded path auth bypass to /api/v1/* (unauthenticated settings change and backup export)",
+      "report": "REPORT-CVE-2026-162003.md"
+    }
+  ]
+}

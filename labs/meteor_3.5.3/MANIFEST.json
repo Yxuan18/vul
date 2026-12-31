@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "software": "Meteor",
+  "version": "3.5.3",
+  "image": {
+    "tag": "meteor:3.5.3-w003",
+    "digest": "sha256:5e637697938103b5d74c827fba2f3ee776e4d6e291fa2ef769d4a05b654c9484",
+    "role": "repro",
+    "tar_sha256": "a3500bf066ef5ba874c772b1d27d8f4c8fe3b775e67e8bf040e3d9b8abe99560",
+    "tar_bytes": 434963456,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1148644762,
+      "after_bytes": 420624967,
+      "methods": [
+        "multi-stage-build",
+        "ubuntu2204-base-instead-of-mongo-image",
+        "mongod-binary-and-ldd-libs-only",
+        "node-binary-only",
+        "prune-bundle-drop-uWebSockets.js",
+        "prune-bundle-drop-npm-sourcemaps",
+        "prune-bundle-drop-openpgp-browser-dist",
+        "prune-bundle-drop-docs-tests-type-defs"
+      ],
+      "verified_digest": "sha256:5e637697938103b5d74c827fba2f3ee776e4d6e291fa2ef769d4a05b654c9484"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162163",
+      "verdict": "PASS",
+      "evidence": "unauth DDP /users/updateAsync plain selector -> 403 Not permitted; $escape {__proto__:{_id}} selector bypasses ID check: non-match result 0 vs match 403 Access denied; oracle recovered 16-char reset token + 16-char TOTP secret (181 probes), resetPassword with recovered token succeeded, lab.whoami marker=VICTIM-ACCOUNT-ACCESS email=victim@meteor-lab.test",
+      "verified_on": "sha256:5e637697938103b5d74c827fba2f3ee776e4d6e291fa2ef769d4a05b654c9484",
+      "poc": "poc/cve-2026-162163.py",
+      "pcap": "evidence/CVE-2026-162163.pcap",
+      "pcap_sha256": "826d3a632f946d8875b50120e661da8672fc67b979ac1a990cdbbe116ac965c6",
+      "pcap_packets": 1100,
+      "verified_at": "2026-12-30T13:40:00Z",
+      "nonce": "RV-d69936ae7a7a1f2097791001",
+      "title": "CVE-2026-162163 —— Meteor 3.5.3 EJSON `$escape` 原型污染绕过受限集合单 ID 选择器校验，未认证 DDP 布尔 oracle 恢复重置 token / TOTP 密钥并接管账号（复现报告）",
+      "report": "REPORT-CVE-2026-162163.md"
+    },
+    {
+      "id": "CVE-2026-162162",
+      "verdict": "PASS",
+      "evidence": "subscriber (PR:L) subscribed lab.divergent (selector {foo:/\\Aabc/}) on MongoDB 6 replica set; MongoDB reference query lab.mongoIds=[\"allowed-control\"] excludes excluded-leak/excluded-both, yet change-stream observer delivered added:excluded-leak.secret=SECRET-EXCLUDED-RV-323ebf824cdf514dd0e4e542 (insert) and added:excluded-both.secret=SECRET-UPDATE-RV-323ebf824cdf514dd0e4e542 (after update); legit allowed-control delivered",
+      "verified_on": "sha256:5e637697938103b5d74c827fba2f3ee776e4d6e291fa2ef769d4a05b654c9484",
+      "verified_at": "2026-12-30T13:40:10Z",
+      "nonce": "RV-323ebf824cdf514dd0e4e542",
+      "poc": "poc/cve-2026-162162.py",
+      "pcap": "evidence/CVE-2026-162162.pcap",
+      "pcap_sha256": "1d7bdf0d958ad1d53353ee67caf0375168b91eccaac22c520dadd23c648630fd",
+      "pcap_packets": 66,
+      "title": "CVE-2026-162162 —— Meteor 3.5.3 实时观察器（change streams）用 Minimongo 重匹配事件，选择器求值分歧泄露被 MongoDB 排除文档的投影字段（复现报告）",
+      "discovered_from": "CVE-2026-162163",
+      "report": "REPORT-CVE-2026-162162.md"
+    }
+  ]
+}

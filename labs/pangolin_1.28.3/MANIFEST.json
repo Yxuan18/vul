@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "software": "pangolin",
+  "version": "1.28.3",
+  "image": {
+    "tag": "pangolin:1.28.3",
+    "digest": "sha256:ac4b82a1c009c5b9868778dcb848db43b626a5032eab84dec11bedaac14fe990",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2433305158,
+      "after_bytes": 708908236,
+      "methods": [
+        "multi-stage-build",
+        "toolchain-and-devDeps-excluded-from-runtime",
+        "npm-prune-omit-dev+next-standalone-trace-deps",
+        "slim-node-base+single-RUN-apt-clean",
+        "tomcat-core-only-no-docs-manager",
+        "glibc-JRE-only-from-temurin-jammy",
+        "traefik-release-binary-local-badger-plugin"
+      ],
+      "verified_digest": "sha256:ac4b82a1c009c5b9868778dcb848db43b626a5032eab84dec11bedaac14fe990"
+    },
+    "tar_sha256": "c44b3539fd8a10afabd94879c030e5e1e38ee9c7648e64861e0ded148dfbbc59",
+    "tar_bytes": 721173504
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162435",
+      "title": "CVE-2026-162435 —— Pangolin 1.28.3 Bypass Auth 路径规则被 `..;` 路径段绕过（复现报告）",
+      "verdict": "PASS",
+      "evidence": "/admin/index.html unauthenticated => denied; /public/../admin/index.html => denied; /public/..;/admin/index.html => 200 with Tomcat protected admin page (ADMIN_SECRET) without any session cookie; nonce=RV-6056de4675a4ebcb33c03ca3",
+      "poc": "poc/cve-2026-162435.py",
+      "aliases": [
+        "GHSA-8w2p-g68x-r9xv"
+      ],
+      "verified_at": "2026-12-30T13:57:07Z",
+      "nonce": "RV-6056de4675a4ebcb33c03ca3",
+      "pcap": "evidence/CVE-2026-162435.pcap",
+      "pcap_sha256": "71850ea991ff8f34b1c65827165e63e21e7ccf4220cc563974b97f21a712994c",
+      "pcap_packets": 100,
+      "report": "REPORT-CVE-2026-162435.md",
+      "verified_on": "sha256:ac4b82a1c009c5b9868778dcb848db43b626a5032eab84dec11bedaac14fe990"
+    },
+    {
+      "id": "CVE-2026-162460",
+      "title": "CVE-2026-162460 —— Pangolin 1.28.3 跨组织状态历史信息泄露（getBatchedStatusHistory 缺少 orgId 过滤）（复现报告）",
+      "discovered_from": "CVE-2026-162435",
+      "verdict": "PASS",
+      "evidence": "authenticated user of org 'lab' (attacker@lab.pangolin.test) read org 'victim' site 2 status history via /api/v1/org/lab/site-status-histories (degraded, downtime=100s, windows=1); direct /site/2 and /org/victim endpoints returned 403; nonexistent id returns no_data; leaked JSON identical to victim owner view; nonce=RV-8c8e1e628378d9a1a8dc2c7c",
+      "poc": "poc/cve-2026-162460.py",
+      "aliases": [
+        "GHSA-35r6-32wj-j7jm"
+      ],
+      "verified_on": "sha256:ac4b82a1c009c5b9868778dcb848db43b626a5032eab84dec11bedaac14fe990",
+      "verified_at": "2026-12-30T13:57:35Z",
+      "nonce": "RV-8c8e1e628378d9a1a8dc2c7c",
+      "pcap": "evidence/CVE-2026-162460.pcap",
+      "pcap_sha256": "8795dcca96dc5d3fbdca597a2093007bd44cc85873175736b6512680b6f43be5",
+      "pcap_packets": 174,
+      "report": "REPORT-CVE-2026-162460.md"
+    },
+    {
+      "id": "CVE-2026-162461",
+      "title": "CVE-2026-162461 —— Pangolin 1.28.3 通过 Docker 标签无界数组下标阻塞事件循环导致拒绝服务（复现报告）",
+      "discovered_from": "CVE-2026-162435",
+      "verdict": "PASS",
+      "evidence": "authenticated lab admin created a Newt site, sent newt/socket/containers with label pangolin.public-resources.labdospoc.targets[100000].hostname; Pangolin 1.28.3 setNestedProperty filled an array to index 100000 synchronously and blocked the event loop for 5.17s (health /api/v1/ baseline 3.5ms -> 5168ms); control index [50] stayed sub-second; server recovered after the stall; nonce=RV-a89cba16162c9403335ecd5b",
+      "poc": "poc/cve-2026-162461.py",
+      "aliases": [
+        "GHSA-mccc-mm6f-2449"
+      ],
+      "verified_on": "sha256:ac4b82a1c009c5b9868778dcb848db43b626a5032eab84dec11bedaac14fe990",
+      "verified_at": "2026-12-30T13:58:05Z",
+      "nonce": "RV-a89cba16162c9403335ecd5b",
+      "pcap": "evidence/CVE-2026-162461.pcap",
+      "pcap_sha256": "62b4395d945ee739076baec5fec958f4d7f314addb040e202974efcb7f2db0ef",
+      "pcap_packets": 226,
+      "report": "REPORT-CVE-2026-162461.md"
+    }
+  ]
+}

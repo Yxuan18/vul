@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "pygeoapi",
+  "version": "0.24.0",
+  "image": {
+    "tag": "pygeoapi:0.24.0",
+    "digest": "sha256:b8b0081872911b89a4b40d2751ac286ab0b45d469eb71e1620f9102c62edb55c",
+    "role": "repro",
+    "tar_sha256": "0d0913df877bd8ee030e90a98739db26ea44d422b4700a98162f930e4f6f3ed9",
+    "tar_bytes": 705015296,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1616863757,
+      "after_bytes": 691336641,
+      "methods": [
+        "multi-stage-build",
+        "apt-no-install-recommends",
+        "apt-lists-cleanup",
+        "builder-pip-no-cache-dir",
+        "copy-site-packages-from-builder",
+        "drop-build-toolchain-and-dev-libs"
+      ],
+      "verified_digest": "sha256:b8b0081872911b89a4b40d2751ac286ab0b45d469eb71e1620f9102c62edb55c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162005",
+      "verdict": "PASS",
+      "evidence": "pygeoapi 0.24.0 OGRProvider SQLi via crafted items query-parameter name on /collections/places/items: resulttype=hits numberMatched true=5/false=0; default-config control places_strict true=5/false=5 (param discarded); baseline hits=5, category=city=3; blind-extracted sqlite_master-confirmed internal_audit.note='INTERNAL-ONLY-9f4c2be7'; nonce=RV-955aee2fe3fae1d2aee6a477",
+      "title": "CVE-2026-162005 —— pygeoapi 0.24.0 OGRProvider.query() 属性名 SQL 注入（布尔盲注读表）（复现报告）",
+      "verified_on": "sha256:b8b0081872911b89a4b40d2751ac286ab0b45d469eb71e1620f9102c62edb55c",
+      "verified_at": "2026-12-30T16:14:01Z",
+      "nonce": "RV-955aee2fe3fae1d2aee6a477",
+      "poc": "poc/cve-2026-162005.py",
+      "report": "REPORT-CVE-2026-162005.md",
+      "pcap": "evidence/CVE-2026-162005.pcap",
+      "pcap_sha256": "685098038188ef40877b9043b242a28d6b8684942fa95312927935050f13e2ea",
+      "pcap_packets": 3116
+    }
+  ]
+}

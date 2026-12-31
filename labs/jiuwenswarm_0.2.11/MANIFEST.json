@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "software": "jiuwenswarm",
+  "version": "0.2.11",
+  "image": {
+    "tag": "jiuwenswarm:0.2.11",
+    "digest": "sha256:55e8951ab62c7ac19d9a7f0cb1a3bb3d60242f60abc4193b5e6b158c388feecf",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2822217430,
+      "after_bytes": 1573568939,
+      "methods": [
+        "multi-stage-build",
+        "venv-isolated-runtime",
+        "slim-base",
+        "no-pip-cache",
+        "uv-cache-outside-final-layer",
+        "drop-pip-setuptools-wheel",
+        "drop-source-tree-and-docs",
+        "strip-pycache"
+      ],
+      "verified_digest": "sha256:55e8951ab62c7ac19d9a7f0cb1a3bb3d60242f60abc4193b5e6b158c388feecf"
+    },
+    "tar_sha256": "316cf4362a5831634681632e103c90d27d813a91472574d0c91def1580e5f1e0",
+    "tar_bytes": 1619143680
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162065",
+      "verdict": "PASS",
+      "evidence": "token 未配置的 JiuwenBox http://127.0.0.1:18321 未认证创建沙箱 w011-poc、exec 回显 nonce=RV-8a387d27c01ec515de3c065c 与数学结果 42、上传/下载文件并删除沙箱；对照实例带 token 时 401",
+      "verified_on": "sha256:55e8951ab62c7ac19d9a7f0cb1a3bb3d60242f60abc4193b5e6b158c388feecf",
+      "verified_at": "2026-12-30T15:11:46Z",
+      "nonce": "RV-8a387d27c01ec515de3c065c",
+      "poc": "poc/cve-2026-162065.py",
+      "pcap": "evidence/CVE-2026-162065.pcap",
+      "pcap_sha256": "7ee3ee777a430e67b7b61bc517d9d865e996f59166e2df3a451de277704981e9",
+      "pcap_packets": 310,
+      "title": "jiuwenswarm 0.2.11 JiuwenBox 沙箱服务默认未鉴权（JIUWENBOX_API_TOKEN 未设置）：未认证创建沙箱并 exec 任意命令",
+      "report": "REPORT-CVE-2026-162065.md"
+    },
+    {
+      "id": "CVE-2026-162004",
+      "verdict": "PASS",
+      "evidence": "bob(user_id=bob) 通过 WS 读取/篡改 alice(user_id=alice) 的会话 web_1a2c781e755_93b7015ce15d：session.list/get_metadata/preview 泄露机密消息 CONFIDENTIAL-ALICE-MESSAGE-RV-5bae999dda9abc3e1348006c，pin/color_set 改写成功；对照 continue_queued 对 bob 返回 NOT_FOUND_OR_FORBIDDEN 而对 alice 成功",
+      "verified_on": "sha256:55e8951ab62c7ac19d9a7f0cb1a3bb3d60242f60abc4193b5e6b158c388feecf",
+      "verified_at": "2026-12-30T15:11:49Z",
+      "nonce": "RV-5bae999dda9abc3e1348006c",
+      "poc": "poc/cve-2026-162004.py",
+      "pcap": "evidence/CVE-2026-162004.pcap",
+      "pcap_sha256": "34bd9346a5e8946b313392ba2c42fca90b60ee19c8efb4775c25cef1a7054ffe",
+      "pcap_packets": 58,
+      "title": "jiuwenswarm 0.2.8–0.2.11 AgentServer 会话控制端点缺属主校验：跨用户读取/篡改他人会话",
+      "discovered_from": "CVE-2026-162065",
+      "report": "REPORT-CVE-2026-162004.md"
+    }
+  ]
+}

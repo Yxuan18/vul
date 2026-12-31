@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "software": "Joomla Fabrik (Joomla extension, fabrikar.com)",
+  "version": "4.5.4",
+  "image": {
+    "tag": "fabrik:4.5.4-w016",
+    "digest": "sha256:30b3ea3adf736a42a435af56bc2fbb4b4ad6f57a6bdf546f6cebba0f267760e6",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 855483456,
+      "after_bytes": 552368054,
+      "methods": [
+        "multi-stage-fetch",
+        "debian-bookworm-slim-base",
+        "apt-no-install-recommends",
+        "mariadb-server-core-instead-of-server",
+        "drop-apt-caches-docs-man-locale",
+        "delete-install-archives",
+        "exclude-fabrik-vendor-library"
+      ],
+      "verified_digest": "sha256:30b3ea3adf736a42a435af56bc2fbb4b4ad6f57a6bdf546f6cebba0f267760e6"
+    },
+    "tar_sha256": "cef8d9765f13c71bc8176cc5ce6d13be6a34f6e9023fc3a4af52eb95033f0aad",
+    "tar_bytes": 570884608
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-155580",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST list filter (condition=REGEXP) on public Fabrik list id=1: benign contains/REGEXP=Alpha return only 'Alpha project'; false SLEEP payload fast; value \"' OR IF(1=1,SLEEP(2),0) OR 'x'='y\" delays the response by ~6s (3 rows x SLEEP(2)) and the subquery variant IF((SELECT COUNT(*) FROM jos_users)>0,SLEEP(2),0) also delays ~6s while its inverse is fast; lone quote returns HTTP 500 'Fabrik has generated an incorrect query for the list Lab Items'",
+      "verified_on": "sha256:30b3ea3adf736a42a435af56bc2fbb4b4ad6f57a6bdf546f6cebba0f267760e6",
+      "verified_at": "2026-12-31T01:38:44Z",
+      "nonce": "RV-92f4e6669627bd38fd6148b8",
+      "poc": "poc/cve-2026-155580.py",
+      "pcap": "evidence/CVE-2026-155580.pcap",
+      "pcap_sha256": "34c689aeacff3cae1f95c6374e3a6f50e1f3c712496b7ba17b62ca75132d809f",
+      "pcap_packets": 75,
+      "title": "CVE-2026-155580 —— Joomla Fabrik 4.5.4 (Joomla 扩展) 未认证列表过滤值 SQL 注入（复现报告）",
+      "report": "REPORT-CVE-2026-155580.md"
+    },
+    {
+      "id": "CVE-2026-155583",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST list filter (condition=in/not_in) on public Fabrik list id=1: benign in 'Alpha project,Beta project' -> 2 rows, quoted 'Alpha project' -> Alpha only, not_in 'Alpha project' -> Beta,Gamma; quote-enclosed value escapes safeQuoteOne and breaks out - in \"'x' ) OR SLEEP(2) OR ('y'\" delays ~6s (3 rows x SLEEP(2), SLEEP(0) control fast), subquery (SELECT COUNT(*) FROM jos_users)>0 AND SLEEP(2) delays ~6s ((=0) control fast), not_in \"'Alpha project' ) OR SLEEP(2) OR ('y'\" delays ~2s (SLEEP(0) control fast), unknown-table payload returns HTTP 500 'Fabrik has generated an incorrect query for the list Lab Items'",
+      "verified_on": "sha256:30b3ea3adf736a42a435af56bc2fbb4b4ad6f57a6bdf546f6cebba0f267760e6",
+      "verified_at": "2026-12-31T02:08:07Z",
+      "nonce": "RV-33e3f167c8dd4d6881623db8",
+      "poc": "poc/cve-2026-155583.py",
+      "pcap": "evidence/CVE-2026-155583.pcap",
+      "pcap_sha256": "dd9bf5c5bfc5b36e741a7c81e4c985813047446493ce651d564e017fbded6301",
+      "pcap_packets": 132,
+      "title": "CVE-2026-155583 —— Joomla Fabrik 4.5.4 (Joomla 扩展) 未认证列表过滤条件 in/not_in 单引号包裹值 SQL 注入（复现报告）",
+      "report": "REPORT-CVE-2026-155583.md"
+    },
+    {
+      "id": "CVE-2026-156698",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST to public Fabrik form id=2 (fileupload element, upload_delete_image=yes): plain submission leaves sentinel files intact; fabrik_fileupload_deletedfile[2][]=images/../fabrik-delete-target.txt deletes /var/www/html/fabrik-delete-target.txt (HTTP 200->404, file gone) and ../../tmp/fabrik-delete-target-outside.txt deletes /tmp/fabrik-delete-target-outside.txt outside the webroot, both responses 'Record added/updated'; control files stayed intact",
+      "title": "CVE-2026-156698 —— Joomla Fabrik 4.5.4 (Joomla 扩展) fileupload 元素未认证路径穿越任意文件删除（复现报告）",
+      "verified_on": "sha256:30b3ea3adf736a42a435af56bc2fbb4b4ad6f57a6bdf546f6cebba0f267760e6",
+      "verified_at": "2026-12-31T02:29:29Z",
+      "nonce": "RV-d207a702965b9b4a648b0fc1",
+      "poc": "poc/cve-2026-156698.py",
+      "report": "REPORT-CVE-2026-156698.md",
+      "pcap": "evidence/CVE-2026-156698.pcap",
+      "pcap_sha256": "9dff1d80d3be2e84b5693a15693c054d7b632d9536fcfc23bda3848be0469ed9",
+      "pcap_packets": 141
+    }
+  ]
+}

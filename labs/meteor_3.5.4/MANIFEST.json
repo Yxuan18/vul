@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "Meteor",
+  "version": "3.5.4",
+  "image": {
+    "tag": "meteor:3.5.4-w007",
+    "digest": "sha256:de45e3d1c6e72c579fe8533dd9c92365811b2b94dd3fe5f08a0e1d4499578e97",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1149088150,
+      "after_bytes": 420699497,
+      "methods": [
+        "multi-stage-build",
+        "ubuntu2204-base-instead-of-mongo-image",
+        "mongod-binary-and-ldd-libs-only",
+        "node-binary-only",
+        "prune-bundle-drop-uWebSockets.js",
+        "prune-bundle-drop-npm-sourcemaps",
+        "prune-bundle-drop-openpgp-browser-dist",
+        "prune-bundle-drop-docs-tests-type-defs"
+      ],
+      "verified_digest": "sha256:de45e3d1c6e72c579fe8533dd9c92365811b2b94dd3fe5f08a0e1d4499578e97"
+    },
+    "tar_sha256": "454aaa84521750af05c41a26469237ad0443d4aad90bfd038da3846ab22c0e35",
+    "tar_bytes": 435039744
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162164",
+      "verdict": "PASS",
+      "evidence": "unauth DDP requestLoginTokenForUser selector.id={$expr} injection: non-match -> 403, match -> 500 (Boolean oracle); oracle recovered 16-char reset token + 16-char TOTP secret (178 calls), resetPassword with recovered token succeeded, lab.whoami marker=VICTIM-ACCOUNT-ACCESS email=victim@meteor-lab.test",
+      "verified_on": "sha256:de45e3d1c6e72c579fe8533dd9c92365811b2b94dd3fe5f08a0e1d4499578e97",
+      "verified_at": "2026-12-30T14:22:18Z",
+      "nonce": "RV-59dfb87d2060996608b68b82",
+      "poc": "poc/cve-2026-162164.py",
+      "pcap": "evidence/CVE-2026-162164.pcap",
+      "pcap_sha256": "b31c01b72e0498741967b0022ed7a581936995c7052225686c2fb10c4910a3a1",
+      "pcap_packets": 973,
+      "title": "CVE-2026-162164 —— Meteor 3.5.4 accounts-passwordless `requestLoginTokenForUser` 选择器未校验导致 NoSQL 注入，未认证 DDP 布尔 oracle 恢复重置 token / TOTP 密钥并接管账号（复现报告）",
+      "report": "REPORT-CVE-2026-162164.md"
+    }
+  ]
+}

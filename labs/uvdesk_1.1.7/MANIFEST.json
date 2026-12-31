@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "UVdesk Community Helpdesk (uvdesk/core-framework)",
+  "version": "1.1.7",
+  "image": {
+    "tag": "uvdesk:1.1.7",
+    "digest": "sha256:09f727d008737c50f9c98e90a20787c99c462d7275d2675d20cf1f97b1d277f8",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 973896539,
+      "after_bytes": 610085471,
+      "methods": [
+        "mariadb-server-core-and-client-core-only",
+        "apt-no-install-recommends",
+        "same-layer-apt-and-doc-cleanup",
+        "innodb-log-file-size-8M",
+        "drop-tests-and-github",
+        "drop-unneeded-php-extensions"
+      ],
+      "verified_digest": "sha256:09f727d008737c50f9c98e90a20787c99c462d7275d2675d20cf1f97b1d277f8"
+    },
+    "tar_sha256": "71c6bfce3a725c19817461815de58db442daf65c27be17f530ce5713e5aa996c",
+    "tar_bytes": 641903616
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162078",
+      "title": "CVE-2026-162078 — UVdesk core-framework 1.1.7 Microsoft 365 附件名路径穿越写 PHP 文件到 web root 致 RCE（复现报告）",
+      "verdict": "PASS",
+      "evidence": "unauthenticated /lab-m365/inject email with attachment name '../../../uvpwn-RV-8b4d9941c1c359e382e8eb01.php' was ingested by uvdesk:refresh-mailbox (Microsoft 365 Outlook path): TicketService::saveThreadEmailAttachments wrote public/uvpwn-RV-8b4d9941c1c359e382e8eb01.php outside assets/threads/1/; GET public/uvpwn-RV-8b4d9941c1c359e382e8eb01.php -> 200 executed PHP: UVDESK-M365-PWN:uid=33(www-data) gid=33(www-data) groups=33(www-data):RV-8b4d9941c1c359e382e8eb01",
+      "poc": "poc/cve-2026-162078.py",
+      "report": "REPORT-CVE-2026-162078.md",
+      "verified_on": "sha256:09f727d008737c50f9c98e90a20787c99c462d7275d2675d20cf1f97b1d277f8",
+      "verified_at": "2026-12-30T14:08:23Z",
+      "nonce": "RV-8b4d9941c1c359e382e8eb01",
+      "pcap": "evidence/CVE-2026-162078.pcap",
+      "pcap_sha256": "e1f6c71395997251605d1941e50e2e4d9a48bb89522caa3533fa7f3f567dd8ba",
+      "pcap_packets": 498
+    }
+  ]
+}
