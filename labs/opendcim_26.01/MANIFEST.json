@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "openDCIM",
+  "version": "26.01",
+  "image": {
+    "tag": "opendcim:26.01",
+    "digest": "sha256:0be8173c4d05cf287fad6324e890b638beeee6d4299ff2e130ea6f17da308f1b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1144630005,
+      "after_bytes": 605589297,
+      "methods": [
+        "rebase-debian-bookworm-slim-distro-php82",
+        "drop-php-build-toolchain-layer",
+        "apt-no-install-recommends-same-layer-clean",
+        "delete-preinitialized-mysql-datadir"
+      ],
+      "verified_digest": "sha256:0be8173c4d05cf287fad6324e890b638beeee6d4299ff2e130ea6f17da308f1b"
+    },
+    "tar_sha256": "fa3adbe142c86459ca3844fd8b4d1d58f05a432332eb0e79b0a879528e5f24cb",
+    "tar_bytes": 615225344
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162566",
+      "title": "openDCIM 20.01 before 26.02 login_ldap.php accepts default LDAP_Debug_Password emergency credential (dcim/dcimadmin) on SAML/OIDC installs, granting SiteAdmin session",
+      "verdict": "PASS",
+      "evidence": "openDCIM 26.01 with AUTHENTICATION=OIDC: anonymous GET /configuration.php -> 302 login_oidc.php; POST /login_ldap.php dcim/wrong-password -> 200 'Login failed' and session stays 302; POST /login_ldap.php username=dcim&password=dcimadmin (default LDAP_Debug_Password) -> 302 /index.php + PHPSESSID; replay GET /configuration.php -> 200 (SiteAdmin form, Emergency Bypass Password) and GET /usermgr.php -> 200",
+      "poc": "poc/cve-2026-162566.py",
+      "verified_on": "sha256:0be8173c4d05cf287fad6324e890b638beeee6d4299ff2e130ea6f17da308f1b",
+      "verified_at": "2026-12-31T04:27:16Z",
+      "nonce": "RV-7e0c501e394b97aa8ba6526d",
+      "pcap": "evidence/CVE-2026-162566.pcap",
+      "pcap_sha256": "c3d76b23e9df479fc0827d882bc0dce9b8355f5df732af6174016309249efb22",
+      "pcap_packets": 97,
+      "report": "REPORT-CVE-2026-162566.md"
+    },
+    {
+      "id": "CVE-2026-159162",
+      "verdict": "PASS",
+      "evidence": "openDCIM 26.01 (AUTHENTICATION=OIDC): anonymous devices.php 302 -> login_oidc.php; with a write-access session, CDU edited through devices.php: PanelPole2=(SELECT LEFT/RIGHT(APIKey,20/12) FROM fac_People WHERE PersonID=..) leaked the target's server-generated 32-hex APIKey into the page, and PanelPole2='0;UPDATE fac_People SET SiteAdmin=1 WHERE PersonID=..;UPDATE ...' promoted the low-privilege write user to SiteAdmin=1 (verified on usermgr.php); benign PanelPole2=7 changed nothing",
+      "verified_on": "sha256:0be8173c4d05cf287fad6324e890b638beeee6d4299ff2e130ea6f17da308f1b",
+      "verified_at": "2026-12-31T04:34:24Z",
+      "nonce": "RV-faa8d398de2d7744e9eea9ef",
+      "poc": "poc/cve-2026-159162.py",
+      "pcap": "evidence/CVE-2026-159162.pcap",
+      "pcap_sha256": "b346eb6fd34b0a37798abc665fc01a45807604ecb64ccb9318d9b0d259bc3461",
+      "pcap_packets": 207,
+      "title": "openDCIM 26.01 before 26.02 SQL injection in PowerDistribution::UpdatePDU() unquoted PanelPole2: authenticated write user reads DB APIKey and stacks UPDATE to gain SiteAdmin",
+      "discovered_from": "CVE-2026-162566",
+      "report": "REPORT-CVE-2026-159162.md"
+    }
+  ]
+}

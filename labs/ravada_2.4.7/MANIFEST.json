@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "UPC Ravada",
+  "version": "2.4.7",
+  "image": {
+    "tag": "ravada:2.4.7",
+    "digest": "sha256:e2479a8c22b5dc0d6893a6bbfa3ad389a2a2649cb0c413d22513d63e9c26c9d3",
+    "role": "repro",
+    "tar_sha256": "7dacd3bfd763cf21661ad69ae0f030914af94508cf090af0ccd0a392e60ad58d",
+    "tar_bytes": 275151872,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 268907817,
+      "after_bytes": 264948087,
+      "methods": [
+        "apt-no-install-recommends-same-layer-clean",
+        "drop-doc-man-locale-i18n",
+        "dockerignore-drop-tests-and-debian-dirs"
+      ],
+      "verified_digest": "sha256:e2479a8c22b5dc0d6893a6bbfa3ad389a2a2649cb0c413d22513d63e9c26c9d3"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162564",
+      "verdict": "PASS",
+      "evidence": "CVE-2026-162564: rvd_front 2.4.7 信任客户端 OIDC_CLAIM_preferred_username/at_hash 头，未认证获得既有管理员 daemon 会话及自动创建新用户 oidc_attacker_RV_98180f0d1b6a1ec927f6437f（/user.json 200, /list_users.json 200）；POST /user_settings language 注入 Perl 代码经 Mojolicious::Plugin::I18N eval 执行，写出 /ravada/public/repro_rce_RV_98180f0d1b6a1ec927f6437f.txt 内容 PWND:RV_98180f0d1b6a1ec927f6437f 并经 HTTP 取回验证",
+      "title": "CVE-2026-162564 —— UPC Ravada 2.4.7 rvd_front OIDC 头信任认证绕过 + language 参数 Perl eval 注入远程代码执行（复现报告）",
+      "verified_on": "sha256:e2479a8c22b5dc0d6893a6bbfa3ad389a2a2649cb0c413d22513d63e9c26c9d3",
+      "verified_at": "2026-12-31T04:07:57Z",
+      "nonce": "RV-98180f0d1b6a1ec927f6437f",
+      "poc": "poc/cve-2026-162564.py",
+      "report": "REPORT-CVE-2026-162564.md",
+      "pcap": "evidence/CVE-2026-162564.pcap",
+      "pcap_sha256": "11ee72c12d97f2fa0cc9590d990776a6d698d6e6f68bfd345681d1acdf61e6e4",
+      "pcap_packets": 101
+    }
+  ]
+}

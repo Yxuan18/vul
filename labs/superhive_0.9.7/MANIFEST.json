@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "SuperHive",
+  "version": "0.9.7",
+  "image": {
+    "tag": "superhive:0.9.7",
+    "digest": "sha256:98504b714272091477096cc9c8075a273dcde1cb9bbb13696165fcc27e106c96",
+    "role": "repro",
+    "tar_sha256": "34481d5fc0bb725ed5d5473a25672ace6c232fa4d436f1584911a525cf1ab8dc",
+    "tar_bytes": 378483200,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 634496754,
+      "after_bytes": 364510245,
+      "methods": [
+        "multi-stage-build",
+        "drop-build-toolchain-python-make-g++",
+        "apt-no-install-recommends-same-layer-clean",
+        "npm-cache-clean-single-layer",
+        "nginx-light-runtime-only"
+      ],
+      "verified_digest": "sha256:98504b714272091477096cc9c8075a273dcde1cb9bbb13696165fcc27e106c96"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162198",
+      "verdict": "PASS",
+      "evidence": "stock nginx proxy_pass (no X-Forwarded-*) -> anonymous GET /api/local/session enabled=true mode=local ownerToken(len=64); GET /api/meta joinToken(len=32); X-Hive-Owner -> /api/local/owner-token ok + /api/local/directories?path=/etc lists 31 entries (nginx,dpkg,systemd); controls: direct notThisComputer, XFF proxied, no-owner-token 401, ownerToken-direct 403, /api/access with joinToken role=owner",
+      "verified_on": "sha256:98504b714272091477096cc9c8075a273dcde1cb9bbb13696165fcc27e106c96",
+      "poc": "poc/cve-2026-162198.py",
+      "verified_at": "2026-12-31T08:14:52Z",
+      "nonce": "RV-ce1fa04eeef938c334359ba2",
+      "pcap": "evidence/CVE-2026-162198.pcap",
+      "pcap_sha256": "4827eaec3a0f7cc470e9de2e244d66b65b4d8d9eaa2f9777b4e5c42c5605e80e",
+      "pcap_packets": 120,
+      "title": "SuperHive 0.9.7 isLocal 本地访问判断可被默认 nginx 反向代理伪造，未认证获取房主 ownerToken/joinToken（认证绕过，CWE-287/CWE-290）",
+      "report": "REPORT-CVE-2026-162198.md"
+    }
+  ]
+}

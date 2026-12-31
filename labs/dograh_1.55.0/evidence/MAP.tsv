@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-162579.pcap	ef9de5c4be594fe689a3061d670602ece97b39f2694a1f48c58a802673503dff	232	lo	tcp port 18080 or tcp port 19000	2026-12-31T09:03:28Z	2026-12-31T09:03:31Z	CVE-2026-162579	RV-de3c4b4f766c3d8ea3893bde

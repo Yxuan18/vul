@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "MiroTalk SFU",
+  "version": "3.1.92",
+  "image": {
+    "tag": "mirotalksfu:3.1.92",
+    "digest": "sha256:571a51d9720c7450f63c94c90ebb9a30f7a34464de3425e40d66c016e75f1d32",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 958408439,
+      "after_bytes": 499929004,
+      "methods": [
+        "multi-stage-build",
+        "node24-slim-runtime-stage",
+        "drop-build-toolchain",
+        "drop-virtual-background-static-media"
+      ],
+      "verified_digest": "sha256:571a51d9720c7450f63c94c90ebb9a30f7a34464de3425e40d66c016e75f1d32"
+    },
+    "tar_sha256": "bd1de50a1e75927b665ad1a3b85045cd7cbf8e7cdd041f3f2c0205ac244eebf0",
+    "tar_bytes": 526706688
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162528",
+      "title": "CVE-2026-162528 —— MiroTalk SFU 3.1.92 Socket.IO join 缺少认证（HOST_USER_AUTH + HOST_USERS_FROM_DB 下匿名无 peer_token 可加入房间）",
+      "verdict": "PASS",
+      "evidence": "MiroTalk SFU 3.1.92 (HOST_USER_AUTH=true,HOST_USERS_FROM_DB=true) 匿名 Socket.IO 无 peer_token 加入房间 w050room-RV-99bc9805e8074cfe91b69d85 成功：join 返回房间 JSON（peers=['W050Host', 'W050Attacker'], peersCount=2），可发聊天消息被 host 收到（w050-anon-chat-RV-99bc9805e8074cfe91b69d85），并取得 rtpCapabilities codecs=11；已认证用户 w050guest 也被允许加入未分配房间；对照：伪造 peer_token 的 join 返回 unauthorized",
+      "poc": "poc/cve-2026-162528.py",
+      "report": "REPORT-CVE-2026-162528.md",
+      "verified_on": "sha256:571a51d9720c7450f63c94c90ebb9a30f7a34464de3425e40d66c016e75f1d32",
+      "pcap": "evidence/CVE-2026-162528.pcap",
+      "pcap_sha256": "f042bedbbacf391d231c0b740b61c909d69021939462fc439c1aad5e5c90adc8",
+      "pcap_packets": 120,
+      "verified_at": "2026-12-31T14:09:48Z",
+      "nonce": "RV-99bc9805e8074cfe91b69d85"
+    }
+  ]
+}

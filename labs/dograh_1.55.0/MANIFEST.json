@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Dograh",
+  "version": "1.55.0",
+  "image": {
+    "tag": "dograh:1.55.0",
+    "digest": "sha256:8ef48486b933b9e7f6e2fb6d65e290bc54d09f507cd22f4749e67f3eff201baa",
+    "role": "repro",
+    "tar_sha256": "bdd476de1f67164676524ca5c9b82adb27c19e4d1701b3d915c12d7a2c130bc5",
+    "tar_bytes": 305651200,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 458277615,
+      "after_bytes": 297819816,
+      "methods": [
+        "multi-stage-build",
+        "pip-prefix-install-no-cache",
+        "apt-no-install-recommends-same-layer-cleanup",
+        "copy-chmod-avoids-109MB-layer-copy",
+        "remove-docs-man-locale"
+      ],
+      "verified_digest": "sha256:8ef48486b933b9e7f6e2fb6d65e290bc54d09f507cd22f4749e67f3eff201baa"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162579",
+      "verdict": "PASS",
+      "evidence": "anonymous nginx /voice-audio/ ListBucket+GetObject+PutObject+overwrite+DeleteObject all succeeded (15/15 checks; control bucket without policy 403 AccessDenied)",
+      "verified_on": "sha256:8ef48486b933b9e7f6e2fb6d65e290bc54d09f507cd22f4749e67f3eff201baa",
+      "poc": "poc/cve-2026-162579.py",
+      "verified_at": "2026-12-31T09:04:09Z",
+      "nonce": "RV-de3c4b4f766c3d8ea3893bde",
+      "pcap": "evidence/CVE-2026-162579.pcap",
+      "pcap_sha256": "ef9de5c4be594fe689a3061d670602ece97b39f2694a1f48c58a802673503dff",
+      "pcap_packets": 232,
+      "title": "CVE-2026-162579 —— Dograh 1.55.0 MinIO voice-audio 桶匿名读写删（经 nginx /voice-audio/ 代理）（复现报告）",
+      "report": "REPORT-CVE-2026-162579.md"
+    }
+  ]
+}

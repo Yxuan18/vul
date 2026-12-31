@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "software": "oauth2-proxy",
+  "version": "7.15.4",
+  "image": {
+    "tag": "oauth2-proxy:7.15.4",
+    "digest": "sha256:224aaa0711fb2cd153b1b75d92409b82507db0dac1361cc7d61caa9b03bc8850",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 179115972,
+      "after_bytes": 111901983,
+      "methods": [
+        "multi-stage-build",
+        "replace-debian-nginx-with-nginx-alpine",
+        "drop-apt-layers",
+        "copy-chmod-single-layer"
+      ],
+      "verified_digest": "sha256:224aaa0711fb2cd153b1b75d92409b82507db0dac1361cc7d61caa9b03bc8850"
+    },
+    "tar_sha256": "5a05803e0e610cbb023211791f53de5dd3ccfe87105f7d90b1c7e64ccd5c02c5",
+    "tar_bytes": 113331200
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162896",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GET /public/%2e%2e/protected and /public/.%2E/protected returned HTTP 200 with PROTECTED-AREA-SECRET from upstream /protected (X-Upstream-Normalized-Uri=/protected); controls: /protected unauthenticated -> 403 sign-in page, /public/hello -> 200 public-ok, literal /public/../protected -> 301 (no secret)",
+      "verified_on": "sha256:224aaa0711fb2cd153b1b75d92409b82507db0dac1361cc7d61caa9b03bc8850",
+      "poc": "poc/cve-2026-162896.py",
+      "verified_at": "2026-12-31T03:53:20Z",
+      "nonce": "RV-71ce28dd99790d69f9f0d9fe",
+      "pcap": "evidence/CVE-2026-162896.pcap",
+      "pcap_sha256": "ff6b64531cc5f49b9d172cdf2365ef0cde4ed626b43ea77e1302eeeb5d7a2320",
+      "pcap_packets": 60,
+      "title": "CVE-2026-162896 —— oauth2-proxy 7.15.4 skip-auth 路径解析不一致认证绕过（复现报告）",
+      "report": "REPORT-CVE-2026-162896.md",
+      "aliases": [
+        "GHSA-63jm-59jj-478j"
+      ]
+    },
+    {
+      "id": "CVE-2026-76835",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GET /protected with X-Forwarded-Uri:/public/hello (and ?next=1) returned HTTP 200 with PROTECTED-AREA-SECRET from upstream /protected (X-Upstream-Normalized-Uri=/protected); controls: /protected unauthenticated -> 403 sign-in page, /public/hello -> 200 public-ok, X-Forwarded-Uri:/protected -> 403",
+      "title": "CVE-2026-76835 —— oauth2-proxy 7.15.4 默认 reverse-proxy 信任下 X-Forwarded-Uri 欺骗绕过认证（复现报告）",
+      "verified_on": "sha256:224aaa0711fb2cd153b1b75d92409b82507db0dac1361cc7d61caa9b03bc8850",
+      "verified_at": "2026-12-31T03:55:25Z",
+      "nonce": "RV-c798579ff1c201a0f87fb684",
+      "poc": "poc/cve-2026-76835.py",
+      "report": "REPORT-CVE-2026-76835.md",
+      "pcap": "evidence/CVE-2026-76835.pcap",
+      "pcap_sha256": "09677bbdbeb5f9d86b3c616057be22ec616255fc1e11d6da440acdac921d3bad",
+      "pcap_packets": 54,
+      "aliases": [
+        "GHSA-7x63-xv5r-3p2x"
+      ],
+      "discovered_from": "CVE-2026-162896"
+    }
+  ]
+}

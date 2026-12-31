@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "software": "Magic",
+  "version": "23.5.18",
+  "image": {
+    "tag": "magic:23.5.18",
+    "digest": "sha256:a7726af3ae17d75096941a2a5851ee83cdbc64240f686ed5e6d59ba092228010",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2377012236,
+      "after_bytes": 489207119,
+      "methods": [
+        "multi-stage-build",
+        "slim-runtime-base-aspnet10",
+        "chown-copy-no-extra-layer",
+        "apt-no-install-recommends-same-layer-clean",
+        "drop-sdk-build-toolchain-and-source"
+      ],
+      "verified_digest": "sha256:a7726af3ae17d75096941a2a5851ee83cdbc64240f686ed5e6d59ba092228010"
+    },
+    "tar_sha256": "27d9008000f31ec77c3e88daafd244a6a1c8d0426e1936033fd93cf266a6c82a",
+    "tar_bytes": 495140864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162879",
+      "verdict": "PASS",
+      "evidence": "anonymous GET /magic/system/openai/download-txt?file=../../../../config/appsettings.json (and download-pdf) returned files/config/appsettings.json with the 197-char magic:auth:secret; a forged HS256 root JWT (unique_name/role root) then got HTTP 200 on /magic/system/magic/users (roles [root]) and /magic/system/config/load (secret matches), and POST /magic/system/evaluator/evaluate ran [system.execute] returning id output and the marker; anonymous and wrong-key tokens got HTTP 401",
+      "verified_on": "sha256:a7726af3ae17d75096941a2a5851ee83cdbc64240f686ed5e6d59ba092228010",
+      "poc": "poc/cve-2026-162879.py",
+      "verified_at": "2026-12-31T03:59:36Z",
+      "nonce": "RV-b846a006f8ef58b2232a8b85",
+      "pcap": "evidence/CVE-2026-162879.pcap",
+      "pcap_sha256": "bbc9e693ece2c01a26df8d129a0febc4316e286a8103427cc7967ef22b44eaa6",
+      "pcap_packets": 149,
+      "title": "Magic < 23.5.19 unauthenticated download-pdf/download-txt path traversal leaks magic:auth:secret, forged root JWT executes Hyperlambda via evaluator (system.execute RCE)",
+      "report": "REPORT-CVE-2026-162879.md"
+    },
+    {
+      "id": "CVE-2026-160663",
+      "verdict": "PASS",
+      "evidence": "OpenAPI-imported endpoint /magic/modules/openapidemo/api_orders_id (spec declares only GET /api/orders/{id}) with id=../admin/customers made Magic call the undocumented upstream GET /api/admin/customers (mock upstream recorded /api/admin/customers; HTTP 200 returned {\"scope\":\"admin\",\"customers\":[{\"name\":\"Alice Secret\",...}]}); control id=42 called /api/orders/42 and the admin op was not exported as its own endpoint (404)",
+      "verified_on": "sha256:a7726af3ae17d75096941a2a5851ee83cdbc64240f686ed5e6d59ba092228010",
+      "verified_at": "2026-12-31T04:05:09Z",
+      "nonce": "RV-12e3c09069e53255f95aca01",
+      "poc": "poc/cve-2026-160663.py",
+      "pcap": "evidence/CVE-2026-160663.pcap",
+      "pcap_sha256": "ee01ca051f169e5d2971ef21b12d832e25d0505c8fc460e87d168f98902f5586",
+      "pcap_packets": 62,
+      "title": "Magic < 24.5.19 OpenAPI-imported HTTP client endpoint path parameter not escaped: id=../admin/customers calls an undeclared upstream API operation",
+      "discovered_from": "CVE-2026-162879",
+      "report": "REPORT-CVE-2026-160663.md"
+    },
+    {
+      "id": "CVE-2026-160664",
+      "verdict": "PASS",
+      "evidence": "anonymous POST /magic/system/openai/chat (public chat type, built-in PoW CAPTCHA token from /magic/system/misc/magic-captcha.js) with user_id=victimuser made the magic.ai.chat slot load the victim's stored questionnaire rows (ml_requests questionnaire=1 context=1) into the session sent to the model provider: the mock https://api.openai.com/v1/responses inside the container received victim@example.invalid and +1-555-0164 in the request body (HTTP 200); a fresh visitor user_id request sent no victim data, and without the admin's public type anonymous chat was HTTP 401",
+      "verified_on": "sha256:a7726af3ae17d75096941a2a5851ee83cdbc64240f686ed5e6d59ba092228010",
+      "verified_at": "2026-12-31T04:09:32Z",
+      "nonce": "RV-37b570fe462b6ecc796828ba",
+      "poc": "poc/cve-2026-160664.py",
+      "pcap": "evidence/CVE-2026-160664.pcap",
+      "pcap_sha256": "8849631ed98320520ca72b3eead3128ce06f431353b40387ae2509c2cab0c01e",
+      "pcap_packets": 194,
+      "title": "Magic < 24.5.19 magic.ai.chat missing authorization: unauthenticated POST /magic/system/openai/chat with a supplied user_id leaks that user's questionnaire answers",
+      "discovered_from": "CVE-2026-162879",
+      "report": "REPORT-CVE-2026-160664.md"
+    }
+  ]
+}

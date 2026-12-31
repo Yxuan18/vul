@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "Craftplan",
+  "version": "0.6.1",
+  "image": {
+    "tag": "craftplan:0.6.1",
+    "digest": "sha256:d678909dbd320dc8341773c20dcd4cdacb5aecf9df67302cb6b372ba5d0b65a3",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2819921451,
+      "after_bytes": 661317794,
+      "methods": [
+        "multi-stage-build",
+        "drop-build-toolchain-deps-source",
+        "slim-trixie-runtime",
+        "apt-no-install-recommends-same-layer-clean"
+      ],
+      "verified_digest": "sha256:d678909dbd320dc8341773c20dcd4cdacb5aecf9df67302cb6b372ba5d0b65a3"
+    },
+    "tar_sha256": "a9bc20b7a2a190c98fb2237c44187ba4e12555d4bd273e65fac73847b1081bf2",
+    "tar_bytes": 674339840
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162574",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /auth/user/password/register with user[role]=admin -> HTTP 302 Location=/manage/overview session; admin-only /manage/settings/members HTTP 200 listing attacker-admin-af65a1f7@example.invalid (control role omitted -> customer -> HTTP 302 Location=/sign-in); settings/orders HTTP 200/200",
+      "verified_on": "sha256:d678909dbd320dc8341773c20dcd4cdacb5aecf9df67302cb6b372ba5d0b65a3",
+      "verified_at": "2026-12-31T06:35:52Z",
+      "nonce": "RV-bb9b4aaa5666cedd3f464f0d",
+      "poc": "poc/cve-2026-162574.py",
+      "pcap": "evidence/CVE-2026-162574.pcap",
+      "pcap_sha256": "f4d6766bf30a0368ae809ccc629c1ca732854d63748dc778f8fc572ce4d73279",
+      "pcap_packets": 94,
+      "title": "Craftplan 0.6.1 注册接口 role 参数未限制导致未认证创建管理员",
+      "report": "REPORT-CVE-2026-162574.md"
+    },
+    {
+      "id": "CVE-2026-111349",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /api/json/customers -> HTTP 201 id=e1721895-5079-4306-8d68-0c7c75640695 (anon-cust-d973c9ff19@example.invalid); duplicate POST -> HTTP 400 'has already been taken' proving persistence; anonymous createCustomer GraphQL mutation -> HTTP 200 id=833ae0b8-dac4-4143-a5ba-b1eb5fe2bd0c; anonymous read of created record -> HTTP 404 not_found",
+      "verified_on": "sha256:d678909dbd320dc8341773c20dcd4cdacb5aecf9df67302cb6b372ba5d0b65a3",
+      "poc": "poc/cve-2026-111349.py",
+      "verified_at": "2026-12-31T06:35:47Z",
+      "nonce": "RV-ceb97ca6cda022a0e3ed829e",
+      "pcap": "evidence/CVE-2026-111349.pcap",
+      "pcap_sha256": "1ca53f93048062b6a132b88fec6d8883190d55c60e8819b688e3ff7d382270c4",
+      "pcap_packets": 56,
+      "title": "Craftplan 0.6.1 CRM Customer 缺少授权：未认证经 JSON:API/GraphQL 创建客户记录",
+      "discovered_from": "CVE-2026-162574",
+      "report": "REPORT-CVE-2026-111349.md"
+    }
+  ]
+}

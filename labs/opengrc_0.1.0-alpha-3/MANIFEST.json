@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "software": "OpenGRC",
+  "version": "0.1.0-alpha-3",
+  "image": {
+    "tag": "opengrc:0.1.0-alpha-3",
+    "digest": "sha256:34cba04bd57166f17c38ada526ea70273a8d779792aa008815f1e0c7b4409084",
+    "role": "repro",
+    "tar_sha256": "cf370144321b266d5a14e97c676db8bad5a7b527ac7027ff22ec96e00273c9c2",
+    "tar_bytes": 952945664,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1413067335,
+      "after_bytes": 922058665,
+      "methods": [
+        "multi-stage-build",
+        "split-assets-vendor-build-stages",
+        "slim-php-apache-bookworm-base",
+        "apt-no-install-recommends-same-layer-clean",
+        "purge-build-toolchain-after-ext-build",
+        "drop-node-modules-and-build-stage",
+        "copy-chown-avoid-duplicate-layer"
+      ],
+      "verified_digest": "sha256:34cba04bd57166f17c38ada526ea70273a8d779792aa008815f1e0c7b4409084"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162531",
+      "verdict": "PASS",
+      "evidence": "低权限 Internal Auditor 调 GET /api/audits/1?with=manager.breezySessions -> HTTP 200 返回 lab.victim@opengrc.local 的 two_factor_secret 与恢复码（8 条），对照默认 show/直读用户(403)无泄露；同接口 ?with=truncate 触发 TRUNCATE TABLE audits，被 MySQL 外键约束拒绝(1701)，表未清空 1->1",
+      "verified_on": "sha256:34cba04bd57166f17c38ada526ea70273a8d779792aa008815f1e0c7b4409084",
+      "verified_at": "2026-12-31T14:04:14Z",
+      "nonce": "RV-eec5ffe33c2b531990f1761b",
+      "poc": "poc/cve-2026-162531.py",
+      "pcap": "evidence/CVE-2026-162531.pcap",
+      "pcap_sha256": "b9ecee878066d89bc34f77cc265e0a5899c274db97886d6e2419807b9502f14a",
+      "pcap_packets": 110,
+      "title": "OpenGRC < 1.1.0（0.1.0-alpha-3）API ?with= 参数进入 Eloquent 关系解析（越权读 2FA 密钥 / truncate 注入，CWE-470）",
+      "report": "REPORT-CVE-2026-162531.md"
+    },
+    {
+      "id": "CVE-2026-161941",
+      "verdict": "PASS",
+      "evidence": "无任何角色的已登录用户 lab.norole（/app/audits 403、/app/policies 403）GET /app/priv-storage/exports/lab-audit-evidence-export.txt -> HTTP 200 返回私有审计证据导出（marker LAB-PRIVATE-EXPORT-7f3a1）；GET /media/exports/lab-audit-evidence-export.txt -> HTTP 200 同文件；GET /survey-attachment/1/download -> HTTP 200 返回问卷附件（marker LAB-SURVEY-ATTACHMENT-9c2e）；对照：未认证三条路由均 302 -> /app/login",
+      "verified_on": "sha256:34cba04bd57166f17c38ada526ea70273a8d779792aa008815f1e0c7b4409084",
+      "verified_at": "2026-12-31T14:04:14Z",
+      "nonce": "RV-914afa9a09762101353d7bad",
+      "poc": "poc/cve-2026-161941.py",
+      "pcap": "evidence/CVE-2026-161941.pcap",
+      "pcap_sha256": "5d9906070147232265fc7bcab87b06530dd6183a381285419067b84b8750d025",
+      "pcap_packets": 154,
+      "title": "OpenGRC < 1.1.0（0.1.0-alpha-3）私有文件下载路由仅校验登录会话（缺失授权，CWE-862）",
+      "discovered_from": "CVE-2026-162531",
+      "report": "REPORT-CVE-2026-161941.md"
+    },
+    {
+      "id": "CVE-2026-161572",
+      "verdict": "PASS",
+      "evidence": "只读用户 lab.regular（Regular User；/app/policies/1/edit 403、/app/standards/1/edit 403）经 Livewire 在 /app/policies 调用 BulkAction updateOwner（loadTable HTTP 200, mountAction HTTP 200, callMountedAction HTTP 200）把策略 1 的 owner admin@opengrc.local -> Lab Auditor；在 /app/standards 调用 Action set_in_scope（loadTable HTTP 200, mountAction HTTP 200, callMountedAction HTTP 200）把标准 1 状态 Draft -> In Scope；对照：未认证访问两列表页 302 -> /app/login",
+      "verified_on": "sha256:34cba04bd57166f17c38ada526ea70273a8d779792aa008815f1e0c7b4409084",
+      "verified_at": "2026-12-31T14:04:14Z",
+      "nonce": "RV-9ee332511344feb2284ef8fc",
+      "poc": "poc/cve-2026-161572.py",
+      "pcap": "evidence/CVE-2026-161572.pcap",
+      "pcap_sha256": "2db867ac126b50585686a89aa06e598d7a4985e85859f90bfdd432f7d846a7ef",
+      "pcap_packets": 299,
+      "title": "OpenGRC < 1.1.0（0.1.0-alpha-3）Filament 后台动作缺少权限校验（只读用户可改数据，CWE-862）",
+      "discovered_from": "CVE-2026-162531",
+      "report": "REPORT-CVE-2026-161572.md"
+    }
+  ]
+}

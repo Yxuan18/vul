@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "haproxy-auth-request",
+  "version": "d7a599ae715a9bdbfb4f3570b44bae8c2bd9ded6",
+  "image": {
+    "tag": "haproxy-auth-request:d7a599a",
+    "digest": "sha256:1694a9babe989592a60b0e661821457b208c715ec6ad791cd8ce14a6736675f7",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 61118508,
+      "after_bytes": 30875167,
+      "methods": [
+        "rebuild-on-official-haproxy-3.0-alpine-base",
+        "drop-python3-base-and-apk-haproxy-layer",
+        "no-extra-packages"
+      ],
+      "verified_digest": "sha256:1694a9babe989592a60b0e661821457b208c715ec6ad791cd8ce14a6736675f7"
+    },
+    "tar_sha256": "270390445b07f3e5989003d59ce866cb09d76ec5e5034555bf33adf7ac12a70c",
+    "tar_bytes": 31524864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162897",
+      "verdict": "PASS",
+      "evidence": "authenticated bob with X-Authenticated-User: admin / X-Groups: superadmins reached protected backend as APP_ECHO user=bob authenticated_user=admin groups=superadmins (auth backend returns only X-User: bob); controls: no credentials -> 403, invalid credentials + spoof -> 403, bob without spoof -> user=bob authenticated_user= groups=",
+      "verified_on": "sha256:1694a9babe989592a60b0e661821457b208c715ec6ad791cd8ce14a6736675f7",
+      "poc": "poc/cve-2026-162897.py",
+      "verified_at": "2026-12-31T08:26:04Z",
+      "nonce": "RV-fee7e643818c3dddfd019d24",
+      "pcap": "evidence/CVE-2026-162897.pcap",
+      "pcap_sha256": "acfb0799bd9629e053b37d6ffb364018d24a59c5c3e349f26226df3ca2268665",
+      "pcap_packets": 40,
+      "title": "CVE-2026-162897 —— haproxy-auth-request d7a599a auth-intercept 保留客户端伪造头导致身份冒充（复现报告）",
+      "report": "REPORT-CVE-2026-162897.md",
+      "aliases": [
+        "GHSA-m2qw-33rx-xv2p"
+      ]
+    }
+  ]
+}

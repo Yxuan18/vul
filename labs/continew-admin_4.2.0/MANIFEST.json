@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "ContiNew Admin",
+  "version": "4.2.0",
+  "image": {
+    "tag": "continew-admin:4.2.0",
+    "digest": "sha256:0d9f232d4f0a60a887dc03a0a1c71e1e03985f80437d41935f6003d0c1dc282b",
+    "role": "repro",
+    "tar_sha256": "a6ed8e40a39fc4ab184134227ccacb716f7920181c0e6e3a33f5d897ea0ccb4f",
+    "tar_bytes": 377055744,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 697219623,
+      "after_bytes": 375540591,
+      "methods": [
+        "multi-stage-base-swap",
+        "maven-jdk-baseline-to-jre-alpine-runtime",
+        "no-build-tools-in-image"
+      ],
+      "verified_digest": "sha256:0d9f232d4f0a60a887dc03a0a1c71e1e03985f80437d41935f6003d0c1dc282b"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162568",
+      "verdict": "PASS",
+      "evidence": "attacker test (data scope 测试部) GET /system/user page total=1 (only 测试部); GET /system/user/547889293968801823 leaked Charles(研发一组) dept/roles/description; PUT changed Charles dept->UI部&role->普通用户 and disabled Kils(status=2); admin read-back confirms deptId/role/status changed and updateUserString=测试员; controls: unauth 401, non-existent id returns no data, scoped list excludes targets",
+      "title": "CVE-2026-162568 —— ContiNew Admin 4.2.0 用户接口缺失数据范围校验导致跨部门越权读改/禁用用户（复现报告）",
+      "verified_on": "sha256:0d9f232d4f0a60a887dc03a0a1c71e1e03985f80437d41935f6003d0c1dc282b",
+      "verified_at": "2026-12-31T13:21:15Z",
+      "nonce": "RV-16db4687965e4491f0d36d3b",
+      "poc": "poc/cve-2026-162568.py",
+      "report": "REPORT-CVE-2026-162568.md",
+      "pcap": "evidence/CVE-2026-162568.pcap",
+      "pcap_sha256": "df7664e94e9d5412e364820c56bb360f578077654f8dd1d9fb09464653004b14",
+      "pcap_packets": 186
+    }
+  ]
+}

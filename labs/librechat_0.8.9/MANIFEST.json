@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "LibreChat",
+  "version": "0.8.9",
+  "image": {
+    "tag": "librechat:0.8.9",
+    "digest": "sha256:56d2b0669e896cd33391f7843d17207f2d549a2bfa2a69ddf436587b5d70e1d6",
+    "role": "repro",
+    "tar_sha256": "f2b83466f701834f7119f880639d8fcd35be30034dc942970c583775ba7fd18c",
+    "tar_bytes": 1034504192,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2717503103,
+      "after_bytes": 946541816,
+      "methods": [
+        "flatten-single-layer",
+        "drop-client-source-and-node-modules",
+        "drop-frontend-only-deps",
+        "drop-sourcemaps-and-tests"
+      ],
+      "verified_digest": "sha256:56d2b0669e896cd33391f7843d17207f2d549a2bfa2a69ddf436587b5d70e1d6"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162891",
+      "verdict": "PASS",
+      "evidence": "OIDC login email_verified=false email=victim@example.com sub=attacker-oidc-sub-0001 accepted by LibreChat 0.8.9 -> session for pre-created victim ADMIN _id=67a0000000000000000000a1 (/api/user 200 role=ADMIN; /api/admin/verify 200; victim.openidId=attacker-oidc-sub-0001); controls: unauth /api/user 401; attacker-email login -> own USER _id=6b35d464bf4b510456e5fc60 admin-verify 403; nonce=RV-cf7058c7fe8c5c72086350b7",
+      "verified_on": "sha256:56d2b0669e896cd33391f7843d17207f2d549a2bfa2a69ddf436587b5d70e1d6",
+      "poc": "poc/cve-2026-162891.py",
+      "verified_at": "2026-12-31T04:05:52Z",
+      "nonce": "RV-cf7058c7fe8c5c72086350b7",
+      "pcap": "evidence/CVE-2026-162891.pcap",
+      "pcap_sha256": "3af79a7b889287b767c7626075c5d74bcbec75c7d3ee6a0d3380315ff2b3a012",
+      "pcap_packets": 125,
+      "title": "CVE-2026-162891 —— LibreChat 0.8.9 OpenID 登录接受未验证的 provider email 导致账号接管（复现报告）",
+      "report": "REPORT-CVE-2026-162891.md"
+    },
+    {
+      "id": "CVE-2026-162898",
+      "verdict": "PASS",
+      "evidence": "authenticated USER attacker@evil.test posted /api/agents/chat/azureOpenAI with a user Azure key whose JSON sets azureOpenAIBasePath=http://w002-librechat-internal:9999/v1 and azureOpenAIApiInstanceName; LibreChat 0.8.9 sent the chat-completion request to the internal host (audit events +2) with administrator header x-admin-internal-secret=ADMIN-SECRET-REPRO-W002-7f3a9c and relayed the internal response body (INTERNAL-HOST-REACHED-OK admin_header=ADMIN-SECRET-REPRO-W002-7f3a9c) to the user; controls: unauth /api/agents/chat/azureOpenAI 401; standard user-provided openAI baseURL to the same internal host blocked by validateEndpointURL (invalid_base_url/restricted address, audit delta 0); nonce=RV-790f58836ca7d3b798ad550c",
+      "verified_on": "sha256:56d2b0669e896cd33391f7843d17207f2d549a2bfa2a69ddf436587b5d70e1d6",
+      "verified_at": "2026-12-31T04:16:18Z",
+      "nonce": "RV-790f58836ca7d3b798ad550c",
+      "poc": "poc/cve-2026-162898.py",
+      "pcap": "evidence/CVE-2026-162898.pcap",
+      "pcap_sha256": "19a2d06f42a10fae2b03cb3f8779201e0a518999557a5e6236018a5a2f593c41",
+      "pcap_packets": 128,
+      "title": "CVE-2026-162898 —— LibreChat 0.8.9 用户提供的 Azure 凭据 JSON 注入 azureOpenAIBasePath 导致 SSRF 与管理员 headers 泄露（复现报告）",
+      "discovered_from": "CVE-2026-162891",
+      "report": "REPORT-CVE-2026-162898.md"
+    }
+  ]
+}

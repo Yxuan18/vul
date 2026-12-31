@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Asterisk",
+  "version": "24.0.0",
+  "image": {
+    "tag": "asterisk:24.0.0",
+    "digest": "sha256:8338f8bd2ea3fbd7cac06d15f8fd90a470ac207a8274cf067546283bb201eb0b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1304918540,
+      "after_bytes": 117283726,
+      "methods": [
+        "multi-stage-build",
+        "debian-trixie-slim-runtime",
+        "drop-build-toolchain-and-source",
+        "apt-no-install-recommends",
+        "same-layer-cleanup",
+        "keep-only-chan-iax2-module"
+      ],
+      "verified_digest": "sha256:8338f8bd2ea3fbd7cac06d15f8fd90a470ac207a8274cf067546283bb201eb0b"
+    },
+    "tar_sha256": "56e6fe0ae19f01415f9a5e3546314ade98d7a49eb7f06d8550887a72d351bff7",
+    "tar_bytes": 119882752
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162887",
+      "title": "Asterisk 24.0.0 chan_iax2 iax_parse_ies out-of-bounds write via oversized IAX_IE_APPARENT_ADDR enables pre-auth remote crash",
+      "verdict": "PASS",
+      "evidence": "Asterisk 24.0.0 chan_iax2: POKE/PONG alive; call-token NEW->CALLTOKEN; control NEW (token+16B APPARENT_ADDR)->ACK and alive; control NEW (token+255B zero APPARENT_ADDR) alive; trigger NEW (token+255B APPARENT_ADDR overwriting ies.serviceident=0x4141414141414141 and provverpres=1, nonce=RV-0ee9406eee9aae9af5411f73 in CALLING_NAME) -> server dead (3/3 POKE probes got no PONG; SIGSEGV in check_provisioning snprintf)",
+      "poc": "poc/cve-2026-162887.py",
+      "report": "REPORT-CVE-2026-162887.md",
+      "verified_on": "sha256:8338f8bd2ea3fbd7cac06d15f8fd90a470ac207a8274cf067546283bb201eb0b",
+      "verified_at": "2026-12-31T04:57:22Z",
+      "nonce": "RV-0ee9406eee9aae9af5411f73",
+      "pcap": "evidence/CVE-2026-162887.pcap",
+      "pcap_sha256": "d7ebeac048dfaaacc83c1bd441295de37fac422e3ff0ee4a87bbf3e9c57ac140",
+      "pcap_packets": 16
+    }
+  ]
+}

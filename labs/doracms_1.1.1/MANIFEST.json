@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "software": "DoraCMS",
+  "version": "1.1.1",
+  "image": {
+    "tag": "doracms:1.1.1",
+    "digest": "sha256:85ce081536285326357a8d82ecf0f46ad0d190509206a114106a5a1c5cb0c0bd",
+    "role": "repro",
+    "tar_sha256": "57f9ebb01914ded453ede97218b37a54bc18a5e480628c176b58dd6c43e3e785",
+    "tar_bytes": 329337856,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 711750949,
+      "after_bytes": 315742026,
+      "methods": [
+        "multi-stage-build",
+        "slim-ubuntu-20.04-base",
+        "keep-only-node-binary-drop-npm",
+        "apt-no-install-recommends-same-layer-clean",
+        "drop-docs-man-locale-npm-cache",
+        "mongod-from-official-tarball"
+      ],
+      "verified_digest": "sha256:85ce081536285326357a8d82ecf0f46ad0d190509206a114106a5a1c5cb0c0bd"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162560",
+      "verdict": "PASS",
+      "evidence": "unauth POST /system/upload?type=images&key=poc (GIF89a magic, filename payload.html) -> HTTP 200 returns /upload/images/img20261231110142.html; anonymous GET -> HTTP 200 Content-Type='text/html; charset=UTF-8' with nonce marker; controls: /admin/manage HTTP 302->/admin, non-image upload typeError",
+      "verified_on": "sha256:85ce081536285326357a8d82ecf0f46ad0d190509206a114106a5a1c5cb0c0bd",
+      "poc": "poc/cve-2026-162560.py",
+      "verified_at": "2026-12-31T11:13:39Z",
+      "nonce": "RV-f28d92f386d9be85408235bc",
+      "pcap": "evidence/CVE-2026-162560.pcap",
+      "pcap_sha256": "40654e85c6d4311abbbe66887823e08a8194bee8705366ab77204527066b69d2",
+      "pcap_packets": 62,
+      "title": "CVE-2026-162560 —— DoraCMS 1.1.1 未认证不受限文件上传（POST /system/upload）",
+      "report": "REPORT-CVE-2026-162560.md"
+    },
+    {
+      "id": "CVE-2026-161529",
+      "verdict": "PASS",
+      "evidence": "seeded low-priv admin login (success) -> POST /admin/manage/sysTemManage_uGroup/modify?uid=w037grp001 power=eval-payload -> HTTP 200 -> GET /admin/manage/adminGroupList triggers eval() -> anonymous GET http://127.0.0.1:18081/upload/images/w037rce_RV-aae3a430e18b06e7accdce6d.txt HTTP 200 contains run token + nonce (RCE); controls: anon admin route HTTP 302->/admin, pre-inject marker no token",
+      "title": "CVE-2026-161529 —— DoraCMS 1.1.1 后台权限字段 eval 注入导致远程代码执行",
+      "verified_on": "sha256:85ce081536285326357a8d82ecf0f46ad0d190509206a114106a5a1c5cb0c0bd",
+      "verified_at": "2026-12-31T11:06:22Z",
+      "nonce": "RV-aae3a430e18b06e7accdce6d",
+      "poc": "poc/cve-2026-161529.py",
+      "report": "REPORT-CVE-2026-161529.md",
+      "pcap": "evidence/CVE-2026-161529.pcap",
+      "pcap_sha256": "abb75ddd5b68f30d2ac88945978003eac96bddcbaaf4e68be5c87deb3c1364a1",
+      "pcap_packets": 99,
+      "discovered_from": "CVE-2026-162560"
+    },
+    {
+      "id": "CVE-2026-162559",
+      "verdict": "PASS",
+      "evidence": "low-priv admin (ads_add) POST /admin/manage/adsItems/addItem?adsId=KlmQDMbxAu stored XSS payload verbatim -> anonymous GET /content/requestAds/ads/item?uid=KlmQDMbxAu HTTP 200 returns unescaped title/link containing nonce marker; controls: anon addImg HTTP 302->/admin, pre-inject items empty",
+      "title": "CVE-2026-162559 —— DoraCMS 1.1.1 广告单元字段未过滤导致未认证存储型 XSS",
+      "verified_on": "sha256:85ce081536285326357a8d82ecf0f46ad0d190509206a114106a5a1c5cb0c0bd",
+      "verified_at": "2026-12-31T11:13:39Z",
+      "nonce": "RV-3402918122f58ee60934ffd2",
+      "poc": "poc/cve-2026-162559.py",
+      "report": "REPORT-CVE-2026-162559.md",
+      "pcap": "evidence/CVE-2026-162559.pcap",
+      "pcap_sha256": "d357dc65b00bdb29d67f8680d37f11f2ee29606da27ce40db369bc30d31ccb0b",
+      "pcap_packets": 108,
+      "discovered_from": "CVE-2026-162560"
+    },
+    {
+      "id": "CVE-2026-162558",
+      "verdict": "PASS",
+      "evidence": "low-priv front-end user POST /users/message/sent stored unsanitized content <img src=x onerror=...> -> admin GET /admin/manage/contentManage_msg/item?uid=w037msg001 HTTP 200 returns content verbatim (marker+nonce); controls: anon item HTTP 302->/admin, anon post no store",
+      "title": "CVE-2026-162558 —— DoraCMS 1.1.1 留言 content 未过滤导致存储型 XSS",
+      "verified_on": "sha256:85ce081536285326357a8d82ecf0f46ad0d190509206a114106a5a1c5cb0c0bd",
+      "verified_at": "2026-12-31T11:13:05Z",
+      "nonce": "RV-7cf25e94eb6ef68afed09db1",
+      "poc": "poc/cve-2026-162558.py",
+      "report": "REPORT-CVE-2026-162558.md",
+      "pcap": "evidence/CVE-2026-162558.pcap",
+      "pcap_sha256": "883259b8424fad1358de09bfb14ea8bc266bf07ee1eb1aabdf00551e76ee58ca",
+      "pcap_packets": 104,
+      "discovered_from": "CVE-2026-162560"
+    }
+  ]
+}

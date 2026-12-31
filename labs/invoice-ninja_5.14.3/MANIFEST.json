@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Invoice Ninja",
+  "version": "5.14.3",
+  "image": {
+    "tag": "invoice-ninja:5.14.3",
+    "digest": "sha256:dbab316545bb9158bf7b50b35e5c4544c0e7ab47d016cbaef7518ad7252046df",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2909818034,
+      "after_bytes": 1015080283,
+      "methods": [
+        "multi-stage-build",
+        "slim-trixie-runtime",
+        "drop-phpize-deps-layer",
+        "mariadb-server-core",
+        "trim-vendor-tests-docs-maps",
+        "drop-flutter-web-bundle",
+        "apt-no-install-recommends-same-layer-clean"
+      ],
+      "verified_digest": "sha256:dbab316545bb9158bf7b50b35e5c4544c0e7ab47d016cbaef7518ad7252046df"
+    },
+    "tar_sha256": "c0e9df73f1a54f7d76850dafd210e03a0827a8ed0bb7e627d6921a84aea12d3a",
+    "tar_bytes": 1064002048
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-82030",
+      "verdict": "PASS",
+      "evidence": "2FA enforced on password login (no OTP -> 400; valid OTP -> 200 with API token), but POST /api/v1/oauth_login provider=microsoft without OTP -> HTTP 200 API token that reads victim /api/v1/users and /api/v1/companies",
+      "verified_on": "sha256:dbab316545bb9158bf7b50b35e5c4544c0e7ab47d016cbaef7518ad7252046df",
+      "verified_at": "2026-12-31T08:42:54Z",
+      "nonce": "RV-6138a02efa0d27891e1c285d",
+      "poc": "poc/cve-2026-82030.py",
+      "pcap": "evidence/CVE-2026-82030.pcap",
+      "pcap_sha256": "628bfa65ee199fb25788189c54dbc31257e01f3b7eaa074e154f24a28922a02e",
+      "pcap_packets": 101,
+      "title": "Invoice Ninja 5.14.3 OAuth 登录路径绕过 2FA",
+      "report": "REPORT-CVE-2026-82030.md"
+    }
+  ]
+}

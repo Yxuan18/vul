@@ -37,6 +37,20 @@
       "pcap_packets": 134,
       "report": "REPORT-CVE-2026-160414.md",
       "title": "CVE-2026-160414 —— OpenSign 3.3.3 联系人邮箱同时作为用户名与口令登录：未认证接管联系人账户并读写签署文档（复现报告）"
+    },
+    {
+      "id": "CVE-2026-162875",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /app/functions/signPdf (no session token) succeeded for doc 00yVOUqhgx: server signed attacker-supplied PDF with the deployment PKCS#12 (/SubFilter adbe.pkcs7.detached, Reason 'Victim Signer <signer.victim@opensign-lab.local>'), overwrote SignedUrl with it, IsCompleted=true, DocumentHash=59a1888b...=sha256(signed PDF), and AuditTrail Signed entry attributed to victim signer contact BbKL0vjCJF; controls (missing pdfFile, bad docId, anonymous /users/me 209, anonymous ACL query, unsigned initial doc) rejected",
+      "title": "CVE-2026-162875 —— OpenSign 3.3.3 signPdf 云函数缺失认证：未认证用部署证书伪造签名并覆盖签署文档（复现报告）",
+      "verified_on": "sha256:4bf783d62fbad0b682b057750d06c6cf94593b01adb7a3d3ce01289022376008",
+      "verified_at": "2026-12-31T07:42:39Z",
+      "nonce": "RV-7d6271513b7a78cc764f7ce5",
+      "poc": "poc/cve-2026-162875.py",
+      "report": "REPORT-CVE-2026-162875.md",
+      "pcap": "evidence/CVE-2026-162875.pcap",
+      "pcap_sha256": "11c81bf93a18f27f1ae650bd32417c657fea7a74a4cc3aeff965d7b8f6719c6c",
+      "pcap_packets": 99
     }
   ]
 }

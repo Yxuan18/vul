@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Virto Commerce Platform",
+  "version": "3.215.0",
+  "image": {
+    "tag": "virtocommerce-platform:3.215.0",
+    "digest": "sha256:e3a98b16e60854d37fa10b0c6ad938228e152c85129af445daaf87ee33bddc9e",
+    "role": "repro",
+    "tar_sha256": "73d5a0ae461985a7dcc31081fbbfb11e4dbd1345cc60d2a6442a9a517bc8cfe4",
+    "tar_bytes": 1766195200,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1827487867,
+      "after_bytes": 1758299861,
+      "methods": [
+        "multi-stage-build",
+        "flatten-single-layer",
+        "drop-docs-man-locale",
+        "drop-apt-cache",
+        "drop-pdb"
+      ],
+      "verified_digest": "sha256:e3a98b16e60854d37fa10b0c6ad938228e152c85129af445daaf87ee33bddc9e"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2022-51038",
+      "verdict": "PASS",
+      "evidence": "forged RS256 JWT signed with shipped virtocommerce.pfx key (password 'virto'; cert serial 482e53df1e594c89d5905c6a64719424566055f9) with role=__administrator,aud=resource_server accepted: users/search 200 listed seeded admin id=1eb2fa8ac6574541afdb525833dadb46; users/create succeeded=true created administrator w010-repro-admin (users/search isAdministrator=true createdBy=cve-2022-51038-forged-admin); controls: anon 401, tampered sig 401, wrong aud 401, role=__customer 403",
+      "title": "Virto Commerce Platform 3.0.0-3.215.x hard-coded JWT signing key (shipped virtocommerce.pfx) allows unauthenticated administrator token forgery",
+      "verified_on": "sha256:e3a98b16e60854d37fa10b0c6ad938228e152c85129af445daaf87ee33bddc9e",
+      "verified_at": "2026-12-31T04:56:11Z",
+      "nonce": "RV-52dcc4de07a734cb6f2b6f81",
+      "poc": "poc/cve-2022-51038.py",
+      "report": "REPORT-CVE-2022-51038.md",
+      "pcap": "evidence/CVE-2022-51038.pcap",
+      "pcap_sha256": "2fc42c2e8ab3d8d5eee43d5001d3b2ea5da641a9a9a7cea457b33a41d9098b43",
+      "pcap_packets": 104
+    }
+  ]
+}

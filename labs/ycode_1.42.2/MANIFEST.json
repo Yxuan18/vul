@@ -37,6 +37,20 @@
       "title": "CVE-2026-160235 —— Ycode 1.42.2 verifyApiAuth 直连配置 fail-open：未认证调用受保护 API 并覆盖站点（复现报告）",
       "report": "REPORT-CVE-2026-160235.md",
       "pcap_packets": 90
+    },
+    {
+      "id": "CVE-2026-162585",
+      "verdict": "PASS",
+      "evidence": "Ycode 1.42.2 resolveRole() default-role (CWE-862): public anon key from /ycode/api/supabase/config allowed unauthenticated Supabase self-registration (app_metadata role unset); Ycode resolved the roleless account as designer (callerRole=designer); that session read seeded protected form submission CVE-2026-162585-SEEDED-PRIVATE-FORM-SUBMISSION, created API key (replayed on v1 API HTTP 200) and MCP token, and modified + published site custom_code_body marker CVE-2026-162585-PWNED-BY-UNAUTH-RV-5aa78284f6bd6275b9cc7e73 which appeared on public homepage /; no-session control got 401; PATCH users role=admin got 403",
+      "title": "CVE-2026-162585 —— Ycode 1.42.2 `resolveRole()` 默认赋权（无角色 Supabase 账号被当作 designer），未认证自注册读取表单/改发布自定义代码/创建 API key 与 MCP token（复现报告）",
+      "verified_on": "sha256:0720793236ac5fb5a71503f2c641fc208a23b814a3213478f69d2f05d13f0b00",
+      "verified_at": "2026-12-31T06:59:19Z",
+      "nonce": "RV-5aa78284f6bd6275b9cc7e73",
+      "poc": "poc/cve-2026-162585.py",
+      "report": "REPORT-CVE-2026-162585.md",
+      "pcap": "evidence/CVE-2026-162585.pcap",
+      "pcap_sha256": "2badc715ea27a29522db9d34dc970f55e90d6aec04f6e3aed9e8d3be308dd22a",
+      "pcap_packets": 278
     }
   ]
 }

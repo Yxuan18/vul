@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Pika",
+  "version": "0.3.0",
+  "image": {
+    "tag": "pika:0.3.0",
+    "digest": "sha256:fc07cac555821f8c33671bb2eeab5e74913a339b539a1873a73859fc8aafe349",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1021342844,
+      "after_bytes": 36071555,
+      "methods": [
+        "multi-stage-build",
+        "alpine-slim-runtime-base",
+        "drop-go-toolchain-and-source",
+        "ldflags-strip-symbols",
+        "apk-no-cache-add-ca-certs-tzdata"
+      ],
+      "verified_digest": "sha256:fc07cac555821f8c33671bb2eeab5e74913a339b539a1873a73859fc8aafe349"
+    },
+    "tar_sha256": "32a112a004d3aadfb729912361759e6e2f415da092925ba23a669a03809e3c6f",
+    "tar_bytes": 37027328
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162586",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GET /api/agent/install.sh?token=<payload> returned HTTP 200 bash script injecting shell outside token quotes; running fetched script as root in isolated container printed uid=0(root) and PIKA-INJECTED-RV-3259c02f78f37ebf19a5048d; benign-token control produced no injection",
+      "title": "CVE-2026-162586 —— Pika 0.3.0 GetInstallScript token 命令注入（复现报告）",
+      "verified_on": "sha256:fc07cac555821f8c33671bb2eeab5e74913a339b539a1873a73859fc8aafe349",
+      "verified_at": "2026-12-31T14:13:29Z",
+      "nonce": "RV-3259c02f78f37ebf19a5048d",
+      "poc": "poc/cve-2026-162586.py",
+      "report": "REPORT-CVE-2026-162586.md",
+      "pcap": "evidence/CVE-2026-162586.pcap",
+      "pcap_sha256": "6f125db0a4328c39294e4d530398fb94fda471051df896f1b0dfdd332e61c002",
+      "pcap_packets": 64
+    }
+  ]
+}

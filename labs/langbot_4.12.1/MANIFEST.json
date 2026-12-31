@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "langbot",
+  "version": "4.12.1",
+  "image": {
+    "tag": "langbot:4.12.1",
+    "digest": "sha256:25995d1c3ec1ebb7f16de80a8f80f35f46a6793f739bea61a3d9ea8820bac4a1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1002481092,
+      "after_bytes": 799474629,
+      "methods": [
+        "rebuild-on-clean-python312-slim-trixie-base",
+        "drop-node-npm-runtime",
+        "drop-docker-ce-cli-and-gnupg",
+        "drop-nsjail-and-sandbox-libs",
+        "drop-ffmpeg-and-audio-codecs",
+        "keep-only-runtime-source-paths",
+        "drop-web-build-sources-keep-dist"
+      ],
+      "verified_digest": "sha256:25995d1c3ec1ebb7f16de80a8f80f35f46a6793f739bea61a3d9ea8820bac4a1"
+    },
+    "tar_sha256": "612829b00d9686aecadcf1e5d4073e5a498cd84884726b65e23eb9a4c4f4f80c",
+    "tar_bytes": 830509568
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-105159",
+      "verdict": "PASS",
+      "evidence": "LangBot v4.12.1 未认证 embed WebSocket 提交 data:text/html 图片 → 存为 /api/v1/files/media/06cf300573132ff04137ec9b0a4a2930.html → 未认证 GET 返回 text/html 且无 nosniff，响应体为含 <script> 的 HTML(166 字节)",
+      "verified_on": "sha256:25995d1c3ec1ebb7f16de80a8f80f35f46a6793f739bea61a3d9ea8820bac4a1",
+      "verified_at": "2026-12-31T11:43:04Z",
+      "nonce": "RV-6160e7b23dc8f568623fc2aa",
+      "poc": "poc/cve-2026-105159.py",
+      "pcap": "evidence/CVE-2026-105159.pcap",
+      "pcap_sha256": "af0f0c5f92392bb9ae810c160894997ea5f1ebba1e8ea84e94d802d5afbf5c60",
+      "pcap_packets": 158,
+      "title": "CVE-2026-105159 —— LangBot 4.12.1 公开媒体端点按声明 MIME 输出导致存储型 XSS（复现报告）",
+      "report": "REPORT-CVE-2026-105159.md"
+    }
+  ]
+}

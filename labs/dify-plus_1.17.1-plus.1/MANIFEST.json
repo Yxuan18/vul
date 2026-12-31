@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Dify-Plus",
+  "version": "1.17.1-plus.1",
+  "image": {
+    "tag": "dify-plus:1.17.1-plus.1",
+    "digest": "sha256:e77df87bf62647fb7fc650f533b199b0fe2e007c45f13f2e4d46206f6e13f100",
+    "role": "repro",
+    "tar_sha256": "2fb7d20b48ffe228d07b2c4685f802704dddc6cc9aa5932194417ad5093686d2",
+    "tar_bytes": 2557518848,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 4887416298,
+      "after_bytes": 2510431453,
+      "methods": [
+        "multi-stage-build",
+        "copy-chown-avoid-chown-layer",
+        "slim-base-python3.12-slim-bookworm",
+        "apt-no-install-recommends",
+        "dockerignore-exclude-tests",
+        "uv-sync-no-dev-clean-cache",
+        "no-nodejs-no-fonts"
+      ],
+      "verified_digest": "sha256:e77df87bf62647fb7fc650f533b199b0fe2e007c45f13f2e4d46206f6e13f100"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162881",
+      "title": "CVE-2026-162881 —— Dify-Plus 1.17.1-plus.1 DingTalk 登录按邮箱匹配已有账号，未绑定钉钉身份即可接管超管会话",
+      "verdict": "PASS",
+      "evidence": "unauthenticated GET /console/api/ding-talk/login?code=w048-dingtalk-code -> HTTP 302 with access_token/refresh_token/csrf_token cookies; replaying the token reads /console/api/account/profile as id=6cfdf7bf-ebc3-47af-aca4-2af2ddc1be95 email=admin@example.com (setup super admin) and admin-only /console/api/system-manage-extend/integration/dingtalk HTTP 200; controls: no-cookie profile HTTP 401, invalid auth code HTTP 400 without cookies",
+      "pcap": "evidence/CVE-2026-162881.pcap",
+      "pcap_sha256": "4532c792898640545db74884e9f4913f034fe9b1a74d67d7269fcf3c884c3633",
+      "pcap_packets": 50,
+      "poc": "poc/cve-2026-162881.py",
+      "report": "REPORT-CVE-2026-162881.md",
+      "verified_on": "sha256:e77df87bf62647fb7fc650f533b199b0fe2e007c45f13f2e4d46206f6e13f100",
+      "verified_at": "2026-12-31T13:59:42Z",
+      "nonce": "RV-bc4d91cc05e4b813d2f19d53"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "software": "Piflow",
+  "version": "2.0.1",
+  "image": {
+    "tag": "piflow:2.0.1",
+    "digest": "sha256:a26cc591c250db1619dc493b4800ff52f854b3460899573f988d137777e71421",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 808146048,
+      "after_bytes": 698917718,
+      "methods": [
+        "slim-base-python-3.12-slim-bookworm",
+        "apt-no-install-recommends-and-cleanup-in-same-layer",
+        "pip-no-cache-dir",
+        "drop-vue-web-test-docs-workspace-temp",
+        "merge-install-layers"
+      ],
+      "verified_digest": "sha256:a26cc591c250db1619dc493b4800ff52f854b3460899573f988d137777e71421"
+    },
+    "tar_sha256": "475af077376005b980326060be0272f8e67f86b7807ea53f2fa21c0db41dabc7",
+    "tar_bytes": 724184064
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162535",
+      "title": "Piflow 2.0.1 GET /workspace/download 缺少认证允许未认证读取他人工作区文件 (CWE-306)",
+      "verdict": "PASS",
+      "evidence": "anonymous GET /workspace/download?user_id=victim_alice_lab&path=outputs/victim_private_notes.txt -> HTTP 200, body sha256 1eea345ccb1c6bc6f778adb20af182a98d19110d74453e0d30a09ae38aa398e1 matches victim private file (canary present); controls: guarded route HTTP 401, missing-file HTTP 404, traversal HTTP 400, other-user HTTP 404",
+      "poc": "poc/cve-2026-162535.py",
+      "verified_on": "sha256:a26cc591c250db1619dc493b4800ff52f854b3460899573f988d137777e71421",
+      "report": "REPORT-CVE-2026-162535.md",
+      "verified_at": "2026-12-31T10:15:12Z",
+      "nonce": "RV-0ada42c0281e838b276d2cba",
+      "pcap": "evidence/CVE-2026-162535.pcap",
+      "pcap_sha256": "f2eaba63fb739ea6a30b5a5def1c4d62a9eec691f462c8138634374836db18f6",
+      "pcap_packets": 52
+    },
+    {
+      "id": "CVE-2026-162534",
+      "title": "Piflow 2.0.1 /dag/skill/uploadPackage 认证后 skill.json name 路径穿越写文件 (CWE-22)",
+      "verdict": "PASS",
+      "evidence": "authenticated POST /dag/skill/uploadPackage with skill.json name='../../../storage/cve162534_87c8db21f9' -> HTTP 200; extracted file served at GET /storage/cve162534_87c8db21f9/SKILL.md -> HTTP 200 with canary; controls: anonymous upload HTTP 401, normal skill upload HTTP 200 (storage HTTP 404)",
+      "poc": "poc/cve-2026-162534.py",
+      "report": "REPORT-CVE-2026-162534.md",
+      "discovered_from": "CVE-2026-162535",
+      "verified_on": "sha256:a26cc591c250db1619dc493b4800ff52f854b3460899573f988d137777e71421",
+      "verified_at": "2026-12-31T10:19:53Z",
+      "nonce": "RV-ded24dc297ece844c2893de9",
+      "pcap": "evidence/CVE-2026-162534.pcap",
+      "pcap_sha256": "5e300374e9700d3c8bd744db997564276efe9ac2e47b5aab465c51e34d5d4837",
+      "pcap_packets": 72
+    },
+    {
+      "id": "CVE-2026-109442",
+      "title": "Piflow 2.0.1 未认证 POST /chat 驱动 DeepAgents 代理 exec_shell 远程命令执行 (CWE-306)",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /chat -> HTTP 200, agent called exec_shell and wrote storage/cve109442_rce_4a73b30a7f.txt; GET /storage/cve109442_rce_4a73b30a7f.txt -> HTTP 200 containing canary CVE-2026-109442-RCE-CANARY; controls: guarded route HTTP 401, benign chat HTTP 200 (proof file HTTP 404)",
+      "poc": "poc/cve-2026-109442.py",
+      "report": "REPORT-CVE-2026-109442.md",
+      "discovered_from": "CVE-2026-162535",
+      "verified_on": "sha256:a26cc591c250db1619dc493b4800ff52f854b3460899573f988d137777e71421",
+      "verified_at": "2026-12-31T10:25:37Z",
+      "nonce": "RV-bf41ef0b0d7606b6c420b1e1",
+      "pcap": "evidence/CVE-2026-109442.pcap",
+      "pcap_sha256": "f1c5d44d8a8a06264604727c4f092cae26ab7eaa98cec4156f712cc15cccff02",
+      "pcap_packets": 56
+    }
+  ]
+}

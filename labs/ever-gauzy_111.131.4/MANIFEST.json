@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "software": "Ever Gauzy",
+  "version": "111.131.4",
+  "image": {
+    "tag": "gauzy-api:111.131.4",
+    "digest": "sha256:7424bc3e3c49974345c17283fd4949048247479efe1b6154fa3df53f62bdc0ad",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 9675098437,
+      "after_bytes": 1474089607,
+      "methods": [
+        "multi-stage-build",
+        "dependency-closure-prune",
+        "slim-base-node-26.12.1-alpine3.24",
+        "copy-node-modules-with-chown-at-copy-time"
+      ],
+      "verified_digest": "sha256:7424bc3e3c49974345c17283fd4949048247479efe1b6154fa3df53f62bdc0ad"
+    },
+    "tar_sha256": "48f344c3ab961615258fdd68ef7d1d61a1d48c23a7494d230ffd637a949b9c15",
+    "tar_bytes": 1590777344
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162662",
+      "title": "Ever Gauzy < 111.132.0 公共 plugin 路由缺授权：未认证展开 relations 读取跨租户插件凭据、租户配置、订阅者与账单",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /api/plugins?relations=settings,pluginTenants,subscriptions.billings,subscriptions.subscriber 读取跨租户明文插件凭据/配置/账单/订阅者（同时命中 /api/plugins/:id 与 /api/plugin-categories/:id）",
+      "aliases": [
+        "GHSA-2585-5m47-rfxh"
+      ],
+      "poc": "poc/cve-2026-162662.py",
+      "report": "REPORT-CVE-2026-162662.md",
+      "verified_on": "sha256:7424bc3e3c49974345c17283fd4949048247479efe1b6154fa3df53f62bdc0ad",
+      "verified_at": "2026-12-31T12:45:39Z",
+      "nonce": "RV-58e8505b4142fd1080ff2055",
+      "pcap": "evidence/CVE-2026-162662.pcap",
+      "pcap_sha256": "73422db16a55e0cffd708ad38e3d23027526cb313adfdb0dc733b9e16c83257b",
+      "pcap_packets": 50
+    },
+    {
+      "id": "CVE-2026-157929",
+      "verdict": "PASS",
+      "evidence": "密码重置（reset-password 200）后旧密码失效、新密码可登录，但重置前签发的 access token 仍被 /api/user/me 接受(200)，旧 refresh token 仍可经 /api/auth/refresh-token 换发新 token 对(200)：重置未吊销既有会话（CWE-613）",
+      "title": "Ever Gauzy < 111.336.2 密码重置后未吊销既有会话（旧 access/refresh token 仍可换取新令牌对）",
+      "verified_on": "sha256:7424bc3e3c49974345c17283fd4949048247479efe1b6154fa3df53f62bdc0ad",
+      "verified_at": "2026-12-31T12:58:28Z",
+      "nonce": "RV-a9615878808f1017dd30ba85",
+      "poc": "poc/cve-2026-157929.py",
+      "report": "REPORT-CVE-2026-157929.md",
+      "pcap": "evidence/CVE-2026-157929.pcap",
+      "pcap_sha256": "ba28487c03a333a2e43e934870523a70ab285cf4758eac78571a3e5d5a5775a5",
+      "pcap_packets": 115,
+      "discovered_from": "CVE-2026-162662"
+    }
+  ]
+}

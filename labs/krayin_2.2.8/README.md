@@ -113,6 +113,7 @@ python3 poc/cve-2026-162062.py --target http://127.0.0.1:18080
 | CVE | 结论 | 帧数 | PCAP | POC | 报告 | 证据 |
 |---|---|---|---|---|---|---|
 | CVE-2026-162062 | PASS | 195 | evidence/CVE-2026-162062.pcap | poc/cve-2026-162062.py | REPORT-CVE-2026-162062.md | Host-header poisoning of admin reset link on Krayin CRM v2.2.8: POST /admin/forget-password with forged Host: attacker.invalid for admin@example.com produced reset link http://attacker.invalid/admin/reset-password/<64-char token> (control link host 127.0.0.1:18080); leaked token reset the admin password via /admin/reset-password and login with the new password reached /admin/dashboard HTTP 200 |
+| CVE-2026-160799 | PASS | 199 | evidence/CVE-2026-160799.pcap | poc/cve-2026-160799.py | REPORT-CVE-2026-160799.md | Host-header poisoning of admin reset link on Krayin CRM v2.2.8 (CVE-2026-160799): POST /admin/forget-password with forged Host: attacker.invalid for admin@example.com produced reset link http://attacker.invalid/admin/reset-password/<64-char token> (control link host 127.0.0.1:18081); leaked token reset the admin password via /admin/reset-password and login with the new password reached /admin/dashboard HTTP 200 |
 
-总计 1 条：PASS=1 FAIL=0 UNVERIFIED=0
+总计 2 条：PASS=2 FAIL=0 UNVERIFIED=0
 <!-- STATUS:END -->

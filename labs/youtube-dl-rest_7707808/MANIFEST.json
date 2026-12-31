@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Youtube-dl-REST",
+  "version": "7707808",
+  "image": {
+    "tag": "youtube-dl-rest:7707808",
+    "digest": "sha256:cf73a15b7fc336ec2367d8fde464cebe4032ebd37f7ed80cfb40297906ab08e9",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 839030015,
+      "after_bytes": 271533584,
+      "methods": [
+        "rebuild-on-node20-bookworm-slim-base",
+        "npm-install-omit-dev-clean-npm-cache",
+        "apt-no-install-recommends-purge-pip-same-layer",
+        "drop-ffmpeg-git-pyenv-not-needed-for-subtitle-path"
+      ],
+      "verified_digest": "sha256:cf73a15b7fc336ec2367d8fde464cebe4032ebd37f7ed80cfb40297906ab08e9"
+    },
+    "tar_sha256": "7b91eb333226352efa0fc48e3046412e85149c58dfa4b276b3d25d30df5b26ed",
+    "tar_bytes": 280269824
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162577",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /y2b/subtitle with locale payload executed `id` as service user uid=1000(node) and wrote /rce-proof-RV-fbd28f594d3a96f5279bcf14.txt (served HTTP 200, contains nonce RV-fbd28f594d3a96f5279bcf14); benign locale=en and invalid-ext controls did not",
+      "title": "CVE-2026-162577 —— Youtube-dl-REST (commit 7707808) POST /y2b/subtitle locale 未认证 OS 命令注入（复现报告）",
+      "verified_on": "sha256:cf73a15b7fc336ec2367d8fde464cebe4032ebd37f7ed80cfb40297906ab08e9",
+      "verified_at": "2026-12-31T04:27:18Z",
+      "nonce": "RV-fbd28f594d3a96f5279bcf14",
+      "poc": "poc/cve-2026-162577.py",
+      "report": "REPORT-CVE-2026-162577.md",
+      "pcap": "evidence/CVE-2026-162577.pcap",
+      "pcap_sha256": "ea3bc27786769682fee58ebd0662e607c3be7ffeec13a32f549eeb4dad152461",
+      "pcap_packets": 81
+    }
+  ]
+}

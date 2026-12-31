@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "software": "Aralez",
+  "version": "0.96.1",
+  "image": {
+    "tag": "aralez:0.96.1",
+    "digest": "sha256:a412c6d551172f914fb23875c5c22cda317447526b4b919ce989ab0637a8155e",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 198769827,
+      "after_bytes": 128958475,
+      "methods": [
+        "switch-base-image-python-slim-bookworm-to-python-alpine",
+        "remove-debian-userland-runtime-only-stdlib"
+      ],
+      "verified_digest": "sha256:a412c6d551172f914fb23875c5c22cda317447526b4b919ce989ab0637a8155e"
+    },
+    "tar_sha256": "afc67528cb1adc673750f25eca014e7420de160c8a64a3eb1b2844d13c6de2bf",
+    "tar_bytes": 131448320
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162584",
+      "verdict": "PASS",
+      "evidence": "Aralez 0.96.1 forward-auth: 无凭据 POST /notes 仅收到 301 重定向(Location=sso)，但上游仍收到并执行了写请求：/state.received 有本次 nonce 的 POST /notes 记录，notes 从 0 增至 2；对照：有效凭据 201、auth 401 分支未触达上游",
+      "verified_on": "sha256:a412c6d551172f914fb23875c5c22cda317447526b4b919ce989ab0637a8155e",
+      "poc": "poc/cve-2026-162584.py",
+      "verified_at": "2026-12-31T08:45:33Z",
+      "nonce": "RV-b96ddaf5c43fbb24e95ee50b",
+      "pcap": "evidence/CVE-2026-162584.pcap",
+      "pcap_sha256": "a3e8adf81cadbc0a867bedd937b9e5a234fe1f92ea3f2b599938b64b91ad5764",
+      "pcap_packets": 67,
+      "title": "CVE-2026-162584 —— Aralez 0.96.1 forward-auth 返回 301/302 后仍代理原请求，未认证写请求直达受保护上游（复现报告）",
+      "report": "REPORT-CVE-2026-162584.md"
+    },
+    {
+      "id": "CVE-2026-161552",
+      "verdict": "PASS",
+      "evidence": "Aralez 0.96.1 按原始路径匹配路由: 无凭据 GET /notes 被 301 重定向，但等价拼写 /%6eotes、/./notes、/x/../notes、/state/../notes 均返回 200 与受保护 notes；无凭据 POST /%6eotes 未被拦截(201)且上游归一为 /notes 写入 RV-74c5e8948fe5721783a2a5e5-161552-bypass-write（notes 0→1）",
+      "verified_on": "sha256:a412c6d551172f914fb23875c5c22cda317447526b4b919ce989ab0637a8155e",
+      "verified_at": "2026-12-31T08:47:09Z",
+      "nonce": "RV-74c5e8948fe5721783a2a5e5",
+      "poc": "poc/cve-2026-161552.py",
+      "pcap": "evidence/CVE-2026-161552.pcap",
+      "pcap_sha256": "4cc3426b9af164001bbeb0560739931d7ee1c2c78c65083f81446f7717729368",
+      "pcap_packets": 103,
+      "title": "CVE-2026-161552 —— Aralez 0.96.1 按原始路径匹配路由与鉴权，等价拼写路径绕过 per-path forward-auth（复现报告）",
+      "discovered_from": "CVE-2026-162584",
+      "report": "REPORT-CVE-2026-161552.md"
+    },
+    {
+      "id": "CVE-2026-162663",
+      "verdict": "PASS",
+      "evidence": "Aralez 0.96.1 ForwardAuth 把 X-Forwarded-Uri 设为 auth 端点路径 /auth 而非请求路径 /notes；路径规则型 auth 服务公开允许自身端点 /auth，未认证 GET /notes 返回 200 与受保护 notes、未认证 POST /notes 返回 201 且上游写入 RV-548d20dd4041776f79776cd8-162663-bypass-write（notes 0→2）；对照：有效 token 200/201、/notes-deny（X-Forwarded-Uri=/auth-deny）401 且未触达上游",
+      "title": "CVE-2026-162663 —— Aralez 0.96.1 ForwardAuth 把 X-Forwarded-Uri 设为 auth 端点路径，未认证绕过路径鉴权（复现报告）",
+      "verified_on": "sha256:a412c6d551172f914fb23875c5c22cda317447526b4b919ce989ab0637a8155e",
+      "verified_at": "2026-12-31T09:35:26Z",
+      "nonce": "RV-548d20dd4041776f79776cd8",
+      "poc": "poc/cve-2026-162663.py",
+      "report": "REPORT-CVE-2026-162663.md",
+      "pcap": "evidence/CVE-2026-162663.pcap",
+      "pcap_sha256": "fb1302acedf62552b8cd2471886276151843217c17bf415b6a9dd5e0e30cb9a3",
+      "pcap_packets": 96
+    }
+  ]
+}

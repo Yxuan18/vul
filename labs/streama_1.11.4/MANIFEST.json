@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "Streama",
+  "version": "1.11.4",
+  "image": {
+    "tag": "streama:1.11.4",
+    "digest": "sha256:64ee474de2dbd6a537c825abe7f0164fd05b5060980522e0ea580feaf7d42253",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 368699834,
+      "after_bytes": 263554583,
+      "methods": [
+        "switch-base-image-temurin-8-jre-to-8-jre-alpine",
+        "drop-debian-userland-runtime-stdlib",
+        "single-copy-app-layer-no-apt-packages"
+      ],
+      "verified_digest": "sha256:64ee474de2dbd6a537c825abe7f0164fd05b5060980522e0ea580feaf7d42253"
+    },
+    "tar_sha256": "e9ff8263e51bca590729a934842bd81276972d33acf78d4e05fbff325678945b",
+    "tar_bytes": 265001984
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162899",
+      "verdict": "PASS",
+      "evidence": "non-admin attacker PUT /profile/update.json id=1 reset admin(id=1) password; admin login with new password ok and /user/index.json HTTP 200 (was 403 for attacker)",
+      "verified_on": "sha256:64ee474de2dbd6a537c825abe7f0164fd05b5060980522e0ea580feaf7d42253",
+      "verified_at": "2026-12-31T09:09:23Z",
+      "nonce": "RV-a11cb5e9b912d346ccee6d70",
+      "poc": "poc/cve-2026-162899.py",
+      "pcap": "evidence/CVE-2026-162899.pcap",
+      "pcap_sha256": "7e2ff4e60c3ddcee4f54e02b2037319946ea1f90991b8fa82159985031e92d2d",
+      "pcap_packets": 155,
+      "title": "Streama 1.11.4 ProfileController 越权修改他人资料并重置管理员密码 (CWE-639)",
+      "report": "REPORT-CVE-2026-162899.md"
+    }
+  ]
+}

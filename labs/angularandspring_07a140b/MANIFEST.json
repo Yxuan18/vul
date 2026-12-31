@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Angular2Guy AngularAndSpring",
+  "version": "07a140b",
+  "image": {
+    "tag": "angularandspring:07a140b",
+    "digest": "sha256:5573dca775ea11570418541cb742668ce579ecb6d6543a0d054df9f461977e72",
+    "role": "repro",
+    "tar_sha256": "b3cb93b34131b28bcf3056eb69672bd3f42c038f6b33b43909bd99f190bec603",
+    "tar_bytes": 504375808,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 973103255,
+      "after_bytes": 499304614,
+      "methods": [
+        "multi-stage-build",
+        "compile-in-jdk25-alpine-builder-drop-source-and-m2-cache",
+        "run-on-glibc-jre25-jammy-instead-of-jdk-in-image",
+        "drop-jmods-src-zip-man"
+      ],
+      "verified_digest": "sha256:5573dca775ea11570418541cb742668ce579ecb6d6543a0d054df9f461977e72"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162191",
+      "verdict": "PASS",
+      "evidence": "hardcoded application.properties JWT key accepted: forged HS256 token (sub=w045victim, auth=USERS) -> /myuser/authorize authorized=true; /myuser/refreshToken 200 server-signed; /bitfinex/btcusd/orderbook 403 without/with GUEST forged token but passed hasAuthority(USERS) gate with forged USERS token; wrong-key token rejected",
+      "title": "CVE-2026-162191 —— Angular2Guy AngularAndSpring (commit 07a140b) application.properties 硬编码 JWT 签名密钥可伪造任意用户令牌（复现报告）",
+      "verified_on": "sha256:5573dca775ea11570418541cb742668ce579ecb6d6543a0d054df9f461977e72",
+      "verified_at": "2026-12-31T13:27:22Z",
+      "nonce": "RV-2d83dec406902f8016a7288a",
+      "poc": "poc/cve-2026-162191.py",
+      "report": "REPORT-CVE-2026-162191.md",
+      "pcap": "evidence/CVE-2026-162191.pcap",
+      "pcap_sha256": "3254f946bacbc8749b4914725f35075c06d87de5c41f4ba1cca46b46db307b86",
+      "pcap_packets": 131
+    }
+  ]
+}

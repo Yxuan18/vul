@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "Jpom",
+  "version": "2.11.16",
+  "image": {
+    "tag": "jpom:2.11.16",
+    "digest": "sha256:a15701d2100b644d897728e208c5791cce3462c1162ae015fd3e0228ee3da2a2",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 556784168,
+      "after_bytes": 317293093,
+      "methods": [
+        "multi-stage-rebuild-from-official-jpom-dist",
+        "replace-bundled-full-jdk-maven-with-eclipse-temurin-8-jre-jammy",
+        "drop-apt-maven-layers"
+      ],
+      "verified_digest": "sha256:a15701d2100b644d897728e208c5791cce3462c1162ae015fd3e0228ee3da2a2"
+    },
+    "tar_sha256": "251f68bda4829179ef0ad218dc5ffe03da63f50ab7204c90e1cea9665891d2a9",
+    "tar_bytes": 322525184
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162492",
+      "verdict": "PASS",
+      "evidence": "Jpom 2.11.16: EDIT-only user w028editor saved script 5b6f07ea59c441079e868bde597a2596 and got trigger-url /api/server_script/5b6f07ea59c441079e868bde597a2596/<token>; invoking it returned logId 5ec1c3e688914cc1a643e430ed95f93a and script log showed uid=0 user=root (container OS command execution); viewer without EDIT got code 302; same editor denied EXECUTE websocket /socket/script_run; bad token rejected",
+      "title": "CVE-2026-162492 —— Jpom 2.11.16 脚本 EDIT 权限用户越权执行服务端脚本（复现报告）",
+      "verified_on": "sha256:a15701d2100b644d897728e208c5791cce3462c1162ae015fd3e0228ee3da2a2",
+      "verified_at": "2026-12-31T09:22:37Z",
+      "nonce": "RV-fda4731fb61a3c97c8b5cfb9",
+      "poc": "poc/cve-2026-162492.py",
+      "report": "REPORT-CVE-2026-162492.md",
+      "pcap": "evidence/CVE-2026-162492.pcap",
+      "pcap_sha256": "d0f5e96f2a4eeb929ca2b792690af67885029161370e71f143ad163c8e433662",
+      "pcap_packets": 299
+    }
+  ]
+}

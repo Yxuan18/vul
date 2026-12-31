@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Gately",
+  "version": "0.8.2",
+  "image": {
+    "tag": "gately:0.8.2",
+    "digest": "sha256:f46b09748a65c01b95af19090c67c01c3bc3149f44c03593094375cf9c91dd67",
+    "role": "repro",
+    "tar_sha256": "46f9d5091a97fd884d817354b2df0897ad79068d1e46133a12b82389eec5c986",
+    "tar_bytes": 59033088,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 354308271,
+      "after_bytes": 58707098,
+      "methods": [
+        "switch-base-image-golang-toolchain-to-alpine",
+        "drop-go-toolchain-and-source-tree",
+        "static-gately-binary-cgo-disabled",
+        "static-mock-github-binary",
+        "copy-chmod-single-layer"
+      ],
+      "verified_digest": "sha256:f46b09748a65c01b95af19090c67c01c3bc3149f44c03593094375cf9c91dd67"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162900",
+      "title": "Gately 0.8.2 GitHub 第三方登录允许列表按登录名匹配：注册用户名等于管理员数字 ID 的 GitHub 账号即获得管理员会话",
+      "verdict": "PASS",
+      "evidence": "Gately 0.8.2 allowlist=github:900000123(管理员数字ID)；mock GitHub 返回 login=900000123/id=900000789 的账号回调后获 gately_token，/api/session role=admin、/api/system/settings/secrets 返回 github secret、/api/audit actor=github:900000123 status=302；对照: octo-owner(id=900000123) 可登录、random-user 被拒",
+      "poc": "poc/cve-2026-162900.py",
+      "report": "REPORT-CVE-2026-162900.md",
+      "verified_on": "sha256:f46b09748a65c01b95af19090c67c01c3bc3149f44c03593094375cf9c91dd67",
+      "verified_at": "2026-12-31T09:32:38Z",
+      "nonce": "RV-a40d277df49cca3a445ba309",
+      "pcap": "evidence/CVE-2026-162900.pcap",
+      "pcap_sha256": "ef00390cac91d4a6a1253e7643852377386291f10815f4fd65eb96caded49449",
+      "pcap_packets": 120
+    }
+  ]
+}

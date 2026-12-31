@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Itsaplan",
+  "version": "2.2.0",
+  "image": {
+    "tag": "itsaplan:2.2.0",
+    "digest": "sha256:fa481af761ba28d31747fd86b4cd01361f47b97621a6ef637301fa19bb566c48",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 893840019,
+      "after_bytes": 434087006,
+      "methods": [
+        "multi-stage-build",
+        "trim-web-only-node-deps",
+        "drop-drizzle-snapshot-json",
+        "copy-only-api-runtime-source",
+        "same-layer-prune",
+        "drop-bun-install-cache"
+      ],
+      "verified_digest": "sha256:fa481af761ba28d31747fd86b4cd01361f47b97621a6ef637301fa19bb566c48"
+    },
+    "tar_sha256": "1917e5358240bcf0d11dba4263dc358b51cc81031214f7b353f7cf9543ed8014",
+    "tar_bytes": 465698816
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162892",
+      "verdict": "PASS",
+      "evidence": "control (no XFF)=[401, 401, 401, 429, 429, 429, 429, 429]; fixed XFF=[401, 401, 401, 429]; rotating XFF=[401, 401, 401, 401, 401, 401, 401, 200]; 8th guess hit 200 -> token -> get-session 200 with role=god admin account (victim-admin@itsaplan.test); cookie-less get-session did not return the account",
+      "title": "CVE-2026-162892 —— Itsaplan 2.2.0 登录限速基于可伪造 X-Forwarded-For，可轮换无限爆破管理员口令（复现报告）",
+      "verified_on": "sha256:fa481af761ba28d31747fd86b4cd01361f47b97621a6ef637301fa19bb566c48",
+      "verified_at": "2026-12-31T08:15:06Z",
+      "nonce": "RV-c02a962c6abe5f10c9a4d204",
+      "poc": "poc/cve-2026-162892.py",
+      "report": "REPORT-CVE-2026-162892.md",
+      "pcap": "evidence/CVE-2026-162892.pcap",
+      "pcap_sha256": "1de3d2472753a93ea92ee8017c690e6e97990db159a438aa31ebc5c41043fa35",
+      "pcap_packets": 272
+    }
+  ]
+}
