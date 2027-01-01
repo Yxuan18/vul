@@ -83,6 +83,50 @@
       "title": "BiSheng 2.6.0-fix2 QA preview endpoint (POST /api/v1/knowledge/qa/preview/{id}) fetches attacker-supplied file_url via pandas.read_excel (SSRF, CWE-918)",
       "discovered_from": "CVE-2026-162766",
       "report": "REPORT-CVE-2026-144621.md"
+    },
+    {
+      "id": "CVE-2026-162764",
+      "verdict": "PASS",
+      "evidence": "forged X-Signature with upstream hard-coded sso_sync.gateway_hmac_secret (bisheng-local-hmac-20260422, docker/bisheng/config/config.yaml:35) -> POST /api/v1/internal/sso/login-sync 200, user_id=4, freshly signed JWT accepted by /api/v1/user/info (user_name=w101 forged sso user); no-signature/wrong-secret -> status_code 19301; no-cookie /api/v1/user/info -> 401",
+      "title": "CVE-2026-162764 —— BiSheng 2.6.0-fix2 硬编码 sso_sync.gateway_hmac_secret 可伪造 SSO Sync Gateway 回调签名并签发任意用户 JWT（复现报告）",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "verified_at": "2027-01-01T16:15:06Z",
+      "nonce": "RV-65effa48f00eb95aa6e87914",
+      "poc": "poc/cve-2026-162764.py",
+      "report": "REPORT-CVE-2026-162764.md",
+      "pcap": "evidence/CVE-2026-162764.pcap",
+      "pcap_sha256": "49fa7f3f9f974ad1c7b313a05e7a05ab7bf71b18f21b78e07ec2874634a1a104",
+      "pcap_packets": 73
+    },
+    {
+      "id": "CVE-2026-82285",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /api/v1/workflow/report/callback {status:2,url:<canary>} -> server-side fetch confirmed (canary hits 3->4->5); status=1 control no fetch; arbitrary internal host:port probed (127.0.0.1:9 connection refused); no auth dependency",
+      "title": "CVE-2026-82285 —— BiSheng 2.6.0-fix2 /api/v1/workflow/report/callback 无认证 SSRF（复现报告）",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "verified_at": "2027-01-01T16:25:44Z",
+      "nonce": "RV-edfaef5fb3649a3e8e5f9b7a",
+      "poc": "poc/cve-2026-82285.py",
+      "report": "REPORT-CVE-2026-82285.md",
+      "pcap": "evidence/CVE-2026-82285.pcap",
+      "pcap_sha256": "219edddb70ad02ee4f7ee82e6e0e1d4b74954cacc8758a594b914d2f0499100a",
+      "pcap_packets": 108,
+      "discovered_from": "CVE-2026-162764"
+    },
+    {
+      "id": "CVE-2026-111363",
+      "verdict": "PASS",
+      "evidence": "low-priv alice (user_id=2) GET /api/v1/knowledge/file_bbox?file_id=1 -> bob's parsed bbox text (BOB_PRIVATE_PARSED_TEXT_W101); file_id=2 -> admin's (ADMIN_PRIVATE_PARSED_TEXT_W101); no-cred 401; owner bob gets identical data; file_id=999999 -> error",
+      "title": "CVE-2026-111363 —— BiSheng 2.6.0-fix2 GET /api/v1/knowledge/file_bbox 越权读取他人解析文档（IDOR，复现报告）",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "verified_at": "2027-01-01T16:34:02Z",
+      "nonce": "RV-a73fdcfda0781cf127c4f776",
+      "poc": "poc/cve-2026-111363.py",
+      "report": "REPORT-CVE-2026-111363.md",
+      "pcap": "evidence/CVE-2026-111363.pcap",
+      "pcap_sha256": "56d379bdd6dfa4ed97ce7f9a6106cc475bca41223a7a75706096aed669a26fee",
+      "pcap_packets": 52,
+      "discovered_from": "CVE-2026-162764"
     }
   ]
 }

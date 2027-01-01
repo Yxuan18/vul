@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Holix",
+  "version": "1.1.25",
+  "image": {
+    "tag": "holix:1.1.25",
+    "digest": "sha256:1c0e2eec942bbcdbd17e61eec158b09a6c25cd66d57be8d7dd05f003e970a498",
+    "role": "repro",
+    "tar_sha256": "44fc858df7a26197f8a352a187a0eeffc2b642b053db5006ac3d531dbba33b96",
+    "tar_bytes": 139708928,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 147099636,
+      "after_bytes": 134806315,
+      "methods": [
+        "slim-base-python312-slim",
+        "pip-no-cache-dir",
+        "upstream-source-subset-core-only",
+        "drop-tests-docs-cli-api",
+        "pycache-disabled"
+      ],
+      "verified_digest": "sha256:1c0e2eec942bbcdbd17e61eec158b09a6c25cd66d57be8d7dd05f003e970a498"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163503",
+      "verdict": "PASS",
+      "evidence": "Holix 1.1.25 ActionGuard 将 calculate 判为 risk=no（Pure calculation，自动放行、不弹确认）后 MathCalculatorTool.execute 直接把 expression 交给 eval(expression, {'__builtins__': {}}, {})（未做 AST 限制）；表达式经 ().__class__.__base__.__subclasses__() 取 catch_warnings._module.__builtins__ 逃逸到 os.popen/os.system，回显 uid=1000(holix) 并在容器内写出 proof 文件；对照：2+2 正常、HIGH 风险工具被要求确认、触发前 proof 404",
+      "verified_on": "sha256:1c0e2eec942bbcdbd17e61eec158b09a6c25cd66d57be8d7dd05f003e970a498",
+      "verified_at": "2027-01-01T18:51:51Z",
+      "nonce": "RV-9b94f8e3ef0870372859fa57",
+      "poc": "poc/cve-2026-163503.py",
+      "pcap": "evidence/CVE-2026-163503.pcap",
+      "pcap_sha256": "a84c85ce14f3741533fd3afcc601fd89123c2cf7c87d1c7062d70c1a5174dc0f",
+      "pcap_packets": 80,
+      "title": "CVE-2026-163503 —— Holix 1.1.25 MathCalculatorTool.execute().eval() 注入导致命令执行（复现报告）",
+      "report": "REPORT-CVE-2026-163503.md"
+    }
+  ]
+}

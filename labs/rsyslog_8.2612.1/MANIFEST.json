@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "software": "rsyslog",
+  "version": "8.2612.1",
+  "image": {
+    "tag": "rsyslog:8.2612.1",
+    "digest": "sha256:f3a0efa17afc401d161139052c3cf0b9b122407e5f71bada94c64b0ffee330fb",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 545237654,
+      "after_bytes": 89344778,
+      "methods": [
+        "multi-stage-build",
+        "debian-trixie-slim-runtime",
+        "drop-build-toolchain-and-source",
+        "apt-no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-la-files"
+      ],
+      "verified_digest": "sha256:f3a0efa17afc401d161139052c3cf0b9b122407e5f71bada94c64b0ffee330fb"
+    },
+    "tar_sha256": "8711f3e0cf083c304ca26d2132181d1978df510e155e8db7fbad6faa4fde5894",
+    "tar_bytes": 91903488
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-154266",
+      "title": "CVE-2026-154266 —— rsyslog 8.2612.1 imdtls 关闭会话未释放导致输入线程忙等占满 CPU 与 DoS（复现报告）",
+      "verdict": "PASS",
+      "evidence": "imdtls 8.2612.1: control close_notify -> 0 ticks/3s idle; close_notify + trailing datagram (nonce=RV-1f5f1bb5ff25dc0222b42a8b) -> 301 ticks/3s (~1 core); spin persists 60.3s until 60s session timeout",
+      "report": "REPORT-CVE-2026-154266.md",
+      "poc": "poc/cve-2026-154266.py",
+      "verified_on": "sha256:f3a0efa17afc401d161139052c3cf0b9b122407e5f71bada94c64b0ffee330fb",
+      "verified_at": "2027-01-01T18:14:14Z",
+      "nonce": "RV-1f5f1bb5ff25dc0222b42a8b",
+      "pcap": "evidence/CVE-2026-154266.pcap",
+      "pcap_sha256": "1f86ac436c82ea3952ab380c7fd058839decefd31be4690b12d75f64ee70384e",
+      "pcap_packets": 17
+    },
+    {
+      "id": "CVE-2026-162343",
+      "verdict": "PASS",
+      "evidence": "imdtls 8.2612.1 tls.AuthMode=certvalid: rsyslogd VmRSS +16692 kB over 120 verified sessions (post-warmup deltas [3312, 2932] kB) vs anon control +4424 kB (deltas [840, 384] kB); ~102 kB/session leaked; nonce=RV-75a6fb818ffa05503fd9cacb",
+      "title": "CVE-2026-162343 —— rsyslog 8.2612.1 imdtls 客户端证书校验后未释放 X509 引用导致内存泄漏（复现报告）",
+      "verified_on": "sha256:f3a0efa17afc401d161139052c3cf0b9b122407e5f71bada94c64b0ffee330fb",
+      "verified_at": "2027-01-01T18:35:40Z",
+      "nonce": "RV-75a6fb818ffa05503fd9cacb",
+      "poc": "poc/cve-2026-162343.py",
+      "report": "REPORT-CVE-2026-162343.md",
+      "pcap": "evidence/CVE-2026-162343.pcap",
+      "pcap_sha256": "ac69005b0da894d42df05ecfe9f056371c55c1622b572d15cd21753d0347f26a",
+      "pcap_packets": 4028
+    }
+  ]
+}

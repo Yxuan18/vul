@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "bark-server",
+  "version": "2.4.1",
+  "image": {
+    "tag": "bark-server:2.4.1",
+    "digest": "sha256:16598e7f329cd4e9c5761b5f55fda48d913a3ec5c13f9bb7056d4f392b4ef6bc",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 260804427,
+      "after_bytes": 27169396,
+      "methods": [
+        "multi-stage-build",
+        "slim-alpine-runtime-base",
+        "drop-go-toolchain",
+        "copy-ca-from-builder"
+      ],
+      "verified_digest": "sha256:16598e7f329cd4e9c5761b5f55fda48d913a3ec5c13f9bb7056d4f392b4ef6bc"
+    },
+    "tar_sha256": "02c2ceec58d4d004459f2dfbc311d902e7a85f7a016796ff6fcb4f86d55ec69a",
+    "tar_bytes": 27481600
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163641",
+      "verdict": "PASS",
+      "evidence": "batch push device_keys+数字 group=123456 触发 goroutine panic 终止进程：单条 push 对照 HTTP 500(interface conversion) 且 /ping 仍 200；批量后端口连续 3 次拒连（端口状态 ['open', 'refused', 'refused', 'refused']）",
+      "verified_on": "sha256:16598e7f329cd4e9c5761b5f55fda48d913a3ec5c13f9bb7056d4f392b4ef6bc",
+      "verified_at": "2027-01-01T18:16:15Z",
+      "nonce": "RV-854e880e7efdc2076257810f",
+      "poc": "poc/cve-2026-163641.py",
+      "pcap": "evidence/CVE-2026-163641.pcap",
+      "pcap_sha256": "effe1dc3b22265acda4a261d853724e12dbad11359d63321bf07a2f866c88bdb",
+      "pcap_packets": 66,
+      "title": "CVE-2026-163641 —— bark-server 2.4.1 批量推送数字 group 触发 goroutine panic 导致进程终止（CWE-248）",
+      "report": "REPORT-CVE-2026-163641.md"
+    }
+  ]
+}

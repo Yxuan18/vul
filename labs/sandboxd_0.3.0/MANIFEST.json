@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "sandboxd",
+  "version": "0.3.0",
+  "image": {
+    "tag": "sandboxd:0.3.0",
+    "digest": "sha256:bce30362fb3a4f895d506e449bda3de49cb86ce56d60d02c72c37e1634c329f1",
+    "role": "repro",
+    "tar_sha256": "70a2119d7fe87c8888da7fc1876acaffd023fee3b8e790e2badce6799efca01f",
+    "tar_bytes": 23582208,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 752542530,
+      "after_bytes": 23232145,
+      "methods": [
+        "multi-stage-build",
+        "slim-alpine-runtime-base",
+        "static-cgo-binary",
+        "drop-go-toolchain-and-modcache",
+        "drop-docker-cli-git-curl"
+      ],
+      "verified_digest": "sha256:bce30362fb3a4f895d506e449bda3de49cb86ce56d60d02c72c37e1634c329f1"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163686",
+      "verdict": "PASS",
+      "evidence": "same service token: own hello.txt 200 + lexical .. blocked(404) as controls; workspace symlinks leak /etc/sandboxed/sandboxd.env, secrets.key, sandboxd.db and tenant-B other-secret.txt via /files/content and /export (zip entries ['hello.txt', 'leak_db', 'leak_dir', 'leak_env', 'leak_key', 'leak_other'])",
+      "title": "CVE-2026-163686 —— sandboxd 0.3.0 safeJoin 词法路径校验未解析符号链接导致宿主文件读取（CWE-59）",
+      "verified_on": "sha256:bce30362fb3a4f895d506e449bda3de49cb86ce56d60d02c72c37e1634c329f1",
+      "poc": "poc/cve-2026-163686.py",
+      "report": "REPORT-CVE-2026-163686.md",
+      "verified_at": "2027-01-01T19:29:49Z",
+      "nonce": "RV-23927c89a014307e182fc86f",
+      "pcap": "evidence/CVE-2026-163686.pcap",
+      "pcap_sha256": "90cfb54d901336420e8975b155f8a71ae46357fcab8e873994f869fb44308878",
+      "pcap_packets": 100
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "software": "justhtml",
+  "version": "3.24.0",
+  "notes": "repro image: python:3.12-slim-bookworm + two isolated justhtml installs (3.24.0 affected / 3.25.0 fixed control, upstream patches efed8b10 / 83fe659b / 67836111) + markdown-it-py 4.4.0 behind a minimal HTTP harness (/health, /parse, /markdown, /sanitize-style); all 5 CVEs verified on the same image digest.",
+  "image": {
+    "tag": "justhtml:3.24.0",
+    "digest": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1115573995,
+      "after_bytes": 128118533,
+      "methods": [
+        "slim-base-python312-bookworm",
+        "no-cache-dir-pip",
+        "rm-wheels-and-pip-cache-same-layer",
+        "isolated-target-installs",
+        "no-pyc-bytecode"
+      ],
+      "verified_digest": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4"
+    },
+    "tar_sha256": "723ccc59572267913898602e9c9fe64c50846b59708dd286e9a1f05852faba2a",
+    "tar_bytes": 133242368
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163457",
+      "verdict": "PASS",
+      "evidence": "justhtml 3.24.0 default sanitizing parse of '<math><mi><a>'*2048 (26624 bytes) took 4892ms with 2048 _skip_subtree lookaheads (N=1024 -> 1278.7ms, growth 3.8x => quadratic); fixed 3.25.0 same input 74ms / 1 lookahead (ratio 67x); benign control 0.9ms",
+      "verified_on": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4",
+      "verified_at": "2027-01-01T19:54:27Z",
+      "nonce": "RV-89e64576187cc94a3918648e",
+      "poc": "poc/cve-2026-163457.py",
+      "pcap": "evidence/CVE-2026-163457.pcap",
+      "pcap_sha256": "e159578cf50673a56813abff27253a765656459d18850079ae34cd0911f87afe",
+      "pcap_packets": 67,
+      "title": "justhtml 3.24.0 默认 sanitizing 解析路径对大量未闭合嵌套 math 元素重复 _skip_subtree 前瞻导致二次方解析耗时（CWE-407 DoS）",
+      "report": "REPORT-CVE-2026-163457.md"
+    },
+    {
+      "id": "CVE-2026-163462",
+      "verdict": "PASS",
+      "evidence": "justhtml 3.24.0 to_markdown() of '<b>intro<p></p><img alt=\"photo\"></b><br><code>&l...' emits 'intro\\n\\n<img alt=\"photo\">\\n`<script>alert(1)</script>`' (no blank line after the standalone <img>); the CommonMark render of that Markdown contains live <script>alert(1)</script>, i.e. escaped code is executed as script; fixed 3.25.0 emits 'intro\\n\\n<img alt=\"photo\">\\n\\n`<script>alert(1)</script>`' and renders &lt;script&gt;alert(1)&lt;/script&gt; inside <code> only",
+      "verified_on": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4",
+      "verified_at": "2027-01-01T19:54:27Z",
+      "nonce": "RV-85cfdb616076301ffb15d53f",
+      "poc": "poc/cve-2026-163462.py",
+      "pcap": "evidence/CVE-2026-163462.pcap",
+      "pcap_sha256": "57af597b843f48f38d3e8310c852be36f90bff0bbccfec4c02358b4132eee522",
+      "pcap_packets": 65,
+      "title": "justhtml 3.24.0 to_markdown() 强调元素内图片未传播独立 HTML 块边界，转义代码在 CommonMark 渲染后成为活 <script>（CWE-79 XSS）",
+      "report": "REPORT-CVE-2026-163462.md"
+    },
+    {
+      "id": "CVE-2026-163461",
+      "verdict": "PASS",
+      "evidence": "justhtml 3.24.0 to_markdown() of nested anchors through a table (<a href=\"/outer\"><table><a href=\"/inner\">sample</a></table></a>) emits '[[sample](/inner)<table></table>](/outer)' -- two destinations, inner wins in CommonMark render '<p>[<a href=\"/inner\">sample</a><table></table>](/outer)</p>' and the outer /outer leaks as visible text; backtick URL 'a`b`c' emitted raw as '[[sample](a`b`c)<table></table>](/outer)'; fixed 3.25.0 emits '[sample<table></table>](/outer)' rendering '<a href=\"/outer\">sample...' (one destination, inner URL dropped); CVE-text XSS claim not reproduced (no live script/remote image)",
+      "verified_on": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4",
+      "verified_at": "2027-01-01T19:56:12Z",
+      "nonce": "RV-fc7ab6acac72578d24c138b3",
+      "poc": "poc/cve-2026-163461.py",
+      "pcap": "evidence/CVE-2026-163461.pcap",
+      "pcap_sha256": "b3907e52de7cee65018052635effe20666591356cfc9ef0ba0d0e9ad87565ae7",
+      "pcap_packets": 85,
+      "title": "justhtml 3.24.0 to_markdown() 嵌套锚（经 table）输出两个目的地，内层目的地成为活链接、外层目的地泄漏为可见文本（CWE-79 相关；XSS 说法未复现）",
+      "report": "REPORT-CVE-2026-163461.md"
+    },
+    {
+      "id": "CVE-2026-163460",
+      "verdict": "PASS",
+      "evidence": "justhtml 3.24.0 to_markdown() of '<ol><li>'*43 + '<pre>&lt;script&gt;...' clamps the fenced-code indent at 128 columns (42*3=126 fit; 3.25.0 stays at 126); the fence closes early and the CommonMark render contains the live tag <script>alert(1)</script>; depth 42 on 3.24.0 and depths 43/52 on fixed 3.25.0 keep &lt;script&gt;alert(1)&lt;/script&gt; inside <code>",
+      "verified_on": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4",
+      "verified_at": "2027-01-01T19:59:07Z",
+      "nonce": "RV-e5b74a32ee6ba35c4ce1a1e3",
+      "poc": "poc/cve-2026-163460.py",
+      "pcap": "evidence/CVE-2026-163460.pcap",
+      "pcap_sha256": "a3b9e4a2c156c3b61914aed778050c1cb574ba5b9f12667bfa09be9af9838b5c",
+      "pcap_packets": 77,
+      "title": "justhtml 3.24.0 to_markdown() 列表续行缩进被截断在 128 列，深层嵌套列表 + <pre> 使代码围栏提前闭合、转义文本渲染为活 <script>（CWE-79 XSS）",
+      "report": "REPORT-CVE-2026-163460.md"
+    },
+    {
+      "id": "CVE-2026-163455",
+      "verdict": "PASS",
+      "evidence": "justhtml 3.24.0 sanitise of '<li style=\"color: red; list-style: \\'/*\\' url(https://evil.test/x*/)\">item</li>' keeps '<li style=\"color: red; list-style: \\'/*\\' url(https://evil.test/x*/)\">item</li>' (url(https://evil.test/...) hidden behind quoted '/*' survives); <style> variant keeps \"<style>li { list-style: '/*' url(https://evil.test/x*/) }</style>\"; double-quote variant keeps '<li style=\\'color: red; list-style: \"/*\" url(https://evil.test/x*/)\\'>item</li>'; fixed 3.25.0 drops it in all three: '<li style=\"color: red\">item</li>' / '<style></style>'",
+      "verified_on": "sha256:56460c4841bc33a4c690be1d7a372e910db91c37df8328bace18e6ca0d8463c4",
+      "verified_at": "2027-01-01T20:00:28Z",
+      "nonce": "RV-36c99b3772cd25bd03e9771b",
+      "poc": "poc/cve-2026-163455.py",
+      "pcap": "evidence/CVE-2026-163455.pcap",
+      "pcap_sha256": "65ef5ba4e213b90338d3cabb869d5512e70e36b76c8364028e9023ce9d586c97",
+      "pcap_packets": 113,
+      "title": "justhtml 3.24.0 CSS 清洗器把引号字符串内的 /* 当作注释起始，隐藏的 url() 逃过清洗（策略允许 style/<style> 时）",
+      "report": "REPORT-CVE-2026-163455.md"
+    }
+  ]
+}

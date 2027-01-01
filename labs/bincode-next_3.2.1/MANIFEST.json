@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "bincode-next",
+  "version": "3.2.1",
+  "image": {
+    "tag": "bincode-hash:3.2.1",
+    "digest": "sha256:c568c195b34353187f2b246996fa17cb89d1ca9372c91191ec6b982c02bb28d3",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 112003443,
+      "after_bytes": 81148081,
+      "methods": [
+        "host-built-static-glibc-binaries",
+        "drop-cargo-target-trees",
+        "sources-removed-from-runtime",
+        "slim-debian-bookworm-slim-base",
+        "nonroot-user"
+      ],
+      "verified_digest": "sha256:c568c195b34353187f2b246996fa17cb89d1ca9372c91191ec6b982c02bb28d3"
+    },
+    "tar_sha256": "379e24e2479465c94d36ebc4bc0ba0b0b1bf3fc93c7e44f8ede98d2279baa7e2",
+    "tar_bytes": 84252160
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163685",
+      "aliases": [
+        "GHSA-ch2j-523j-8249"
+      ],
+      "title": "bincode-next ≤ 3.2.1 HashMap/HashSet 反序列化按不可信长度预分配（with_capacity_and_hasher）导致 panic/超大分配，进程终止（CWE-789）",
+      "verdict": "PASS",
+      "evidence": "bincode-next 3.2.1: usize::MAX length (9-byte varint) makes HashMap/HashSet decode+borrow workers abort with SIGABRT 'Hash table capacity overflow' (4/4 paths); huge length (map 2^28 / set 2^30) -> 'memory allocation of ... failed' SIGABRT (4/4); patched build 0dfee511 returns UnexpectedEnd without crash (4/4); in-process decode aborts the server process and /health becomes unreachable; valid payload control decoded 2 entries",
+      "poc": "poc/cve-2026-163685.py",
+      "verified_on": "sha256:c568c195b34353187f2b246996fa17cb89d1ca9372c91191ec6b982c02bb28d3",
+      "verified_at": "2027-01-01T20:26:26Z",
+      "nonce": "RV-50e6e18e736573ae47ccbd92",
+      "pcap": "evidence/CVE-2026-163685.pcap",
+      "pcap_sha256": "248f245df2eb22d688bc92efebaa4c29805ff296695d1e15809fb34183e5757f",
+      "pcap_packets": 196,
+      "report": "REPORT-CVE-2026-163685.md"
+    }
+  ]
+}

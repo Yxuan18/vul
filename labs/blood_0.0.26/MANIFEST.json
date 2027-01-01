@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "software": "Blood",
+  "version": "0.0.26",
+  "image": {
+    "tag": "blood:0.0.26",
+    "digest": "sha256:74e1ac8272bd6ec41a8f7306a8abb9fc0fd9d090719425d53a3bb452c4857a59",
+    "role": "repro",
+    "tar_sha256": "3bc08f5e7cf59cf56e65e791ddd118351b3d195a2f022d95070a78e7c01f2009",
+    "tar_bytes": 1067110912,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1163037803,
+      "after_bytes": 1059323794,
+      "methods": [
+        "multi-stage-build",
+        "drop-release-tarballs-and-blood-dev-share",
+        "purge-build-only-git-perl",
+        "clean-docs-locale-apt-lists"
+      ],
+      "verified_digest": "sha256:74e1ac8272bd6ec41a8f7306a8abb9fc0fd9d090719425d53a3bb452c4857a59"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163680",
+      "verdict": "PASS",
+      "evidence": "Blood 0.0.26 accepted @deriver-generated app.SeedF_out needing std.sys.Fs for three cone variants (@inline helper, const, generated helper) whose deriver touches an external caps:[] dep; 0.0.27 rejected all three with 'which its external package was not granted'; 0.0.26 run printed BLOOD_REPRO_SECRET_163680 from /opt/repro/secret.txt via std.sys.Fs, 0.0.27 refused the same run; controls: no-ext-call accepted, granted-.Fs accepted, own-no-Fs refused, direct call into caps:[] dep refused",
+      "verified_on": "sha256:74e1ac8272bd6ec41a8f7306a8abb9fc0fd9d090719425d53a3bb452c4857a59",
+      "verified_at": "2027-01-01T19:31:32Z",
+      "nonce": "RV-7c76e3a7c163ccb076f89437",
+      "poc": "poc/cve-2026-163680.py",
+      "pcap": "evidence/CVE-2026-163680.pcap",
+      "pcap_sha256": "9df53c0ae9dfafbc109438921612437d60da07d75063ddb5a2a7393c90bda3ad",
+      "pcap_packets": 171,
+      "title": "Blood 0.0.26 @deriver capability ceiling ignores non-stdlib transitive helper cone (CWE-863): caps: [] dependency routes derived code through @inline helper/const/generated helper to use the consuming package's std.sys.Fs capability",
+      "report": "REPORT-CVE-2026-163680.md"
+    },
+    {
+      "id": "CVE-2026-163681",
+      "verdict": "PASS",
+      "evidence": "bproto 0.0.26 map decoder quadratic: 128000-key 1257984B message decode 4858.56ms (0.0.26) vs 10.06ms (0.0.27) = 483x; 0.0.26 8x-input growth 154x vs 0.0.27 7.7x; steps 4.51x/5.06x; cross-compile follows generated code (23.3x gen26, 4.4x gen27); entries==N",
+      "title": "CVE-2026-163681 —— Blood 0.0.26 bproto 生成的 protobuf map 解码器线性扫描（O(n^2)，CWE-407）（复现报告）",
+      "verified_on": "sha256:74e1ac8272bd6ec41a8f7306a8abb9fc0fd9d090719425d53a3bb452c4857a59",
+      "verified_at": "2027-01-01T20:06:22Z",
+      "nonce": "RV-12d253df214afd2eed5b9a30",
+      "poc": "poc/cve-2026-163681.py",
+      "report": "REPORT-CVE-2026-163681.md",
+      "pcap": "evidence/CVE-2026-163681.pcap",
+      "pcap_sha256": "89e7f1686513d97386ed1a4b30817389319aeb6fb7b64a1c0bf3c909040eea40",
+      "pcap_packets": 465
+    }
+  ]
+}

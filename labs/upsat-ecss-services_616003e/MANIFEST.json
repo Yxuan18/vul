@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "Libre Space Foundation upsat-ecss-services",
+  "version": "616003e",
+  "image": {
+    "tag": "upsat-ecss-services:616003e",
+    "digest": "sha256:93f8aa5dc17500088c4bc9ee3cf43341e826250d859e78a1d45f0a6559aa07a6",
+    "role": "repro",
+    "tar_sha256": "26f03ab8d37e902e26559fcf8bea47bfe3e278dac45f933e7441c67c4b64df28",
+    "tar_bytes": 87230976,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 340121381,
+      "after_bytes": 84109606,
+      "methods": [
+        "multi-stage-build",
+        "apt-no-install-recommends",
+        "apt-lists-cleanup-in-same-run",
+        "drop-compiler-and-source-tree",
+        "runtime-slim-base",
+        "non-root-user"
+      ],
+      "verified_digest": "sha256:93f8aa5dc17500088c4bc9ee3cf43341e826250d859e78a1d45f0a6559aa07a6"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162635",
+      "title": "CVE-2026-162635 —— Libre Space Foundation upsat-ecss-services 616003e ADCS Power Control 遥控指令栈缓冲区溢出（复现报告）",
+      "verdict": "PASS",
+      "evidence": "ECSS TC frame ST[8]/PERFORM_FUNCTION SET_VAL ADCS_TLE (payload 160 bytes incl nonce) over TCP reached power_control_api -> AddressSanitizer stack-buffer-overflow WRITE of size 1 at platform/adcs/power_ctrl.c:83 in power_control_api, tle_string[145] at offset 241 past the 145-byte array; controls: SET_VAL/ADCS_SPIN handled with rc=6 and no ASan, same ADCS_TLE frame with bad checksum rejected at unpack_pkt (rc=2)",
+      "verified_on": "sha256:93f8aa5dc17500088c4bc9ee3cf43341e826250d859e78a1d45f0a6559aa07a6",
+      "poc": "poc/cve-2026-162635.py",
+      "verified_at": "2027-01-01T16:37:05Z",
+      "nonce": "RV-8c86583756b06d2f2cc8fa1c",
+      "pcap": "evidence/CVE-2026-162635.pcap",
+      "pcap_sha256": "b3b361dd5c5813adc24005d5640b0bae2c0b81d76a19173b5d213c08e78ce53a",
+      "pcap_packets": 38,
+      "report": "REPORT-CVE-2026-162635.md"
+    }
+  ]
+}

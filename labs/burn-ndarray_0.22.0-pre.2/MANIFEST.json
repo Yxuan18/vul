@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "burn-ndarray",
+  "version": "0.22.0-pre.2",
+  "image": {
+    "tag": "burn-weight:0.22.0-pre.2",
+    "digest": "sha256:aa3d7ba3895c0a7242a3fdea124dba8216d7d659b5f6e66970428cdd40428a7b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 853358399,
+      "after_bytes": 87851340,
+      "methods": [
+        "drop-cargo-target-trees",
+        "build-tree-and-sources-removed-from-runtime",
+        "static-glibc-binaries-runtime-only",
+        "slim-debian-bookworm-base",
+        "nonroot-user"
+      ],
+      "verified_digest": "sha256:aa3d7ba3895c0a7242a3fdea124dba8216d7d659b5f6e66970428cdd40428a7b"
+    },
+    "tar_sha256": "02bdae5662c0ca3543eb6d2018202fe9f43d7bb8d2dfafd54e50b965087c1ace",
+    "tar_bytes": 90955264
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163733",
+      "verdict": "PASS",
+      "evidence": "burn-ndarray 0.22.0-pre.2 accepted a 4-byte TensorData declaring shape [50000000]/[1,50000000] and the worker died with SIGSEGV (signal 11) on sum (OOB read) and select_add (OOB write); shape [16000] was accepted silently; patched 0.22.0-pre.3 rejected the same files with 'is invalid for input of size'; control valid weights sum=10",
+      "verified_on": "sha256:aa3d7ba3895c0a7242a3fdea124dba8216d7d659b5f6e66970428cdd40428a7b",
+      "poc": "poc/cve-2026-163733.py",
+      "verified_at": "2027-01-01T17:37:47Z",
+      "nonce": "RV-4133cd40d931766f9b4b6b27",
+      "pcap": "evidence/CVE-2026-163733.pcap",
+      "pcap_sha256": "7dda9e8bec3f7dc4e02d63ee6fa45d3fd30e882063a5b12a98d0924d6688729d",
+      "pcap_packets": 106,
+      "title": "burn-ndarray 0.22.0-pre.2 TensorData 反序列化未校验 bytes 与 shape 一致导致 ndarray 后端越界读写",
+      "report": "REPORT-CVE-2026-163733.md"
+    }
+  ]
+}

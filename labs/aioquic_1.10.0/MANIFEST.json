@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "software": "aioquic",
+  "version": "1.10.0",
+  "image": {
+    "tag": "aioquic:1.10.0",
+    "digest": "sha256:a11b2741fa8d4477891a58dc23c1955d6565ca18902e9b9cecedcdcd230b5885",
+    "role": "repro",
+    "tar_sha256": "1058c8c3d8e43cf438b880e43829b0e1db3023fb5cf6faf0fe780459c1aebaf1",
+    "tar_bytes": 143197696,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 156470504,
+      "after_bytes": 138796155,
+      "methods": [
+        "pip-install-no-cache-dir",
+        "remove-pip-setuptools-from-runtime",
+        "remove-site-packages-pycache",
+        "remove-root-cache",
+        "env-python-dont-write-bytecode"
+      ],
+      "verified_digest": "sha256:a11b2741fa8d4477891a58dc23c1955d6565ca18902e9b9cecedcdcd230b5885"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163658",
+      "verdict": "PASS",
+      "evidence": "aioquic 1.10.0: 8 条未认证连接各发 1 个 offset=900KiB 的 1 字节 STREAM 帧 -> 服务端流接收缓冲区 +7372808 字节 (=8x921601)、VmRSS +7980 KiB；顺序 offset=0 对照 +0 字节/+0 KiB；关闭连接后释放",
+      "verified_on": "sha256:a11b2741fa8d4477891a58dc23c1955d6565ca18902e9b9cecedcdcd230b5885",
+      "verified_at": "2027-01-01T17:00:15Z",
+      "nonce": "RV-75ddf2e18be0d77377d7e482",
+      "poc": "poc/cve-2026-163658.py",
+      "pcap": "evidence/CVE-2026-163658.pcap",
+      "pcap_sha256": "133b292b3d1cd094dd5fad855803ba66a661785f17f2c0f2a6206f805ac3bc91",
+      "pcap_packets": 298,
+      "title": "aioquic 1.10.0 QuicStreamReceiver.handle_frame zero-fills out-of-order STREAM/CRYPTO frame offsets without bound, forcing 512 KiB-1 MiB allocation per unauthenticated connection (CWE-770)",
+      "report": "REPORT-CVE-2026-163658.md"
+    },
+    {
+      "id": "CVE-2026-163683",
+      "verdict": "PASS",
+      "evidence": "aioquic 1.10.0: 路径攻击者把伪造 Initial CRYPTO(NewSessionTicket) 拼进服务端 handshake flight 后，客户端 session_ticket_handler 存下攻击者选定的票据 'FORGED-TICKET-RV-e5ce480636983aef7bdc45a3'；无注入对照 0 张票据；aioquic 1.11.0 对照以 PROTOCOL_VIOLATION 关闭且不存票据",
+      "verified_on": "sha256:a11b2741fa8d4477891a58dc23c1955d6565ca18902e9b9cecedcdcd230b5885",
+      "verified_at": "2027-01-01T17:26:32Z",
+      "nonce": "RV-e5ce480636983aef7bdc45a3",
+      "poc": "poc/cve-2026-163683.py",
+      "pcap": "evidence/CVE-2026-163683.pcap",
+      "pcap_sha256": "6ae13e4bf54c775d78dfd196ce48ada9e206d8a29422c510b004845a28004dce",
+      "pcap_packets": 78,
+      "title": "aioquic 1.10.0 QuicConnection._handle_crypto_frame passes CRYPTO data to TLS without checking the encryption level, letting an on-path attacker make clients store a forged NewSessionTicket (CWE-757/CWE-346)",
+      "discovered_from": "CVE-2026-163658",
+      "report": "REPORT-CVE-2026-163683.md"
+    }
+  ]
+}

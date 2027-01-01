@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "software": "LUYA luya-module-admin",
+  "version": "6.0.3",
+  "image": {
+    "tag": "luya-module-admin:6.0.3",
+    "digest": "sha256:b9c46d14f3a01ff900a534f6e8fe53bc51bedfe317c4a106e060f80ae06cc59b",
+    "role": "repro",
+    "tar_sha256": "79f41561c8f5e0dc92842e86380b8544c2f39081a3bb93188d8c9ad1442fa444",
+    "tar_bytes": 1181922304,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1224436386,
+      "after_bytes": 1166871718,
+      "methods": [
+        "single-stage-build",
+        "apt-no-install-recommends",
+        "clean-apt-lists",
+        "same-layer-purge-dev-packages",
+        "php-ext-minimal-pdo_mysql-gd-intl-zip",
+        "dockerignore-exclude-src"
+      ],
+      "verified_digest": "sha256:b9c46d14f3a01ff900a534f6e8fe53bc51bedfe317c4a106e060f80ae06cc59b"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163487",
+      "verdict": "PASS",
+      "evidence": "low-priv admin editor@luya.test read admin@luya.test user row from /admin/api-admin-timestamp (password_verification_token len=32, login_2fa_secret len=32, login_2fa_backup_key bcrypt), reset victim password via /admin/login/password-reset and passed 2FA with TOTP from the leaked seed; api-admin-user HTTP 200",
+      "verified_on": "sha256:b9c46d14f3a01ff900a534f6e8fe53bc51bedfe317c4a106e060f80ae06cc59b",
+      "verified_at": "2027-01-01T18:37:13Z",
+      "nonce": "RV-261c41ef88cb0638d42a1cf6",
+      "poc": "poc/cve-2026-163487.py",
+      "pcap": "evidence/CVE-2026-163487.pcap",
+      "pcap_sha256": "4dee292282696539ec74d015d225e6c911791dba6ee4167d292a6a7af43598c7",
+      "pcap_packets": 232,
+      "title": "LUYA luya-module-admin 6.0.3 admin API 泄露 password_verification_token/2FA secret，低权限管理员可接管管理员账号",
+      "report": "REPORT-CVE-2026-163487.md",
+      "aliases": [
+        "GHSA-x676-5mrq-4cjh"
+      ]
+    }
+  ]
+}

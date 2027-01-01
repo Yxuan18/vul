@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "software": "Warracker",
+  "version": "1.0.9",
+  "image": {
+    "tag": "warracker:1.0.9",
+    "digest": "sha256:d98eed0a93091d68a8d213f493a54ca7fd5dbf75b1a30caac2787a493d48b920",
+    "role": "repro",
+    "tar_sha256": "850813ef1f6f6c49719cb8e4867ee288cde7583e8b17849cc3ac3867dfb7540a",
+    "tar_bytes": 314880000,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 541610743,
+      "after_bytes": 305702139,
+      "methods": [
+        "multi-stage-build",
+        "slim-python-base",
+        "pip-no-cache-remove-pip-and-pycache",
+        "drop-postgresql-jit-llvm-and-bitcode",
+        "drop-perl-docs-man-locales",
+        "no-install-recommends-same-layer-cleanup"
+      ],
+      "verified_digest": "sha256:d98eed0a93091d68a8d213f493a54ca7fd5dbf75b1a30caac2787a493d48b920"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163637",
+      "verdict": "PASS",
+      "evidence": "attacker=attacker_908e2f2b0e(id 3) squatted unclaimed Paperless doc 999003 via POST /api/warranties (201), read it via GET /api/paperless-file/999003 (200, body contains PAPERLESS-DOC-SECRET-CONTENT-999003); victim read returned 403 and victim link returned 403 paperless_document_not_owned; controls: owned doc 999001 blocked (403), strict ownership=true blocked unclaimed 999004 claim (403/read 404) and strict=false re-allowed it (201/200)",
+      "title": "CVE-2026-163637 —— Warracker 1.0.9 Paperless-ngx 文档认领缺失授权（GHSA-mpp9-pffj-6qp4）（复现报告）",
+      "verified_on": "sha256:d98eed0a93091d68a8d213f493a54ca7fd5dbf75b1a30caac2787a493d48b920",
+      "verified_at": "2027-01-01T19:06:36Z",
+      "nonce": "RV-9daae5cd093888908e2f2b0e",
+      "poc": "poc/cve-2026-163637.py",
+      "report": "REPORT-CVE-2026-163637.md",
+      "pcap": "evidence/CVE-2026-163637.pcap",
+      "pcap_sha256": "b315f796b6ca7dae16d5202a9187572f57b3057e95eb25fb96b3b6d54b62a29d",
+      "pcap_packets": 121
+    },
+    {
+      "id": "CVE-2026-163636",
+      "verdict": "PASS",
+      "evidence": "non-owner attacker=attackerN_502d8b9e2f(id 3) POSTed note 'NOTE-INJECTED-BY-ATTACKER-502d8b9e2f' to victim warranty id=1 -> 201 and victim GET notes lists it (author=attackerN_502d8b9e2f); controls: attacker PUT/DELETE/POST claims -> 404, anonymous POST notes -> 401, while global view only granted READ of the warranty",
+      "title": "CVE-2026-163636 —— Warracker 1.0.9 团队备注帖子缺失授权（GHSA-m6vc-fc4g-cr2h）（复现报告）",
+      "verified_on": "sha256:d98eed0a93091d68a8d213f493a54ca7fd5dbf75b1a30caac2787a493d48b920",
+      "verified_at": "2027-01-01T19:09:57Z",
+      "nonce": "RV-9cab898f296a43502d8b9e2f",
+      "poc": "poc/cve-2026-163636.py",
+      "report": "REPORT-CVE-2026-163636.md",
+      "pcap": "evidence/CVE-2026-163636.pcap",
+      "pcap_sha256": "0995c281c9feba762a0caade4d69492ea01ff7a95054a309d58d1a858298a73d",
+      "pcap_packets": 53
+    },
+    {
+      "id": "CVE-2026-163635",
+      "verdict": "PASS",
+      "evidence": "non-owner attacker=attackerC_15c9af3f23(id 3) GET /api/warranties/1/claims -> 200 returning victim claim 'CLM-SECRET-9911-15c9af3f23', description 'SECRET-CLAIM-DESCRIPTION-15c9af3f23' and resolution 'SECRET-RESOLUTION-15c9af3f23' identical to owner's response; controls: anonymous 401, claim documents endpoint 404 for non-owner, global listing carries no claim metadata",
+      "title": "CVE-2026-163635 —— Warracker 1.0.9 get_claims() 跨用户读取保修索赔记录（GHSA-ccrw-mvp2-g39g）（复现报告）",
+      "verified_on": "sha256:d98eed0a93091d68a8d213f493a54ca7fd5dbf75b1a30caac2787a493d48b920",
+      "verified_at": "2027-01-01T19:10:34Z",
+      "nonce": "RV-936ac2788d8e4115c9af3f23",
+      "poc": "poc/cve-2026-163635.py",
+      "report": "REPORT-CVE-2026-163635.md",
+      "pcap": "evidence/CVE-2026-163635.pcap",
+      "pcap_sha256": "71abeea260aabd7bb4fdd9a61acfea013ec9d415f506b78fc6cd623302108eb4",
+      "pcap_packets": 53
+    },
+    {
+      "id": "CVE-2026-163634",
+      "verdict": "PASS",
+      "evidence": "with email_verified=false, OIDC returning user sub=attacker-sub-163634 first asserted victim1@lab.local -> exact-collision UPDATE crashed callback (oidc_error=internal_error, victim email unchanged), then asserted case variant Victim1@lab.local -> login succeeded and account email was overwritten to Victim1@lab.local while local victim keeps victim1@lab.local (two accounts share LOWER(email)); control: new OIDC sub with victim email was blocked (email_conflict_local_account)",
+      "title": "CVE-2026-163634 —— Warracker 1.0.9 OIDC 回调未校验 email_verified 覆盖账号邮箱（GHSA-vgmm-hpcp-9cw9）（复现报告）",
+      "verified_on": "sha256:d98eed0a93091d68a8d213f493a54ca7fd5dbf75b1a30caac2787a493d48b920",
+      "verified_at": "2027-01-01T19:16:06Z",
+      "nonce": "RV-afbfba0fa3dc9f66835a2bec",
+      "poc": "poc/cve-2026-163634.py",
+      "report": "REPORT-CVE-2026-163634.md",
+      "pcap": "evidence/CVE-2026-163634.pcap",
+      "pcap_sha256": "907d61a84380cc2f818af743527916a7b8e9087d252f0e76d51a30c56cff32e0",
+      "pcap_packets": 200
+    }
+  ]
+}

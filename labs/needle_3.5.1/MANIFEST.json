@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "software": "needle",
+  "version": "3.5.1",
+  "image": {
+    "tag": "needle:3.5.1",
+    "digest": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 231658494,
+      "after_bytes": 133962831,
+      "methods": [
+        "multi-stage-build",
+        "scratch-runtime-base",
+        "node-runtime-binary-only-copy",
+        "drop-npm-cli-and-npm-cache",
+        "drop-docs-tests-source-maps",
+        "copy-chown-single-layer"
+      ],
+      "verified_digest": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea"
+    },
+    "tar_sha256": "01843eca8c688d53c833a3276c85eea61e987459306e7033b78943dd4409fc12",
+    "tar_bytes": 134230528
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163744",
+      "verdict": "PASS",
+      "evidence": "needle 3.5.1: malicious responses with inherited names crash the requesting Node.js child (exit 1/1/1): Content-Encoding: constructor -> TypeError 'decompressor.on is not a function'; Content-Type: constructor -> TypeError 'parsers[mime.type].fn is not a function'; Content-Type: text/plain; charset=constructor -> TypeError 'codec.decoder is not a constructor' (StreamDecoder); control normal response exits 0 with body echo; needle 3.5.2 handles all four with exit 0; harness alive after crashes; nonce RV-070fc5ead8d09875031b25b9 echoed and observed in 8 malicious-server requests",
+      "title": "CVE-2026-163744 —— needle 3.5.1 恶意响应头继承属性名触发未捕获 TypeError，终止请求方 Node.js 进程（复现报告）",
+      "verified_on": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+      "verified_at": "2027-01-01T20:18:58Z",
+      "nonce": "RV-070fc5ead8d09875031b25b9",
+      "poc": "poc/cve-2026-163744.py",
+      "report": "REPORT-CVE-2026-163744.md",
+      "pcap": "evidence/CVE-2026-163744.pcap",
+      "pcap_sha256": "0e8d2194f01276c0795b35a6f807f616c75619f70897cb16e0cc41c28086cf5e",
+      "pcap_packets": 312
+    },
+    {
+      "id": "CVE-2026-163745",
+      "verdict": "PASS",
+      "evidence": "needle 3.5.1 multipart: fixed public boundary --------------------NODENEEDLEHTTPCLIENT in a field value injected extra parts (user/injected/tail seen by target server) and a field name with quote+CRLF injected an X-Evil part header; needle 3.5.2 used a random boundary and escaped quote/CR/LF, so the same inputs produced only the single 'user' part; nonce RV-3ec3c63704cb23b0133c5dc2 echoed and seen on all multipart requests",
+      "title": "CVE-2026-163745 —— needle 3.5.1 multipart 表单字段注入（固定公开 boundary + 未转义字段名/CRLF）（复现报告）",
+      "verified_on": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+      "verified_at": "2027-01-01T20:20:57Z",
+      "nonce": "RV-3ec3c63704cb23b0133c5dc2",
+      "poc": "poc/cve-2026-163745.py",
+      "report": "REPORT-CVE-2026-163745.md",
+      "pcap": "evidence/CVE-2026-163745.pcap",
+      "pcap_sha256": "3e8012cdcc2495b915662962ec67e9a3ecadc69cc06297f6c93b29e6ffdb9a18",
+      "pcap_packets": 246,
+      "discovered_from": "CVE-2026-163744"
+    },
+    {
+      "id": "CVE-2026-163746",
+      "verdict": "PASS",
+      "evidence": "needle 3.5.1 setup() writes URL credentials (needleuser) into the caller's options object: reusing that options object for a second request leaked Authorization Basic bmVlZGxldXNlcjpTM2NyM3QtUGFzcy0xNjM3NDY= to the attacker host (helper host got it too); control with a fresh options object sent no Authorization to the attacker; needle 3.5.2 kept credentials in locals (helper got Basic, attacker got none, options unchanged); nonce RV-b19aa7e61c0c6a801b3cd8ae on all 6 host requests",
+      "title": "CVE-2026-163746 —— needle 3.5.1 复用 options 对象时 URL 凭证被写入并泄漏到其他主机（复现报告）",
+      "verified_on": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+      "verified_at": "2027-01-01T20:23:03Z",
+      "nonce": "RV-b19aa7e61c0c6a801b3cd8ae",
+      "poc": "poc/cve-2026-163746.py",
+      "report": "REPORT-CVE-2026-163746.md",
+      "pcap": "evidence/CVE-2026-163746.pcap",
+      "pcap_sha256": "17776925e09b2b1d87391247da2e8e02878a8cb411358b2402f14eed344e4145",
+      "pcap_packets": 210,
+      "discovered_from": "CVE-2026-163744"
+    },
+    {
+      "id": "CVE-2026-163747",
+      "verdict": "PASS",
+      "evidence": "needle 3.5.1 with HTTP_PROXY=http://172.17.0.1:18991 NO_PROXY=internal.corp.example: normal URL went through the proxy, but URL /bypass?ref=internal.corp.example connected straight to the origin (proxy bypass, direct hit recorded); needle 3.5.3 sent both URLs through the proxy (no bypass); nonce RV-f3b24c31e5c3cf6b09177832 on all 4 lab requests",
+      "title": "CVE-2026-163747 —— needle 3.5.1 should_proxy_to() 将 NO_PROXY 模式匹配整个 URL 导致代理绕过（复现报告）",
+      "verified_on": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+      "verified_at": "2027-01-01T20:24:04Z",
+      "nonce": "RV-f3b24c31e5c3cf6b09177832",
+      "poc": "poc/cve-2026-163747.py",
+      "report": "REPORT-CVE-2026-163747.md",
+      "pcap": "evidence/CVE-2026-163747.pcap",
+      "pcap_sha256": "f665732dc9d0c03824a27cbbca073f7f8235e1724ab33e4e0c8b08d4db29816d",
+      "pcap_packets": 184,
+      "discovered_from": "CVE-2026-163744"
+    },
+    {
+      "id": "CVE-2026-162145",
+      "verdict": "PASS",
+      "evidence": "needle 3.5.1 follow_if_same_host=true: /plain Location http://172.18.233.174:18988/landed blocked (302) but /tab Location 'h<TAB>ttp://172.18.233.174:18988/landed?from=tab' was resolved by legacy url.resolve as a same-host relative path and then followed by WHATWG URL to the other host (HTTP 200 from landing server, path /landed?from=tab); needle 3.5.3 rejected /tab (302, no landing); nonce RV-7b3c6b2d0f8ab04e9a9b4737 on all 9 source/landing requests",
+      "title": "CVE-2026-162145 —— needle 3.5.1 should_follow() 对 Location 中制表符解析不一致绕过重定向主机限制（复现报告）",
+      "verified_on": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+      "verified_at": "2027-01-01T20:25:44Z",
+      "nonce": "RV-7b3c6b2d0f8ab04e9a9b4737",
+      "poc": "poc/cve-2026-162145.py",
+      "report": "REPORT-CVE-2026-162145.md",
+      "pcap": "evidence/CVE-2026-162145.pcap",
+      "pcap_sha256": "c0d3fc728f02ecf618d6ccaaac5ef76c908d18492dc59cdfcfd22d0b075913ff",
+      "pcap_packets": 304,
+      "discovered_from": "CVE-2026-163744"
+    },
+    {
+      "id": "CVE-2026-162146",
+      "verdict": "PASS",
+      "evidence": "needle 3.5.1: a 97489-byte brotli response expanding to 536870912 bytes (24 above MAX_STRING_LENGTH) crashed the requesting Node.js child (exit 1, uncaught ERR_STRING_TOO_LONG 'Cannot create a string longer than 0x1fffffe8 characters'); plain and small-brotli controls exit 0; needle 3.5.3 reported the same error through the callback (exit 0, no crash); harness stayed alive; nonce RV-da3688b780a7873af6f9a1fc on all 6 lab requests",
+      "title": "CVE-2026-162146 —— needle 3.5.1 解压后正文超过 Node 最大字符串长度触发未捕获异常（brotli 炸弹）复现报告",
+      "verified_on": "sha256:089037438a2db3ed794dc3ac179f85ef8f5d0ea97adc88d82825974f3753b9ea",
+      "verified_at": "2027-01-01T20:27:37Z",
+      "nonce": "RV-da3688b780a7873af6f9a1fc",
+      "poc": "poc/cve-2026-162146.py",
+      "report": "REPORT-CVE-2026-162146.md",
+      "pcap": "evidence/CVE-2026-162146.pcap",
+      "pcap_sha256": "d06b85cff770d2b63cb363d9a178c7b0f473d946ed9725ed05700114b502d702",
+      "pcap_packets": 336,
+      "discovered_from": "CVE-2026-163744"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "webbrowser",
+  "version": "1.2.1",
+  "image": {
+    "tag": "webbrowser:1.2.1",
+    "digest": "sha256:e44cd58e87ec7039b948f6a28dac6b90c2247e54dd483333b6e02db0c67adc91",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1993271150,
+      "after_bytes": 762751806,
+      "methods": [
+        "multi-stage-build",
+        "slim-base",
+        "no-install-recommends",
+        "apt-lists-cleanup",
+        "vendored-offline-build",
+        "drop-toolchain-from-runtime"
+      ],
+      "verified_digest": "sha256:e44cd58e87ec7039b948f6a28dac6b90c2247e54dd483333b6e02db0c67adc91"
+    },
+    "tar_sha256": "4236ef4dce95d25375f9370c7d5590ea319f87311ff17e92f7c62f4120e8e0d2",
+    "tar_bytes": 773473280
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163734",
+      "verdict": "PASS",
+      "evidence": "webbrowser 1.2.1 把含空格 data: URL 拼入 BROWSER %s 模板后 split_ascii_whitespace 拆分 -> 注入 --proxy-server/--remote-debugging-port：chromium 经攻击者代理 172.17.0.1:18888 发出 'GET http://wb-probe.invalid/RV-422d1c8a63fbd91f4c65c639 HTTP/1.1'（共 6 条代理请求），并经 /local_probe 观察到容器回环 :9222 DevTools /json/version（Browser=Chrome/156.0.8078.159）；对照A(良性 URL)与对照B(1.2.2 修复版+同恶意 URL)均无代理命中且 devtools 关闭",
+      "verified_on": "sha256:e44cd58e87ec7039b948f6a28dac6b90c2247e54dd483333b6e02db0c67adc91",
+      "verified_at": "2027-01-01T19:46:51Z",
+      "nonce": "RV-422d1c8a63fbd91f4c65c639",
+      "poc": "poc/cve-2026-163734.py",
+      "pcap": "evidence/CVE-2026-163734.pcap",
+      "pcap_sha256": "e9c9bed8d1732ab64f99d76f6c3d2ee068220ee93613cc5b31bcb1c0da46f5d2",
+      "pcap_packets": 223,
+      "title": "webbrowser 1.2.1 (Unix src/unix.rs) substitutes the URL into the BROWSER template %s before split_ascii_whitespace, allowing browser option injection (--proxy-server / --remote-debugging-port) (CWE-88)",
+      "report": "REPORT-CVE-2026-163734.md"
+    }
+  ]
+}

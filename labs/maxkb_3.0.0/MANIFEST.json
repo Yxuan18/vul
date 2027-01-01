@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "MaxKB",
+  "version": "3.0.0",
+  "image": {
+    "tag": "maxkb:3.0.0",
+    "digest": "sha256:1d85475a491c160984fd5a403b4788289bec7469b6d2cd3b604a4e35faeb9f3b",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3133916465,
+      "after_bytes": 3133916465,
+      "methods": [
+        "vendor-image-used-as-is",
+        "vendor-multi-arch-index-single-platform"
+      ],
+      "verified_digest": "sha256:1d85475a491c160984fd5a403b4788289bec7469b6d2cd3b604a4e35faeb9f3b",
+      "no_shrink_reason": "v3.0.0 vendor all-in-one image (3.13GB, layers: python deps /opt/py3 1.51GB, embedding model 391MB, PostgreSQL17+Redis+SeaweedFS runtime ~660MB) is used unmodified; any rebuild/strip would risk the repro runtime and the vuln path, so no safe shrink was applied"
+    },
+    "tar_sha256": "667e74e2e464105787da0ea83c9624fe03dd6a3f5eebef0d0e277c83e2280d6c",
+    "tar_bytes": 3189596160
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163742",
+      "verdict": "PASS",
+      "evidence": "普通用户 attacker 在自己知识库创建 meta.source_file_id=01a2d263-793c-74cf-9f42-a323780d30e0 的文档并删除，victim(vic_20ca456f03e1) 的文件 F(id=01a2d263-793c-74cf-9f42-a323780d30e0) 从 HTTP 200 变为 404 文件未找到；对照：删除不带伪造 meta 的文档后 F 仍可下载(200)",
+      "title": "CVE-2026-163742 —— MaxKB 3.0.0 文档 meta.source_file_id 未校验导致跨用户文件被永久删除（复现报告）",
+      "verified_on": "sha256:1d85475a491c160984fd5a403b4788289bec7469b6d2cd3b604a4e35faeb9f3b",
+      "verified_at": "2027-01-01T17:54:24Z",
+      "nonce": "RV-b1fae599e8f320ca456f03e1",
+      "poc": "poc/cve-2026-163742.py",
+      "report": "REPORT-CVE-2026-163742.md",
+      "pcap": "evidence/CVE-2026-163742.pcap",
+      "pcap_sha256": "e31f1cda327294aa5c9307205d60ad6e8fc54567efd92fd614b61790860f5553",
+      "pcap_packets": 133
+    }
+  ]
+}

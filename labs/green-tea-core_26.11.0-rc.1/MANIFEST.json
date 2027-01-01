@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "@green-tea/core",
+  "version": "26.11.0-rc.1",
+  "image": {
+    "tag": "green-tea-core:26.11.0-rc.1",
+    "digest": "sha256:f09d0468251c5939bca80ab4dc5fba8917f838c3b1417a45fe80e474441d02ea",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 324950925,
+      "after_bytes": 232698364,
+      "methods": [
+        "multi-stage-build",
+        "slim-base(node:22-slim)",
+        "drop-dev-dependencies",
+        "drop-typescript-and-@types",
+        "prune-npm-cache",
+        "keep-compiled-dist-only"
+      ],
+      "verified_digest": "sha256:f09d0468251c5939bca80ab4dc5fba8917f838c3b1417a45fe80e474441d02ea"
+    },
+    "tar_sha256": "b9a28346a3c32b8ae5fe9db828439b2004d9d80f00c61f36dcece33076fdb9f7",
+    "tar_bytes": 238274560
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163708",
+      "title": "@green-tea/core 26.11.0-rc.1 WebSocket upgrade accepts any Origin -> cross-site WebSocket hijacking (CSWSH, CWE-1385)",
+      "verdict": "PASS",
+      "evidence": "cross-origin WS upgrade with cookie accepted on 26.11.0-rc.1; read victim balance/ledger (ACME-PAYROLL-2026-11); message echoed as u_alice; 26.11.0-rc.2 refuses with 403",
+      "poc": "poc/cve-2026-163708.py",
+      "verified_on": "sha256:f09d0468251c5939bca80ab4dc5fba8917f838c3b1417a45fe80e474441d02ea",
+      "verified_at": "2027-01-01T18:41:07Z",
+      "nonce": "RV-63500135ed8fd89fd06c285a",
+      "pcap": "evidence/CVE-2026-163708.pcap",
+      "pcap_sha256": "1b523499c3e642cebd2fcef86bff53b37c6d645dbebff8e4cc2c2acba0df6d0d",
+      "pcap_packets": 55,
+      "report": "REPORT-CVE-2026-163708.md"
+    }
+  ]
+}

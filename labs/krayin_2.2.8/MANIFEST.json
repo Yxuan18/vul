@@ -51,6 +51,65 @@
       "pcap": "evidence/CVE-2026-160799.pcap",
       "pcap_sha256": "e6a711b603efa50ce466b6d16741db5715a0418162e90b50557a4bc6e78dce7c",
       "pcap_packets": 199
+    },
+    {
+      "id": "CVE-2026-163735",
+      "verdict": "PASS",
+      "evidence": "Authorization bypass in Krayin CRM v2.2.8 QuoteRepository::update/LeadRepository::update: an individual-scope user with quotes.edit+leads.edit could not open the victim's quote/lead (401 Unauthorized) and search returned only own records, yet PUT /admin/quotes/edit/2 with items[1][quote_id=2,quantity=1,price=1] moved victim quote item #1 (was qty 2 x 1000) into the attacker's quote and PUT /admin/leads/edit/2 with products[1][lead_id=2,quantity=1,price=1] moved victim lead product #1 (was qty 2 x 1000) into the attacker's lead; verified via /admin/quotes/edit and /admin/leads/view JSON",
+      "verified_on": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0",
+      "verified_at": "2027-01-01T18:49:12Z",
+      "nonce": "RV-567faa097734f2ae091cb878",
+      "poc": "poc/cve-2026-163735.py",
+      "pcap": "evidence/CVE-2026-163735.pcap",
+      "pcap_sha256": "195cfdc13c2edb4bbcea9094ea186a7b299812e51f2ee1843754a528617a6b88",
+      "pcap_packets": 590,
+      "title": "CVE-2026-163735 —— Krayin CRM 2.2.8 QuoteRepository::update / LeadRepository::update 明细行归属校验缺失导致越权改写并转移他人报价/线索明细（复现报告）",
+      "report": "REPORT-CVE-2026-163735.md"
+    },
+    {
+      "id": "CVE-2026-163736",
+      "verdict": "PASS",
+      "evidence": "Data-scope authorization bypass in Krayin CRM v2.2.8 LeadRepository::create()/update(): an individual-scope user with leads.edit could not open the victim contact (401 Unauthorized) and /admin/contacts/persons/search returned no victim contact, yet PUT /admin/leads/edit/1 with person[id]=1 attached the victim contact to the attacker's own lead and GET /admin/leads/view returned the victim contact's name, email (secret-victim-109df2@lab.local) and phone number; the contact page itself stays 401 Unauthorized for the attacker",
+      "verified_on": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0",
+      "verified_at": "2027-01-01T18:54:21Z",
+      "nonce": "RV-df0d5f83be9f9ef28b109df2",
+      "poc": "poc/cve-2026-163736.py",
+      "pcap": "evidence/CVE-2026-163736.pcap",
+      "pcap_sha256": "cd3969f548f919bee35abeca97d7a3f4b1c6973dce5f415600d3eb307c1c9212",
+      "pcap_packets": 336,
+      "title": "CVE-2026-163736 —— Krayin CRM 2.2.8 LeadRepository::create()/update() 未校验 person[id] 数据范围导致任意联系人信息泄露（复现报告）",
+      "discovered_from": "CVE-2026-163735",
+      "report": "REPORT-CVE-2026-163736.md"
+    },
+    {
+      "id": "CVE-2026-163699",
+      "verdict": "PASS",
+      "evidence": "Privilege escalation in Krayin CRM v2.2.8 UserController::store(): a non-admin manager with settings.user.users.create and individual data scope (victim lead view redirected 302 to /admin/leads, leads/search returned no victim lead) created a user via POST /admin/settings/users/create WITHOUT the view_permission field; the new account inherited the users.view_permission DB default 'global', so logging in as it opened the victim's lead /admin/leads/view/1 (HTTP 200, title present) and /admin/leads/search returned the victim's lead",
+      "verified_on": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0",
+      "verified_at": "2027-01-01T18:56:49Z",
+      "nonce": "RV-2e5a7d3ce801c881961beb6d",
+      "poc": "poc/cve-2026-163699.py",
+      "pcap": "evidence/CVE-2026-163699.pcap",
+      "pcap_sha256": "08209f574c56c478161f194c88395bb9b93d700a22a83604df182921361f6756",
+      "pcap_packets": 306,
+      "title": "CVE-2026-163699 —— Krayin CRM 2.2.8 UserController::store() 数据范围校验缺失导致非管理员越权创建 global 范围账号（复现报告）",
+      "discovered_from": "CVE-2026-163735",
+      "report": "REPORT-CVE-2026-163699.md"
+    },
+    {
+      "id": "CVE-2026-163698",
+      "verdict": "PASS",
+      "evidence": "Stored XSS in Krayin CRM v2.2.8 activity attachments: an individual-scope user with activities.create uploaded evil.html/evil.svg via POST /admin/activities/create (type=file, no mime restriction on `file`); the stored file URL /storage/activities/1/uAnyldj6IKZsrtMGMROcRvTe2P7DR2jTGH5UBVj6.html is served by the same application origin without authentication as Content-Type text/html (SVG as image/svg+xml) with no Content-Disposition: attachment and the <script> payload intact (marker XSS-MARK-RV-c499bfb8bf1a787dd879145d), so any user including an administrator opening the link executes it in the app origin",
+      "verified_on": "sha256:d9951b81d05b0899fbe1f558a2aa1cb7c29cf753715709d7419716726020fcf0",
+      "verified_at": "2027-01-01T19:01:41Z",
+      "nonce": "RV-c499bfb8bf1a787dd879145d",
+      "poc": "poc/cve-2026-163698.py",
+      "pcap": "evidence/CVE-2026-163698.pcap",
+      "pcap_sha256": "d5439bcc95aab9dce1060e96bd6c585e58e592cdc4bff0bf4d24ae519159a285",
+      "pcap_packets": 229,
+      "title": "CVE-2026-163698 —— Krayin CRM 2.2.8 活动附件 HTML/SVG 无类型限制导致同源存储型 XSS（复现报告）",
+      "discovered_from": "CVE-2026-163735",
+      "report": "REPORT-CVE-2026-163698.md"
     }
   ]
 }

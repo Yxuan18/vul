@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "Librarr",
+  "version": "1.4.0",
+  "image": {
+    "tag": "librarr:1.4.0",
+    "digest": "sha256:3dd87536baf57e2ad1de1f41180eb1966282b9679d61fb6fa795b1548763778f",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 23855679,
+      "after_bytes": 15233973,
+      "methods": [
+        "scratch-base-rebuild",
+        "drop-alpine-base-and-tzdata",
+        "keep-static-binary-ca-certs-tmp-data"
+      ],
+      "verified_digest": "sha256:3dd87536baf57e2ad1de1f41180eb1966282b9679d61fb6fa795b1548763778f"
+    },
+    "tar_sha256": "c1bb7f2d07c5ff4440aa09dd10f3aad80cfce1a853c918f818e3e1ed15877e17",
+    "tar_bytes": 15269888
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163463",
+      "verdict": "PASS",
+      "evidence": "未认证访问 OPDS：GET /opds/books 200 列出书库条目 id=1，GET /opds/search 200，GET /opds/download/1 200 返回 epub 且含标记 LIBRARR_REPRO_SAMPLE_PAYLOAD_163463；同实例 /api/library 与 /api/settings 无凭据均 401",
+      "verified_on": "sha256:3dd87536baf57e2ad1de1f41180eb1966282b9679d61fb6fa795b1548763778f",
+      "poc": "poc/cve-2026-163463.py",
+      "verified_at": "2027-01-01T16:48:03Z",
+      "nonce": "RV-2903c1986601168104248521",
+      "pcap": "evidence/CVE-2026-163463.pcap",
+      "pcap_sha256": "4a09a544b764483a51984ed4e6acb29a9219eec027f024fd1683b2af1b4a8fea",
+      "pcap_packets": 70,
+      "title": "CVE-2026-163463 —— Librarr 1.4.0 鉴权中间件豁免 `/opds` 前缀导致未认证访问书库/搜索/下载（CWE-306）",
+      "report": "REPORT-CVE-2026-163463.md"
+    }
+  ]
+}

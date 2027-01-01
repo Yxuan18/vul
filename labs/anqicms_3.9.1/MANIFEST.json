@@ -36,6 +36,34 @@
       "pcap": "evidence/CVE-2026-163644.pcap",
       "pcap_sha256": "0ebdd0401d4b5b59514efdb09bb2ee0efc6cae864263ce10bb5e87ece81cba08",
       "pcap_packets": 60
+    },
+    {
+      "id": "CVE-2026-163642",
+      "verdict": "PASS",
+      "evidence": "低权限后台账号 editor（group_id=2 仅 /archive，admin/list 与 setting/system 均 1002 权限不足）POST /system/api/website/login{site_id:1} 返回 code=0 与 admin 登录链接（user_name=admin sign_len=64 nonce 存在）；兑换票据 /system/api/login 拿到 id=1 group_id=1 is_super=true 超管会话，该会话访问 /system/api/admin/list 与 /system/api/setting/system 均 code=0（editor 同接口 1002 被拒）；对照：匿名 website/login code=1001 需登录、篡改 sign 票据登录失败",
+      "verified_on": "sha256:1b1e5bf4459bd85f309b693c18a98344149e17b1bf017fa071953c1c57db7ae2",
+      "verified_at": "2027-01-01T16:45:50Z",
+      "nonce": "RV-2c41bd4859f1f93d1411a069",
+      "poc": "poc/cve-2026-163642.py",
+      "pcap": "evidence/CVE-2026-163642.pcap",
+      "pcap_sha256": "976a94651901ec77331b815d1df702d87d3329bf3b445812382f9213995f8ea1",
+      "pcap_packets": 113,
+      "title": "CVE-2026-163642 —— AnQiCMS 3.9.1 /system/api/website/login 缺少授权（CWE-862）导致任意权限组后台管理员获取超管会话（复现报告）",
+      "report": "REPORT-CVE-2026-163642.md"
+    },
+    {
+      "id": "CVE-2026-163643",
+      "verdict": "PASS",
+      "evidence": "后台管理员 admin 上传模板包，template/config.json 的 package 字段未校验：package=\"../public\" 返回 code=0，template/<proof>.html 被写到模板目录外 /app/public 并由 GET /w103-trav-RV3dbb3a58451cee27cf65f08e.html 返回 200 含 nonce 标记，writeDesignInfo 同时写出 /app/public/config.json（GET /config.json HTTP 200，package=../public）；package=\"../static/default/css\" 覆盖模板目录外已存在静态文件 /app/public/static/default/css/style.css（HTTP 内容由镜像原样式变为含 nonce 标记）；匿名上传 code=1001 被拒；正常包名只落 template/<pkg>（design/info 可见，HTTP /hello 404，/config.json 触发前 404）；design/info?package=../public code=-1 被拒（仅上传路径缺校验）",
+      "verified_on": "sha256:1b1e5bf4459bd85f309b693c18a98344149e17b1bf017fa071953c1c57db7ae2",
+      "verified_at": "2027-01-01T18:56:25Z",
+      "nonce": "RV-3dbb3a58451cee27cf65f08e",
+      "poc": "poc/cve-2026-163643.py",
+      "pcap": "evidence/CVE-2026-163643.pcap",
+      "pcap_sha256": "c437449fd351245dc93dcefe6f9caeb64558349c7a91a61ce85d8255ff323eca",
+      "pcap_packets": 172,
+      "title": "CVE-2026-163643 —— AnQiCMS 3.9.1 模板上传 UploadDesignZip() 包名未校验路径穿越（CWE-22）导致模板目录外任意写文件（复现报告）",
+      "report": "REPORT-CVE-2026-163643.md"
     }
   ]
 }

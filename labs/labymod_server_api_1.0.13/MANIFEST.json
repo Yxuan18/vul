@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "LabyMod Server API",
+  "version": "1.0.13",
+  "image": {
+    "tag": "labymod-server-api:1.0.13",
+    "digest": "sha256:ce2de9ef6f7e248b5f82b0eb75a326e64dd68d0b550af8eaa0f24fee1a2b5caf",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 311314174,
+      "after_bytes": 65396802,
+      "methods": [
+        "multi-stage-build",
+        "jlink-custom-runtime",
+        "drop-jdk-toolchain-and-sources",
+        "alpine-base"
+      ],
+      "verified_digest": "sha256:ce2de9ef6f7e248b5f82b0eb75a326e64dd68d0b550af8eaa0f24fee1a2b5caf"
+    },
+    "tar_sha256": "c833dd4564ce3fe7b7863404e2df9e2b6492c51182ed9e01b03dd3f4708ea586",
+    "tar_bytes": 65942528
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163695",
+      "verdict": "PASS",
+      "evidence": "labymod:neo serverbound packet 26 with varint list length 2147483632 -> java.lang.OutOfMemoryError at PayloadReader.readList (ArrayList alloc) on 1.0.13, uncaught Error kills the listener (probes get no response) until supervisor restarts; 1.0.13 valid/truncated controls OK; 1.0.14 rejects same packet with PayloadReaderException and stays up",
+      "title": "CVE-2026-163695 —— LabyMod Server API 1.0.13 labymod:neo 载荷读取未校验集合长度导致 OutOfMemoryError（内存耗尽 DoS）",
+      "verified_on": "sha256:ce2de9ef6f7e248b5f82b0eb75a326e64dd68d0b550af8eaa0f24fee1a2b5caf",
+      "verified_at": "2027-01-01T20:15:50Z",
+      "nonce": "RV-f19a0c9f5e1a2f3467c123ce",
+      "poc": "poc/cve-2026-163695.py",
+      "report": "REPORT-CVE-2026-163695.md",
+      "pcap": "evidence/CVE-2026-163695.pcap",
+      "pcap_sha256": "edfe6ea11a6daa2e61577f208d29590fc0f87f0f22f383a325ee470df7406b4f",
+      "pcap_packets": 163
+    }
+  ]
+}

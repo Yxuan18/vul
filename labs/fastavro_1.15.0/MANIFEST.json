@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "fastavro",
+  "version": "1.15.0",
+  "image": {
+    "tag": "fastavro:1.15.0",
+    "digest": "sha256:2d64efb843fa6267b4cb6a193162c3b9f71c9471724857d550a4f5cc2dd74810",
+    "role": "repro",
+    "tar_sha256": "687a6f09148718d739e02ac461d7f09972aa2b07d604d56cf12b9641d6c4a566",
+    "tar_bytes": 152700416,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 184974824,
+      "after_bytes": 148454524,
+      "methods": [
+        "multi-stage-build",
+        "slim-python312-slim-base",
+        "pip-no-cache-dir",
+        "drop-sdist-sources-wheels-and-pip-cache",
+        "pycache-disabled",
+        "set-permissions-in-builder-to-avoid-overlay2-copy-up"
+      ],
+      "verified_digest": "sha256:2d64efb843fa6267b4cb6a193162c3b9f71c9471724857d550a4f5cc2dd74810"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163770",
+      "verdict": "PASS",
+      "evidence": "fastavro 1.15.0 reader() on a 178-byte OCF declaring array block_count=10^12 of 'null' items raised MemoryError at 476728 KB peak RSS in 3855 ms (6-byte schemaless array: 475548 KB); patched 1.16.0 rejected both with ValueError 'Cannot read 1000000000000 array items that take no bytes ... limit ... 10000000' at 24164 KB; valid 3-item array decoded on both (24196 KB)",
+      "title": "CVE-2026-163770 —— fastavro 1.15.0 read_array 无条件信任 64 位块计数导致内存耗尽拒绝服务（复现报告）",
+      "verified_on": "sha256:2d64efb843fa6267b4cb6a193162c3b9f71c9471724857d550a4f5cc2dd74810",
+      "verified_at": "2027-01-01T19:53:28Z",
+      "nonce": "RV-31e551a4ae18681846d32ea5",
+      "poc": "poc/cve-2026-163770.py",
+      "report": "REPORT-CVE-2026-163770.md",
+      "pcap": "evidence/CVE-2026-163770.pcap",
+      "pcap_sha256": "75f3e3a90bd15b54045134c4e62d016440bd9c5312c5b473f8a6b6051d5fef3c",
+      "pcap_packets": 93
+    }
+  ]
+}
