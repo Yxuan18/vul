@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "WROLPi",
+  "version": "0.40.0-beta",
+  "image": {
+    "tag": "wrolpi:0.40.0-beta",
+    "digest": "sha256:cdd1545c26d5014dd70e98bc630c4fec8871668be597f080f48d43524aa04f13",
+    "role": "repro",
+    "tar_sha256": "c5433272561a82a18d9ab8b5c9e8b16d6f8f90f868201b26c6f66b50d74721c4",
+    "tar_bytes": 164004352,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 158382482,
+      "after_bytes": 158382482,
+      "methods": [
+        "python-slim-base",
+        "no-cache-pip-install",
+        "minimal-stub-binaries",
+        "single-layer-cleanup"
+      ],
+      "verified_digest": "sha256:cdd1545c26d5014dd70e98bc630c4fec8871668be597f080f48d43524aa04f13",
+      "no_shrink_reason": "image built directly from python:3.12-slim with --no-cache-dir sanic install and only the unmodified docker/archive/main.py plus tiny stub binaries; no build stage, package cache or removable layer left to strip without breaking the archive service"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162641",
+      "verdict": "PASS",
+      "evidence": "WROLPi 0.40.0-beta archive service POST /json url double-quote break-out shells out: run_single_file sink returned `WROLPI-CMD-INJ-A-RV-e4551ccb55f94820be4382fd uid=0` in error stderr; extract_readability sink returned readability.content `<p>uid=0 host=5e0af44ed35e</p>` (uid=0 + container hostname); benign url and quoted-semicolon controls produced no command output",
+      "verified_on": "sha256:cdd1545c26d5014dd70e98bc630c4fec8871668be597f080f48d43524aa04f13",
+      "poc": "poc/cve-2026-162641.py",
+      "verified_at": "2027-01-01T06:39:44Z",
+      "nonce": "RV-e4551ccb55f94820be4382fd",
+      "pcap": "evidence/CVE-2026-162641.pcap",
+      "pcap_sha256": "570f80b2e27a7b370abf03455cb52afc29ae09f9fede40f0be9c58e9f234f45a",
+      "pcap_packets": 48,
+      "title": "WROLPi 0.40.0-beta archive microservice (docker/archive/main.py) OS command injection via POST /json url: double-quote break-out in run_single_file()/extract_readability() shell command strings executes arbitrary commands as root (uid=0)",
+      "report": "REPORT-CVE-2026-162641.md"
+    }
+  ]
+}

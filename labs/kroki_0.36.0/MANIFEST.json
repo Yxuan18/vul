@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Kroki",
+  "version": "0.36.0",
+  "image": {
+    "tag": "kroki:0.36.0",
+    "digest": "sha256:23e49f5e6a26fcb6fdc8786d3e6dccf7028ba48ae2f0c7aba0c76555a67e2910",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2653333219,
+      "after_bytes": 1406057993,
+      "methods": [
+        "docker-export-import-flatten-single-layer",
+        "drop-non-tikz-diagram-backends",
+        "drop-docs-man-locale-and-apt-caches",
+        "drop-tex4ht-and-texlive-sources"
+      ],
+      "verified_digest": "sha256:23e49f5e6a26fcb6fdc8786d3e6dccf7028ba48ae2f0c7aba0c76555a67e2910"
+    },
+    "tar_sha256": "ca79f59ab2a65b4c809d1fa22b0a4e4e409538711b2400641383940e9a03a885",
+    "tar_bytes": 1440617984
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162920",
+      "verdict": "PASS",
+      "evidence": "unauth POST http://127.0.0.1:32769/tikz/svg with TeX writing virtual font bchr7t.vf (nested ps: special) returned HTTP 200 and the Kroki container called back to the PoC listener GET /RV-7ca416a99ab38e39097536f1 via Ghostscript %pipe%; benign and top-level \\special{ps:...} controls returned identical sanitized SVG with no callback",
+      "title": "CVE-2026-162920 —— Kroki Server 0.36.0 TikZ 端点虚拟字体嵌套 PostScript 注入导致未认证远程命令执行（复现报告）",
+      "verified_on": "sha256:23e49f5e6a26fcb6fdc8786d3e6dccf7028ba48ae2f0c7aba0c76555a67e2910",
+      "verified_at": "2027-01-01T05:19:56Z",
+      "nonce": "RV-7ca416a99ab38e39097536f1",
+      "poc": "poc/cve-2026-162920.py",
+      "report": "REPORT-CVE-2026-162920.md",
+      "pcap": "evidence/CVE-2026-162920.pcap",
+      "pcap_sha256": "f190649154e8c13082740292ea24ed86190a28330324934c831a8a5adcb88c67",
+      "pcap_packets": 43,
+      "aliases": [
+        "GHSA-h3hf-44rq-5jfq"
+      ]
+    }
+  ]
+}

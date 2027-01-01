@@ -68,6 +68,20 @@
       "title": "OpenGRC < 1.1.0（0.1.0-alpha-3）Filament 后台动作缺少权限校验（只读用户可改数据，CWE-862）",
       "discovered_from": "CVE-2026-162531",
       "report": "REPORT-CVE-2026-161572.md"
+    },
+    {
+      "id": "CVE-2026-163741",
+      "verdict": "PASS",
+      "evidence": "未认证攻击者仅凭 survey id 打开 /portal/survey-access?survey=2 即解析出受害 VendorUser（lab.vendor@opengrc.local），经 Livewire 调用 setPassword() 覆盖其密码并登录（setPassword HTTP 200）；接管后读取供应商机密答卷（marker LAB-VENDOR-SURVEY-ANSWER-4b7c）并下载机密文档 /portal/document/1/download（marker LAB-VENDOR-DOC-8d1f），并经 save() 改写答卷（ATTACKER-EDITED-0f3a）；对照：未认证访问 /portal/surveys/2/respond、/portal/document/1/download、/portal/documents 均 302 重定向到登录页；原口令登录失败、新口令登录成功",
+      "title": "OpenGRC < 1.1.0（0.1.0-alpha-3）供应商门户调查访问页缺认证（未认证 setPassword() 覆盖厂商用户密码并接管账号，CWE-306）",
+      "verified_on": "sha256:34cba04bd57166f17c38ada526ea70273a8d779792aa008815f1e0c7b4409084",
+      "verified_at": "2027-01-01T06:49:37Z",
+      "nonce": "RV-0604d7ddcdd2034f03565263",
+      "poc": "poc/cve-2026-163741.py",
+      "report": "REPORT-CVE-2026-163741.md",
+      "pcap": "evidence/CVE-2026-163741.pcap",
+      "pcap_sha256": "f421f3a41ffbb13f974c4e0a4fe0c19fee7cce6e095a44e95b229a0afc747602",
+      "pcap_packets": 205
     }
   ]
 }

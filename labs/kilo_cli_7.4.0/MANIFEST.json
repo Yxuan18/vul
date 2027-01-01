@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Kilo CLI",
+  "version": "7.4.0",
+  "image": {
+    "tag": "kilocli:7.4.0",
+    "digest": "sha256:072a956273014583cfa52fcd003f47ead6ad0fa9b989f2b304cd23e01824ebd4",
+    "role": "repro",
+    "tar_sha256": "f06694e7e71e2f321194b77a77fb61ba3ab35322e651ce008d047ec079af08e4",
+    "tar_bytes": 226545152,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 438598702,
+      "after_bytes": 223423342,
+      "methods": [
+        "drop-web-console-assets",
+        "drop-tree-sitter-wasm",
+        "debian-bookworm-slim-base",
+        "copy-chmod-single-layer"
+      ],
+      "verified_digest": "sha256:072a956273014583cfa52fcd003f47ead6ad0fa9b989f2b304cd23e01824ebd4"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163694",
+      "verdict": "PASS",
+      "evidence": "Kilo CLI 7.4.0 daemon on 127.0.0.1:4097 accepts public Basic kilo:kilo: unauth=401/wrong=401; allow-everything set session permission to *:*:allow; /session/ses_d2fde56a4ffeczI1th8XmwXLIc/shell ran as uid=1000(kilo) and echoed MARKER-RV-870a9c06fb70974f03955efb",
+      "verified_on": "sha256:072a956273014583cfa52fcd003f47ead6ad0fa9b989f2b304cd23e01824ebd4",
+      "verified_at": "2027-01-01T07:23:38Z",
+      "nonce": "RV-870a9c06fb70974f03955efb",
+      "poc": "poc/cve-2026-163694.py",
+      "pcap": "evidence/CVE-2026-163694.pcap",
+      "pcap_sha256": "ee743ad6ce194c1fc868df4c162e36980ec3280fc975a6a26e6e72d7d00e912f",
+      "pcap_packets": 522,
+      "title": "CVE-2026-163694 — Kilo CLI 7.4.0 后台守护进程硬编码凭据 kilo:kilo（CWE-798）可认证本地 agent API 并执行 shell 命令",
+      "report": "REPORT-CVE-2026-163694.md"
+    }
+  ]
+}

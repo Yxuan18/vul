@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "software": "JimuBI",
+  "version": "2.5.4",
+  "image": {
+    "tag": "jimubi:2.5.4",
+    "digest": "sha256:5d5768b92a7d7e0f66f687082e2323c989de687e3edd1daea116297cd39ad4dd",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1119690779,
+      "after_bytes": 1065603202,
+      "methods": [
+        "apt-no-install-recommends",
+        "apt-lists-and-cache-cleanup-same-layer",
+        "dockerignore-excludes-m2-sources-and-logs"
+      ],
+      "verified_digest": "sha256:5d5768b92a7d7e0f66f687082e2323c989de687e3edd1daea116297cd39ad4dd"
+    },
+    "tar_sha256": "0593abb7eae2edb09adf59f5f5bbefe588d8c24aa451b3b05ef3d993472eaebc",
+    "tar_bytes": 1082780160
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163626",
+      "title": "JimuBI 2.5.4 missing authorization on /drag/page/queryById and /drag/view leaks protected dashboard definitions (protectionCode, component configs, dataset bindings, external API URL) to unauthenticated users",
+      "verdict": "PASS",
+      "evidence": "unauth GET /drag/page/queryById?id=1900000000000001001 -> HTTP 200 success=true protectionCode=P9F3K2Q8, template exposes component config, dataset binding finance_restricted_ds and apiUrl https://api.example.invalid/bi/finance-restricted; unauth /drag/view?pageId returned view HTML (HTTP 200); control /drag/page/list denied",
+      "poc": "poc/cve-2026-163626.py",
+      "report": "REPORT-CVE-2026-163626.md",
+      "verified_on": "sha256:5d5768b92a7d7e0f66f687082e2323c989de687e3edd1daea116297cd39ad4dd",
+      "verified_at": "2027-01-01T11:03:27Z",
+      "nonce": "RV-589777a0889673d51a1d21a8",
+      "pcap": "evidence/CVE-2026-163626.pcap",
+      "pcap_sha256": "3bd284e44cadfc1d66ada840278f6189be5eef398f070777abec67f9d50459fd",
+      "pcap_packets": 72
+    },
+    {
+      "id": "CVE-2026-163627",
+      "verdict": "PASS",
+      "evidence": "unauth GET /drag/onlDragDatasetHead/queryAllById?id=1900000000000001201 with forged X-Sign/V-Sign (default secret) returned HTTP 200 with querySql https://api.example.invalid/bi/finance-restricted and code finance_restricted_ds; dataset id obtained from unauth /drag/page/queryById; no-header/wrong-V-SIGN/login-protected controls denied",
+      "verified_on": "sha256:5d5768b92a7d7e0f66f687082e2323c989de687e3edd1daea116297cd39ad4dd",
+      "verified_at": "2027-01-01T11:09:35Z",
+      "nonce": "RV-b25ddaafb726eb5fdbf129ae",
+      "poc": "poc/cve-2026-163627.py",
+      "pcap": "evidence/CVE-2026-163627.pcap",
+      "pcap_sha256": "8675b620a79dd701baee78b36f938977c19ca02cae03031041c4ff248b9b17d2",
+      "pcap_packets": 85,
+      "title": "JimuBI 2.5.4 /drag/onlDragDatasetHead/queryAllById only protected by forgeable @SignatureValidation without dataset authorization (default signatureSecret) leaks private dataset querySql",
+      "discovered_from": "CVE-2026-163626",
+      "report": "REPORT-CVE-2026-163627.md"
+    },
+    {
+      "id": "CVE-2026-163625",
+      "verdict": "PASS",
+      "evidence": "forged X-Sign=cve-2026-163625-const + constant V-Sign=5D0AC3F75C4B8CD807D771839C6479BE (md5 of sign payload + published example signatureSecret) bypassed @SignatureValidation: GET getDictByCodes?codes=sex -> HTTP 200 returned dict items, GET queryAllById?id=1900000000000001201 -> HTTP 200 returned dataset querySql; no-header/wrong-V-SIGN/expired-timestamp controls rejected",
+      "verified_on": "sha256:5d5768b92a7d7e0f66f687082e2323c989de687e3edd1daea116297cd39ad4dd",
+      "verified_at": "2027-01-01T11:10:16Z",
+      "nonce": "RV-8e1bf508a0cd923dfcf63510",
+      "poc": "poc/cve-2026-163625.py",
+      "pcap": "evidence/CVE-2026-163625.pcap",
+      "pcap_sha256": "79a26b44197a963a071e55e9a8b8b97f72836248f2ec8abef85d12508d1c6a65",
+      "pcap_packets": 56,
+      "title": "JimuBI 2.5.4 DragSignatureAspect signature verification bypass via published default signatureSecret (constant V-Sign not bound to request params) exposes @SignatureValidation endpoints getDictByCodes/queryAllById",
+      "discovered_from": "CVE-2026-163626",
+      "report": "REPORT-CVE-2026-163625.md"
+    }
+  ]
+}

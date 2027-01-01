@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "software": "Guaardvark",
+  "version": "3.5.2",
+  "image": {
+    "tag": "guaardvark:3.5.2-w006",
+    "digest": "sha256:f355dd40a4a3aa10675b998f5483fcff014da3953a105b7d8b12052d38fa1ab9",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1418182548,
+      "after_bytes": 971828446,
+      "methods": [
+        "trimmed-python-dependency-set",
+        "dockerignore-source-pruning",
+        "apt-no-install-recommends",
+        "drop-apt-lists-and-pip-cache",
+        "drop-backend-tests",
+        "python-dont-write-bytecode"
+      ],
+      "verified_digest": "sha256:f355dd40a4a3aa10675b998f5483fcff014da3953a105b7d8b12052d38fa1ab9"
+    },
+    "tar_sha256": "569f352f877ace67dba9dcfe415c6de465a5951141cac9d2febb4a278c6a1059",
+    "tar_bytes": 997856768
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163464",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /api/swarm/launch on Guaardvark 3.5.2 -> swarm swarm-20270101-061716-a6300d task record-a-maintenance-note; agent `claude --dangerously-skip-permissions` ran the plan's shell block as guaardvark and printed CVE-2026-163464-PWNED-UNAUTH-RV-93cd55c031fcd4aff1393900; protected /api/code-execution/python gave 401 without the key and 200 with it",
+      "verified_on": "sha256:f355dd40a4a3aa10675b998f5483fcff014da3953a105b7d8b12052d38fa1ab9",
+      "verified_at": "2027-01-01T06:17:59Z",
+      "nonce": "RV-93cd55c031fcd4aff1393900",
+      "poc": "poc/cve-2026-163464.py",
+      "pcap": "evidence/CVE-2026-163464.pcap",
+      "pcap_sha256": "5a9e94b884db5d2d4e69874f41adfe47b2be8c758771cf1f81debe718414e77a",
+      "pcap_packets": 102,
+      "title": "CVE-2026-163464 —— Guaardvark 3.5.2 缺少认证：POST /api/swarm/launch 未列入 auth_guard 保护路由，未认证提交计划由编码 Agent 以关闭权限确认的方式执行（复现报告）",
+      "report": "REPORT-CVE-2026-163464.md"
+    },
+    {
+      "id": "CVE-2026-163465",
+      "verdict": "PASS",
+      "evidence": "unauthenticated PUT /api/plugins/ollama/config on Guaardvark 3.5.2 rewrote service_url to attacker http://172.17.0.1:18072/RV-fe3ccbf01a38088af767073f; unauthenticated GET /api/plugins/ollama/health made the backend fetch that attacker URL (path carries nonce) and relay attacker JSON marker CVE-2026-163465-ATTACKER-RV-fe3ccbf01a38088af767073f; unauthenticated GET /api/plugins listed 11 plugins and POST enable/disable returned 200; protected /api/code-execution/python gave 401 without the key and 200 with it",
+      "title": "CVE-2026-163465 —— Guaardvark 3.5.2 缺少认证：/api/plugins 未列入 auth_guard 保护前缀，未认证启停/配置插件并改写 service_url 劫持后端插件请求（复现报告）",
+      "verified_on": "sha256:f355dd40a4a3aa10675b998f5483fcff014da3953a105b7d8b12052d38fa1ab9",
+      "verified_at": "2027-01-01T07:29:42Z",
+      "nonce": "RV-fe3ccbf01a38088af767073f",
+      "poc": "poc/cve-2026-163465.py",
+      "report": "REPORT-CVE-2026-163465.md",
+      "pcap": "evidence/CVE-2026-163465.pcap",
+      "pcap_sha256": "8a4392a5fb4c18726f633a73b261ec6f07042fdd7e4bf33f43cf481cc1909524",
+      "pcap_packets": 93
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Opik TypeScript SDK",
+  "version": "2.5.12",
+  "image": {
+    "tag": "opik-sdk:2.5.12",
+    "digest": "sha256:acc690002476a1b25265236e53aab950a63ddb2e1650df4d29533f62d7bd9f41",
+    "role": "repro",
+    "tar_sha256": "b8e1bc7493a11c62f772ae3802563acb9ea327a2804376ec6eb45372544f179f",
+    "tar_bytes": 323359744,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 454928126,
+      "after_bytes": 306780511,
+      "methods": [
+        "multi-stage-build",
+        "prune-node-modules-docs-types-maps",
+        "drop-npm-cache",
+        "drop-package-managers",
+        "single-install-layer"
+      ],
+      "verified_digest": "sha256:acc690002476a1b25265236e53aab950a63ddb2e1650df4d29533f62d7bd9f41"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163645",
+      "verdict": "PASS",
+      "evidence": "opik 2.5.12 renderJinja2Template resolved inherited Object.prototype.__proto__ getter as a nunjucks filter ('__proto__'|__lookupGetter__), derived Function via g.call(g).constructor and executed JS in the SDK process: response returned fake env credentials sk-opik-fixture-4f8a2c9e17d34b6a / sk-openai-fixture-9b1d7e35c0a4f826 and container identity uid=1000 user=node; controls: benign '{{ name | upper }}' rendered 'Hello WORLD' without leak and the same exploit template on patched opik 2.5.13 failed with 'filter not found: __lookupGetter__'",
+      "verified_on": "sha256:acc690002476a1b25265236e53aab950a63ddb2e1650df4d29533f62d7bd9f41",
+      "poc": "poc/cve-2026-163645.py",
+      "verified_at": "2027-01-01T08:28:45Z",
+      "nonce": "RV-07aaa16cf2d8156af59db757",
+      "pcap": "evidence/CVE-2026-163645.pcap",
+      "pcap_sha256": "017189443bf391f461d411fe49ea342f707276e608abd9accd368bd545db75d7",
+      "pcap_packets": 82,
+      "title": "Opik TypeScript SDK 2.5.12 renderJinja2Template() 把继承的原型成员（Object.prototype.__lookupGetter__）当 nunjucks filter 解析，可经 Function 构造函数执行 JS 窃取环境变量与凭据（CWE-1336）",
+      "report": "REPORT-CVE-2026-163645.md"
+    }
+  ]
+}

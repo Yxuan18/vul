@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "AnQiCMS",
+  "version": "3.9.1",
+  "image": {
+    "tag": "anqicms:3.9.1",
+    "digest": "sha256:1b1e5bf4459bd85f309b693c18a98344149e17b1bf017fa071953c1c57db7ae2",
+    "role": "repro",
+    "tar_sha256": "ce2a2a5da9f9cf40fdc797cc8b53af0ea2c3ed7129e0238739753d05f25f5410",
+    "tar_bytes": 209007104,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 306171864,
+      "after_bytes": 207955349,
+      "methods": [
+        "slim-alpine3.23-apk-postgresql16-base",
+        "apk-no-cache",
+        "drop-upstream-source-tree",
+        "runtime-assets-only",
+        "go-build-trimpath-ldflags-w-s"
+      ],
+      "verified_digest": "sha256:1b1e5bf4459bd85f309b693c18a98344149e17b1bf017fa071953c1c57db7ae2"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163644",
+      "verdict": "PASS",
+      "evidence": "未认证 GET /api/retailer/info?retailer_id=2..4 返回 code=0 与完整会员记录（id=2 email=zhang.wei@lab.example phone=13900000002 real_name=张伟 balance=123456 invite_code=INV-8F3K2A9C；id=3 非分销员同样泄露；共 3 条不同用户 PII）；对照：同组 /api/retailer/statistics 与 /api/user/detail 未登录返回 code=1001 需要登录，retailer_id=999999 返回 code=-1 查询失败",
+      "title": "CVE-2026-163644 —— AnQiCMS 3.9.1 /api/retailer/info 缺少 UserAuth 中间件导致未认证读取会员记录（CWE-639）（复现报告）",
+      "verified_on": "sha256:1b1e5bf4459bd85f309b693c18a98344149e17b1bf017fa071953c1c57db7ae2",
+      "poc": "poc/cve-2026-163644.py",
+      "report": "REPORT-CVE-2026-163644.md",
+      "verified_at": "2027-01-01T09:43:24Z",
+      "nonce": "RV-d2ed8e381a9d62df3479a599",
+      "pcap": "evidence/CVE-2026-163644.pcap",
+      "pcap_sha256": "0ebdd0401d4b5b59514efdb09bb2ee0efc6cae864263ce10bb5e87ece81cba08",
+      "pcap_packets": 60
+    }
+  ]
+}

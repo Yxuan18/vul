@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "software": "BiSheng",
+  "version": "2.6.0-fix2",
+  "image": {
+    "tag": "bisheng:2.6.0-fix2",
+    "digest": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+    "role": "repro",
+    "tar_sha256": "49765a4c44146fdd991cd17af403b57115b8f560913c36ca7bed9622b28d934e",
+    "tar_bytes": 2605715456,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2549044210,
+      "after_bytes": 2549044210,
+      "methods": [
+        "minimal-runtime-image",
+        "no-dev-dependencies",
+        "upstream-source-subset"
+      ],
+      "verified_digest": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "no_shrink_reason": "image built minimal from scratch (only open_endpoints + v1 knowledge runtime deps + unmodified upstream source + harness; no full LLMOps stack, no frontend); no post-build slimming step performed"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162766",
+      "verdict": "PASS",
+      "evidence": "unauth GET /api/v2/filelib/?type=0 -> 200 (3 KBs); user_id=2 -> [alice-private-kb], user_id=3 -> [bob-private-kb] (owner perms, user_name=bob); user_id=987654 -> 404; invalid Bearer still 200; v1 control 401",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "poc": "poc/cve-2026-162766.py",
+      "verified_at": "2027-01-01T10:16:35Z",
+      "nonce": "RV-3b8016c41d932a5db4ed1503",
+      "pcap": "evidence/CVE-2026-162766.pcap",
+      "pcap_sha256": "9eaa4e772c85133957f10c5f2e2fc9a5d8b71440da31e037180b7df6f5ac7c19",
+      "pcap_packets": 88,
+      "title": "BiSheng 2.6.0-fix2 /api/v2 OpenAPI router has no authentication and resolve_operator(user_id) impersonates any user via UserDao.aget_user (CWE-306/CWE-287)",
+      "report": "REPORT-CVE-2026-162766.md",
+      "aliases": [
+        "GHSA-64rc-gw9j-c64p"
+      ]
+    },
+    {
+      "id": "CVE-2026-130840",
+      "verdict": "PASS",
+      "evidence": "forged HS256 access_token_cookie signed with upstream default jwt_secret (secret_cF2kD4lW9wY4zL7eX1zX9vS1fA7eW4lQ, settings.py Settings.jwt_secret) -> GET /api/v1/user/info 200 as user_id=1 admin (is_admin=true, user_role=[1]); no cred 401; wrong-secret token 401",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "verified_at": "2027-01-01T10:16:41Z",
+      "nonce": "RV-42ff143eca0b55edc380adc7",
+      "poc": "poc/cve-2026-130840.py",
+      "pcap": "evidence/CVE-2026-130840.pcap",
+      "pcap_sha256": "dd3bad3834b8eeaa7396e09ed0e8084f111f7972ebd7ec673ae8c4c7dd61f5bc",
+      "pcap_packets": 52,
+      "title": "BiSheng 2.6.0-fix2 AuthJwt uses the hard-coded default jwt_secret (Settings.jwt_secret), allowing forged HS256 admin tokens (CWE-798/CWE-321)",
+      "discovered_from": "CVE-2026-162766",
+      "report": "REPORT-CVE-2026-130840.md"
+    },
+    {
+      "id": "CVE-2026-135211",
+      "verdict": "PASS",
+      "evidence": "unauthenticated POST /api/v2/workflow/stop -> 200 SUCCESS; unauthenticated POST /api/v2/workflow/invoke reaches handler (404 unknown workflow UUID, 422 bad UUID; never 401/403); v1 JWT route 401 control; Code-node RCE chain not verified (no Celery worker)",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "verified_at": "2027-01-01T10:16:47Z",
+      "nonce": "RV-d64a607133f83cded636190b",
+      "poc": "poc/cve-2026-135211.py",
+      "pcap": "evidence/CVE-2026-135211.pcap",
+      "pcap_sha256": "e9dead116aff03f198e59f9957a8c51698a53f9436942acf935874c7b46378c8",
+      "pcap_packets": 62,
+      "title": "BiSheng 2.6.0-fix2 /api/v2/workflow/invoke and /workflow/stop run as the default operator with no authentication (CWE-306)",
+      "discovered_from": "CVE-2026-162766",
+      "report": "REPORT-CVE-2026-135211.md"
+    },
+    {
+      "id": "CVE-2026-144621",
+      "verdict": "PASS",
+      "evidence": "POST /api/v1/knowledge/qa/preview/1 with file_url=http://127.0.0.1:7860/internal/canary.xlsx -> HTTP 200, parsed canary rows (BISHENG_INTERNAL_CANARY_W031); internal canary hits 6->8 (server-side fetch); no-cred 401; non-xlsx URL -> 500",
+      "verified_on": "sha256:64d2c47f32322b84187a9c4526f087a75213cd3ece7c86a3e9768df19f1dd954",
+      "verified_at": "2027-01-01T10:17:48Z",
+      "nonce": "RV-89ff50f9712bc2eb34c45533",
+      "poc": "poc/cve-2026-144621.py",
+      "pcap": "evidence/CVE-2026-144621.pcap",
+      "pcap_sha256": "be37681bcc92111cf8da861ffa9353348109d70b25bad59f20e384b8bb05e8be",
+      "pcap_packets": 60,
+      "title": "BiSheng 2.6.0-fix2 QA preview endpoint (POST /api/v1/knowledge/qa/preview/{id}) fetches attacker-supplied file_url via pandas.read_excel (SSRF, CWE-918)",
+      "discovered_from": "CVE-2026-162766",
+      "report": "REPORT-CVE-2026-144621.md"
+    }
+  ]
+}

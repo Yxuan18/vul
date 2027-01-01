@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Ionize CMS",
+  "version": "1.0.8.1",
+  "image": {
+    "tag": "ionize:1.0.8.1",
+    "digest": "sha256:b1f747cbdfa908000bba53fcb7a6a52897270f9c066edf7a2d0cc97c7da1436c",
+    "role": "repro",
+    "tar_sha256": "4dfa793e62feca3ddfc11c216ca2d03bddc4180b10cc9d307e78f2f3e6393a7e",
+    "tar_bytes": 946817024,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 934597663,
+      "after_bytes": 934597663,
+      "methods": [
+        "single-stage-build",
+        "apt-no-install-recommends",
+        "clean-apt-lists",
+        "php-ext-minimal(mysqli-only)"
+      ],
+      "verified_digest": "sha256:b1f747cbdfa908000bba53fcb7a6a52897270f9c066edf7a2d0cc97c7da1436c",
+      "no_shrink_reason": "首次构建即交付镜像，未额外裁剪；交付镜像与 repro-verify 验证镜像为同一 digest sha256:b1f747cbdfa908000bba53fcb7a6a52897270f9c066edf7a2d0cc97c7da1436c"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163459",
+      "verdict": "PASS",
+      "evidence": "w043user01@example.test 以普通用户登录（/admin 被重定向 login）；提交不含 id_role 的 profile 表单仍被拒；同一表单追加 id_role=1 后 GET /admin 返回 200 后台首页 (title=Administration | Ionize CMS Demo) 且重新登录仍为管理员",
+      "verified_on": "sha256:b1f747cbdfa908000bba53fcb7a6a52897270f9c066edf7a2d0cc97c7da1436c",
+      "verified_at": "2027-01-01T11:41:27Z",
+      "nonce": "RV-fb98c6acb5ec03600fbfa5b8",
+      "poc": "poc/cve-2026-163459.py",
+      "pcap": "evidence/CVE-2026-163459.pcap",
+      "pcap_sha256": "7935e5de1099c2f858170fb357961a2ecd65a65b361b4860eba5e5bb252598ec",
+      "pcap_packets": 88,
+      "title": "Ionize CMS <= 1.0.8.1 TagManager_User::process_data() mass assignment: authenticated user posts id_role=1 on profile form and becomes super-admin",
+      "report": "REPORT-CVE-2026-163459.md"
+    }
+  ]
+}

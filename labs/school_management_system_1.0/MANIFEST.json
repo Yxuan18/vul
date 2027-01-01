@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "School Management System",
+  "version": "1.0",
+  "image": {
+    "tag": "school-management:1.0",
+    "digest": "sha256:3d566dde5806f16ed879cca69e48aafd554916840078fb4959fa296a3126e9c3",
+    "role": "repro",
+    "tar_sha256": "83c4636bc2273b45904fd1acc2f3e2a79ff78c02b3943d83e905f37a4523707b",
+    "tar_bytes": 420343808,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 581040530,
+      "after_bytes": 409417980,
+      "methods": [
+        "slim-base-image",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "mariadb-server-core-10.5",
+        "drop-docs-man-locale-info"
+      ],
+      "verified_digest": "sha256:3d566dde5806f16ed879cca69e48aafd554916840078fb4959fa296a3126e9c3"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162959",
+      "verdict": "PASS",
+      "evidence": "config.php 第12行硬编码 SW_ADMIN_PASSWORD; 错误口令->Incorrect Password; 硬编码口令登录->Reportico admin 菜单(Create A New Project/Configure Parameters/Delete Project/Create Report in Project); 会话持久; 带会话 createproject 建工程表单可达",
+      "verified_on": "sha256:3d566dde5806f16ed879cca69e48aafd554916840078fb4959fa296a3126e9c3",
+      "verified_at": "2027-01-01T10:07:23Z",
+      "nonce": "RV-2cda316f83272a6b8378ce97",
+      "poc": "poc/cve-2026-162959.py",
+      "pcap": "evidence/CVE-2026-162959.pcap",
+      "pcap_sha256": "12a4f729732fcc816b20b5c684266c9f51c8115738050e1840f4bc4d888b8fae",
+      "pcap_packets": 90,
+      "title": "CVE-2026-162959 —— SourceCodester School Management System 1.0 内嵌 Reportico 4.6 管理口令硬编码（config.php）远程登录报表管理面板（复现报告）",
+      "report": "REPORT-CVE-2026-162959.md"
+    }
+  ]
+}

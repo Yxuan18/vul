@@ -1,0 +1,2 @@
+file	sha256	packets	iface	filter	started_at	stopped_at	tag	nonce
+CVE-2026-162641.pcap	570f80b2e27a7b370abf03455cb52afc29ae09f9fede40f0be9c58e9f234f45a	48	lo	tcp port 18080	2027-01-01T06:39:14Z	2027-01-01T06:39:19Z	CVE-2026-162641	RV-e4551ccb55f94820be4382fd

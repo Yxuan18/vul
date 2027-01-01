@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "software": "MONAI Label",
+  "version": "0.8.8",
+  "image": {
+    "tag": "monailabel:0.8.8",
+    "digest": "sha256:4bda58796eec25a1964f3380674b4be383e3769b6b40451602a3f52292059734",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3875171577,
+      "after_bytes": 2920512896,
+      "methods": [
+        "pip-install-no-cache-dir",
+        "strip-pycache",
+        "strip-vendored-tests",
+        "aggregate-layer-cleanup"
+      ],
+      "verified_digest": "sha256:4bda58796eec25a1964f3380674b4be383e3769b6b40451602a3f52292059734"
+    },
+    "tar_sha256": "3d1a67006013797622f36fc81a9dbd4d1d43ed7248c81266745b4a94b74588f6",
+    "tar_bytes": 2940210176
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163527",
+      "verdict": "PASS",
+      "evidence": "MONAI Label 0.8.8 默认配置（host 0.0.0.0 + MONAI_LABEL_AUTH_ENABLE=false）无任何凭据：control(auth=true) 同名请求 401，目标 GET /info/ 200 MinimalLabApp、/datastore 列出 study001 并下载 sha256=c1489474fd8d1e93… 逐字节一致，PUT image/label 上传并回读成功，管理员 GET /logs/ 与 POST /reload 及 DELETE label/image 均 200",
+      "verified_on": "sha256:4bda58796eec25a1964f3380674b4be383e3769b6b40451602a3f52292059734",
+      "verified_at": "2027-01-01T06:29:25Z",
+      "nonce": "RV-c367c1d335904b1f4a02b5c8",
+      "poc": "poc/cve-2026-163527.py",
+      "pcap": "evidence/CVE-2026-163527.pcap",
+      "pcap_sha256": "f1ce83fa2500a9d577fac99cc2aeed00c66754943393cfdb85d7eb6ec353ea2b",
+      "pcap_packets": 149,
+      "title": "MONAI Label 0.8.8 defaults to MONAI_LABEL_AUTH_ENABLE=false and start_server binds 0.0.0.0, so unauthenticated clients can read/write studies, images and labels through the datastore endpoints and call admin APIs (/logs, /reload, DELETE /datastore/*)",
+      "report": "REPORT-CVE-2026-163527.md"
+    },
+    {
+      "id": "CVE-2026-163531",
+      "verdict": "PASS",
+      "evidence": "MONAI Label 0.8.8 开启认证时：无 token 401、无 annotator 角色 403，annotator-a 创建影像 pocimg_<nonce> 并写入 final 标签（sha256=328bbd79e99762cc…，日志 Saving Label ... by annotator-a）；annotator-b（非属主）同 image/tag PUT /datastore/label 返回 200，标签内容变为 sha256=c9a82c83ebde4669…，日志显示 annotator-b 覆盖同一标签",
+      "verified_on": "sha256:4bda58796eec25a1964f3380674b4be383e3769b6b40451602a3f52292059734",
+      "verified_at": "2027-01-01T06:32:31Z",
+      "nonce": "RV-827f0f8709b8701d080680db",
+      "poc": "poc/cve-2026-163531.py",
+      "pcap": "evidence/CVE-2026-163531.pcap",
+      "pcap_sha256": "815259709b9d618adffb2726706c8b5a6b2748e83d71c336f9808fa82f8e27ad",
+      "pcap_packets": 164,
+      "title": "MONAI Label 0.8.8 PUT /datastore/label only checks the annotator role and never verifies label ownership, so any authenticated annotator can overwrite another user's label for the same image id and tag",
+      "discovered_from": "CVE-2026-163527",
+      "report": "REPORT-CVE-2026-163531.md"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "software": "InnoShop",
+  "version": "1.0.2",
+  "image": {
+    "tag": "innoshop:1.0.2",
+    "digest": "sha256:ed80d50dc80361d009c5b68d389b2ad829b9e84255ea7c365eabda42e41853d1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 500039338,
+      "after_bytes": 500039338,
+      "methods": [
+        "single-stage-php-apache-base",
+        "no-vendor-node-modules-source-tree"
+      ],
+      "verified_digest": "sha256:ed80d50dc80361d009c5b68d389b2ad829b9e84255ea7c365eabda42e41853d1",
+      "no_shrink_reason": "repro image built single-stage on php:8.2-apache carrying only the two verbatim upstream PHP files (MediaService.php, MediaInterface.php) plus a minimal router/bootstrap and fixture; no vendor/, node_modules/ or upstream source tree present to trim, so final equals a fresh build (before==after by design)"
+    },
+    "tar_sha256": "7a5fba08864506c8edb26eb1bd73bb60c9a530c98b54cecdd21facaf4ea5f9db",
+    "tar_bytes": 509615616
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163528",
+      "title": "InnoShop 1.0.2 MediaService::moveDirectory 路径穿越（CWE-22）",
+      "verdict": "PASS",
+      "evidence": "media-perm panel user POST move_directories source_path=../../../storage_data dest_path=/ moved out-of-tree /var/www/html/storage_data into public media root (HTTP 200); verified /static/media/storage_data/app_secret.txt -> 200 with marker INNOSHOP_SECRET_DATA_MARKER_163528",
+      "poc": "poc/cve-2026-163528.py",
+      "report": "REPORT-CVE-2026-163528.md",
+      "verified_on": "sha256:ed80d50dc80361d009c5b68d389b2ad829b9e84255ea7c365eabda42e41853d1",
+      "verified_at": "2027-01-01T12:04:27Z",
+      "nonce": "RV-31ae92cc637187baf427bf2d",
+      "pcap": "evidence/CVE-2026-163528.pcap",
+      "pcap_sha256": "d188e011e3a0820e10b0e64651f19b5cbe1224153af892ef703470cbc368df07",
+      "pcap_packets": 60
+    }
+  ]
+}

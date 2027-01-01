@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Employee Payslip Generator",
+  "version": "1.2.0",
+  "image": {
+    "tag": "employee-payslip-generator:1.2.0",
+    "digest": "sha256:3585a648e724410abea9c45813e687541c43d8b1f451b712cfcd5858cefbaa52",
+    "role": "repro",
+    "tar_sha256": "06d07be59429c0c4b1efffa20d01b1e0e7b50b57e90c8b1b6c71f3a196b4db90",
+    "tar_bytes": 416328192,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 684555256,
+      "after_bytes": 408950609,
+      "methods": [
+        "slim-base-image(debian:bookworm-slim)",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "mariadb-server-core",
+        "drop-docs-man-locale-info"
+      ],
+      "verified_digest": "sha256:3585a648e724410abea9c45813e687541c43d8b1f451b712cfcd5858cefbaa52"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162958",
+      "verdict": "PASS",
+      "evidence": "未认证 POST /classes/SystemSettings.php?f=update_settings 写 content[about]=PHP，GET /about.php 执行 shell_exec('id') 回显 uid=33(www-data)；content[welcome] 经首页同样执行；良性 HTML 对照无执行",
+      "verified_on": "sha256:3585a648e724410abea9c45813e687541c43d8b1f451b712cfcd5858cefbaa52",
+      "poc": "poc/cve-2026-162958.py",
+      "pcap": "evidence/CVE-2026-162958.pcap",
+      "pcap_sha256": "e2ad98007c949133f89a3e329c6fa6566f0cb76522dd49782d02311d250a8306",
+      "pcap_packets": 203,
+      "verified_at": "2027-01-01T10:47:38Z",
+      "nonce": "RV-de0973a75e77337ded4e6d23",
+      "title": "CVE-2026-162958 —— SourceCodester Employee Payslip Generator 1.2.0 classes/SystemSettings.php update_settings_info() content[] 未认证代码注入导致远程命令执行（复现报告）",
+      "report": "REPORT-CVE-2026-162958.md"
+    }
+  ]
+}

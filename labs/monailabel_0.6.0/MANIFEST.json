@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "MONAI Label",
+  "version": "0.6.0",
+  "image": {
+    "tag": "monailabel:0.6.0",
+    "digest": "sha256:989959842d085eda4203be183469169ece8f67e94bfa77b315cb21c37d0c539a",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 3596226447,
+      "after_bytes": 2651572313,
+      "methods": [
+        "pip-install-no-cache-dir",
+        "strip-pycache",
+        "strip-vendored-tests",
+        "aggregate-layer-cleanup"
+      ],
+      "verified_digest": "sha256:989959842d085eda4203be183469169ece8f67e94bfa77b315cb21c37d0c539a"
+    },
+    "tar_sha256": "2c886eb85ce46a0be8a14ae12125d85d0bb253d5c91bdc769fe19eb602584201",
+    "tar_bytes": 2671086592
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163532",
+      "verdict": "PASS",
+      "evidence": "MONAI Label 0.6.0 with MONAI_LABEL_AUTH_ENABLE=true: unauthenticated /datastore/, /info/, /datastore/image, /datastore/label -> 401 while lab-account JWT -> 200; unauthenticated GET /datastore/dataset -> 200 ZIP (854 bytes) with image/study001.nii.gz + label/study001.nii.gz + metadata.json byte-identical to authenticated downloads (image sha256=3a94b0f9b1e7b3df…, label sha256=85b7a68114bb0c3f…); bogus bearer token also 200",
+      "title": "CVE-2026-163532 —— MONAI Label 0.6.0 GET /datastore/dataset 缺少鉴权，开启认证时仍可未认证下载含影像、标注与元数据的 ZIP 数据集包（复现报告）",
+      "verified_on": "sha256:989959842d085eda4203be183469169ece8f67e94bfa77b315cb21c37d0c539a",
+      "verified_at": "2027-01-01T09:24:06Z",
+      "nonce": "RV-18d4ce5ad3c4636c93b822e6",
+      "poc": "poc/cve-2026-163532.py",
+      "report": "REPORT-CVE-2026-163532.md",
+      "pcap": "evidence/CVE-2026-163532.pcap",
+      "pcap_sha256": "f267674919ebd40702093988a3682a47f3d7d4a06d6fa332a21e7704ffa964fa",
+      "pcap_packets": 128
+    }
+  ]
+}

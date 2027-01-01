@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "StarRocks mcp-server-starrocks",
+  "version": "0.4.0",
+  "image": {
+    "tag": "mcp-server-starrocks:0.4.0",
+    "digest": "sha256:8d0283e5f966ec8933fd23aec3a30cdc6c9ea086b9bf7d0708129a3d44a7b340",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1002970165,
+      "after_bytes": 662994377,
+      "methods": [
+        "slim-base-python3.12-slim",
+        "pip-no-cache-dir",
+        "drop-kaleido-221MB",
+        "drop-pycache-and-pip-cache"
+      ],
+      "verified_digest": "sha256:8d0283e5f966ec8933fd23aec3a30cdc6c9ea086b9bf7d0708129a3d44a7b340"
+    },
+    "tar_sha256": "7973ae1d14fffebba5de904d25e35b2494ccc6fb6dc55bd94315dd0c91f4345d",
+    "tar_bytes": 675492864
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163493",
+      "verdict": "PASS",
+      "evidence": "StarRocks mcp-server-starrocks 0.4.0 query_and_plotly_chart: validate_plotly_expr 被 trendline='rolling'+trendline_options(func=df.__class__.eval) 绕过，DataFrame.eval 经 @np.testing._private.utils.os.system 以服务进程用户(uid=0 root)执行 shell 命令；对照组直接 __import__('os').system 被校验拒绝；tag=RV-010fe36c1fc29c3b9436e75c",
+      "verified_on": "sha256:8d0283e5f966ec8933fd23aec3a30cdc6c9ea086b9bf7d0708129a3d44a7b340",
+      "poc": "poc/cve-2026-163493.py",
+      "verified_at": "2027-01-01T11:52:53Z",
+      "nonce": "RV-010fe36c1fc29c3b9436e75c",
+      "pcap": "evidence/CVE-2026-163493.pcap",
+      "pcap_sha256": "5fba361b499fd9ecf506b378ed8e15a6a522132897b234def7a7311da3d4f6bb",
+      "pcap_packets": 76,
+      "title": "CVE-2026-163493 —— StarRocks mcp-server-starrocks 0.4.0 query_and_plotly_chart 的 plotly_expr 校验绕过（trendline_options 引用 DataFrame.eval）导致 eval 注入 / 以服务进程用户执行操作系统命令",
+      "report": "REPORT-CVE-2026-163493.md"
+    }
+  ]
+}

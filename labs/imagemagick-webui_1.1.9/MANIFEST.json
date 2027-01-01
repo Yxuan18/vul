@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "software": "imagemagick-webui",
+  "version": "1.1.9",
+  "image": {
+    "tag": "imagemagick-webui:1.1.9",
+    "digest": "sha256:9bcc1bfff04697154efb7fc980ec59d5ab6ffaf67a784268ac035797f9a15fe8",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1967448025,
+      "after_bytes": 695128224,
+      "methods": [
+        "multi-stage-venv-build",
+        "python-3.12-slim-base",
+        "no-install-recommends",
+        "apt-cleanup-same-layer",
+        "pip-no-cache-dir",
+        "drop-ai-deps-rembg-onnxruntime",
+        "drop-unused-wand",
+        "drop-tests-docs",
+        "no-frontend-build"
+      ],
+      "verified_digest": "sha256:9bcc1bfff04697154efb7fc980ec59d5ab6ffaf67a784268ac035797f9a15fe8"
+    },
+    "tar_sha256": "8b1c4187b979dcd4f2c72f7a1bc8a452a280bf253e5b610114c3472589cb7dd4",
+    "tar_bytes": 709526016
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163630",
+      "verdict": "PASS",
+      "evidence": "公开默认 jwt_secret 伪造 HS256 令牌冒充 victim user_id=1：/api/auth/me 返回 victim@im-webui.lab；读 victim 图片 id=1 命中标记 VICTIM-SECRET-PHOTO-MARKER-7c1e；重命名/上传/删除 victim 图片成功；无凭据与错误密钥令牌均被拒（对照）",
+      "title": "CVE-2026-163630 —— imagemagick-webui 1.1.9 默认 JWT 密钥导致 HS256 登录令牌可伪造（未认证冒充任意用户读写删图片）",
+      "verified_on": "sha256:9bcc1bfff04697154efb7fc980ec59d5ab6ffaf67a784268ac035797f9a15fe8",
+      "verified_at": "2027-01-01T06:10:29Z",
+      "nonce": "RV-da98ee7e10061343aedcc735",
+      "poc": "poc/cve-2026-163630.py",
+      "report": "REPORT-CVE-2026-163630.md",
+      "pcap": "evidence/CVE-2026-163630.pcap",
+      "pcap_sha256": "c539690d99fc5c8046dd1f3337719460669e235977d712273e076b18ab5a92f8",
+      "pcap_packets": 55
+    },
+    {
+      "id": "CVE-2026-163631",
+      "verdict": "PASS",
+      "evidence": "已认证用户 attacker uid=2 向 /api/operations/raw 提交格式前缀+绝对路径 token：png:/app/uploads/1/*.png 读出 victim 私有图片（命中标记 VICTIM-SECRET-PHOTO-MARKER-7c1e）；info:/app/backend/app/services/ai_service.py 覆写应用模块后 /api/operations/ai-capabilities 导入并执行攻击者代码返回 marker；对照：未认证 401、普通绝对路径与 msl: 前缀 400 被拒、正常图片 API 读 victim 404、合法 raw 命令正常完成",
+      "title": "CVE-2026-163631 —— imagemagick-webui 1.1.9 raw 终端模式格式前缀绕过黑名单（已认证用户任意文件读写与代码执行）",
+      "verified_on": "sha256:9bcc1bfff04697154efb7fc980ec59d5ab6ffaf67a784268ac035797f9a15fe8",
+      "verified_at": "2027-01-01T08:51:57Z",
+      "nonce": "RV-dabc85a1a11d75db0ca81dcc",
+      "poc": "poc/cve-2026-163631.py",
+      "report": "REPORT-CVE-2026-163631.md",
+      "pcap": "evidence/CVE-2026-163631.pcap",
+      "pcap_sha256": "7e9368986c6391377b10ce63e59ff24861bbbbba015cd5198c305f6bd3bfe952",
+      "pcap_packets": 220
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "software": "Gameyfin",
+  "version": "2.8.2",
+  "image": {
+    "tag": "gameyfin:2.8.2",
+    "digest": "sha256:b2c92cf2c0c04dca8698fc0ded21c673cb20f06280c217e0c75a0d6c491515e0",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 722433321,
+      "after_bytes": 486813940,
+      "methods": [
+        "multi-stage-rebuild-from-upstream",
+        "drop-jvm-aot-cache-225mb",
+        "slim-base-eclipse-temurin-25-jre",
+        "copy-runtime-only"
+      ],
+      "verified_digest": "sha256:b2c92cf2c0c04dca8698fc0ded21c673cb20f06280c217e0c75a0d6c491515e0"
+    },
+    "tar_sha256": "ec5f352163ff55092189206472c4d3769165f897e528868b2d1637b78cd97f27",
+    "tar_bytes": 500197888
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163629",
+      "title": "CVE-2026-163629 —— Gameyfin 2.8.2 SSO 账号关联认证缺陷（改名抢占管理员身份，CWE-287）",
+      "verdict": "PASS",
+      "evidence": "Gameyfin 2.8.2 SSO 账号关联提权：低权限 user1 (id=2) 本地登录后经 UserEndpoint.updateUser 改名 admin，管理员 OIDC 首登(SsoAuthenticationSuccessHandler 按 username 匹配)把 admin 身份/ROLE_ADMIN 绑定到 id=2；攻击者原会话 ConfigEndpoint.getAll 403->200、UserEndpoint.getAllUsers 200 泄露 superadmin@example.test 等全部用户，原个人 API 令牌 /v1/me permissions 8->17 项且含 games:write/tasks:read，/v1/users 从无 email 变为返回邮箱与角色",
+      "poc": "poc/cve-2026-163629.py",
+      "report": "REPORT-CVE-2026-163629.md",
+      "verified_on": "sha256:b2c92cf2c0c04dca8698fc0ded21c673cb20f06280c217e0c75a0d6c491515e0",
+      "verified_at": "2027-01-01T09:05:15Z",
+      "nonce": "RV-1c919a1e2741a247b95ea6c1",
+      "pcap": "evidence/CVE-2026-163629.pcap",
+      "pcap_sha256": "f6f79e545533371be3e228249ccb8d490601e93561afd9dd86a26ea4a06f982b",
+      "pcap_packets": 238
+    }
+  ]
+}

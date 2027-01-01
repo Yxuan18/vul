@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "v-hemanth Payroll Management System",
+  "version": "1.0",
+  "image": {
+    "tag": "payroll:1.0",
+    "digest": "sha256:990f1a64223016d720ca0988cb082822bf19c563ffc1e42bf0f6641e0c978f11",
+    "role": "repro",
+    "tar_sha256": "e99ef9d375abc1293337533ed766d06602c6481d000186f73d102272ea232993",
+    "tar_bytes": 282830336,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 552472055,
+      "after_bytes": 276908827,
+      "methods": [
+        "slim-base-image",
+        "no-install-recommends",
+        "same-layer-apt-cleanup",
+        "mariadb-server-core",
+        "drop-docs-man-locale-info"
+      ],
+      "verified_digest": "sha256:990f1a64223016d720ca0988cb082822bf19c563ffc1e42bf0f6641e0c978f11"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162759",
+      "verdict": "PASS",
+      "evidence": "loginpage.php username SQLi: 错误口令遇 \"' OR 1=1-- -\" 走登录成功分支(302 home.php+PHPSESSID); 布尔盲注读出 admin.password='abc123' 且假条件被拒; SLEEP(2) 延迟 2.00s; INTO OUTFILE 写 /tmp 并经 LOAD_FILE 读回(DB root 具 FILE 权限)",
+      "verified_on": "sha256:990f1a64223016d720ca0988cb082822bf19c563ffc1e42bf0f6641e0c978f11",
+      "verified_at": "2027-01-01T09:52:31Z",
+      "nonce": "RV-e7de95d93dbc8962fc5d43ba",
+      "poc": "poc/cve-2026-162759.py",
+      "pcap": "evidence/CVE-2026-162759.pcap",
+      "pcap_sha256": "5dabbdd520f998b78572427cd937a1eb0b5c4b496ef30eb0b6d26346608a7b42",
+      "pcap_packets": 118,
+      "title": "v-hemanth Payroll Management System 1.0 loginpage.php username 参数 SQL 注入导致未认证登录绕过与数据库读取",
+      "report": "REPORT-CVE-2026-162759.md"
+    }
+  ]
+}

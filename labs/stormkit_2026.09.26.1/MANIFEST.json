@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "Stormkit",
+  "version": "2026.09.26.1",
+  "image": {
+    "tag": "stormkit:2026.09.26.1",
+    "digest": "sha256:0d901dc533d202abff102a1576069602c1997208f7053f2341f0fa1d1bf8458f",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 915864396,
+      "after_bytes": 847274305,
+      "methods": [
+        "debian:bookworm-slim base with --no-install-recommends",
+        "apt lists/doc/man/locale/info cleanup",
+        "full postgresql -> postgresql-15 only (no python3/curl/openssl/vim-tiny)",
+        "mock GitHub as static Go binary instead of Python",
+        "Go binaries built with -s -w"
+      ],
+      "verified_digest": "sha256:0d901dc533d202abff102a1576069602c1997208f7053f2341f0fa1d1bf8458f"
+    },
+    "tar_sha256": "4f4e67413f7f95b54246497d1a1312dba95d0125b2efec407d707f14da8174ec",
+    "tar_bytes": 855062528
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163474",
+      "verdict": "PASS",
+      "evidence": "匿名未签名 POST /app/webhooks/github (X-GitHub-Event: pull_request, base=victim-org/connected-repo head=attacker-org/evil-repo) 返回 HTTP 200 并创建自动部署 deployment=1（branch=evil-branch isAutoDeploy=true）；交给构建 runner 的部署消息含受害者 git access token ghs_legitvictimfixturetoken0001、env var VICTIM_API_TOKEN=fixture-env-secret-0001、checkout_repo=https://github.com/attacker-org/evil-repo.git；未连接仓库 push 与非白名单事件 ping 的未签名请求均 204 不触发部署",
+      "verified_on": "sha256:0d901dc533d202abff102a1576069602c1997208f7053f2341f0fa1d1bf8458f",
+      "verified_at": "2027-01-01T11:25:18Z",
+      "nonce": "RV-42a0e7bab6aa67039a1e18a0",
+      "poc": "poc/cve-2026-163474.py",
+      "pcap": "evidence/CVE-2026-163474.pcap",
+      "pcap_sha256": "489ffed5d44ab4f8112cf7e2658ff55c3851702c0c43206df59752682a4c9352",
+      "pcap_packets": 162,
+      "title": "CVE-2026-163474 —— Stormkit 2026.09.26.1 未认证入站 Git webhook 触发部署并暴露环境变量与 Git token（CWE-306）",
+      "report": "REPORT-CVE-2026-163474.md"
+    }
+  ]
+}

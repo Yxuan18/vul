@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "software": "BottleCRM (Django-CRM)",
+  "version": "1.69.0",
+  "image": {
+    "tag": "bottlecrm:1.69.0",
+    "digest": "sha256:960f01de6d9267a71347437274356dfd7861dc6ce06ddf2fb1f5860fe768a112",
+    "role": "repro",
+    "tar_sha256": "462fff7ec1254a4d13c65a80a895ced0613f549a86068f640e155ec4256beb13",
+    "tar_bytes": 735193088,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 782002535,
+      "after_bytes": 712644559,
+      "methods": [
+        "multi-stage-build",
+        "no-install-recommends",
+        "clean-apt-lists",
+        "drop-doc-man-info",
+        "drop-tests-and-docs",
+        "uv-no-cache"
+      ],
+      "verified_digest": "sha256:960f01de6d9267a71347437274356dfd7861dc6ce06ddf2fb1f5860fe768a112"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163518",
+      "verdict": "PASS",
+      "evidence": "BottleCRM 1.69.0: admin boss.10dc8e@victim.example invited anna@victim.example as ADMIN and PostgreSQL iexact matched the pre-registered look-alike account anna@vıctim.example (UPPER ı->I); attacker switched into the org as ADMIN, read members (boss.10dc8e@victim.example) and contact (cora.10dc8e@victim.example), the org api_key and the token list; before the invite the same caller had no access to the org",
+      "verified_on": "sha256:960f01de6d9267a71347437274356dfd7861dc6ce06ddf2fb1f5860fe768a112",
+      "poc": "poc/cve-2026-163518.py",
+      "verified_at": "2027-01-01T10:55:00Z",
+      "nonce": "RV-731c9e620c59dc388009e79d",
+      "pcap": "evidence/CVE-2026-163518.pcap",
+      "pcap_sha256": "02a99a27540dcf6d14ab9839f779efa234ae9c6b5192a61379194e8b340687d9",
+      "pcap_packets": 242,
+      "title": "BottleCRM (Django-CRM) 1.69.0 invitation email iexact matches look-alike dotless-i account, joins victim org as ADMIN and reads members, contacts, API keys",
+      "report": "REPORT-CVE-2026-163518.md"
+    },
+    {
+      "id": "CVE-2026-163520",
+      "verdict": "PASS",
+      "evidence": "BottleCRM 1.69.0: member (member.7db7cb@victim.example, USER) PATCHed contact b5567b7f-bcfe-4b37-b2cd-50167866add2 email pat.7db7cb@victim.example -> member.7db7cb@victim.example (HTTP 200), then requested the portal sign-in code, read it from the address it now controls, got a portal token and read ticket 'Private ticket 7db7cb' (HTTP 200, invisible internally: 404) and replied on it as the customer (HTTP 201); before the change no code was mailed to the member",
+      "verified_on": "sha256:960f01de6d9267a71347437274356dfd7861dc6ce06ddf2fb1f5860fe768a112",
+      "verified_at": "2027-01-01T10:59:02Z",
+      "nonce": "RV-c899592a6a7ddb032636a8aa",
+      "poc": "poc/cve-2026-163520.py",
+      "pcap": "evidence/CVE-2026-163520.pcap",
+      "pcap_sha256": "896b974bde812afabf323c20aba7cfb9897ac8ba26cd90e83929472d63b341df",
+      "pcap_packets": 270,
+      "title": "BottleCRM (Django-CRM) 1.69.0 member changes a contact's email and signs in to the customer portal, reading tickets invisible internally and replying as the customer",
+      "discovered_from": "CVE-2026-163518",
+      "report": "REPORT-CVE-2026-163520.md"
+    },
+    {
+      "id": "CVE-2026-163522",
+      "verdict": "PASS",
+      "evidence": "BottleCRM 1.69.0: POST /api/cases/import/preview/ with a 40 KB CSV cell 'a@' + '.'*40000 + '@' took 7.48s to answer (linear same-size cell 0.02s, normal cell 0.02s), and two such uploads in parallel blocked both Gunicorn workers so GET /healthz/ waited 7.72s; control cells returned 200 in under 2s",
+      "verified_on": "sha256:960f01de6d9267a71347437274356dfd7861dc6ce06ddf2fb1f5860fe768a112",
+      "verified_at": "2027-01-01T11:02:47Z",
+      "nonce": "RV-f1c7bba79ef4331cffbf2878",
+      "poc": "poc/cve-2026-163522.py",
+      "pcap": "evidence/CVE-2026-163522.pcap",
+      "pcap_sha256": "47252c25899363630fae95546f09bbe4c4d8d668414f535487b81ddf4195637c",
+      "pcap_packets": 144,
+      "title": "BottleCRM (Django-CRM) 1.69.0 quadratic email regex in CSV case import blocks Gunicorn workers (ReDoS via 40 KB dot-bomb cell)",
+      "discovered_from": "CVE-2026-163518",
+      "report": "REPORT-CVE-2026-163522.md"
+    },
+    {
+      "id": "CVE-2026-163521",
+      "verdict": "PASS",
+      "evidence": "BottleCRM 1.69.0: an org admin's custom invoice template with 12 nested display:flex divs made GET /api/public/invoice/<token>/pdf/ hang past 20s (client gave up at 20.02s; built-in template rendered a PDF in 0.39s), and 10 parallel PDF requests held every Gunicorn worker thread so GET /healthz/ answered HTTP 0 after 12.01s; 1.69.1 caps this at 15s",
+      "verified_on": "sha256:960f01de6d9267a71347437274356dfd7861dc6ce06ddf2fb1f5860fe768a112",
+      "poc": "poc/cve-2026-163521.py",
+      "pcap": "evidence/CVE-2026-163521.pcap",
+      "pcap_sha256": "dccb94b16fdaf7fbb7fdd932668fa0913190930c4f088f8ef0e0a2421b7e330a",
+      "pcap_packets": 315,
+      "verified_at": "2027-01-01T11:15:48Z",
+      "nonce": "RV-4bb0c0247c22414f39cc7304",
+      "title": "BottleCRM (Django-CRM) 1.69.0 custom invoice PDF template rendered with no time or memory limit exhausts Gunicorn workers",
+      "discovered_from": "CVE-2026-163518",
+      "report": "REPORT-CVE-2026-163521.md"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "software": "Chartbrew",
+  "version": "6.0.0",
+  "image": {
+    "tag": "chartbrew:6.0.0",
+    "digest": "sha256:ec9074119fef80cfc5145abc035983a6ef2b4380634fa4b968ad051f51153da1",
+    "role": "repro",
+    "tar_sha256": "733255686c2d97556b3a195392dd593076a78c7537f5af5344c22bc24b5c081e",
+    "tar_bytes": 900915712,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 2037222119,
+      "after_bytes": 866443085,
+      "methods": [
+        "multi-stage-build",
+        "builder-omit-dev-dependencies",
+        "skip-playwright-browsers",
+        "mariadb-server-core-base",
+        "apt-no-install-recommends-same-layer",
+        "dockerignore-drop-server-tests-docs",
+        "strip-node-modules-sourcemaps-and-readmes",
+        "shrink-innodb-redolog-16m"
+      ],
+      "verified_digest": "sha256:ec9074119fef80cfc5145abc035983a6ef2b4380634fa4b968ad051f51153da1"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163466",
+      "verdict": "PASS",
+      "evidence": "attacker teamOwner of own team 22 called DataRequestRoute with victim dataset_id 13 (victim team 21): GET /team/22/datasets/13/dataRequests -> HTTP 200 (victim data request 21 route/header secrets returned); GET .../builder-metadata -> HTTP 200 (connection host+global header secret exposed); PUT .../dataRequests/21 -> HTTP 200 (victim sees changed route=True); DELETE .../dataRequests/21 -> HTTP 200 (victim GET afterwards HTTP 404); POST .../dataRequests/21/request -> HTTP 400; controls: unauth 401, same dataset_id on DatasetRoute denied, victim team_id direct call 403, victim connections listing hides secret",
+      "verified_on": "sha256:ec9074119fef80cfc5145abc035983a6ef2b4380634fa4b968ad051f51153da1",
+      "verified_at": "2027-01-01T08:19:28Z",
+      "nonce": "RV-e469bab5007d47ab8f525cd5",
+      "poc": "poc/cve-2026-163466.py",
+      "pcap": "evidence/CVE-2026-163466.pcap",
+      "pcap_sha256": "de3f606cff88d427c109f253e245094832f2ef5726bbcac703321f73a5c25509",
+      "pcap_packets": 202,
+      "title": "CVE-2026-163466 —— Chartbrew 6.0.0 DataRequestRoute checkPermissions() 跨团队授权绕过（CWE-639）（复现报告）",
+      "report": "REPORT-CVE-2026-163466.md"
+    },
+    {
+      "id": "CVE-2026-160139",
+      "verdict": "PASS",
+      "evidence": "Chartbrew 6.0.0 applySqlVariables regex backtracking: POST /team/20/datasets/12/dataRequests/20/request (query=32000x '{{' = 64000 chars + 1 VariableBinding) took 1291ms and 1332ms (HTTP 400/400); identical query without binding (data request 19) took 18ms and 17ms; benign SELECT with binding took 19ms; ratio 66.8x",
+      "verified_on": "sha256:ec9074119fef80cfc5145abc035983a6ef2b4380634fa4b968ad051f51153da1",
+      "verified_at": "2027-01-01T08:17:37Z",
+      "nonce": "RV-2eb2b88a73e6626b37a018d9",
+      "poc": "poc/cve-2026-160139.py",
+      "pcap": "evidence/CVE-2026-160139.pcap",
+      "pcap_sha256": "82507f05f9e5ab7a33f2f1da1c802d93fe6623aa9fc3df7b32b2680b1f835090",
+      "pcap_packets": 163,
+      "title": "CVE-2026-160139 —— Chartbrew 6.0.0 SQL 变量占位符正则灾难性回溯（ReDoS，applySqlVariables/processVariablesInString）（复现报告）",
+      "discovered_from": "CVE-2026-163466",
+      "report": "REPORT-CVE-2026-160139.md"
+    },
+    {
+      "id": "CVE-2026-163467",
+      "verdict": "PASS",
+      "evidence": "attacker teamOwner of own team 4 called GoogleRoute with victim connection_id 3 (victim team 3): GET /team/4/connections/3/google/auth -> HTTP 200 (auth URL state=4,3); GET .../google/ga/metadata -> HTTP 200 (victim GA account metadata returned, victim refresh token used=True); PUT .../google/auth -> HTTP 200 (victim connection oauth_id 389ba0fd-f443-44e1-8e8a-6457cf212914 -> 7054e119-1c9e-4bd0-a9f6-2e3d86d81868; victim metadata afterwards uses attacker token=True); controls: unauth 401, victim team_id direct call 403, ConnectionRoute same connection_id denied, attacker own connections list hides victim connection, attacker own GA connection only returns attacker data",
+      "title": "CVE-2026-163467 —— Chartbrew 6.0.0 GoogleRoute checkPermissions() 跨团队 connection_id 授权绕过（CWE-639）（复现报告）",
+      "verified_on": "sha256:ec9074119fef80cfc5145abc035983a6ef2b4380634fa4b968ad051f51153da1",
+      "verified_at": "2027-01-01T11:24:49Z",
+      "nonce": "RV-fbfbe926728692da22a6f9e9",
+      "poc": "poc/cve-2026-163467.py",
+      "report": "REPORT-CVE-2026-163467.md",
+      "pcap": "evidence/CVE-2026-163467.pcap",
+      "pcap_sha256": "2c1a8e99f96aa04afaae4934a9fb828646474a90421b07dc88960749f4eac4d8",
+      "pcap_packets": 214
+    }
+  ]
+}

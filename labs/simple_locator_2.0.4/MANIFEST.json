@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "software": "Simple Locator",
+  "version": "2.0.4",
+  "image": {
+    "tag": "simple-locator:2.0.4",
+    "digest": "sha256:e95c089148cd4be6609b512fa49e019fe9e5156a8c93d4a5ea2548056d3b1770",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 897017678,
+      "after_bytes": 356624856,
+      "methods": [
+        "multi-stage-build",
+        "no-install-recommends",
+        "same-layer-apt-clean",
+        "drop-docs-man-locale-perl",
+        "mariadb-server-core",
+        "shrink-innodb-redo-log-96m-to-8m",
+        "drop-unused-themes-and-akismet"
+      ],
+      "verified_digest": "sha256:e95c089148cd4be6609b512fa49e019fe9e5156a8c93d4a5ea2548056d3b1770"
+    },
+    "tar_sha256": "533e7850dc5381e24096e53474338d0f0a28b5c3addfb44002e3a16908ac9c7e",
+    "tar_bytes": 364416512
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162639",
+      "verdict": "PASS",
+      "evidence": "unauth GET /?rest_route=/simplelocator/v2/search/&allow_empty_address=true&taxfilter[category][0]=<0) UNION SELECT ... -- > reflects injected SQL in results[0].title (marker SL_SQLI_RV-f35571f11f96d78b9a8e7ff2); controls: no-taxfilter=2, ttid=1=1 (Alpha), ttid=999999=0; DATABASE()/VERSION()=wordpress|10.11.19-MariaDB-0+deb12u1; wp_users read=admin:admin@example.invalid; quoted payload=SL_SQLI_Q_RV-f35571f11f96d78b9a8e7ff2",
+      "verified_on": "sha256:e95c089148cd4be6609b512fa49e019fe9e5156a8c93d4a5ea2548056d3b1770",
+      "poc": "poc/cve-2026-162639.py",
+      "verified_at": "2027-01-01T08:43:21Z",
+      "nonce": "RV-f35571f11f96d78b9a8e7ff2",
+      "pcap": "evidence/CVE-2026-162639.pcap",
+      "pcap_sha256": "a9feecc9eeec6c480ef807d64e36f8685ad0b7d97e9ea5d8456a9d3f0a9ff382",
+      "pcap_packets": 256,
+      "title": "Simple Locator 2.0.4（WordPress 插件）taxfilter 参数未认证 SQL 注入（taxonomyJoins）",
+      "report": "REPORT-CVE-2026-162639.md"
+    }
+  ]
+}

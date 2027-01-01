@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "ComfyUI-Login",
+  "version": "1.0.0",
+  "image": {
+    "tag": "comfyui-login:1.0.0",
+    "digest": "sha256:60fd4a6554e400d4e89ede7165494e707651cb57cb3431ef67119b86c893c4c4",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 4785431858,
+      "after_bytes": 3099750401,
+      "methods": [
+        "multi-stage-build",
+        "python3.12-slim-base",
+        "no-install-recommends",
+        "apt-cleanup-same-layer",
+        "pip-no-cache-dir",
+        "cpu-only-torch-wheel",
+        "trim-tests-docs-openapi",
+        "pycache-removal"
+      ],
+      "verified_digest": "sha256:60fd4a6554e400d4e89ede7165494e707651cb57cb3431ef67119b86c893c4c4"
+    },
+    "tar_sha256": "bf569a0e402decf9bc1777499096a1a01af68c8302eab8ef09e5a6861eff4cbf",
+    "tar_bytes": 3160898560
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-163495",
+      "verdict": "PASS",
+      "evidence": "unauth GET /userdata/comfy.settings.json -> 401 (control); unauth POST /userdata/comfy.settings.json/move/comfy.settings.js -> 200 then GET /userdata/comfy.settings.js -> 200 read settings-marker; workflow read via /userdata/workflows%2Fsecret_workflow.json/move/wf_stolen.js -> GET /userdata/wf_stolen.js -> 200 read workflow-marker; unauth overwrite + DELETE confirmed; authenticated login control OK",
+      "verified_on": "sha256:60fd4a6554e400d4e89ede7165494e707651cb57cb3431ef67119b86c893c4c4",
+      "verified_at": "2027-01-01T05:49:37Z",
+      "nonce": "RV-cb7e5c157203ba629f8e9f20",
+      "poc": "poc/cve-2026-163495.py",
+      "pcap": "evidence/CVE-2026-163495.pcap",
+      "pcap_sha256": "da737c92cdd8179680bc42f799d00939f4dd96520a60b61016e5fb2647c34249",
+      "pcap_packets": 232,
+      "title": "CVE-2026-163495 —— ComfyUI-Login 1.0.0 鉴权中间件静态后缀绕过导致未认证读写/改名/删除 /userdata 用户数据（复现报告）",
+      "report": "REPORT-CVE-2026-163495.md"
+    }
+  ]
+}

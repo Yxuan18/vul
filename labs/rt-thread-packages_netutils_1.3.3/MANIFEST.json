@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "software": "RT-Thread-packages netutils",
+  "version": "1.3.3",
+  "image": {
+    "tag": "netutils:1.3.3",
+    "digest": "sha256:dd35e66758a6d6fc38a27a39f7b7128f8c2e1ffa3accbc61bb28c8fbf5301a36",
+    "role": "repro",
+    "tar_sha256": "f3396c86207dc63d1c5de146873ec575df284adec2b771bfb6c0d8eff997e4c5",
+    "tar_bytes": 77980672,
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 286278701,
+      "after_bytes": 74888456,
+      "methods": [
+        "multi-stage-build",
+        "debian-bookworm-slim-base",
+        "apt-no-install-recommends",
+        "same-layer-apt-cleanup",
+        "builder-toolchain-removed",
+        "binary-only-runtime"
+      ],
+      "verified_digest": "sha256:dd35e66758a6d6fc38a27a39f7b7128f8c2e1ffa3accbc61bb28c8fbf5301a36"
+    }
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162752",
+      "verdict": "PASS",
+      "evidence": "RRQ ../secret_cfg.txt returned 37 bytes containing TOP_SECRET_ORIGINAL_VALUE; RRQ ../../etc/passwd returned 839 bytes containing root:; WRQ ../victim.bin overwrote file outside root with marker containing nonce RV-c508789a7d357016f81a1e73; control RRQ inside.txt returned ALLOWED_INSIDE_ROOT",
+      "title": "CVE-2026-162752 —— RT-Thread-packages netutils 1.3.3 TFTP 服务器 filename 路径穿越（CWE-22）（复现报告）",
+      "verified_on": "sha256:dd35e66758a6d6fc38a27a39f7b7128f8c2e1ffa3accbc61bb28c8fbf5301a36",
+      "poc": "poc/cve-2026-162752.py",
+      "report": "REPORT-CVE-2026-162752.md",
+      "verified_at": "2027-01-01T06:48:44Z",
+      "nonce": "RV-c508789a7d357016f81a1e73",
+      "pcap": "evidence/CVE-2026-162752.pcap",
+      "pcap_sha256": "5a009e6ea987533d11aa02c4c4f1fa2150fc31299f4cd82f8d236e33814a351a",
+      "pcap_packets": 42
+    }
+  ]
+}

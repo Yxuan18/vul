@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "software": "mall",
+  "version": "dcaa93b",
+  "image": {
+    "tag": "mall:dcaa93b",
+    "digest": "sha256:6e8a2c488a63954df4e6bb09fd2388aa83eb875181c0f196780ae429c509fa25",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1105288330,
+      "after_bytes": 569720882,
+      "methods": [
+        "multi-stage-maven-build",
+        "debian-bookworm-slim-base",
+        "jre-headless-not-jdk",
+        "mariadb-server-core",
+        "no-install-recommends",
+        "apt-cleanup-same-layer",
+        "drop-build-tools-and-sources",
+        "drop-mall-sql-after-seed"
+      ],
+      "verified_digest": "sha256:6e8a2c488a63954df4e6bb09fd2388aa83eb875181c0f196780ae429c509fa25"
+    },
+    "tar_sha256": "db693073f0cdb3468e4608dfc1dd2da6555e6309f6b16fe27c51ec216ecd01d1",
+    "tar_bytes": 574251008
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162941",
+      "verdict": "PASS",
+      "evidence": "alg=none token (header={\"alg\":\"none\"}, empty sig) accepted by JwtTokenUtil.getPayloadFromToken: /admin/info code=200 username=admin roles=['超级管理员']; /brand/list code=200 total=12; impersonated user 'test'; controls: no-cred 401, HS256 wrong-key 401, alg=none non-empty-sig 401",
+      "verified_on": "sha256:6e8a2c488a63954df4e6bb09fd2388aa83eb875181c0f196780ae429c509fa25",
+      "verified_at": "2027-01-01T06:33:25Z",
+      "nonce": "RV-731658fb31c9cb8ae5db777b",
+      "poc": "poc/cve-2026-162941.py",
+      "pcap": "evidence/CVE-2026-162941.pcap",
+      "pcap_sha256": "6ebb34345e6543045c2f8b953518975799fddd88f369ffe0691c6e71463203d6",
+      "pcap_packets": 84,
+      "title": "CVE-2026-162941 —— macrozheng mall dcaa93b JwtTokenUtil JWT 签名校验绕过（alg=none）复现报告",
+      "report": "REPORT-CVE-2026-162941.md"
+    }
+  ]
+}

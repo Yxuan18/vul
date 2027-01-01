@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "software": "OpenSID",
+  "version": "2607.0.0",
+  "image": {
+    "tag": "opensid:2607.0.0",
+    "digest": "sha256:18c1cf8fa69132ccc581f3afa3fe750a56cc93798bde8ce60339db34763e06d1",
+    "role": "repro",
+    "slimming": {
+      "profile": "repro-rebuild",
+      "before_bytes": 1318049857,
+      "after_bytes": 1224557854,
+      "methods": [
+        "multi-stage-extension-build",
+        "apt-no-install-recommends",
+        "same-layer-apt-cleanup",
+        "drop-docs-man-locale",
+        "innodb-redo-log-shrink"
+      ],
+      "verified_digest": "sha256:18c1cf8fa69132ccc581f3afa3fe750a56cc93798bde8ce60339db34763e06d1"
+    },
+    "tar_sha256": "c049362cc6fe2f272ba85db52a0dc592c3601e8a2183ad646b47198057b7efd7",
+    "tar_bytes": 1248881664
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-162918",
+      "verdict": "PASS",
+      "evidence": "unauth POST /index.php/playwright/select returned marker REPRO_MARKER_RV-8181a053a434b0415dfcbdaf; /playwright/query CREATE+INSERT+DROP succeeded; /playwright/artisan ran 'list' (OpenSID 2607.0.0); user table admin bcrypt hash readable; controls: admin route 307->siteman login, unknown route 404, GET query 404",
+      "verified_on": "sha256:18c1cf8fa69132ccc581f3afa3fe750a56cc93798bde8ce60339db34763e06d1",
+      "verified_at": "2027-01-01T05:30:06Z",
+      "nonce": "RV-8181a053a434b0415dfcbdaf",
+      "poc": "poc/cve-2026-162918.py",
+      "pcap": "evidence/CVE-2026-162918.pcap",
+      "pcap_sha256": "379ad8198dd50e0d876fb52cc5b54bca2a027a51990e4a5c337db0aedbf1a9b9",
+      "pcap_packets": 139,
+      "title": "CVE-2026-162918 —— OpenSID 2607.0.0 PlaywrightController 测试端点未认证任意 Artisan 命令与 SQL 执行",
+      "report": "REPORT-CVE-2026-162918.md"
+    }
+  ]
+}
